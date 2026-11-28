@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { fetchTwitchFollow, setTwitchFollow } from "../lib/api-twitch";
+import { twitchFollowStatus } from "../lib/twitch-follow-status";
 import type { TwitchFollowState } from "../types/twitch";
 import { useTwitchAccount } from "./use-twitch";
 
@@ -30,14 +31,23 @@ export function useTwitchFollow(login: string) {
       void client.invalidateQueries({ queryKey: ["twitch", "followed-live"] });
     },
   });
+  const status = twitchFollowStatus(
+    account.isLoading ? undefined : linked,
+    state.data,
+    state.isError,
+  );
   return {
     linked,
-    loading: account.isLoading || (linked && state.isLoading),
-    following: state.data?.following === true,
+    status,
+    loading: status === "checking",
+    following: status === "following",
+    unknown: status === "unknown",
+    checking: state.isFetching,
     followedAt: state.data?.followedAt,
     subscription: state.data?.subscription,
     pending: mutation.isPending,
     failed: mutation.isError,
     toggle: () => mutation.mutate(!(state.data?.following === true)),
+    retry: () => void state.refetch(),
   };
 }

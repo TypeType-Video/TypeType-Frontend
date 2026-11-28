@@ -2045,6 +2045,7 @@
   "twitch_following": "Suivi",
   "twitch_unfollow": "Ne plus suivre",
   "twitch_follow_failed": "Twitch a refusé le suivi.",
+  "twitch_follow_unknown": "Impossible de vérifier si vous suivez cette chaîne. Réessayez.",
   "twitch_follow_link_account": "Liez un compte Twitch pour suivre des chaînes.",
   "twitch_chat_reason_followers": "Ce chat est réservé aux followers. Suivez la chaîne pour écrire.",
   "twitch_chat_reason_subs": "Ce chat est réservé aux abonnés.",

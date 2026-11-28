@@ -2045,6 +2045,7 @@
   "twitch_following": "Following",
   "twitch_unfollow": "Unfollow",
   "twitch_follow_failed": "Twitch refused the follow.",
+  "twitch_follow_unknown": "Could not check whether you follow this channel. Try again.",
   "twitch_follow_link_account": "Link a Twitch account to follow channels.",
   "twitch_chat_reason_followers": "This chat is for followers. Follow the channel to write.",
   "twitch_chat_reason_subs": "This chat is for subscribers.",

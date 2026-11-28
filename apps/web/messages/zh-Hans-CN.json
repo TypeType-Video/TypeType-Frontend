@@ -2045,6 +2045,7 @@
   "twitch_following": "已关注",
   "twitch_unfollow": "取消关注",
   "twitch_follow_failed": "Twitch 拒绝了关注请求。",
+  "twitch_follow_unknown": "无法确认你是否已关注此频道，请重试。",
   "twitch_follow_link_account": "关联 Twitch 账号后即可关注频道。",
   "twitch_chat_reason_followers": "此聊天室仅限关注者。关注该频道即可发言。",
   "twitch_chat_reason_subs": "此聊天室仅限订阅者。",

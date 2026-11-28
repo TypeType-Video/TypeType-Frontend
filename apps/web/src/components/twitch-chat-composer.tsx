@@ -6,6 +6,7 @@ import type { ChatEmoteMap } from "../lib/twitch-chat-parts";
 import { type ChatRefusal, chatRefusal } from "../lib/twitch-chat-reasons";
 import { chatDuration } from "../lib/twitch-duration";
 import { insertEmote } from "../lib/twitch-emote-picker";
+import { followersOnlyNeedsFollow } from "../lib/twitch-follow-status";
 import { m } from "../paraglide/messages.js";
 import type { TwitchRoomState } from "../types/twitch";
 import { TwitchEmotePicker } from "./twitch-emote-picker";
@@ -47,7 +48,7 @@ export function TwitchChatComposer({ login, room, emotes }: Props) {
   const { locale } = useInterfaceLocale();
   const needsFollow =
     (refusal?.follow ?? false) ||
-    (room !== null && room.followersOnly >= 0 && !follow.loading && !follow.following);
+    followersOnlyNeedsFollow(room?.followersOnly ?? null, follow.status);
   const waitMinutes = followWait(room, follow.following ? follow.followedAt : undefined);
   const notice =
     refusal?.message ??

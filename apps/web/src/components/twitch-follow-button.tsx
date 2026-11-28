@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Heart } from "lucide-react";
+import { Heart, RotateCw } from "lucide-react";
 import { useTwitchFollow } from "../hooks/use-twitch-follow";
 import { m } from "../paraglide/messages.js";
 import { TwitchSubBadge } from "./twitch-sub-badge";
@@ -20,6 +20,24 @@ export function TwitchFollowButton({ login, compact = false }: Props) {
         <Heart className="size-4" aria-hidden="true" />
         {m.twitch_follow()}
       </Link>
+    );
+  }
+  if (follow.unknown) {
+    return (
+      <button
+        type="button"
+        onClick={follow.retry}
+        disabled={follow.checking}
+        aria-label={m.twitch_follow_unknown()}
+        title={m.twitch_follow_unknown()}
+        className={`${base} border border-border bg-surface-strong text-fg-muted hover:text-fg disabled:opacity-60`}
+      >
+        <RotateCw
+          className={`size-4 ${follow.checking ? "animate-spin" : ""}`}
+          aria-hidden="true"
+        />
+        {m.ui_retry()}
+      </button>
     );
   }
   const label = follow.following ? m.twitch_unfollow() : m.twitch_follow();
