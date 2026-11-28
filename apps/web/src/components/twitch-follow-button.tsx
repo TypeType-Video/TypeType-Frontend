@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Heart, RotateCw } from "lucide-react";
 import { useTwitchFollow } from "../hooks/use-twitch-follow";
 import { m } from "../paraglide/messages.js";
+import { TwitchLiveBell } from "./twitch-live-bell";
 import { TwitchSubBadge } from "./twitch-sub-badge";
 
 type Props = { login: string; compact?: boolean };
@@ -70,6 +71,7 @@ export function TwitchFollowButton({ login, compact = false }: Props) {
             m.twitch_follow()
           )}
         </button>
+        {!compact && follow.following && <TwitchLiveBell login={login} />}
         {!compact && follow.subscription && <TwitchSubBadge subscription={follow.subscription} />}
       </span>
       {follow.failed && (
