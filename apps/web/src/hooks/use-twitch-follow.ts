@@ -4,17 +4,22 @@ import { twitchFollowStatus } from "../lib/twitch-follow-status";
 import type { TwitchFollowState } from "../types/twitch";
 import { useTwitchAccount } from "./use-twitch";
 
+// Only an answer is kept for staleTime: a failed lookup holds no data, so the next page that shows the button asks again.
+export function twitchFollowQuery(login: string) {
+  return {
+    queryKey: ["twitch", "follow", login],
+    queryFn: () => fetchTwitchFollow(login),
+    staleTime: 60_000,
+  };
+}
+
 export function useTwitchFollow(login: string) {
   const account = useTwitchAccount();
   const linked = account.data?.linked === true;
   const client = useQueryClient();
-  const key = ["twitch", "follow", login];
-  const state = useQuery({
-    queryKey: key,
-    queryFn: () => fetchTwitchFollow(login),
-    enabled: linked && login.length > 0,
-    staleTime: 60_000,
-  });
+  const query = twitchFollowQuery(login);
+  const key = query.queryKey;
+  const state = useQuery({ ...query, enabled: linked && login.length > 0 });
   const mutation = useMutation({
     mutationFn: (follow: boolean) => setTwitchFollow(login, follow),
     onMutate: async (follow) => {

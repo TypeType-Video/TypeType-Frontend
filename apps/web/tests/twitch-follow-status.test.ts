@@ -1,4 +1,6 @@
 import { describe, expect, test } from "bun:test";
+import { QueryClient } from "@tanstack/react-query";
+import { twitchFollowQuery } from "../src/hooks/use-twitch-follow";
 import { followersOnlyNeedsFollow, twitchFollowStatus } from "../src/lib/twitch-follow-status";
 
 const followed = { channelId: "42", following: true, followedAt: "2025-01-02T03:04:05Z" };
@@ -30,5 +32,20 @@ describe("Twitch follow status", () => {
     expect(followersOnlyNeedsFollow(0, "following")).toBe(false);
     expect(followersOnlyNeedsFollow(-1, "not-following")).toBe(false);
     expect(followersOnlyNeedsFollow(null, "not-following")).toBe(false);
+  });
+});
+
+describe("Twitch follow query", () => {
+  test("a failed lookup is asked again at once, an answer is kept", async () => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    let calls = 0;
+    const options = {
+      ...twitchFollowQuery("somechannel"),
+      queryFn: () => (calls++ === 0 ? Promise.reject(new Error("502")) : Promise.resolve(followed)),
+    };
+    await expect(client.fetchQuery(options)).rejects.toThrow("502");
+    expect(await client.fetchQuery(options)).toEqual(followed);
+    expect(await client.fetchQuery(options)).toEqual(followed);
+    expect(calls).toBe(2);
   });
 });
