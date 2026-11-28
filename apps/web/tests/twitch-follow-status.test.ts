@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { QueryClient } from "@tanstack/react-query";
+import { QueryClient, QueryObserver } from "@tanstack/react-query";
 import { twitchFollowQuery } from "../src/hooks/use-twitch-follow";
 import { followersOnlyNeedsFollow, twitchFollowStatus } from "../src/lib/twitch-follow-status";
 
@@ -46,6 +46,36 @@ describe("Twitch follow query", () => {
     await expect(client.fetchQuery(options)).rejects.toThrow("502");
     expect(await client.fetchQuery(options)).toEqual(followed);
     expect(await client.fetchQuery(options)).toEqual(followed);
+    expect(calls).toBe(2);
+  });
+});
+
+describe("Twitch follow button lookups", () => {
+  function watch(client: QueryClient, queryFn: () => Promise<typeof followed>) {
+    const observer = new QueryObserver(client, { ...twitchFollowQuery("somechannel"), queryFn });
+    return new Promise<ReturnType<typeof observer.getCurrentResult>>((resolve) => {
+      const stop = observer.subscribe((result) => {
+        if (result.isFetching) return;
+        stop();
+        resolve(result);
+      });
+    });
+  }
+
+  test("the next page asks again after a failure and keeps an answer", async () => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    let calls = 0;
+    const queryFn = () =>
+      calls++ === 0 ? Promise.reject(new Error("502")) : Promise.resolve(followed);
+    const first = await watch(client, queryFn);
+    expect(first.isError).toBe(true);
+    expect(first.data).toBeUndefined();
+    const second = await watch(client, queryFn);
+    expect(second.data).toEqual(followed);
+    expect(calls).toBe(2);
+    const third = new QueryObserver(client, { ...twitchFollowQuery("somechannel"), queryFn });
+    expect(third.getCurrentResult().data).toEqual(followed);
+    expect(third.getCurrentResult().isStale).toBe(false);
     expect(calls).toBe(2);
   });
 });
