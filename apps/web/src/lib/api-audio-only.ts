@@ -1,7 +1,12 @@
 import { ApiError } from "./api";
 import { API_BASE as BASE, toApiUrl } from "./env";
 import { requestWithSession } from "./session-request";
-import type { MediaSrc } from "./vidstack";
+import type { AudioMimeType, MediaSrc } from "./vidstack";
+
+// The audio-only URL has no extension, so only its type lets Video.js keep it. Untyped, the page fell back to a
+// Vidstack <audio> that never resumed on iOS after the swap. Vidstack plays audio/mp4 (it is in its AUDIO_TYPES)
+// but leaves it out of the AudioMimeType union.
+const AUDIO_MP4 = "audio/mp4" as AudioMimeType;
 
 export type AudioOnlyResponse = {
   kind?: "progressive" | "hls" | "dash";
@@ -42,7 +47,7 @@ export function toAudioOnlyMediaSrc(response: AudioOnlyResponse): MediaSrc | nul
     return { src: toApiUrl(response.src), type: "audio/webm" };
   }
   if (response.mimeType.includes("audio/mp4")) {
-    return toApiUrl(response.src);
+    return { src: toApiUrl(response.src), type: AUDIO_MP4 };
   }
   return null;
 }

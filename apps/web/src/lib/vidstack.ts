@@ -1,4 +1,5 @@
 export type {
+  AudioMimeType,
   MediaContext,
   MediaErrorDetail,
   MediaProviderAdapter,
