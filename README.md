@@ -87,4 +87,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Bug repor
 
 ## License
 
-TypeType Frontend is licensed under the [MIT License](LICENSE). TypeType is not affiliated with, authorized by, or endorsed by YouTube, Google, NicoNico, BiliBili, or their affiliates.
+TypeType Frontend is licensed under the [MIT License](LICENSE). TypeType is not affiliated with, authorized by, or endorsed by YouTube, Google, NicoNico, BiliBili, Twitch, or their affiliates.
