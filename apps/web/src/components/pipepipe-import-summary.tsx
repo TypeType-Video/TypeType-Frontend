@@ -17,9 +17,9 @@ export function PipePipeImportSummary({ summary }: Props) {
       <div className="rounded-2xl border border-danger/35 bg-gradient-to-br from-surface via-surface to-danger/45 p-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-center">
           <ImportMascotLoop
-            primarySrc="/import-dudu-cooking.webm"
-            secondarySrc="/import-cooking-chef.webm"
-            className="h-32 w-full rounded-xl object-cover sm:h-28"
+            primarySrc="/reactions/import-dudu-cooking.webp"
+            secondarySrc="/reactions/import-cooking-chef.webp"
+            className="h-32 w-full object-contain sm:h-28"
             intervalMs={2600}
           />
           <div>

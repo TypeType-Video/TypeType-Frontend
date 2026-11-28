@@ -37,9 +37,9 @@ export function YoutubeImportCooking({ job, preview, report, queueLength, curren
         <CardLiquidFill progress={progress} />
         <div className="relative z-10 grid grid-cols-1 gap-4 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-center">
           <ImportMascotLoop
-            primarySrc="/import-cooking-chef.webm"
-            secondarySrc="/import-dudu-cooking.webm"
-            className="h-32 w-full rounded-xl object-cover sm:h-28"
+            primarySrc="/reactions/import-cooking-chef.webp"
+            secondarySrc="/reactions/import-dudu-cooking.webp"
+            className="h-32 w-full object-contain sm:h-28"
           />
           <div>
             <p className="text-base font-medium text-fg">{m.ui_cooking_your_import()}</p>

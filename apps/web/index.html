@@ -15,7 +15,7 @@
       // Same list as `loading` in src/lib/reaction-gifs.ts: one of them is drawn at each start, and
       // asked for here so it is on its way before the page body and the app scripts are read.
       {
-        const gifs = ["/loader-mascot.gif", "/reactions/loading-1.webp", "/reactions/loading-2.webp"];
+        const gifs = ["/reactions/loader-mascot.webp", "/reactions/loading-1.webp", "/reactions/loading-2.webp"];
         window.__appLoaderGif = gifs[Math.floor(Math.random() * gifs.length)];
         const preload = document.createElement("link");
         preload.rel = "preload";

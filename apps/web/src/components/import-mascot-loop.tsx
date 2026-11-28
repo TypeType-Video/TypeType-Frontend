@@ -22,5 +22,5 @@ export function ImportMascotLoop({
 
   const src = showPrimary ? primarySrc : secondarySrc;
 
-  return <video key={src} src={src} autoPlay loop muted playsInline className={className} />;
+  return <img key={src} src={src} alt="" className={className} />;
 }

@@ -20,9 +20,9 @@ export function YoutubeImportDone({ job, preview, report }: Props) {
       <div className="rounded-2xl border border-emerald-700/35 bg-gradient-to-br from-surface via-surface to-emerald-950/45 p-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-center">
           <ImportMascotLoop
-            primarySrc="/import-dudu-cooking.webm"
-            secondarySrc="/import-cooking-chef.webm"
-            className="h-32 w-full rounded-xl object-cover sm:h-28"
+            primarySrc="/reactions/import-dudu-cooking.webp"
+            secondarySrc="/reactions/import-cooking-chef.webp"
+            className="h-32 w-full object-contain sm:h-28"
             intervalMs={2500}
           />
           <div>

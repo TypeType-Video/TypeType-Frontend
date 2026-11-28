@@ -1,7 +1,11 @@
 // The animated reactions of the loading and error screens (animated WebP: soft cut-out edges). Each situation has several: a screen
 // draws one at random when it shows, never the one it showed last, so they take turns.
 const REACTIONS = {
-  loading: ["/loader-mascot.gif", "/reactions/loading-1.webp", "/reactions/loading-2.webp"],
+  loading: [
+    "/reactions/loader-mascot.webp",
+    "/reactions/loading-1.webp",
+    "/reactions/loading-2.webp",
+  ],
   videoError: [
     "/reactions/video-error-1.webp",
     "/reactions/video-error-2.webp",
@@ -30,11 +34,7 @@ const REACTIONS = {
     "/reactions/members-only-2.webp",
     "/reactions/members-only-3.webp",
   ],
-  notFound: [
-    "/reactions/not-found-1.webp",
-    "/reactions/not-found-2.webp",
-    "/reactions/not-found-3.webp",
-  ],
+  notFound: ["/reactions/not-found-1.webp", "/reactions/not-found-2.webp"],
   guestDisabled: [
     "/reactions/guest-disabled-1.webp",
     "/reactions/guest-disabled-2.webp",
