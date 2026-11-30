@@ -124,7 +124,7 @@ export function DownloaderJobFeedback({
     etaSeconds === null ? null : formatEta(etaSeconds),
   ].filter((value): value is string => value !== null);
 
-  if (!status && !forceWaiting && !resolvedLabel && !visibleError) return null;
+  if (!status && !forceWaiting && !visibleError) return null;
 
   return (
     <section
