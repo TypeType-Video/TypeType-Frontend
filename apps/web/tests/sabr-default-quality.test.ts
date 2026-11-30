@@ -39,6 +39,10 @@ test("chooses automatic quality from display and network constraints", () => {
   expect(automaticSabrQuality(1440, 2)).toBe("2160p");
   expect(automaticSabrQuality(2160, 1, true, "4g")).toBe("360p");
   expect(automaticSabrQuality(2160, 1, false, "3g")).toBe("720p");
+  expect(automaticSabrQuality(2160, 1, false, "4g", 5_000_000)).toBe("2160p");
+  expect(automaticSabrQuality(2160, 1, false, "4g", 1_000_000)).toBe("1080p");
+  expect(automaticSabrQuality(1080, 1, false, "4g", 5_000_000)).toBe("1080p");
+  expect(automaticSabrQuality(2160, 1, false, "4g", 100_000)).toBe("360p");
 });
 
 test("automatic quality on a phone follows the short side of the screen", () => {
