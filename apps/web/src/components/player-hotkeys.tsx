@@ -9,7 +9,8 @@ export function PlayerHotkeys({
   canSeek: boolean;
   compact?: boolean;
 }) {
-  const touchHolding = usePlayerGestures(canSeek, !compact);
+  const pointer = usePlayerGestures(canSeek, !compact);
   const keyboardHolding = usePlayerKeyboard(canSeek, compact);
-  return touchHolding || keyboardHolding ? <PlayerFastForwardIndicator /> : null;
+  if (pointer.holding) return <PlayerFastForwardIndicator rate={pointer.rate} />;
+  return keyboardHolding ? <PlayerFastForwardIndicator /> : null;
 }
