@@ -43,6 +43,7 @@ type Props = {
   canClear?: boolean;
   clearPending?: boolean;
   onClear?: () => void;
+  onRetry?: () => void;
 };
 
 function formatResolved(resolved: DownloaderResolvedSelection | null): string | null {
@@ -87,6 +88,7 @@ export function DownloaderJobFeedback({
   canClear = false,
   clearPending = false,
   onClear,
+  onRetry,
 }: Props) {
   const container = resolved?.container ? resolved.container.toUpperCase() : null;
   const resolvedLabel = selectedLabel
@@ -157,6 +159,15 @@ export function DownloaderJobFeedback({
               className="rounded-md border border-border px-2 py-1 text-[11px] font-medium text-fg-muted hover:border-border-strong hover:text-fg disabled:cursor-not-allowed disabled:opacity-60"
             >
               {cancelPending ? m.ui_cancelling() : m.ui_cancel()}
+            </button>
+          )}
+          {failed && typeof onRetry === "function" && (
+            <button
+              type="button"
+              onClick={onRetry}
+              className="rounded-md bg-fg px-2 py-1 text-[11px] font-medium text-app hover:bg-fg-strong"
+            >
+              {m.ui_retry()}
             </button>
           )}
           {showClear && (

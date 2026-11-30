@@ -182,6 +182,7 @@ export function DownloadSheet({ stream, onClose, onDone }: Props) {
             canClear={Boolean(jobId) && (isDone || isFailed)}
             clearPending={clearPending}
             onClear={() => void clearJob()}
+            onRetry={selected ? startDownload : undefined}
           />
         </div>
       </div>
