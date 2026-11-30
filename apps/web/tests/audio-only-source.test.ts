@@ -19,4 +19,20 @@ describe("audio-only source", () => {
     const choice = { engine: "videojs", source, sabr: false, audioOnly: true };
     expect(videoJsSourceFor(choice)).toMatchObject({ kind: "file", type: "audio/mp4" });
   });
+
+  test("an HLS audio track plays natively where the browser can, through hls.js elsewhere", () => {
+    const hls: AudioOnlyResponse = {
+      ...bilibili,
+      kind: "hls",
+      src: "/streams/audio-only/hls?token=abc",
+      mimeType: "application/vnd.apple.mpegurl",
+    };
+    const source = toAudioOnlyMediaSrc(hls);
+    const choice = { engine: "videojs", source, sabr: false, audioOnly: true };
+    expect(videoJsSourceFor(choice, () => true)).toMatchObject({ kind: "file" });
+    expect(videoJsSourceFor(choice, () => false)).toMatchObject({ kind: "hls" });
+    expect(videoJsSourceFor({ ...choice, audioOnly: false }, () => true)).toMatchObject({
+      kind: "hls",
+    });
+  });
 });
