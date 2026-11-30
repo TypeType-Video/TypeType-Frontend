@@ -2273,5 +2273,8 @@
   "settings_notifications_twitch_live_description": "Prévenir quand une chaîne que tu suis sur Twitch passe en direct.",
   "settings_notifications_twitch_channels_label": "Chaînes Twitch",
   "settings_notifications_twitch_channels_description": "Chaque chaîne que tu suis te prévient quand elle passe en direct. Coupe celles que tu ne veux pas.",
-  "settings_notifications_twitch_channels_empty": "Tu ne suis encore aucune chaîne sur Twitch."
+  "settings_notifications_twitch_channels_empty": "Tu ne suis encore aucune chaîne sur Twitch.",
+  "ui_download_auto_detail": "la meilleure taille pour votre connexion",
+  "ui_download_about_seconds": "environ {count} s",
+  "ui_download_with_size": "Télécharger · {size}"
 }

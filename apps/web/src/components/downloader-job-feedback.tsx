@@ -22,6 +22,7 @@ import type {
   DownloaderResolvedSelection,
 } from "../types/downloader";
 import { DownloaderStorageError } from "./downloader-storage-error";
+import { ReactionGif } from "./reaction-gif";
 
 type Props = {
   status: DownloaderJobStatus | null;
@@ -31,6 +32,7 @@ type Props = {
   totalBytes: number | null;
   etaSeconds: number | null;
   resolved: DownloaderResolvedSelection | null;
+  selectedLabel?: string | null;
   errorCode: string | null;
   errorText: string | null;
   immersive?: boolean;
@@ -74,6 +76,7 @@ export function DownloaderJobFeedback({
   totalBytes,
   etaSeconds,
   resolved,
+  selectedLabel = null,
   errorCode,
   errorText,
   immersive = false,
@@ -85,7 +88,10 @@ export function DownloaderJobFeedback({
   clearPending = false,
   onClear,
 }: Props) {
-  const resolvedLabel = formatResolved(resolved);
+  const container = resolved?.container ? resolved.container.toUpperCase() : null;
+  const resolvedLabel = selectedLabel
+    ? [selectedLabel, container].filter(Boolean).join(" ")
+    : formatResolved(resolved);
   const visibleError =
     errorCode === "exact_selection_unavailable"
       ? exactUnavailableMessage(resolved)
@@ -124,6 +130,11 @@ export function DownloaderJobFeedback({
       role={failed ? "alert" : "status"}
       aria-live="polite"
     >
+      {(immersive || failed) && (
+        <div className="mb-2 flex justify-center">
+          <ReactionGif kind={failed ? "videoError" : "loading"} size={112} />
+        </div>
+      )}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm font-semibold text-fg">{label}</p>
@@ -162,7 +173,7 @@ export function DownloaderJobFeedback({
       </div>
       {insufficientStorage && <DownloaderStorageError />}
       {showProgress && (
-        <div className="mt-3 h-2 overflow-hidden rounded-full bg-app">
+        <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-app">
           <div
             className="h-full rounded-full bg-fg transition-[width] duration-500 ease-out"
             style={{ width: `${progress}%` }}

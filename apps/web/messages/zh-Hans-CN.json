@@ -2273,5 +2273,8 @@
   "settings_notifications_twitch_live_description": "你在 Twitch 上关注的频道开播时通知你。",
   "settings_notifications_twitch_channels_label": "Twitch 频道",
   "settings_notifications_twitch_channels_description": "你关注的每个频道开播时都会通知你。关闭你不想要的频道。",
-  "settings_notifications_twitch_channels_empty": "你还没有在 Twitch 上关注任何频道。"
+  "settings_notifications_twitch_channels_empty": "你还没有在 Twitch 上关注任何频道。",
+  "ui_download_auto_detail": "最适合你网络的大小",
+  "ui_download_about_seconds": "约 {count} 秒",
+  "ui_download_with_size": "下载 · {size}"
 }

@@ -1,17 +1,21 @@
+import { X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useArtifactDownloadOnDone } from "../hooks/use-artifact-download-on-done";
 import { useDownloaderJob } from "../hooks/use-downloader-job";
 import { useOverlayLock } from "../hooks/use-overlay-lock";
 import { useSmoothDismiss } from "../hooks/use-smooth-dismiss";
 import { deleteDownloaderJob } from "../lib/api-downloader";
+import { connectionSpeed } from "../lib/connection-speed";
 import { m } from "../paraglide/messages.js";
 import type { VideoStream } from "../types/stream";
+import { buildChoices } from "./download-choices";
 import {
   buildDownloaderCreatePayload,
   buildDownloadOptions,
   type DownloadMode,
+  formatSize,
 } from "./download-options";
-import { DownloadSheetPicker } from "./download-sheet-picker";
+import { AUTO_CHOICE, DownloadSheetPicker, resolveChoice } from "./download-sheet-picker";
 import { DownloaderJobFeedback } from "./downloader-job-feedback";
 
 type Props = {
@@ -42,11 +46,20 @@ export function DownloadSheet({ stream, onClose, onDone }: Props) {
   const [artifactError, setArtifactError] = useState<string | null>(null);
   const [clearPending, setClearPending] = useState(false);
   const options = useMemo(() => buildDownloadOptions(stream), [stream]);
-  const [mode, setMode] = useState<DownloadMode>("video");
-  const [selectedId, setSelectedId] = useState(
-    options.find((option) => option.recommended)?.id ?? options[0]?.id ?? "",
+  const hasVideo = options.some((option) => option.mode === "video");
+  const [mode, setMode] = useState<DownloadMode>(hasVideo ? "video" : "audio");
+  const [selectedId, setSelectedId] = useState(() =>
+    hasVideo ? AUTO_CHOICE : (buildChoices(options, "audio")[0]?.id ?? ""),
   );
-  const selected = options.find((option) => option.id === selectedId) ?? options[0];
+  const speed = useMemo(() => connectionSpeed(), []);
+  const selected = resolveChoice(options, mode, selectedId, speed);
+  const selectedChoice = useMemo(
+    () => buildChoices(options, mode).find((item) => item.option.id === selected?.id),
+    [options, mode, selected],
+  );
+  const selectedBytes = selectedChoice
+    ? formatSize(selectedChoice.bytes, selectedChoice.estimated)
+    : null;
 
   const completion = useArtifactDownloadOnDone({
     isDone,
@@ -65,8 +78,7 @@ export function DownloadSheet({ stream, onClose, onDone }: Props) {
 
   function selectMode(next: DownloadMode) {
     setMode(next);
-    const modeOptions = options.filter((option) => option.mode === next);
-    setSelectedId(modeOptions.find((option) => option.recommended)?.id ?? modeOptions[0]?.id ?? "");
+    setSelectedId(next === "video" ? AUTO_CHOICE : (buildChoices(options, next)[0]?.id ?? ""));
   }
 
   function startDownload() {
@@ -98,19 +110,20 @@ export function DownloadSheet({ stream, onClose, onDone }: Props) {
       />
       <div className="absolute inset-0 z-10 flex items-end justify-center px-3 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] pt-12 md:items-center md:px-4 md:pb-4">
         <div
-          className={`w-[min(46rem,100%)] rounded-2xl border border-border-strong bg-app p-3 shadow-2xl ${isClosing ? "[animation:download-pop-out_0.34s_cubic-bezier(0.22,1,0.36,1)]" : "[animation:download-pop-in_0.22s_cubic-bezier(0.16,1,0.3,1)]"} md:p-4`}
+          className={`w-[min(30rem,100%)] rounded-2xl border border-border-strong bg-app p-4 shadow-2xl ${isClosing ? "[animation:download-pop-out_0.34s_cubic-bezier(0.22,1,0.36,1)]" : "[animation:download-pop-in_0.22s_cubic-bezier(0.16,1,0.3,1)]"} md:p-5`}
         >
-          <div className="mb-3 flex items-center justify-between">
-            <div>
-              <p className="text-sm font-semibold text-fg">{m.watch_download()}</p>
-              <p className="max-w-72 truncate text-xs text-fg-muted">{stream.title}</p>
+          <div className="mb-3 flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-base font-semibold text-fg">{m.watch_download()}</p>
+              <p className="truncate text-xs text-fg-muted">{stream.title}</p>
             </div>
             <button
               type="button"
               onClick={dismiss}
-              className="rounded-md px-2 py-1 text-xs text-fg-muted hover:bg-surface-strong"
+              aria-label={m.ui_close_download()}
+              className="rounded-full p-1.5 text-fg-muted transition-colors hover:bg-surface-strong hover:text-fg"
             >
-              {m.admin_users_close()}
+              <X size={18} aria-hidden="true" />
             </button>
           </div>
           {!showWorkingState && !requiresManualArtifactTap && (
@@ -118,6 +131,7 @@ export function DownloadSheet({ stream, onClose, onDone }: Props) {
               <DownloadSheetPicker
                 mode={mode}
                 options={options}
+                speed={speed}
                 selectedId={selectedId}
                 onSelect={setSelectedId}
                 onMode={selectMode}
@@ -126,9 +140,11 @@ export function DownloadSheet({ stream, onClose, onDone }: Props) {
                 type="button"
                 onClick={startDownload}
                 disabled={!selected}
-                className="mt-4 w-full rounded-lg bg-fg px-3 py-2 text-sm font-medium text-app transition-colors hover:bg-fg-strong disabled:cursor-not-allowed disabled:bg-surface-soft disabled:text-fg-muted"
+                className="mt-3 w-full rounded-xl bg-fg px-3 py-2.5 text-sm font-semibold text-app transition-colors hover:bg-fg-strong disabled:cursor-not-allowed disabled:bg-surface-soft disabled:text-fg-muted"
               >
-                {m.ui_start_download()}
+                {selectedBytes
+                  ? m.ui_download_with_size({ size: selectedBytes })
+                  : m.ui_start_download()}
               </button>
             </>
           )}
@@ -155,6 +171,7 @@ export function DownloadSheet({ stream, onClose, onDone }: Props) {
             totalBytes={downloader.totalBytes}
             etaSeconds={downloader.etaSeconds}
             resolved={downloader.resolved}
+            selectedLabel={selectedChoice?.title ?? null}
             errorCode={downloader.errorCode}
             errorText={artifactError ?? errorText}
             immersive={showWorkingState}

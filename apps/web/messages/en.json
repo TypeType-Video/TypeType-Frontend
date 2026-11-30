@@ -2273,5 +2273,8 @@
   "settings_notifications_twitch_live_description": "Notify when a channel you follow on Twitch goes live.",
   "settings_notifications_twitch_channels_label": "Twitch channels",
   "settings_notifications_twitch_channels_description": "Every channel you follow notifies when it goes live. Switch off the ones you don't want.",
-  "settings_notifications_twitch_channels_empty": "You don't follow any channel on Twitch yet."
+  "settings_notifications_twitch_channels_empty": "You don't follow any channel on Twitch yet.",
+  "ui_download_auto_detail": "best size for your connection",
+  "ui_download_about_seconds": "about {count} s",
+  "ui_download_with_size": "Download · {size}"
 }
