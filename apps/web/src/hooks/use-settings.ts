@@ -71,7 +71,7 @@ function getWriteQueue(client: QueryClient): SettingsWriteQueue {
 const DEFAULTS: SettingsItem = {
   defaultService: 0,
   defaultLandingPage: "home",
-  defaultQuality: "1080p",
+  defaultQuality: "auto",
   defaultPlaybackSpeed: 1,
   holdPlaybackSpeed: 2,
   autoplay: true,
