@@ -5,6 +5,7 @@ import { useInterfaceLocale } from "../hooks/use-interface-locale";
 import { usePolicyMutedSave } from "../hooks/use-policy-muted-save";
 import { applyCaptionStyles } from "../lib/caption-styles";
 import { type PlayerKeySignal, PlayerKeySignalContext } from "../lib/player-key-signal";
+import { createStationaryPointerFilter } from "../lib/stationary-pointer";
 import type { VideoJsSource } from "../lib/video-js-source";
 import { AudioCenterToggle } from "./audio-center-toggle";
 import { AudioOnlyPoster } from "./audio-only-poster";
@@ -61,6 +62,7 @@ export default function VideoJsVideoPlayer(props: VideoJsVideoPlayerProps) {
   const [video, setVideo] = useState<HTMLVideoElement | null>(null);
   const sabr = source.kind === "sabr";
   const [root, setRoot] = useState<HTMLDivElement | null>(null);
+  const [ignoreStationaryPointer] = useState(createStationaryPointerFilter);
   const { policyMuted, saveVolume } = usePolicyMutedSave(props.onVolumeChange);
   const live = streamType === "live";
   const followsLiveEdge = live && !props.liveRecording;
@@ -124,6 +126,8 @@ export default function VideoJsVideoPlayer(props: VideoJsVideoPlayerProps) {
       className={`h-full w-full ${props.className ?? ""}`}
       data-player-engine="videojs"
       data-player-root=""
+      onPointerMoveCapture={ignoreStationaryPointer}
+      onMouseMoveCapture={ignoreStationaryPointer}
     >
       <I18nProvider locale={playerLocale(locale)}>
         <PlayerKeySignalContext.Provider value={keySignal}>
