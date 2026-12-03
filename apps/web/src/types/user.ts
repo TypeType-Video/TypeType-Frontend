@@ -152,6 +152,7 @@ export type SettingsItem = {
   hideComments: boolean;
   hideShorts: boolean;
   hideSubscriptionLiveStreams: boolean;
+  hideSubscriptionUpcomingStreams: boolean;
   hideMembersOnlyContent: boolean;
   accessMode: AccessMode;
   captionStyles: CaptionStyles;

@@ -115,6 +115,7 @@ const DEFAULTS: SettingsItem = {
   hideComments: false,
   hideShorts: false,
   hideSubscriptionLiveStreams: false,
+  hideSubscriptionUpcomingStreams: false,
   hideMembersOnlyContent: false,
   accessMode: "unrestricted",
   captionStyles: EMPTY_CAPTION_STYLES,
@@ -224,6 +225,7 @@ export function useSettings({ forceAnonymous = false }: UseSettingsOptions = {})
       qc.setQueryData<SettingsItem>(queryKey, next);
       if (
         context?.patch.hideSubscriptionLiveStreams !== undefined ||
+        context?.patch.hideSubscriptionUpcomingStreams !== undefined ||
         context?.patch.hideMembersOnlyContent !== undefined
       ) {
         void qc.resetQueries({ queryKey: ["subscription-feed"] });
