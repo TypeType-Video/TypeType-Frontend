@@ -2280,5 +2280,9 @@
   "ui_download_about_seconds": "about {count} s",
   "ui_download_with_size": "Download · {size}",
   "admin_privacy_notice_label": "Privacy notice",
-  "admin_privacy_notice_description": "Shown at the end of the privacy page. Say how this instance is hosted: proxy or CDN, how long logs are kept, how to reach you. Plain text."
+  "admin_privacy_notice_description": "Shown at the end of the privacy page. Say how this instance is hosted: proxy or CDN, how long logs are kept, how to reach you. Plain text.",
+  "privacy_fact_code": "Code",
+  "privacy_fact_on_this_instance": "On this instance",
+  "privacy_state_on": "On",
+  "privacy_state_off": "Off"
 }
