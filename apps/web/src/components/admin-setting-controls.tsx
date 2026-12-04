@@ -1,3 +1,4 @@
+import { type ChangeEvent, useId } from "react";
 import { m } from "../paraglide/messages.js";
 import type { AccessMode } from "../types/user";
 import { ToggleSwitch } from "./toggle-switch";
@@ -9,21 +10,44 @@ type FieldProps = {
   description?: string;
   value: string;
   placeholder?: string;
+  multiline?: boolean;
+  maxLength?: number;
   onChange: (value: string) => void;
 };
 
-export function AdminTextField({ label, description, value, placeholder, onChange }: FieldProps) {
+const FIELD =
+  "mt-2 w-full rounded-md border border-border-strong bg-app px-3 text-sm text-fg placeholder:text-fg-soft focus:outline-none focus:ring-2 focus:ring-border-strong";
+
+export function AdminTextField({
+  label,
+  description,
+  value,
+  placeholder,
+  multiline = false,
+  maxLength,
+  onChange,
+}: FieldProps) {
+  const id = useId();
+  const field = {
+    id,
+    value,
+    placeholder,
+    maxLength,
+    onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      onChange(event.target.value),
+  };
   return (
-    <label className="block py-3">
-      <span className="text-sm font-medium text-fg">{label}</span>
+    <div className="py-3">
+      <label htmlFor={id} className="block text-sm font-medium text-fg">
+        {label}
+      </label>
       {description && <span className="mt-0.5 block text-xs text-fg-soft">{description}</span>}
-      <input
-        value={value}
-        placeholder={placeholder}
-        onChange={(event) => onChange(event.target.value)}
-        className="mt-2 h-10 w-full rounded-md border border-border-strong bg-app px-3 text-sm text-fg placeholder:text-fg-soft focus:outline-none focus:ring-2 focus:ring-border-strong"
-      />
-    </label>
+      {multiline ? (
+        <textarea {...field} rows={6} className={`${FIELD} py-2 leading-relaxed`} />
+      ) : (
+        <input {...field} className={`${FIELD} h-10`} />
+      )}
+    </div>
   );
 }
 

@@ -2278,5 +2278,7 @@
   "settings_notifications_twitch_channels_empty": "Du folgst noch keinem Kanal auf Twitch.",
   "ui_download_auto_detail": "beste Größe für deine Verbindung",
   "ui_download_about_seconds": "etwa {count} s",
-  "ui_download_with_size": "Herunterladen · {size}"
+  "ui_download_with_size": "Herunterladen · {size}",
+  "admin_privacy_notice_label": "Datenschutzhinweis",
+  "admin_privacy_notice_description": "Wird am Ende der Datenschutzseite angezeigt. Beschreibe, wie diese Instanz betrieben wird: Proxy oder CDN, wie lange Logs aufbewahrt werden, wie man dich erreicht. Nur Text."
 }

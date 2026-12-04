@@ -11,6 +11,7 @@ type Props = {
 };
 
 const SECTION = "divide-y divide-border border-t border-border";
+const PRIVACY_NOTICE_MAX = 4000;
 
 export function AdminSettingsPanel({ settings, pending, onSave }: Props) {
   const [draft, setDraft] = useState(settings);
@@ -65,6 +66,16 @@ export function AdminSettingsPanel({ settings, pending, onSave }: Props) {
             description={m.admin_min_android_description()}
             onChange={(value) => patch("minAndroidClientVersion", value || null)}
           />
+          <div className="md:col-span-2">
+            <AdminTextField
+              label={m.admin_privacy_notice_label()}
+              description={m.admin_privacy_notice_description()}
+              value={draft.privacyNotice ?? ""}
+              multiline
+              maxLength={PRIVACY_NOTICE_MAX}
+              onChange={(value) => patch("privacyNotice", value || null)}
+            />
+          </div>
         </div>
       </section>
 

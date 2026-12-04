@@ -2278,5 +2278,7 @@
   "settings_notifications_twitch_channels_empty": "You don't follow any channel on Twitch yet.",
   "ui_download_auto_detail": "best size for your connection",
   "ui_download_about_seconds": "about {count} s",
-  "ui_download_with_size": "Download · {size}"
+  "ui_download_with_size": "Download · {size}",
+  "admin_privacy_notice_label": "Privacy notice",
+  "admin_privacy_notice_description": "Shown at the end of the privacy page. Say how this instance is hosted: proxy or CDN, how long logs are kept, how to reach you. Plain text."
 }

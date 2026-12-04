@@ -9,6 +9,9 @@ export type InstanceCapabilities = {
   rss: RssInstanceCapability;
   recommender: RecommenderCapability;
   twitch: { enabled: boolean };
+  activeSessions: { enabled: boolean };
+  oidcEnabled: boolean;
+  privacyNotice: string | null;
 };
 
 const RECOMMENDER_ABSENT: RecommenderCapability = {
@@ -53,6 +56,9 @@ function isInstanceCapabilities(value: unknown): value is {
   rss?: unknown;
   recommender?: unknown;
   twitch?: unknown;
+  activeSessions?: unknown;
+  oidcEnabled?: unknown;
+  privacyNotice?: unknown;
 } {
   return (
     !!value &&
@@ -75,6 +81,9 @@ export function normalizeInstanceCapabilities(value: unknown): InstanceCapabilit
       ? { ...RECOMMENDER_ABSENT, ...value.recommender }
       : RECOMMENDER_ABSENT,
     twitch: { enabled: isEnabledCapability(value.twitch) },
+    activeSessions: { enabled: isEnabledCapability(value.activeSessions) },
+    oidcEnabled: value.oidcEnabled === true,
+    privacyNotice: typeof value.privacyNotice === "string" ? value.privacyNotice : null,
   };
 }
 

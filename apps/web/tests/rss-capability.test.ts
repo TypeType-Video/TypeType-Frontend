@@ -13,6 +13,7 @@ if (!("localStorage" in globalThis)) {
 const { normalizeInstanceCapabilities } = await import("../src/lib/api-instance");
 
 const recommender = { installed: false, enabled: false, experimental: true };
+const privacy = { activeSessions: { enabled: false }, oidcEnabled: false, privacyNotice: null };
 
 describe("RSS instance capability", () => {
   test("keeps RSS hidden when an older Server omits the capability", () => {
@@ -28,6 +29,7 @@ describe("RSS instance capability", () => {
       },
       recommender,
       twitch: { enabled: false },
+      ...privacy,
     });
   });
 
@@ -51,6 +53,7 @@ describe("RSS instance capability", () => {
       rss,
       recommender,
       twitch: { enabled: false },
+      ...privacy,
     });
   });
 
@@ -70,5 +73,26 @@ describe("RSS instance capability", () => {
   test("rejects an invalid base payload", () => {
     expect(normalizeInstanceCapabilities(null)).toBeNull();
     expect(normalizeInstanceCapabilities({ guestAllowed: "yes" })).toBeNull();
+  });
+
+  test("reads the privacy notice and the tracking switches", () => {
+    const instance = normalizeInstanceCapabilities({
+      guestAllowed: true,
+      activeSessions: { enabled: true },
+      oidcEnabled: true,
+      privacyNotice: "Behind Cloudflare.",
+    });
+    expect(instance?.activeSessions).toEqual({ enabled: true });
+    expect(instance?.oidcEnabled).toBe(true);
+    expect(instance?.privacyNotice).toBe("Behind Cloudflare.");
+    const malformed = normalizeInstanceCapabilities({
+      guestAllowed: true,
+      activeSessions: true,
+      oidcEnabled: "yes",
+      privacyNotice: 4,
+    });
+    expect(malformed?.activeSessions).toEqual({ enabled: false });
+    expect(malformed?.oidcEnabled).toBe(false);
+    expect(malformed?.privacyNotice).toBeNull();
   });
 });

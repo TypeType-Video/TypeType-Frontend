@@ -2278,5 +2278,7 @@
   "settings_notifications_twitch_channels_empty": "Tu ne suis encore aucune chaîne sur Twitch.",
   "ui_download_auto_detail": "la meilleure taille pour votre connexion",
   "ui_download_about_seconds": "environ {count} s",
-  "ui_download_with_size": "Télécharger · {size}"
+  "ui_download_with_size": "Télécharger · {size}",
+  "admin_privacy_notice_label": "Note de confidentialité",
+  "admin_privacy_notice_description": "Affichée à la fin de la page de confidentialité. Dites comment cette instance est hébergée : proxy ou CDN, durée de conservation des journaux, comment vous joindre. Texte brut."
 }

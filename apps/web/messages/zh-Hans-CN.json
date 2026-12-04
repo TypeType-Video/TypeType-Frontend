@@ -2278,5 +2278,7 @@
   "settings_notifications_twitch_channels_empty": "你还没有在 Twitch 上关注任何频道。",
   "ui_download_auto_detail": "最适合你网络的大小",
   "ui_download_about_seconds": "约 {count} 秒",
-  "ui_download_with_size": "下载 · {size}"
+  "ui_download_with_size": "下载 · {size}",
+  "admin_privacy_notice_label": "隐私说明",
+  "admin_privacy_notice_description": "显示在隐私页面的末尾。说明本实例的托管方式：代理或 CDN、日志保留多久、如何联系你。纯文本。"
 }
