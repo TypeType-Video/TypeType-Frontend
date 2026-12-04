@@ -2460,5 +2460,13 @@
   "privacy_admin_cannot_history": "Voir votre historique ou vos recherches dans la console.",
   "privacy_admin_database": "Celui qui gère la base de données peut lire tout ce qui est stocké sur cette instance. C'est pour cela que la section suivante existe.",
   "privacy_code_admin_routes": "Routes d'administration",
-  "privacy_code_admin_accounts": "Liste des comptes"
+  "privacy_code_admin_accounts": "Liste des comptes",
+  "account_delete_title": "Supprimer le compte",
+  "account_delete_description": "Supprime de cette instance votre compte et tous ses profils : historique, recherches, abonnements, playlists, réglages, compte Twitch lié et tout le reste. C'est irréversible.",
+  "account_delete_type_email": "Saisissez votre e-mail pour confirmer",
+  "account_delete_action": "Supprimer mon compte",
+  "account_delete_question": "Supprimer définitivement votre compte ?",
+  "account_delete_wrong_confirmation": "Le mot de passe ou l'e-mail ne correspond pas.",
+  "account_delete_last_admin": "Le dernier administrateur ne peut pas être supprimé. Nommez d'abord quelqu'un d'autre administrateur.",
+  "account_delete_failed": "Impossible de supprimer le compte."
 }

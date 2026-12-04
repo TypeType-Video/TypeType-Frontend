@@ -2460,5 +2460,13 @@
   "privacy_admin_cannot_history": "Deinen Wiedergabe- oder Suchverlauf in der Konsole sehen.",
   "privacy_admin_database": "Wer die Datenbank betreibt, kann alles lesen, was auf dieser Instanz gespeichert ist. Deshalb gibt es den nächsten Abschnitt.",
   "privacy_code_admin_routes": "Admin-Routen",
-  "privacy_code_admin_accounts": "Kontoliste"
+  "privacy_code_admin_accounts": "Kontoliste",
+  "account_delete_title": "Konto löschen",
+  "account_delete_description": "Entfernt dein Konto und alle Profile darunter von dieser Instanz: Verlauf, Suchen, Abos, Playlists, Einstellungen, ein verknüpftes Twitch-Konto und alles andere. Das kann nicht rückgängig gemacht werden.",
+  "account_delete_type_email": "Gib zur Bestätigung deine E-Mail ein",
+  "account_delete_action": "Mein Konto löschen",
+  "account_delete_question": "Dein Konto endgültig löschen?",
+  "account_delete_wrong_confirmation": "Passwort oder E-Mail stimmt nicht.",
+  "account_delete_last_admin": "Der letzte Administrator kann nicht gelöscht werden. Mach zuerst jemand anderen zum Administrator.",
+  "account_delete_failed": "Das Konto konnte nicht gelöscht werden."
 }

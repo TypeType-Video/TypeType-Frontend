@@ -2460,5 +2460,13 @@
   "privacy_admin_cannot_history": "在控制台中查看你的观看记录或搜索记录。",
   "privacy_admin_database": "管理数据库的人可以读取本实例上保存的所有内容。这正是下一节存在的原因。",
   "privacy_code_admin_routes": "管理接口",
-  "privacy_code_admin_accounts": "账号列表"
+  "privacy_code_admin_accounts": "账号列表",
+  "account_delete_title": "删除账号",
+  "account_delete_description": "从本实例删除你的账号及其下的所有个人资料：观看记录、搜索、订阅、播放列表、设置、已关联的 Twitch 账号以及其他全部数据。此操作无法撤销。",
+  "account_delete_type_email": "输入你的邮箱以确认",
+  "account_delete_action": "删除我的账号",
+  "account_delete_question": "永久删除你的账号？",
+  "account_delete_wrong_confirmation": "密码或邮箱不匹配。",
+  "account_delete_last_admin": "无法删除最后一位管理员。请先将其他人设为管理员。",
+  "account_delete_failed": "无法删除账号。"
 }

@@ -2460,5 +2460,13 @@
   "privacy_admin_cannot_history": "See your watch or search history in the console.",
   "privacy_admin_database": "Whoever runs the database can read everything stored on this instance. That is why the next section exists.",
   "privacy_code_admin_routes": "Admin routes",
-  "privacy_code_admin_accounts": "Account list"
+  "privacy_code_admin_accounts": "Account list",
+  "account_delete_title": "Delete account",
+  "account_delete_description": "Removes your account and every profile under it from this instance: history, searches, subscriptions, playlists, settings, a linked Twitch account and everything else. This cannot be undone.",
+  "account_delete_type_email": "Type your email to confirm",
+  "account_delete_action": "Delete my account",
+  "account_delete_question": "Delete your account for good?",
+  "account_delete_wrong_confirmation": "The password or email does not match.",
+  "account_delete_last_admin": "The last administrator cannot be deleted. Make someone else an administrator first.",
+  "account_delete_failed": "Could not delete the account."
 }
