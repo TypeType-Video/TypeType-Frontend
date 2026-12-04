@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { deleteUserAccount } from "../lib/api-account-delete";
 import {
   createPasswordResetToken,
   fetchAdminUsers,
@@ -35,5 +36,10 @@ export function useAdminUsers(enabled: boolean, page: number, limit: number) {
     mutationFn: (id: string) => createPasswordResetToken(id),
   });
 
-  return { query, role, suspend, resetToken };
+  const remove = useMutation({
+    mutationFn: (id: string) => deleteUserAccount(id),
+    onSuccess: () => qc.invalidateQueries({ queryKey: KEY }),
+  });
+
+  return { query, role, suspend, resetToken, remove };
 }

@@ -2468,5 +2468,10 @@
   "account_delete_question": "永久删除你的账号？",
   "account_delete_wrong_confirmation": "密码或邮箱不匹配。",
   "account_delete_last_admin": "无法删除最后一位管理员。请先将其他人设为管理员。",
-  "account_delete_failed": "无法删除账号。"
+  "account_delete_failed": "无法删除账号。",
+  "admin_users_delete": "删除账号",
+  "admin_users_delete_question": "删除 {email}？",
+  "admin_users_delete_description": "该账号、其下所有个人资料及全部数据都会从本实例删除。此操作无法撤销。",
+  "admin_users_deleted": "账号已删除",
+  "admin_users_delete_failed": "无法删除账号。"
 }

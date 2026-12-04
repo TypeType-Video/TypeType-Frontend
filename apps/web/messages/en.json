@@ -2468,5 +2468,10 @@
   "account_delete_question": "Delete your account for good?",
   "account_delete_wrong_confirmation": "The password or email does not match.",
   "account_delete_last_admin": "The last administrator cannot be deleted. Make someone else an administrator first.",
-  "account_delete_failed": "Could not delete the account."
+  "account_delete_failed": "Could not delete the account.",
+  "admin_users_delete": "Delete account",
+  "admin_users_delete_question": "Delete {email}?",
+  "admin_users_delete_description": "The account, every profile under it and all their data are removed from this instance. This cannot be undone.",
+  "admin_users_deleted": "Account deleted",
+  "admin_users_delete_failed": "Could not delete the account."
 }

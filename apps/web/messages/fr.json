@@ -2468,5 +2468,10 @@
   "account_delete_question": "Supprimer définitivement votre compte ?",
   "account_delete_wrong_confirmation": "Le mot de passe ou l'e-mail ne correspond pas.",
   "account_delete_last_admin": "Le dernier administrateur ne peut pas être supprimé. Nommez d'abord quelqu'un d'autre administrateur.",
-  "account_delete_failed": "Impossible de supprimer le compte."
+  "account_delete_failed": "Impossible de supprimer le compte.",
+  "admin_users_delete": "Supprimer le compte",
+  "admin_users_delete_question": "Supprimer {email} ?",
+  "admin_users_delete_description": "Le compte, tous ses profils et toutes leurs données sont supprimés de cette instance. C'est irréversible.",
+  "admin_users_deleted": "Compte supprimé",
+  "admin_users_delete_failed": "Impossible de supprimer le compte."
 }
