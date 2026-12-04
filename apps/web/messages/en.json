@@ -2339,7 +2339,6 @@
   "privacy_gone_clear": "Clear your watch history and search history.",
   "privacy_gone_unsubscribe": "Unsubscribe from every channel.",
   "privacy_gone_export": "Export all your data.",
-  "privacy_gone_no_deletion": "Deleting a whole account is not available yet: ask the administrator.",
   "privacy_code_privacy_settings": "Privacy settings",
   "privacy_code_history_clear": "Clearing history",
   "privacy_code_export": "Data export",
@@ -2473,5 +2472,8 @@
   "admin_users_delete_question": "Delete {email}?",
   "admin_users_delete_description": "The account, every profile under it and all their data are removed from this instance. This cannot be undone.",
   "admin_users_deleted": "Account deleted",
-  "admin_users_delete_failed": "Could not delete the account."
+  "admin_users_delete_failed": "Could not delete the account.",
+  "privacy_gone_delete": "Delete your whole account from your profile page, with every profile under it and all their data.",
+  "privacy_admin_does_delete": "Delete an account.",
+  "privacy_code_account_delete": "Account deletion"
 }

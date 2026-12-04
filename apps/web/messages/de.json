@@ -2374,7 +2374,6 @@
   "privacy_gone_clear": "Deinen Wiedergabe- und Suchverlauf löschen.",
   "privacy_gone_unsubscribe": "Alle Kanäle deabonnieren.",
   "privacy_gone_export": "Alle deine Daten exportieren.",
-  "privacy_gone_no_deletion": "Ein ganzes Konto zu löschen ist noch nicht möglich: Frag den Administrator.",
   "privacy_code_privacy_settings": "Datenschutzeinstellungen",
   "privacy_code_history_clear": "Löschen des Verlaufs",
   "privacy_code_export": "Datenexport",
@@ -2473,5 +2472,8 @@
   "admin_users_delete_question": "{email} löschen?",
   "admin_users_delete_description": "Das Konto, alle Profile darunter und all ihre Daten werden von dieser Instanz entfernt. Das kann nicht rückgängig gemacht werden.",
   "admin_users_deleted": "Konto gelöscht",
-  "admin_users_delete_failed": "Das Konto konnte nicht gelöscht werden."
+  "admin_users_delete_failed": "Das Konto konnte nicht gelöscht werden.",
+  "privacy_gone_delete": "Dein ganzes Konto auf deiner Profilseite löschen, mit allen Profilen darunter und all ihren Daten.",
+  "privacy_admin_does_delete": "Ein Konto löschen.",
+  "privacy_code_account_delete": "Kontolöschung"
 }

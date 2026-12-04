@@ -2374,7 +2374,6 @@
   "privacy_gone_clear": "清除观看记录和搜索记录。",
   "privacy_gone_unsubscribe": "取消订阅所有频道。",
   "privacy_gone_export": "导出你的全部数据。",
-  "privacy_gone_no_deletion": "目前还无法自行删除整个账号：请联系管理员。",
   "privacy_code_privacy_settings": "隐私设置",
   "privacy_code_history_clear": "清除记录",
   "privacy_code_export": "数据导出",
@@ -2473,5 +2472,8 @@
   "admin_users_delete_question": "删除 {email}？",
   "admin_users_delete_description": "该账号、其下所有个人资料及全部数据都会从本实例删除。此操作无法撤销。",
   "admin_users_deleted": "账号已删除",
-  "admin_users_delete_failed": "无法删除账号。"
+  "admin_users_delete_failed": "无法删除账号。",
+  "privacy_gone_delete": "在个人资料页删除整个账号，包括其下所有个人资料及全部数据。",
+  "privacy_admin_does_delete": "删除账号。",
+  "privacy_code_account_delete": "账号删除"
 }

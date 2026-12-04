@@ -2374,7 +2374,6 @@
   "privacy_gone_clear": "Effacer votre historique et votre historique de recherche.",
   "privacy_gone_unsubscribe": "Vous désabonner de toutes les chaînes.",
   "privacy_gone_export": "Exporter toutes vos données.",
-  "privacy_gone_no_deletion": "La suppression complète d'un compte n'existe pas encore : demandez à l'administrateur.",
   "privacy_code_privacy_settings": "Réglages de confidentialité",
   "privacy_code_history_clear": "Effacement de l'historique",
   "privacy_code_export": "Export des données",
@@ -2473,5 +2472,8 @@
   "admin_users_delete_question": "Supprimer {email} ?",
   "admin_users_delete_description": "Le compte, tous ses profils et toutes leurs données sont supprimés de cette instance. C'est irréversible.",
   "admin_users_deleted": "Compte supprimé",
-  "admin_users_delete_failed": "Impossible de supprimer le compte."
+  "admin_users_delete_failed": "Impossible de supprimer le compte.",
+  "privacy_gone_delete": "Supprimer tout votre compte depuis votre page de profil, avec tous ses profils et toutes leurs données.",
+  "privacy_admin_does_delete": "Supprimer un compte.",
+  "privacy_code_account_delete": "Suppression du compte"
 }

@@ -170,7 +170,7 @@ export const VISIT_STEPS: PrivacyBlock[] = [
           m.privacy_gone_clear,
           m.privacy_gone_unsubscribe,
           m.privacy_gone_export,
-          m.privacy_gone_no_deletion,
+          m.privacy_gone_delete,
         ],
       },
     ],
@@ -181,6 +181,10 @@ export const VISIT_STEPS: PrivacyBlock[] = [
       },
       { text: m.privacy_code_history_clear, href: serverCode("internal/api/history.go#L46-L52") },
       { text: m.privacy_code_export, href: serverCode("internal/api/backup.go#L235") },
+      {
+        text: m.privacy_code_account_delete,
+        href: serverCode("internal/auth/account_delete.go#L55-L108"),
+      },
     ],
   },
 ];

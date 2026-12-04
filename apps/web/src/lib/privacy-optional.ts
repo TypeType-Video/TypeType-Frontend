@@ -216,6 +216,7 @@ export const ADMIN_VIEW: PrivacyBlock = {
       items: [
         m.privacy_admin_does_suspend,
         m.privacy_admin_does_reset,
+        m.privacy_admin_does_delete,
         m.privacy_admin_does_notice,
       ],
     },
