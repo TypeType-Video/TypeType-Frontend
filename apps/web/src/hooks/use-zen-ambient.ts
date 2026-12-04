@@ -1,16 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const ZEN_URL: string =
-  "https://7145jo0azv.ufs.sh/f/pyEcI1anZvJ0Sth0RGo0LGMqC9F4HEaiwJNkhyRBfXxPZjIu";
+const ZEN_URL = "/audio/ambient-relaxing-loop.m4a";
 
 export function useZenAmbient() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    if (!ZEN_URL) {
-      return;
-    }
     const audio = new Audio(ZEN_URL);
     audio.loop = true;
     audio.volume = 0.5;
