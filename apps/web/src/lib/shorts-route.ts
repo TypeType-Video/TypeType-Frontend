@@ -1,5 +1,6 @@
 import type { VideoStream } from "../types/stream";
 import { detectProvider } from "./provider";
+import { proxyImage } from "./proxy";
 import { toPublicWatchParam, toWatchSourceUrl, youtubeThumbnailUrl } from "./watch-url";
 
 export type ShortsRouteTarget = {
@@ -28,12 +29,12 @@ export function shortsPathRedirectSearch(value: string): { v: string } | null {
 export function createShortsRouteEntry(value: string | undefined): VideoStream | null {
   const target = resolveShortsRouteTarget(value);
   if (!target) return null;
-  const thumbnail = youtubeThumbnailUrl(target.sourceUrl) ?? "";
+  const rawThumbnail = youtubeThumbnailUrl(target.sourceUrl) ?? "";
   return {
     id: target.sourceUrl,
     title: "",
-    thumbnail,
-    rawThumbnail: thumbnail,
+    thumbnail: proxyImage(rawThumbnail, "poster"),
+    rawThumbnail,
     rawChannelAvatar: "",
     channelName: "",
     channelAvatar: "",

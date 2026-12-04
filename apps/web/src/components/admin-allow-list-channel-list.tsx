@@ -1,4 +1,5 @@
 import { channelRoutePath } from "../lib/channel-route-url";
+import { proxyImage } from "../lib/proxy";
 import { m } from "../paraglide/messages.js";
 import type { AllowedChannelItem } from "../types/user";
 import { ChannelAvatar } from "./channel-avatar";
@@ -61,7 +62,7 @@ export function AdminAllowListChannelList({
                 className="group relative flex min-w-0 items-center gap-3 border-b border-border px-0 py-3 last:border-b-0"
               >
                 <ChannelAvatar
-                  src={item.thumbnailUrl ?? ""}
+                  src={proxyImage(item.thumbnailUrl ?? "")}
                   name={label}
                   className="h-9 w-9 shrink-0 opacity-90"
                 />
