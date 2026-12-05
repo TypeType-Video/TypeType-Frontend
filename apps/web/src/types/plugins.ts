@@ -1,3 +1,80 @@
+type PluginTier = "official" | "community" | "local";
+
+type PluginPolicy = {
+  fetch: string[];
+  media: string[];
+  urls: string[];
+  anyMedia: boolean;
+};
+
+type PluginSetting = {
+  key: string;
+  label: string;
+  description?: string;
+  type: "string" | "list" | "bool";
+  default?: unknown;
+};
+
+type PluginManifest = {
+  id: string;
+  version: string;
+  api: number;
+  name: string;
+  description?: string;
+  license: string;
+  homepage?: string;
+  capabilities: string[];
+  network: { fetch?: string[]; media?: string[]; urls?: string[] };
+  settings?: PluginSetting[];
+};
+
+type PluginFailure = {
+  at: number;
+  function: string;
+  code: string;
+  source: string;
+  detail: string;
+  requestId: string;
+};
+
+type PluginStatus = {
+  serviceId: number;
+  manifest: PluginManifest | null;
+  policy: PluginPolicy;
+  breaker: string;
+  suspendedUntil?: number;
+  activeSince: number;
+  stats: {
+    calls: number;
+    errors: number;
+    byCode: Record<string, number>;
+    p50Ms: number;
+    p95Ms: number;
+    lastError: PluginFailure | null;
+  };
+};
+
+type PluginBuild = { version: string; sha256: string; commit: string };
+
+export type InstalledPlugin = {
+  id: string;
+  serviceId: number;
+  tier: PluginTier;
+  repository: string;
+  current: PluginBuild;
+  previous: PluginBuild | null;
+  attested: boolean;
+  enabled: boolean;
+  quarantined: boolean;
+  settings: Record<string, unknown>;
+  approvedPolicy: PluginPolicy;
+  lastError: string;
+  loadError?: string;
+  status: PluginStatus | null;
+  installedAt: number;
+  updatedAt: number;
+};
+
 export type PluginSource = {
   url: string;
   tier: "official" | "community";

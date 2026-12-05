@@ -1,0 +1,102 @@
+import { Power, Trash2 } from "lucide-react";
+import { m } from "../paraglide/messages.js";
+import type { InstalledPlugin } from "../types/plugins";
+import { ActionButton } from "./admin-action-button";
+
+type PluginRowActions = {
+  onToggle: () => void;
+  onRemove: () => void;
+};
+
+type Props = {
+  plugin: InstalledPlugin;
+  pending: boolean;
+  actions: PluginRowActions;
+};
+
+export function AdminPluginRow({ plugin, pending, actions }: Props) {
+  const status = plugin.status;
+  const name = status?.manifest?.name ?? plugin.id;
+  const state = pluginState(plugin);
+  const lastError = status?.stats.lastError;
+  return (
+    <article className={`space-y-3 px-4 py-3.5 ${state.active ? "" : "opacity-75"}`}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="truncate text-sm font-medium text-fg">{name}</h3>
+            <span className="font-mono text-xs text-fg-soft">{plugin.current.version}</span>
+            <TierBadge tier={plugin.tier} />
+            <span
+              className={`h-1.5 w-1.5 shrink-0 rounded-full ${state.active ? "bg-emerald-500" : "bg-fg-soft"}`}
+            />
+            <span className="text-[11px] text-fg-soft">{state.label}</span>
+          </div>
+          <p className="mt-1 truncate font-mono text-xs text-fg-muted">{plugin.id}</p>
+        </div>
+        <div className="flex items-center gap-1">
+          <ActionButton
+            label={plugin.enabled ? m.admin_plugins_disable() : m.admin_plugins_enable()}
+            disabled={pending}
+            onClick={actions.onToggle}
+          >
+            <Power size={14} />
+          </ActionButton>
+          <ActionButton
+            label={m.admin_plugins_remove()}
+            disabled={pending}
+            onClick={actions.onRemove}
+            danger
+          >
+            <Trash2 size={14} />
+          </ActionButton>
+        </div>
+      </div>
+      {status && (
+        <p className="text-xs text-fg-soft">
+          {m.admin_plugins_stats({
+            calls: status.stats.calls,
+            errors: status.stats.errors,
+            p95: status.stats.p95Ms,
+          })}
+        </p>
+      )}
+      {(plugin.loadError || lastError) && (
+        <p className="break-words rounded-md bg-danger/10 px-3 py-2 text-xs text-danger-strong">
+          {plugin.loadError
+            ? m.admin_plugins_load_error({ detail: plugin.loadError })
+            : lastError &&
+              m.admin_plugins_last_error({
+                code: lastError.code,
+                source: lastError.source,
+                detail: lastError.detail,
+                requestId: lastError.requestId,
+              })}
+        </p>
+      )}
+    </article>
+  );
+}
+
+function pluginState(plugin: InstalledPlugin): { label: string; active: boolean } {
+  if (plugin.quarantined) return { label: m.admin_plugins_state_quarantined(), active: false };
+  if (!plugin.enabled) return { label: m.admin_plugins_state_disabled(), active: false };
+  if (plugin.loadError || !plugin.status)
+    return { label: m.admin_plugins_state_not_loaded(), active: false };
+  if (plugin.status.breaker !== "closed")
+    return { label: m.admin_plugins_state_paused(), active: false };
+  return { label: m.admin_plugins_state_active(), active: true };
+}
+
+function TierBadge({ tier }: { tier: InstalledPlugin["tier"] }) {
+  const names = {
+    official: m.admin_plugins_tier_official,
+    community: m.admin_plugins_tier_community,
+    local: m.admin_plugins_tier_local,
+  };
+  return (
+    <span className="rounded bg-surface-strong px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-fg-muted">
+      {names[tier]()}
+    </span>
+  );
+}

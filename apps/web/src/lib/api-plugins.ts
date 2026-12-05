@@ -1,8 +1,24 @@
-import type { PluginSource } from "../types/plugins";
+import type { InstalledPlugin, PluginSource } from "../types/plugins";
 import { authedJson } from "./authed";
 import { API_BASE as BASE } from "./env";
 
 const JSON_HEADERS = { "Content-Type": "application/json" };
+
+function post(path: string, body?: unknown): Promise<{ ok: boolean }> {
+  return authedJson(`${BASE}/admin/plugins${path}`, {
+    method: "POST",
+    headers: JSON_HEADERS,
+    body: JSON.stringify(body ?? {}),
+  });
+}
+
+function pluginPath(id: string, action: string) {
+  return `/${encodeURIComponent(id)}/${action}`;
+}
+
+export function fetchInstalledPlugins(): Promise<InstalledPlugin[]> {
+  return authedJson(`${BASE}/admin/plugins`);
+}
 
 export function fetchPluginSources(): Promise<PluginSource[]> {
   return authedJson(`${BASE}/admin/plugins/sources`);
@@ -18,4 +34,12 @@ export function setPluginSource(
     headers: JSON_HEADERS,
     body: JSON.stringify({ url, enabled, acknowledgeWarning }),
   });
+}
+
+export function setPluginEnabled(id: string, enabled: boolean) {
+  return post(pluginPath(id, enabled ? "enable" : "disable"));
+}
+
+export function removePlugin(id: string): Promise<{ ok: boolean }> {
+  return authedJson(`${BASE}/admin/plugins/${encodeURIComponent(id)}`, { method: "DELETE" });
 }
