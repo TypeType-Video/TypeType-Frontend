@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useDeferredValue, useState } from "react";
 import { useAdminPlugins } from "../hooks/use-admin-plugins";
 import { adminPluginErrorMessage, approvalPolicy } from "../lib/plugin-admin-error";
 import { m } from "../paraglide/messages.js";
 import type { InstalledPlugin, PluginPolicy } from "../types/plugins";
 import { AdminPluginApproval } from "./admin-plugin-approval";
+import { AdminPluginCatalog } from "./admin-plugin-catalog";
 import { AdminPluginRow } from "./admin-plugin-row";
 import { AdminPluginSettings } from "./admin-plugin-settings";
 import { AdminPluginSources } from "./admin-plugin-sources";
@@ -22,11 +23,18 @@ type Approval = {
 };
 
 export function AdminPluginsSection({ enabled, onToast }: Props) {
-  const plugins = useAdminPlugins(enabled);
+  const [query, setQuery] = useState("");
+  const plugins = useAdminPlugins(enabled, useDeferredValue(query.trim()));
   const [settingsFor, setSettingsFor] = useState<string | null>(null);
   const [approval, setApproval] = useState<Approval | null>(null);
   const [removing, setRemoving] = useState<InstalledPlugin | null>(null);
   const [busy, setBusy] = useState(false);
+  const latest = new Map(
+    (plugins.catalog.data?.entries ?? []).map((entry) => [
+      entry.id,
+      entry.versions?.[0]?.version ?? null,
+    ]),
+  );
 
   async function act(run: () => Promise<unknown>, done: string) {
     setBusy(true);
@@ -81,10 +89,12 @@ export function AdminPluginsSection({ enabled, onToast }: Props) {
           <div className="divide-y divide-border rounded-xl border border-border">
             {installed.map((plugin) => {
               const name = plugin.status?.manifest?.name ?? plugin.id;
+              const newer = latest.get(plugin.id);
               return (
                 <AdminPluginRow
                   key={plugin.id}
                   plugin={plugin}
+                  latest={newer && newer !== plugin.current.version ? newer : null}
                   pending={busy}
                   actions={{
                     onToggle: () =>
@@ -93,6 +103,17 @@ export function AdminPluginsSection({ enabled, onToast }: Props) {
                         plugin.enabled
                           ? m.admin_plugins_disabled({ plugin: name })
                           : m.admin_plugins_enabled({ plugin: name }),
+                      ),
+                    onUpdate: () =>
+                      approvable(
+                        name,
+                        (approve) => plugins.update.mutateAsync({ id: plugin.id, approve }),
+                        m.admin_plugins_updated({ plugin: name }),
+                      ),
+                    onRollback: () =>
+                      act(
+                        () => plugins.rollback.mutateAsync(plugin.id),
+                        m.admin_plugins_rolled_back({ plugin: name }),
                       ),
                     onSettings: () => setSettingsFor(settingsFor === plugin.id ? null : plugin.id),
                     onRemove: () => setRemoving(plugin),
@@ -119,6 +140,20 @@ export function AdminPluginsSection({ enabled, onToast }: Props) {
           </div>
         )}
       </section>
+      <AdminPluginCatalog
+        query={query}
+        catalog={plugins.catalog.data}
+        loading={plugins.catalog.isPending}
+        pending={busy}
+        onQuery={setQuery}
+        onInstall={(entry) =>
+          approvable(
+            entry.name,
+            (approve) => plugins.install.mutateAsync({ id: entry.id, approve }),
+            m.admin_plugins_installed_toast({ plugin: entry.name }),
+          )
+        }
+      />
       <AdminPluginSources
         sources={plugins.sources.data ?? []}
         pending={busy}

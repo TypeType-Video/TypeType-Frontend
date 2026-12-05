@@ -81,3 +81,31 @@ export type PluginSource = {
   enabled: boolean;
   acknowledgedAt: number | null;
 };
+
+type CatalogVersion = {
+  version: string;
+  api: number;
+  sha256: string;
+  commit: string;
+  publishedAt: number;
+  attestation?: string;
+  manifest: PluginManifest;
+};
+
+export type CatalogEntry = {
+  id: string;
+  name: string;
+  description: string;
+  category: "service" | "integration";
+  repository: string;
+  author: string;
+  license: string;
+  homepage?: string;
+  link?: string;
+  versions?: CatalogVersion[];
+  tier: "official" | "community";
+  source: string;
+  installedVersion?: string;
+};
+
+export type PluginCatalog = { entries: CatalogEntry[]; problems: string[] };

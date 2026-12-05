@@ -1,4 +1,4 @@
-import type { InstalledPlugin, PluginPolicy, PluginSource } from "../types/plugins";
+import type { InstalledPlugin, PluginCatalog, PluginPolicy, PluginSource } from "../types/plugins";
 import { authedJson } from "./authed";
 import { API_BASE as BASE } from "./env";
 
@@ -20,6 +20,11 @@ export function fetchInstalledPlugins(): Promise<InstalledPlugin[]> {
   return authedJson(`${BASE}/admin/plugins`);
 }
 
+export function fetchPluginCatalog(query: string): Promise<PluginCatalog> {
+  const search = new URLSearchParams({ q: query });
+  return authedJson(`${BASE}/admin/plugins/catalog?${search}`);
+}
+
 export function fetchPluginSources(): Promise<PluginSource[]> {
   return authedJson(`${BASE}/admin/plugins/sources`);
 }
@@ -34,6 +39,18 @@ export function setPluginSource(
     headers: JSON_HEADERS,
     body: JSON.stringify({ url, enabled, acknowledgeWarning }),
   });
+}
+
+export function installPlugin(id: string, approve: PluginPolicy | null) {
+  return post("/install", { id, approve });
+}
+
+export function updatePlugin(id: string, approve: PluginPolicy | null) {
+  return post(pluginPath(id, "update"), { approve });
+}
+
+export function rollbackPlugin(id: string) {
+  return post(pluginPath(id, "rollback"));
 }
 
 export function setPluginEnabled(id: string, enabled: boolean) {

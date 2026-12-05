@@ -2533,5 +2533,20 @@
   "admin_plugins_settings": "设置",
   "admin_plugins_save_settings": "保存设置",
   "admin_plugins_settings_saved": "已保存 {plugin} 的设置",
-  "admin_plugins_one_per_line": "每行一个。"
+  "admin_plugins_one_per_line": "每行一个。",
+  "admin_plugins_catalog": "目录",
+  "admin_plugins_catalog_description": "由下方已启用的来源列出的插件。",
+  "admin_plugins_search": "搜索插件",
+  "admin_plugins_no_match": "没有匹配的插件。",
+  "admin_plugins_create_your_own": "你可以创建自己的插件",
+  "admin_plugins_source_problem": "无法读取某个来源：{detail}",
+  "admin_plugins_source_code": "源代码",
+  "admin_plugins_open_integration": "打开",
+  "admin_plugins_install": "安装",
+  "admin_plugins_installed_version": "已安装（{version}）",
+  "admin_plugins_installed_toast": "已安装 {plugin}",
+  "admin_plugins_update": "更新到 {version}",
+  "admin_plugins_updated": "已更新 {plugin}",
+  "admin_plugins_rollback": "回退到 {version}",
+  "admin_plugins_rolled_back": "{plugin} 已回退到上一版本"
 }

@@ -2533,5 +2533,20 @@
   "admin_plugins_settings": "Réglages",
   "admin_plugins_save_settings": "Enregistrer les réglages",
   "admin_plugins_settings_saved": "Réglages de {plugin} enregistrés",
-  "admin_plugins_one_per_line": "Un par ligne."
+  "admin_plugins_one_per_line": "Un par ligne.",
+  "admin_plugins_catalog": "Catalogue",
+  "admin_plugins_catalog_description": "Les plugins listés par les sources activées ci-dessous.",
+  "admin_plugins_search": "Rechercher un plugin",
+  "admin_plugins_no_match": "Aucun plugin ne correspond.",
+  "admin_plugins_create_your_own": "Tu peux créer le tien",
+  "admin_plugins_source_problem": "Une source n'a pas pu être lue : {detail}",
+  "admin_plugins_source_code": "Code source",
+  "admin_plugins_open_integration": "Ouvrir",
+  "admin_plugins_install": "Installer",
+  "admin_plugins_installed_version": "Installé ({version})",
+  "admin_plugins_installed_toast": "{plugin} installé",
+  "admin_plugins_update": "Mettre à jour vers {version}",
+  "admin_plugins_updated": "{plugin} mis à jour",
+  "admin_plugins_rollback": "Revenir à {version}",
+  "admin_plugins_rolled_back": "{plugin} est revenu à sa version précédente"
 }

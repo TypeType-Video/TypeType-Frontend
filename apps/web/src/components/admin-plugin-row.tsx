@@ -1,4 +1,4 @@
-import { Power, Settings2, Trash2 } from "lucide-react";
+import { ArrowUpCircle, Power, Settings2, Trash2, Undo2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { m } from "../paraglide/messages.js";
 import type { InstalledPlugin } from "../types/plugins";
@@ -6,18 +6,21 @@ import { ActionButton } from "./admin-action-button";
 
 type PluginRowActions = {
   onToggle: () => void;
+  onUpdate?: () => void;
+  onRollback: () => void;
   onSettings: () => void;
   onRemove: () => void;
 };
 
 type Props = {
   plugin: InstalledPlugin;
+  latest: string | null;
   pending: boolean;
   actions: PluginRowActions;
   children?: ReactNode;
 };
 
-export function AdminPluginRow({ plugin, pending, actions, children }: Props) {
+export function AdminPluginRow({ plugin, latest, pending, actions, children }: Props) {
   const status = plugin.status;
   const name = status?.manifest?.name ?? plugin.id;
   const state = pluginState(plugin);
@@ -45,6 +48,24 @@ export function AdminPluginRow({ plugin, pending, actions, children }: Props) {
           >
             <Power size={14} />
           </ActionButton>
+          {latest && actions.onUpdate && (
+            <ActionButton
+              label={m.admin_plugins_update({ version: latest })}
+              disabled={pending}
+              onClick={actions.onUpdate}
+            >
+              <ArrowUpCircle size={14} />
+            </ActionButton>
+          )}
+          {plugin.previous && (
+            <ActionButton
+              label={m.admin_plugins_rollback({ version: plugin.previous.version })}
+              disabled={pending}
+              onClick={actions.onRollback}
+            >
+              <Undo2 size={14} />
+            </ActionButton>
+          )}
           {(status?.manifest?.settings?.length ?? 0) > 0 && (
             <ActionButton
               label={m.admin_plugins_settings()}
