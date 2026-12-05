@@ -10,8 +10,14 @@ test("exposes YouTube, NicoNico and BiliBili in the navbar order", () => {
   expect(SERVICE_OPTIONS.map((service) => service.id)).toEqual([0, 6, 5]);
 });
 
-test("excludes the active service from navbar alternatives", () => {
-  expect(serviceAlternatives(6).map((service) => service.label)).toEqual(["YouTube", "BiliBili"]);
+test("excludes the active service from navbar alternatives, plugin services included", () => {
+  const options = [...SERVICE_OPTIONS, { id: 1001, label: "PeerTube", color: "#8b8b93" }];
+  expect(serviceAlternatives(options, 6).map((service) => service.label)).toEqual([
+    "YouTube",
+    "BiliBili",
+    "PeerTube",
+  ]);
+  expect(serviceAlternatives(options, 1001).map((service) => service.id)).toEqual([0, 6, 5]);
 });
 
 test("keeps the current search query when switching service", () => {

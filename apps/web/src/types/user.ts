@@ -1,6 +1,6 @@
 export type PlayerEngine = "vidstack" | "videojs";
 
-export type ServiceId = 0 | 5 | 6;
+export type ServiceId = number;
 export type SponsorBlockMode = "auto_skip" | "mark_only" | "disabled";
 export type SponsorBlockCategoryAction = "auto_skip" | "mark_only" | "disabled";
 export type AccessMode = "unrestricted" | "allow_list";

@@ -4,7 +4,7 @@ import type { ServiceId } from "../types/user";
 export type ServiceOption = {
   id: ServiceId;
   label: string;
-  path: string;
+  path?: string;
   color: string;
 };
 
@@ -14,8 +14,11 @@ export const SERVICE_OPTIONS: ServiceOption[] = [
   { id: 5, label: "BiliBili", path: siBilibili.path, color: "#00A1D6" },
 ];
 
-export function serviceAlternatives(activeService: ServiceId): ServiceOption[] {
-  return SERVICE_OPTIONS.filter((service) => service.id !== activeService);
+export function serviceAlternatives(
+  options: ServiceOption[],
+  activeService: ServiceId,
+): ServiceOption[] {
+  return options.filter((service) => service.id !== activeService);
 }
 
 export const TWITCH_SEARCH_OPTION = { label: "Twitch", path: siTwitch.path, color: "#9146FF" };

@@ -1,21 +1,7 @@
-import { siBilibili, siNiconico, siYoutube } from "simple-icons";
-import { ServiceIcon } from "../components/service-icon";
+import { ServiceOptionIcon } from "../components/service-option-icon";
+import { useServiceOptions } from "../hooks/use-service-options";
 import { useSettings } from "../hooks/use-settings";
 import { m } from "../paraglide/messages.js";
-import type { ServiceId } from "../types/user";
-
-type ServiceOption = {
-  id: ServiceId;
-  label: string;
-  path: string;
-  color: string;
-};
-
-const SERVICES: ServiceOption[] = [
-  { id: 0, label: "YouTube", path: siYoutube.path, color: "#FF0000" },
-  { id: 6, label: "NicoNico", path: siNiconico.path, color: "#aaaaaa" },
-  { id: 5, label: "BiliBili", path: siBilibili.path, color: "#00A1D6" },
-];
 
 const SECTION_LABEL = "text-xs font-medium text-fg-soft uppercase tracking-wider px-1";
 const GROUP = "divide-y divide-border border-y border-border";
@@ -34,12 +20,13 @@ function RadioDot({ selected }: { selected: boolean }) {
 
 export function SettingsService() {
   const { settings, update } = useSettings();
+  const services = useServiceOptions();
 
   return (
     <section className="flex flex-col gap-3">
       <p className={SECTION_LABEL}>{m.ui_default_service()}</p>
       <div className={GROUP}>
-        {SERVICES.map((svc) => (
+        {services.map((svc) => (
           <button
             key={svc.id}
             type="button"
@@ -48,7 +35,7 @@ export function SettingsService() {
               settings.defaultService === svc.id ? "text-fg" : "text-fg-muted hover:text-fg"
             }`}
           >
-            <ServiceIcon path={svc.path} color={svc.color} label={svc.label} />
+            <ServiceOptionIcon option={svc} />
             <span className="typetype-adaptive-label min-w-0 flex-1 text-sm leading-tight text-fg">
               {svc.label}
             </span>
