@@ -2548,5 +2548,6 @@
   "admin_plugins_update": "Mettre à jour vers {version}",
   "admin_plugins_updated": "{plugin} mis à jour",
   "admin_plugins_rollback": "Revenir à {version}",
-  "admin_plugins_rolled_back": "{plugin} est revenu à sa version précédente"
+  "admin_plugins_rolled_back": "{plugin} est revenu à sa version précédente",
+  "ui_search_failed": "La recherche n'a pas pu être chargée."
 }

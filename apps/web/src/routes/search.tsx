@@ -9,6 +9,7 @@ import { useBlockedFilter } from "../hooks/use-blocked-filter";
 import { useSearch } from "../hooks/use-search";
 import { useSearchFilters } from "../hooks/use-search-filters";
 import { useSettings } from "../hooks/use-settings";
+import { resolvePluginErrorMessage } from "../lib/plugin-error-message";
 import { searchHasNoResults, updateLiveSearchCategory } from "../lib/search-filter-selection";
 import { filterShortFormContent } from "../lib/video-visibility";
 import { m } from "../paraglide/messages.js";
@@ -27,12 +28,16 @@ function SearchPage() {
     (value, index, values) => values.indexOf(value) === index,
   );
   const { settings } = useSettings();
-  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } = useSearch(
-    q,
-    service,
-    contentFilter,
-    searchFilters,
-  );
+  const {
+    data,
+    error,
+    isError,
+    isLoading,
+    isFetchingNextPage,
+    hasNextPage,
+    fetchNextPage,
+    refetch,
+  } = useSearch(q, service, contentFilter, searchFilters);
   const { filter, isChannelBlocked, isPlaylistBlocked } = useBlockedFilter();
 
   const loadMore = useCallback(() => {
@@ -113,6 +118,25 @@ function SearchPage() {
       <div className="pt-3 sm:pt-4">
         {filterBar}
         <VideoGridSkeleton idPrefix="search" />
+      </div>
+    );
+
+  if (isError && !data)
+    return (
+      <div className="pt-3 sm:pt-4">
+        {filterBar}
+        <div className="flex max-w-xl flex-col gap-3 rounded-xl border border-border bg-surface p-6">
+          <p className="text-sm text-fg">
+            {resolvePluginErrorMessage(error) ?? m.ui_search_failed()}
+          </p>
+          <button
+            type="button"
+            onClick={() => refetch()}
+            className="h-9 w-fit rounded-md bg-fg px-3 text-xs font-medium text-app hover:bg-fg-strong"
+          >
+            {m.ui_retry()}
+          </button>
+        </div>
       </div>
     );
 

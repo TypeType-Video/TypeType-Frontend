@@ -2548,5 +2548,6 @@
   "admin_plugins_update": "更新到 {version}",
   "admin_plugins_updated": "已更新 {plugin}",
   "admin_plugins_rollback": "回退到 {version}",
-  "admin_plugins_rolled_back": "{plugin} 已回退到上一版本"
+  "admin_plugins_rolled_back": "{plugin} 已回退到上一版本",
+  "ui_search_failed": "无法加载搜索结果。"
 }

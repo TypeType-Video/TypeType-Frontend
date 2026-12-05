@@ -2548,5 +2548,6 @@
   "admin_plugins_update": "Auf {version} aktualisieren",
   "admin_plugins_updated": "{plugin} aktualisiert",
   "admin_plugins_rollback": "Zurück zu {version}",
-  "admin_plugins_rolled_back": "{plugin} ist zur vorherigen Version zurückgekehrt"
+  "admin_plugins_rolled_back": "{plugin} ist zur vorherigen Version zurückgekehrt",
+  "ui_search_failed": "Die Suche konnte nicht geladen werden."
 }
