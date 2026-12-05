@@ -1,54 +1,14 @@
-import { Bell, Sparkles, Zap } from "lucide-react";
-import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { Sparkles } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { siDiscord, siTwitch } from "simple-icons";
 import { useSettings } from "../hooks/use-settings";
-import { DISCORD_INVITE_URL } from "../lib/discord";
+import { markNoticeSeen, noticeSeen } from "../lib/release-notice";
 import { m } from "../paraglide/messages.js";
-import { ServiceIcon } from "./service-icon";
+import { ReleaseNoticeRows } from "./release-notice-rows";
 
-// Bump with each release that has something to announce: every viewer sees the new notice once.
-const RELEASE_NOTICE = "1.21";
-const GO_SERVER_DOCS_URL = "https://typetype-video.github.io/Docs-TypeType/self-hosting/go-server";
-const SEEN_KEY = "typetype-release-notice";
 const SHOW_DELAY_MS = 2500;
-const ACTION =
-  "shrink-0 rounded-lg bg-surface-strong px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:bg-surface-soft";
 const PRIMARY_ACTION =
   "rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong";
-
-function noticeSeen(): boolean {
-  try {
-    return window.localStorage.getItem(SEEN_KEY) === RELEASE_NOTICE;
-  } catch {
-    return true;
-  }
-}
-
-function markNoticeSeen(): void {
-  try {
-    window.localStorage.setItem(SEEN_KEY, RELEASE_NOTICE);
-  } catch {
-    return;
-  }
-}
-
-type RowProps = { icon: ReactNode; tint: string; text: string; action?: ReactNode };
-
-function NoticeRow({ icon, tint, text, action }: RowProps) {
-  return (
-    <li className="release-notice-row flex items-center gap-3">
-      <span
-        className="flex size-9 shrink-0 items-center justify-center rounded-full"
-        style={{ color: tint, backgroundColor: `color-mix(in srgb, ${tint} 16%, transparent)` }}
-      >
-        {icon}
-      </span>
-      <p className="min-w-0 flex-1 text-xs text-fg-muted">{text}</p>
-      {action}
-    </li>
-  );
-}
 
 // What the release brings, shown once per release after the page had a moment to settle.
 export function ReleaseNotice() {
@@ -104,49 +64,7 @@ export function ReleaseNotice() {
           <Sparkles className="size-5 text-accent" aria-hidden="true" />
           {m.release_notice_title()}
         </p>
-        <ul className="flex flex-col gap-4">
-          <NoticeRow
-            icon={<ServiceIcon path={siDiscord.path} color="currentColor" label="Discord" />}
-            tint={`#${siDiscord.hex}`}
-            text={m.release_notice_discord()}
-            action={
-              <a href={DISCORD_INVITE_URL} target="_blank" rel="noreferrer" className={ACTION}>
-                {m.release_notice_discord_action()}
-              </a>
-            }
-          />
-          <NoticeRow
-            icon={<Zap className="size-4" aria-hidden="true" />}
-            tint="var(--color-accent)"
-            text={m.release_notice_go()}
-            action={
-              <a
-                href={GO_SERVER_DOCS_URL}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={m.release_notice_go_action_label()}
-                className={ACTION}
-              >
-                {m.release_notice_go_action()}
-              </a>
-            }
-          />
-          <NoticeRow
-            icon={<Bell className="size-4" aria-hidden="true" />}
-            tint={`#${siTwitch.hex}`}
-            text={m.release_notice_twitch_live()}
-          />
-          <NoticeRow
-            icon={<ServiceIcon path={siTwitch.path} color="currentColor" label="Twitch" />}
-            tint={`#${siTwitch.hex}`}
-            text={m.release_notice_twitch_vods()}
-          />
-          <NoticeRow
-            icon={<Sparkles className="size-4" aria-hidden="true" />}
-            tint="var(--color-accent)"
-            text={m.release_notice_improvements()}
-          />
-        </ul>
+        <ReleaseNoticeRows />
         <button ref={confirmRef} type="button" onClick={close} className={PRIMARY_ACTION}>
           {m.release_notice_confirm()}
         </button>

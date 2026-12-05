@@ -14,6 +14,7 @@ export const allowedText = new Set([
   "NicoNico",
   "BiliBili",
   "Twitch",
+  "Kodi",
   "RSS",
   "HDR",
   "3D",
