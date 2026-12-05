@@ -108,4 +108,11 @@ export type CatalogEntry = {
   installedVersion?: string;
 };
 
-export type PluginCatalog = { entries: CatalogEntry[]; problems: string[] };
+export type SourceProblem = {
+  tier: PluginSource["tier"];
+  url: string;
+  code: string;
+  status?: number;
+};
+
+export type PluginCatalog = { entries: CatalogEntry[]; problems: SourceProblem[] };

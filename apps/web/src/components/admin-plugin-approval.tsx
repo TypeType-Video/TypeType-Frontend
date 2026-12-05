@@ -73,12 +73,9 @@ function HostList({ label, hosts }: { label: string; hosts: string[] }) {
       {hosts.length === 0 ? (
         <p className="text-xs text-fg-soft">{m.admin_plugins_no_host()}</p>
       ) : (
-        <ul className="flex flex-wrap gap-1.5">
+        <ul className="space-y-0.5">
           {hosts.map((host) => (
-            <li
-              key={host}
-              className="rounded-md bg-surface-strong px-2 py-0.5 font-mono text-xs text-fg"
-            >
+            <li key={host} className="break-all font-mono text-xs text-fg">
               {host}
             </li>
           ))}

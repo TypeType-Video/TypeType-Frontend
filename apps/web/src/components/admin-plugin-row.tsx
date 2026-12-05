@@ -32,8 +32,9 @@ export function AdminPluginRow({ plugin, systemOn, latest, pending, actions, chi
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="truncate text-sm font-medium text-fg">{name}</h3>
-            <span className="font-mono text-xs text-fg-soft">{plugin.current.version}</span>
-            <TierBadge tier={plugin.tier} />
+            <span className="text-xs text-fg-soft">
+              <span className="font-mono">{plugin.current.version}</span> · {tierName(plugin.tier)}
+            </span>
             <span
               className={`h-1.5 w-1.5 shrink-0 rounded-full ${state.active ? "bg-emerald-500" : "bg-fg-soft"}`}
             />
@@ -96,7 +97,7 @@ export function AdminPluginRow({ plugin, systemOn, latest, pending, actions, chi
         </p>
       )}
       {(plugin.loadError || lastError) && (
-        <p className="break-words rounded-md bg-danger/10 px-3 py-2 text-xs text-danger-strong">
+        <p className="break-words text-xs text-danger-strong">
           {plugin.loadError
             ? m.admin_plugins_load_error({ detail: plugin.loadError })
             : lastError &&
@@ -127,15 +128,11 @@ function pluginState(
   return { label: m.admin_plugins_state_active(), active: true };
 }
 
-function TierBadge({ tier }: { tier: InstalledPlugin["tier"] }) {
+function tierName(tier: InstalledPlugin["tier"]): string {
   const names = {
     official: m.admin_plugins_tier_official,
     community: m.admin_plugins_tier_community,
     local: m.admin_plugins_tier_local,
   };
-  return (
-    <span className="rounded bg-surface-strong px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-fg-muted">
-      {names[tier]()}
-    </span>
-  );
+  return names[tier]();
 }

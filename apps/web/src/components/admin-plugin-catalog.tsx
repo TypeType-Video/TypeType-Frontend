@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import { sourceProblemMessage } from "../lib/plugin-source-problem";
 import { m } from "../paraglide/messages.js";
 import type { CatalogEntry, PluginCatalog } from "../types/plugins";
 
@@ -39,8 +40,8 @@ export function AdminPluginCatalog({
         />
       </div>
       {(catalog?.problems ?? []).map((problem) => (
-        <p key={problem} className="rounded-md bg-danger/10 px-3 py-2 text-xs text-danger-strong">
-          {m.admin_plugins_source_problem({ detail: problem })}
+        <p key={problem.url} className="px-1 text-xs text-danger-strong">
+          {sourceProblemMessage(problem)}
         </p>
       ))}
       {loading ? (
@@ -88,12 +89,12 @@ function CatalogCard({
     <article className="flex flex-col gap-2 rounded-xl border border-border p-4">
       <div className="flex items-center gap-2">
         <h3 className="text-sm font-medium text-fg">{entry.name}</h3>
-        <span className="rounded bg-surface-strong px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-fg-muted">
+        <span className="text-xs text-fg-soft">
+          {latest && <span className="font-mono">{latest} · </span>}
           {entry.tier === "official"
             ? m.admin_plugins_tier_official()
             : m.admin_plugins_tier_community()}
         </span>
-        {latest && <span className="font-mono text-xs text-fg-soft">{latest}</span>}
       </div>
       <p className="text-xs text-fg-muted">{entry.description}</p>
       <p className="text-xs text-fg-soft">
