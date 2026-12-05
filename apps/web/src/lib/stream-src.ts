@@ -33,7 +33,12 @@ export function isSignedHlsManifestUrl(value: string): boolean {
 }
 
 export function resolveHlsManifestUrl(stream: VideoStream): string {
-  if (stream.hlsUrl && (isSignedHlsManifestUrl(stream.hlsUrl) || isMediaHandleUrl(stream.hlsUrl))) {
+  if (
+    stream.hlsUrl &&
+    (isSignedHlsManifestUrl(stream.hlsUrl) ||
+      isMediaHandleUrl(stream.hlsUrl) ||
+      isPluginMediaUrl(stream.hlsUrl))
+  ) {
     return toApiUrl(stream.hlsUrl);
   }
   return proxyDashManifest(`${BASE}/streams/hls-manifest?url=${encodeURIComponent(stream.id)}`);
@@ -138,4 +143,9 @@ export function resolveManifestSrc(
     maxCompactAudioTracks,
     allowServerManifests,
   );
+}
+
+// Plugin media links are already signed by the server for one plugin and one host: they play as they are.
+function isPluginMediaUrl(url: string): boolean {
+  return url.startsWith("/plugins/media/");
 }

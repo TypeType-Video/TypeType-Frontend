@@ -16,7 +16,8 @@ function providerStreamPath(provider: ReturnType<typeof detectProvider>, knownLi
   if (provider === "youtube") return knownLive ? "/streams/youtube/live" : "/streams/youtube/sabr";
   if (provider === "nicovideo") return "/streams/niconico";
   if (provider === "bilibili") return "/streams/bilibili";
-  throw new Error("Unsupported video provider");
+  // Any other link belongs to a plugin service: the server finds the plugin that claims its host.
+  return "/streams/plugin";
 }
 
 export function streamQueryKey(

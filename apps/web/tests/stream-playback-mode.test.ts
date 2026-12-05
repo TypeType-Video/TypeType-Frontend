@@ -18,7 +18,9 @@ test("uses SABR for YouTube and provider-specific direct endpoints", () => {
   );
   expect(streamEndpoint("https://www.nicovideo.jp/watch/test")).toContain("/streams/niconico?url=");
   expect(streamEndpoint("https://www.bilibili.com/video/test")).toContain("/streams/bilibili?url=");
-  expect(() => streamEndpoint("https://example.com/video")).toThrow("Unsupported video provider");
+  expect(streamEndpoint("https://framatube.org/w/abc")).toContain(
+    "/streams/plugin?url=https%3A%2F%2Fframatube.org%2Fw%2Fabc",
+  );
 });
 
 test("marks a request made before anyone watches, and only that one", () => {
