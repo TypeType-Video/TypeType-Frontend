@@ -3,12 +3,14 @@ import {
   fetchInstalledPlugins,
   fetchPluginCatalog,
   fetchPluginSources,
+  fetchPluginSystem,
   installPlugin,
   removePlugin,
   rollbackPlugin,
   savePluginSettings,
   setPluginEnabled,
   setPluginSource,
+  setPluginSystem,
   updatePlugin,
 } from "../lib/api-plugins";
 import type { PluginPolicy } from "../types/plugins";
@@ -20,6 +22,12 @@ type Approvable = { id: string; approve: PluginPolicy | null };
 export function useAdminPlugins(enabled: boolean, query: string) {
   const queryClient = useQueryClient();
   const refresh = () => queryClient.invalidateQueries({ queryKey: PLUGINS_KEY });
+  const system = useQuery({
+    queryKey: [...PLUGINS_KEY, "system"],
+    queryFn: fetchPluginSystem,
+    enabled,
+  });
+  const on = enabled && system.data?.enabled === true;
   const installed = useQuery({
     queryKey: [...PLUGINS_KEY, "installed"],
     queryFn: fetchInstalledPlugins,
@@ -28,13 +36,14 @@ export function useAdminPlugins(enabled: boolean, query: string) {
   const sources = useQuery({
     queryKey: [...PLUGINS_KEY, "sources"],
     queryFn: fetchPluginSources,
-    enabled,
+    enabled: on,
   });
   const catalog = useQuery({
     queryKey: [...PLUGINS_KEY, "catalog", query],
     queryFn: () => fetchPluginCatalog(query),
-    enabled,
+    enabled: on,
   });
+  const turn = useMutation({ mutationFn: setPluginSystem, onSuccess: refresh });
   const install = useMutation({
     mutationFn: ({ id, approve }: Approvable) => installPlugin(id, approve),
     onSuccess: refresh,
@@ -67,6 +76,8 @@ export function useAdminPlugins(enabled: boolean, query: string) {
     onSuccess: refresh,
   });
   return {
+    system,
+    turn,
     installed,
     sources,
     catalog,

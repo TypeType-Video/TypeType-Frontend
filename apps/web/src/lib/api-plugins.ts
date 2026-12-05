@@ -72,3 +72,15 @@ export function savePluginSettings(
 export function removePlugin(id: string): Promise<{ ok: boolean }> {
   return authedJson(`${BASE}/admin/plugins/${encodeURIComponent(id)}`, { method: "DELETE" });
 }
+
+export function fetchPluginSystem(): Promise<{ enabled: boolean }> {
+  return authedJson(`${BASE}/admin/plugins/system`);
+}
+
+export function setPluginSystem(enabled: boolean): Promise<{ ok: boolean }> {
+  return authedJson(`${BASE}/admin/plugins/system`, {
+    method: "PUT",
+    headers: JSON_HEADERS,
+    body: JSON.stringify({ enabled }),
+  });
+}

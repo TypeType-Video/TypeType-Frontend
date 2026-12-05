@@ -17,6 +17,8 @@ export function adminPluginErrorMessage(error: unknown): string {
       return m.admin_plugins_error_acknowledge();
     case "plugin_no_previous_version":
       return m.admin_plugins_error_no_previous();
+    case "plugins_off":
+      return m.admin_plugins_error_off();
     case "plugin_not_installed":
       return m.admin_plugins_error_not_installed();
     case "plugin_host_taken": {

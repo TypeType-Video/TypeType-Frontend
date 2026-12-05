@@ -7,23 +7,24 @@ import { ActionButton } from "./admin-action-button";
 type PluginRowActions = {
   onToggle: () => void;
   onUpdate?: () => void;
-  onRollback: () => void;
+  onRollback?: () => void;
   onSettings: () => void;
   onRemove: () => void;
 };
 
 type Props = {
   plugin: InstalledPlugin;
+  systemOn: boolean;
   latest: string | null;
   pending: boolean;
   actions: PluginRowActions;
   children?: ReactNode;
 };
 
-export function AdminPluginRow({ plugin, latest, pending, actions, children }: Props) {
+export function AdminPluginRow({ plugin, systemOn, latest, pending, actions, children }: Props) {
   const status = plugin.status;
   const name = status?.manifest?.name ?? plugin.id;
-  const state = pluginState(plugin);
+  const state = pluginState(plugin, systemOn);
   const lastError = status?.stats.lastError;
   return (
     <article className={`space-y-3 px-4 py-3.5 ${state.active ? "" : "opacity-75"}`}>
@@ -57,7 +58,7 @@ export function AdminPluginRow({ plugin, latest, pending, actions, children }: P
               <ArrowUpCircle size={14} />
             </ActionButton>
           )}
-          {plugin.previous && (
+          {plugin.previous && actions.onRollback && (
             <ActionButton
               label={m.admin_plugins_rollback({ version: plugin.previous.version })}
               disabled={pending}
@@ -112,7 +113,11 @@ export function AdminPluginRow({ plugin, latest, pending, actions, children }: P
   );
 }
 
-function pluginState(plugin: InstalledPlugin): { label: string; active: boolean } {
+function pluginState(
+  plugin: InstalledPlugin,
+  systemOn: boolean,
+): { label: string; active: boolean } {
+  if (!systemOn) return { label: m.admin_plugins_state_system_off(), active: false };
   if (plugin.quarantined) return { label: m.admin_plugins_state_quarantined(), active: false };
   if (!plugin.enabled) return { label: m.admin_plugins_state_disabled(), active: false };
   if (plugin.loadError || !plugin.status)

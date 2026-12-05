@@ -8,6 +8,7 @@ import { AdminPluginCatalog } from "./admin-plugin-catalog";
 import { AdminPluginRow } from "./admin-plugin-row";
 import { AdminPluginSettings } from "./admin-plugin-settings";
 import { AdminPluginSources } from "./admin-plugin-sources";
+import { AdminPluginSystem } from "./admin-plugin-system";
 import { ConfirmModal } from "./confirm-modal";
 
 type Props = {
@@ -67,103 +68,125 @@ export function AdminPluginsSection({ enabled, onToast }: Props) {
     }
   }
 
+  const on = plugins.system.data?.enabled;
   const installed = plugins.installed.data ?? [];
   return (
     <div className="space-y-8">
-      <section className="space-y-3">
-        <div className="px-1">
-          <h2 className="text-sm font-semibold text-fg">{m.admin_plugins_installed()}</h2>
-          <p className="mt-1 text-xs text-fg-soft">{m.admin_plugins_installed_description()}</p>
-        </div>
-        {plugins.installed.isPending ? (
-          <p className="px-1 text-xs text-fg-soft">{m.admin_plugins_loading()}</p>
-        ) : plugins.installed.isError ? (
-          <p className="px-1 text-xs text-danger-strong">
-            {adminPluginErrorMessage(plugins.installed.error)}
-          </p>
-        ) : installed.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-border px-4 py-5 text-sm text-fg-soft">
-            {m.admin_plugins_none_installed()}
-          </p>
-        ) : (
-          <div className="divide-y divide-border rounded-xl border border-border">
-            {installed.map((plugin) => {
-              const name = plugin.status?.manifest?.name ?? plugin.id;
-              const newer = latest.get(plugin.id);
-              return (
-                <AdminPluginRow
-                  key={plugin.id}
-                  plugin={plugin}
-                  latest={newer && newer !== plugin.current.version ? newer : null}
-                  pending={busy}
-                  actions={{
-                    onToggle: () =>
-                      act(
-                        () => plugins.toggle.mutateAsync({ id: plugin.id, value: !plugin.enabled }),
-                        plugin.enabled
-                          ? m.admin_plugins_disabled({ plugin: name })
-                          : m.admin_plugins_enabled({ plugin: name }),
-                      ),
-                    onUpdate: () =>
-                      approvable(
-                        name,
-                        (approve) => plugins.update.mutateAsync({ id: plugin.id, approve }),
-                        m.admin_plugins_updated({ plugin: name }),
-                      ),
-                    onRollback: () =>
-                      act(
-                        () => plugins.rollback.mutateAsync(plugin.id),
-                        m.admin_plugins_rolled_back({ plugin: name }),
-                      ),
-                    onSettings: () => setSettingsFor(settingsFor === plugin.id ? null : plugin.id),
-                    onRemove: () => setRemoving(plugin),
-                  }}
-                >
-                  {settingsFor === plugin.id && plugin.status?.manifest?.settings && (
-                    <AdminPluginSettings
-                      settings={plugin.status.manifest.settings}
-                      values={plugin.settings}
-                      pending={busy}
-                      onSave={(value) =>
+      <AdminPluginSystem
+        on={on}
+        pending={busy}
+        onChange={(value) =>
+          act(
+            () => plugins.turn.mutateAsync(value),
+            value ? m.admin_plugins_system_turned_on() : m.admin_plugins_system_turned_off(),
+          )
+        }
+      />
+      {(on || installed.length > 0) && (
+        <section className="space-y-3">
+          <div className="px-1">
+            <h2 className="text-sm font-semibold text-fg">{m.admin_plugins_installed()}</h2>
+            <p className="mt-1 text-xs text-fg-soft">{m.admin_plugins_installed_description()}</p>
+          </div>
+          {plugins.installed.isPending ? (
+            <p className="px-1 text-xs text-fg-soft">{m.admin_plugins_loading()}</p>
+          ) : plugins.installed.isError ? (
+            <p className="px-1 text-xs text-danger-strong">
+              {adminPluginErrorMessage(plugins.installed.error)}
+            </p>
+          ) : installed.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-border px-4 py-5 text-sm text-fg-soft">
+              {m.admin_plugins_none_installed()}
+            </p>
+          ) : (
+            <div className="divide-y divide-border rounded-xl border border-border">
+              {installed.map((plugin) => {
+                const name = plugin.status?.manifest?.name ?? plugin.id;
+                const newer = latest.get(plugin.id);
+                return (
+                  <AdminPluginRow
+                    key={plugin.id}
+                    plugin={plugin}
+                    systemOn={on === true}
+                    latest={newer && newer !== plugin.current.version ? newer : null}
+                    pending={busy}
+                    actions={{
+                      onToggle: () =>
+                        act(
+                          () =>
+                            plugins.toggle.mutateAsync({ id: plugin.id, value: !plugin.enabled }),
+                          plugin.enabled
+                            ? m.admin_plugins_disabled({ plugin: name })
+                            : m.admin_plugins_enabled({ plugin: name }),
+                        ),
+                      onUpdate: () =>
                         approvable(
                           name,
-                          (approve) =>
-                            plugins.settings.mutateAsync({ id: plugin.id, approve, value }),
-                          m.admin_plugins_settings_saved({ plugin: name }),
-                        )
-                      }
-                    />
-                  )}
-                </AdminPluginRow>
-              );
-            })}
-          </div>
-        )}
-      </section>
-      <AdminPluginCatalog
-        query={query}
-        catalog={plugins.catalog.data}
-        loading={plugins.catalog.isPending}
-        pending={busy}
-        onQuery={setQuery}
-        onInstall={(entry) =>
-          approvable(
-            entry.name,
-            (approve) => plugins.install.mutateAsync({ id: entry.id, approve }),
-            m.admin_plugins_installed_toast({ plugin: entry.name }),
-          )
-        }
-      />
-      <AdminPluginSources
-        sources={plugins.sources.data ?? []}
-        pending={busy}
-        onChange={(source, value, acknowledge) =>
-          act(
-            () => plugins.source.mutateAsync({ url: source.url, value, acknowledge }),
-            m.admin_plugins_sources_saved(),
-          )
-        }
-      />
+                          (approve) => plugins.update.mutateAsync({ id: plugin.id, approve }),
+                          m.admin_plugins_updated({ plugin: name }),
+                        ),
+                      onRollback: on
+                        ? () =>
+                            act(
+                              () => plugins.rollback.mutateAsync(plugin.id),
+                              m.admin_plugins_rolled_back({ plugin: name }),
+                            )
+                        : undefined,
+                      onSettings: () =>
+                        setSettingsFor(settingsFor === plugin.id ? null : plugin.id),
+                      onRemove: () => setRemoving(plugin),
+                    }}
+                  >
+                    {settingsFor === plugin.id && plugin.status?.manifest?.settings && (
+                      <AdminPluginSettings
+                        settings={plugin.status.manifest.settings}
+                        values={plugin.settings}
+                        pending={busy}
+                        onSave={(value) =>
+                          approvable(
+                            name,
+                            (approve) =>
+                              plugins.settings.mutateAsync({ id: plugin.id, approve, value }),
+                            m.admin_plugins_settings_saved({ plugin: name }),
+                          )
+                        }
+                      />
+                    )}
+                  </AdminPluginRow>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      )}
+      {on && (
+        <>
+          <AdminPluginCatalog
+            query={query}
+            catalog={plugins.catalog.data}
+            loading={plugins.catalog.isPending}
+            pending={busy}
+            onQuery={setQuery}
+            onInstall={(entry) =>
+              approvable(
+                entry.name,
+                (approve) => plugins.install.mutateAsync({ id: entry.id, approve }),
+                m.admin_plugins_installed_toast({ plugin: entry.name }),
+              )
+            }
+          />
+          <AdminPluginSources
+            sources={plugins.sources.data ?? []}
+            pending={busy}
+            onChange={(source, value, acknowledge) =>
+              act(
+                () => plugins.source.mutateAsync({ url: source.url, value, acknowledge }),
+                m.admin_plugins_sources_saved(),
+              )
+            }
+          />
+        </>
+      )}
       {approval && (
         <AdminPluginApproval
           name={approval.name}
