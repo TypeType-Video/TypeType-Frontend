@@ -5,6 +5,7 @@ import {
   resolveStreamErrorMessage,
   streamRetryNotice,
 } from "../src/lib/stream-error-message";
+import { m } from "../src/paraglide/messages.js";
 
 test("explains provider access blocks and suggests a server-side VPN", () => {
   const error = new ApiError(
@@ -105,4 +106,14 @@ test("says busy only when the server refuses for load", () => {
   expect(streamRetryNotice(token, true)).toContain("token container");
   expect(resolveStreamErrorMessage(token)).toContain("token container");
   expect(streamRetryNotice(paced, true)).toBe("The video service is busy. Retrying…");
+});
+
+test("names the unreachable plugin site while the stream is retried", () => {
+  const error = new ApiError("upstream_unavailable", 503, "upstream_unavailable", "req", null, {
+    plugin: { id: "video.typetype.peertube", name: "PeerTube", version: "1.0.0" },
+    retryable: true,
+  });
+  expect(streamRetryNotice(error, true)).toBe(
+    m.plugin_error_upstream_unavailable({ plugin: "PeerTube" }),
+  );
 });

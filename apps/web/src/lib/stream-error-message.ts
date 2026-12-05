@@ -56,6 +56,8 @@ export function isPermanentlyUnavailableError(error: unknown): boolean {
 export function streamRetryNotice(error: unknown, retrying: boolean): string | undefined {
   if (!retrying || !(error instanceof ApiError) || !isTemporaryApiError(error)) return undefined;
   if (error.code === "token_service_unavailable") return m.ui_error_token_service_unavailable();
+  const plugin = resolvePluginErrorMessage(error);
+  if (plugin) return plugin;
   if (error.status === 429 || OVERLOAD_CODES.has(error.code ?? "")) {
     return m.ui_error_temporarily_unavailable_retrying();
   }
