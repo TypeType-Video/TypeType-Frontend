@@ -8,6 +8,7 @@ export type ServiceInfo = {
   pluginId?: string;
   capabilities: string[];
   urlHosts?: string[];
+  icon?: string;
   available: boolean;
 };
 

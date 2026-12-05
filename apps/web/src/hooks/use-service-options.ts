@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchServices } from "../lib/api-services";
+import { toApiUrl } from "../lib/env";
 import { SERVICE_OPTIONS, type ServiceOption } from "../lib/service-options";
 
 const PLUGIN_COLOR = "#8b8b93";
@@ -15,6 +16,11 @@ export function useServiceOptions(): ServiceOption[] {
   const plugins = (services.data ?? [])
     .filter((service) => service.kind === "plugin" && service.available)
     .filter((service) => service.capabilities.includes("search"))
-    .map((service) => ({ id: service.id, label: service.name, color: PLUGIN_COLOR }));
+    .map((service) => ({
+      id: service.id,
+      label: service.name,
+      image: service.icon ? toApiUrl(service.icon) : undefined,
+      color: PLUGIN_COLOR,
+    }));
   return [...SERVICE_OPTIONS, ...plugins];
 }

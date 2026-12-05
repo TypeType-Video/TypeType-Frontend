@@ -1,8 +1,10 @@
 import { ArrowUpCircle, Power, Settings2, Trash2, Undo2 } from "lucide-react";
 import type { ReactNode } from "react";
+import { toApiUrl } from "../lib/env";
 import { m } from "../paraglide/messages.js";
 import type { InstalledPlugin } from "../types/plugins";
 import { ActionButton } from "./admin-action-button";
+import { PluginIcon } from "./plugin-icon";
 
 type PluginRowActions = {
   onToggle: () => void;
@@ -29,18 +31,22 @@ export function AdminPluginRow({ plugin, systemOn, latest, pending, actions, chi
   return (
     <article className={`space-y-3 px-4 py-3.5 ${state.active ? "" : "opacity-75"}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="truncate text-sm font-medium text-fg">{name}</h3>
-            <span className="text-xs text-fg-soft">
-              <span className="font-mono">{plugin.current.version}</span> · {tierName(plugin.tier)}
-            </span>
-            <span
-              className={`h-1.5 w-1.5 shrink-0 rounded-full ${state.active ? "bg-emerald-500" : "bg-fg-soft"}`}
-            />
-            <span className="text-[11px] text-fg-soft">{state.label}</span>
+        <div className="flex min-w-0 items-center gap-3">
+          <PluginIcon src={plugin.icon ? toApiUrl(plugin.icon) : undefined} />
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="truncate text-sm font-medium text-fg">{name}</h3>
+              <span className="text-xs text-fg-soft">
+                <span className="font-mono">{plugin.current.version}</span> ·{" "}
+                {tierName(plugin.tier)}
+              </span>
+              <span
+                className={`h-1.5 w-1.5 shrink-0 rounded-full ${state.active ? "bg-emerald-500" : "bg-fg-soft"}`}
+              />
+              <span className="text-[11px] text-fg-soft">{state.label}</span>
+            </div>
+            <p className="mt-1 truncate font-mono text-xs text-fg-muted">{plugin.id}</p>
           </div>
-          <p className="mt-1 truncate font-mono text-xs text-fg-muted">{plugin.id}</p>
         </div>
         <div className="flex items-center gap-1">
           <ActionButton

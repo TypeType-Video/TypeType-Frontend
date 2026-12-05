@@ -5,6 +5,7 @@ export type ServiceOption = {
   id: ServiceId;
   label: string;
   path?: string;
+  image?: string;
   color: string;
 };
 

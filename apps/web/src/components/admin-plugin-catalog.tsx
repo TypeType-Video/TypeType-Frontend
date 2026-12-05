@@ -2,6 +2,7 @@ import { ExternalLink } from "lucide-react";
 import { sourceProblemMessage } from "../lib/plugin-source-problem";
 import { m } from "../paraglide/messages.js";
 import type { CatalogEntry, PluginCatalog } from "../types/plugins";
+import { PluginIcon } from "./plugin-icon";
 
 const CREATE_PLUGIN_DOCS_URL = "https://typetype-video.github.io/Docs-TypeType/developers/plugins/";
 
@@ -88,6 +89,7 @@ function CatalogCard({
   return (
     <article className="flex flex-col gap-2 rounded-xl border border-border p-4">
       <div className="flex items-center gap-2">
+        <PluginIcon src={entry.iconData} />
         <h3 className="text-sm font-medium text-fg">{entry.name}</h3>
         <span className="text-xs text-fg-soft">
           {latest && <span className="font-mono">{latest} · </span>}

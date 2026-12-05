@@ -58,6 +58,7 @@ type PluginBuild = { version: string; sha256: string; commit: string };
 
 export type InstalledPlugin = {
   id: string;
+  icon?: string;
   serviceId: number;
   tier: PluginTier;
   repository: string;
@@ -94,6 +95,7 @@ type CatalogVersion = {
 
 export type CatalogEntry = {
   id: string;
+  iconData?: string;
   name: string;
   description: string;
   category: "service" | "integration";
