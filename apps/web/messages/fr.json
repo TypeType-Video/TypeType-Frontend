@@ -2476,5 +2476,13 @@
   "privacy_gone_delete": "Supprimer tout votre compte depuis votre page de profil, avec tous ses profils et toutes leurs données.",
   "privacy_admin_does_delete": "Supprimer un compte.",
   "privacy_code_account_delete": "Suppression du compte",
-  "ui_start_from_beginning": "Recommencer depuis le début"
+  "ui_start_from_beginning": "Recommencer depuis le début",
+  "plugin_error_timeout": "{plugin} a mis trop de temps à répondre. Réessaie dans un instant.",
+  "plugin_error_failed": "{plugin} a échoué sur cette demande. Le problème vient du plugin, pas de TypeType.",
+  "plugin_error_paused": "{plugin} est en pause sur ce serveur après plusieurs échecs. Réessaie plus tard.",
+  "plugin_error_bad_input": "{plugin} ne comprend pas ce lien ou cette demande.",
+  "plugin_error_unsupported": "{plugin} ne propose pas cela.",
+  "plugin_error_upstream_unavailable": "Le site que lit {plugin} ne répond pas pour l'instant.",
+  "plugin_error_upstream_not_found": "Ce contenu n'existe plus sur le site que lit {plugin}.",
+  "plugin_error_upstream_blocked": "Le site que lit {plugin} a refusé la demande."
 }

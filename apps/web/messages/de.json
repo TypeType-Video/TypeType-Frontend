@@ -2476,5 +2476,13 @@
   "privacy_gone_delete": "Dein ganzes Konto auf deiner Profilseite löschen, mit allen Profilen darunter und all ihren Daten.",
   "privacy_admin_does_delete": "Ein Konto löschen.",
   "privacy_code_account_delete": "Kontolöschung",
-  "ui_start_from_beginning": "Von vorne beginnen"
+  "ui_start_from_beginning": "Von vorne beginnen",
+  "plugin_error_timeout": "{plugin} hat zu lange für eine Antwort gebraucht. Versuche es gleich noch einmal.",
+  "plugin_error_failed": "{plugin} ist bei dieser Anfrage gescheitert. Das Problem liegt im Plugin, nicht in TypeType.",
+  "plugin_error_paused": "{plugin} ist auf diesem Server nach wiederholten Fehlern pausiert. Versuche es später erneut.",
+  "plugin_error_bad_input": "{plugin} versteht diesen Link oder diese Anfrage nicht.",
+  "plugin_error_unsupported": "{plugin} bietet das nicht an.",
+  "plugin_error_upstream_unavailable": "Die Seite, die {plugin} liest, antwortet gerade nicht.",
+  "plugin_error_upstream_not_found": "Das gibt es auf der Seite, die {plugin} liest, nicht mehr.",
+  "plugin_error_upstream_blocked": "Die Seite, die {plugin} liest, hat die Anfrage abgelehnt."
 }

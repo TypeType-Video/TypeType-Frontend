@@ -2476,5 +2476,13 @@
   "privacy_gone_delete": "在个人资料页删除整个账号，包括其下所有个人资料及全部数据。",
   "privacy_admin_does_delete": "删除账号。",
   "privacy_code_account_delete": "账号删除",
-  "ui_start_from_beginning": "从头开始播放"
+  "ui_start_from_beginning": "从头开始播放",
+  "plugin_error_timeout": "{plugin} 响应超时，请稍后再试。",
+  "plugin_error_failed": "{plugin} 处理此请求失败。问题出在插件，而不是 TypeType。",
+  "plugin_error_paused": "{plugin} 多次失败后已在此服务器上暂停，请稍后再试。",
+  "plugin_error_bad_input": "{plugin} 无法识别此链接或请求。",
+  "plugin_error_unsupported": "{plugin} 不提供此功能。",
+  "plugin_error_upstream_unavailable": "{plugin} 读取的网站暂时没有响应。",
+  "plugin_error_upstream_not_found": "{plugin} 读取的网站上已不存在此内容。",
+  "plugin_error_upstream_blocked": "{plugin} 读取的网站拒绝了该请求。"
 }

@@ -1,6 +1,7 @@
 import { m } from "../paraglide/messages.js";
 import { ApiError } from "./api";
 import { isTemporaryApiError } from "./api-retry";
+import { resolvePluginErrorMessage } from "./plugin-error-message";
 
 const OVERLOAD_CODES = new Set(["provider_rate_limited", "provider_paced", "rate_limited"]);
 
@@ -12,6 +13,8 @@ const PERMANENT_CODES = new Set([
 
 export function resolveStreamErrorMessage(error: unknown): string | null {
   if (!(error instanceof ApiError)) return null;
+  const pluginMessage = resolvePluginErrorMessage(error);
+  if (pluginMessage) return pluginMessage;
 
   switch (error.code) {
     case "provider_access_blocked":

@@ -2476,5 +2476,13 @@
   "privacy_gone_delete": "Delete your whole account from your profile page, with every profile under it and all their data.",
   "privacy_admin_does_delete": "Delete an account.",
   "privacy_code_account_delete": "Account deletion",
-  "ui_start_from_beginning": "Start from the beginning"
+  "ui_start_from_beginning": "Start from the beginning",
+  "plugin_error_timeout": "{plugin} took too long to answer. Try again in a moment.",
+  "plugin_error_failed": "{plugin} failed on this request. The problem is in the plugin, not in TypeType.",
+  "plugin_error_paused": "{plugin} is paused on this server after repeated failures. Try again later.",
+  "plugin_error_bad_input": "{plugin} does not understand this link or request.",
+  "plugin_error_unsupported": "{plugin} does not offer this.",
+  "plugin_error_upstream_unavailable": "The site {plugin} reads from is not answering right now.",
+  "plugin_error_upstream_not_found": "This no longer exists on the site {plugin} reads from.",
+  "plugin_error_upstream_blocked": "The site {plugin} reads from refused the request."
 }
