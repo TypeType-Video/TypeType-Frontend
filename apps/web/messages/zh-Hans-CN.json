@@ -2484,5 +2484,21 @@
   "plugin_error_unsupported": "{plugin} 不提供此功能。",
   "plugin_error_upstream_unavailable": "{plugin} 读取的网站暂时没有响应。",
   "plugin_error_upstream_not_found": "{plugin} 读取的网站上已不存在此内容。",
-  "plugin_error_upstream_blocked": "{plugin} 读取的网站拒绝了该请求。"
+  "plugin_error_upstream_blocked": "{plugin} 读取的网站拒绝了该请求。",
+  "admin_plugins_label": "插件",
+  "admin_plugins_description": "从插件目录安装服务，并查看其运行情况。",
+  "admin_plugins_sources": "来源",
+  "admin_plugins_sources_description": "官方插件由 TypeType 维护。社区插件由公开代码构建，但没有人替你审查。",
+  "admin_plugins_source_toggle": "使用来源 {url}",
+  "admin_plugins_sources_saved": "来源已保存",
+  "admin_plugins_tier_official": "官方",
+  "admin_plugins_tier_community": "社区",
+  "admin_plugins_community_warning_title": "启用社区插件？",
+  "admin_plugins_community_warning": "社区插件由其他人编写。每个构建都与其公开源代码绑定，每个插件也只能访问你批准的网站，但 TypeType 不审查它们的行为。",
+  "admin_plugins_community_enable": "启用",
+  "admin_plugins_error_acknowledge": "启用此来源前请先确认社区警告。",
+  "admin_plugins_error_no_previous": "此插件没有可回退的上一版本。",
+  "admin_plugins_error_not_installed": "此插件已不再安装。",
+  "admin_plugins_error_change": "更改被拒绝：{detail}",
+  "admin_plugins_error_unknown": "插件更改失败，请重试。"
 }

@@ -2484,5 +2484,21 @@
   "plugin_error_unsupported": "{plugin} bietet das nicht an.",
   "plugin_error_upstream_unavailable": "Die Seite, die {plugin} liest, antwortet gerade nicht.",
   "plugin_error_upstream_not_found": "Das gibt es auf der Seite, die {plugin} liest, nicht mehr.",
-  "plugin_error_upstream_blocked": "Die Seite, die {plugin} liest, hat die Anfrage abgelehnt."
+  "plugin_error_upstream_blocked": "Die Seite, die {plugin} liest, hat die Anfrage abgelehnt.",
+  "admin_plugins_label": "Plugins",
+  "admin_plugins_description": "Installiere Dienste aus dem Plugin-Katalog und behalte ihren Betrieb im Blick.",
+  "admin_plugins_sources": "Quellen",
+  "admin_plugins_sources_description": "Offizielle Plugins werden von TypeType gepflegt. Community-Plugins werden aus öffentlichem Code gebaut, aber niemand prüft sie für dich.",
+  "admin_plugins_source_toggle": "Quelle {url} verwenden",
+  "admin_plugins_sources_saved": "Quellen gespeichert",
+  "admin_plugins_tier_official": "Offiziell",
+  "admin_plugins_tier_community": "Community",
+  "admin_plugins_community_warning_title": "Community-Plugins aktivieren?",
+  "admin_plugins_community_warning": "Community-Plugins werden von anderen Personen geschrieben. Jeder Build ist an seinen öffentlichen Code gebunden und jedes Plugin erreicht nur die Seiten, die du freigibst, aber TypeType prüft nicht, was sie tun.",
+  "admin_plugins_community_enable": "Aktivieren",
+  "admin_plugins_error_acknowledge": "Bestätige den Community-Hinweis, bevor du diese Quelle aktivierst.",
+  "admin_plugins_error_no_previous": "Dieses Plugin hat keine vorherige Version.",
+  "admin_plugins_error_not_installed": "Dieses Plugin ist nicht mehr installiert.",
+  "admin_plugins_error_change": "Die Änderung wurde abgelehnt: {detail}",
+  "admin_plugins_error_unknown": "Die Plugin-Änderung ist fehlgeschlagen. Versuche es erneut."
 }

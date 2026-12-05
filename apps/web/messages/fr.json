@@ -2484,5 +2484,21 @@
   "plugin_error_unsupported": "{plugin} ne propose pas cela.",
   "plugin_error_upstream_unavailable": "Le site que lit {plugin} ne répond pas pour l'instant.",
   "plugin_error_upstream_not_found": "Ce contenu n'existe plus sur le site que lit {plugin}.",
-  "plugin_error_upstream_blocked": "Le site que lit {plugin} a refusé la demande."
+  "plugin_error_upstream_blocked": "Le site que lit {plugin} a refusé la demande.",
+  "admin_plugins_label": "Plugins",
+  "admin_plugins_description": "Installez des services depuis le catalogue de plugins et suivez leur fonctionnement.",
+  "admin_plugins_sources": "Sources",
+  "admin_plugins_sources_description": "Les plugins officiels sont maintenus par TypeType. Les plugins communautaires sont construits depuis du code public, mais personne ne les vérifie pour vous.",
+  "admin_plugins_source_toggle": "Utiliser la source {url}",
+  "admin_plugins_sources_saved": "Sources enregistrées",
+  "admin_plugins_tier_official": "Officiel",
+  "admin_plugins_tier_community": "Communauté",
+  "admin_plugins_community_warning_title": "Activer les plugins communautaires ?",
+  "admin_plugins_community_warning": "Les plugins communautaires sont écrits par d'autres personnes. Chaque version est liée à son code public, et chaque plugin ne contacte que les sites que vous approuvez, mais TypeType ne vérifie pas ce qu'ils font.",
+  "admin_plugins_community_enable": "Activer",
+  "admin_plugins_error_acknowledge": "Confirmez l'avertissement communautaire avant d'activer cette source.",
+  "admin_plugins_error_no_previous": "Ce plugin n'a pas de version précédente où revenir.",
+  "admin_plugins_error_not_installed": "Ce plugin n'est plus installé.",
+  "admin_plugins_error_change": "Le changement a été refusé : {detail}",
+  "admin_plugins_error_unknown": "Le changement de plugin a échoué. Réessayez."
 }

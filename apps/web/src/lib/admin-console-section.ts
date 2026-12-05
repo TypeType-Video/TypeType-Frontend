@@ -4,6 +4,7 @@ export type AdminSection =
   | "users"
   | "sessions"
   | "rss"
+  | "plugins"
   | "recommender"
   | "issues";
 
@@ -16,6 +17,7 @@ export function isAdminSection(value: unknown): value is AdminSection {
     value === "users" ||
     value === "sessions" ||
     value === "rss" ||
+    value === "plugins" ||
     value === "recommender" ||
     value === "issues"
   );

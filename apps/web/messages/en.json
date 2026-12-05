@@ -2484,5 +2484,21 @@
   "plugin_error_unsupported": "{plugin} does not offer this.",
   "plugin_error_upstream_unavailable": "The site {plugin} reads from is not answering right now.",
   "plugin_error_upstream_not_found": "This no longer exists on the site {plugin} reads from.",
-  "plugin_error_upstream_blocked": "The site {plugin} reads from refused the request."
+  "plugin_error_upstream_blocked": "The site {plugin} reads from refused the request.",
+  "admin_plugins_label": "Plugins",
+  "admin_plugins_description": "Install services from the plugin catalog and watch how they run.",
+  "admin_plugins_sources": "Sources",
+  "admin_plugins_sources_description": "Official plugins are maintained by TypeType. Community plugins are built from public code, but nobody reviews them for you.",
+  "admin_plugins_source_toggle": "Use the source {url}",
+  "admin_plugins_sources_saved": "Sources saved",
+  "admin_plugins_tier_official": "Official",
+  "admin_plugins_tier_community": "Community",
+  "admin_plugins_community_warning_title": "Enable community plugins?",
+  "admin_plugins_community_warning": "Community plugins are written by other people. Each build is tied to its public source, and each plugin only reaches the sites you approve, but TypeType does not review what they do.",
+  "admin_plugins_community_enable": "Enable",
+  "admin_plugins_error_acknowledge": "Confirm the community warning before enabling this source.",
+  "admin_plugins_error_no_previous": "This plugin has no previous version to go back to.",
+  "admin_plugins_error_not_installed": "This plugin is no longer installed.",
+  "admin_plugins_error_change": "The change was refused: {detail}",
+  "admin_plugins_error_unknown": "The plugin change failed. Try again."
 }
