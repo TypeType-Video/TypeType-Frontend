@@ -2549,5 +2549,6 @@
   "admin_plugins_updated": "{plugin} updated",
   "admin_plugins_rollback": "Go back to {version}",
   "admin_plugins_rolled_back": "{plugin} went back to its previous version",
-  "ui_search_failed": "The search could not be loaded."
+  "ui_search_failed": "The search could not be loaded.",
+  "admin_plugins_error_host_taken": "Links on {host} already go to {plugin}. Disable {plugin} first."
 }

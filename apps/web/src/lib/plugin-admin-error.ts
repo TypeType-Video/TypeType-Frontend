@@ -19,6 +19,15 @@ export function adminPluginErrorMessage(error: unknown): string {
       return m.admin_plugins_error_no_previous();
     case "plugin_not_installed":
       return m.admin_plugins_error_not_installed();
+    case "plugin_host_taken": {
+      const plugin = error.details?.plugin;
+      const name =
+        plugin && typeof plugin === "object" && "name" in plugin && typeof plugin.name === "string"
+          ? plugin.name
+          : "";
+      const host = typeof error.details?.host === "string" ? error.details.host : "";
+      return m.admin_plugins_error_host_taken({ host, plugin: name });
+    }
     case "plugin_change_failed":
       return m.admin_plugins_error_change({ detail: error.message });
   }
