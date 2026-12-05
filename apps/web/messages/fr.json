@@ -2475,5 +2475,6 @@
   "admin_users_delete_failed": "Impossible de supprimer le compte.",
   "privacy_gone_delete": "Supprimer tout votre compte depuis votre page de profil, avec tous ses profils et toutes leurs données.",
   "privacy_admin_does_delete": "Supprimer un compte.",
-  "privacy_code_account_delete": "Suppression du compte"
+  "privacy_code_account_delete": "Suppression du compte",
+  "ui_start_from_beginning": "Recommencer depuis le début"
 }

@@ -2475,5 +2475,6 @@
   "admin_users_delete_failed": "Das Konto konnte nicht gelöscht werden.",
   "privacy_gone_delete": "Dein ganzes Konto auf deiner Profilseite löschen, mit allen Profilen darunter und all ihren Daten.",
   "privacy_admin_does_delete": "Ein Konto löschen.",
-  "privacy_code_account_delete": "Kontolöschung"
+  "privacy_code_account_delete": "Kontolöschung",
+  "ui_start_from_beginning": "Von vorne beginnen"
 }

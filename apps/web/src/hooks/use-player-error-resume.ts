@@ -48,5 +48,7 @@ export function usePlayerErrorResume(
     [duration, onError, positionRef],
   );
 
-  return { retryStartTime, handlePlayerError };
+  const startOver = useCallback(() => setRetryStartTime(0), []);
+
+  return { retryStartTime, handlePlayerError, startOver };
 }

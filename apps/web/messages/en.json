@@ -2475,5 +2475,6 @@
   "admin_users_delete_failed": "Could not delete the account.",
   "privacy_gone_delete": "Delete your whole account from your profile page, with every profile under it and all their data.",
   "privacy_admin_does_delete": "Delete an account.",
-  "privacy_code_account_delete": "Account deletion"
+  "privacy_code_account_delete": "Account deletion",
+  "ui_start_from_beginning": "Start from the beginning"
 }

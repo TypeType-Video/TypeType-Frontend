@@ -4,9 +4,10 @@ import { ReactionGif } from "./reaction-gif";
 
 type Props = {
   onRetry: () => void;
+  onStartOver?: () => void;
 };
 
-export function PlayerError({ onRetry }: Props) {
+export function PlayerError({ onRetry, onStartOver }: Props) {
   const router = useRouter();
 
   return (
@@ -31,6 +32,15 @@ export function PlayerError({ onRetry }: Props) {
         >
           {m.ui_retry()}
         </button>
+        {onStartOver && (
+          <button
+            type="button"
+            onClick={onStartOver}
+            className="cursor-pointer rounded-md bg-surface-strong px-5 py-2 text-sm font-medium text-fg transition-colors hover:bg-surface-soft"
+          >
+            {m.ui_start_from_beginning()}
+          </button>
+        )}
         <button
           type="button"
           onClick={() => router.history.back()}

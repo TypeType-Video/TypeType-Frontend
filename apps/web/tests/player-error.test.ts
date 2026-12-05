@@ -23,3 +23,19 @@ test("keeps playback errors inside the player instead of covering the page", asy
   expect(html).toContain("overflow-y-auto");
   expect(html).not.toContain("fixed inset-0");
 });
+
+async function render(onStartOver?: () => void) {
+  const router = createRouter({
+    history: createMemoryHistory({ initialEntries: ["/"] }),
+    routeTree: createRootRoute({
+      component: () => createElement(PlayerError, { onRetry: () => undefined, onStartOver }),
+    }),
+  });
+  await router.load();
+  return renderToStaticMarkup(createElement(RouterProvider, { router }));
+}
+
+test("offers to start over only when the failed playback resumed past the start", async () => {
+  expect(await render(() => undefined)).toContain("Start from the beginning");
+  expect(await render()).not.toContain("Start from the beginning");
+});

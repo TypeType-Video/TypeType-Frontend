@@ -55,6 +55,7 @@ export function WatchStage({
   onNextVideo,
   onError,
   onReset,
+  onStartOver,
 }: WatchStageProps) {
   const adBreak = useAdBreak(stream.id, !isLive && !audioOnly);
   const playerOverlay = (
@@ -115,7 +116,7 @@ export function WatchStage({
     </div>
   ) : playerFailed ? (
     <div className="flex aspect-video w-full items-center justify-center bg-black">
-      <PlayerError onRetry={onReset} />
+      <PlayerError onRetry={onReset} onStartOver={onStartOver} />
     </div>
   ) : (
     <div aria-hidden="true" className="aspect-video h-full w-full bg-black" />
