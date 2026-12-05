@@ -2521,5 +2521,17 @@
   "admin_plugins_stats": "{calls} 次调用 · {errors} 次错误 · 95% 低于 {p95} 毫秒",
   "admin_plugins_last_error": "最近错误：{code}（{source}）{detail} · 请求 {requestId}",
   "admin_plugins_load_error": "插件无法启动：{detail}",
-  "admin_plugins_tier_local": "本地"
+  "admin_plugins_tier_local": "本地",
+  "admin_plugins_approval_title": "允许 {plugin} 访问这些网站？",
+  "admin_plugins_approval_description": "插件无法访问其他任何地方。每当此列表扩大时都会再次询问你。",
+  "admin_plugins_policy_fetch": "读取数据的网站",
+  "admin_plugins_policy_media": "播放视频和图片的网站",
+  "admin_plugins_policy_urls": "可打开的链接",
+  "admin_plugins_any_host": "任意公共网站",
+  "admin_plugins_no_host": "无",
+  "admin_plugins_approve": "允许",
+  "admin_plugins_settings": "设置",
+  "admin_plugins_save_settings": "保存设置",
+  "admin_plugins_settings_saved": "已保存 {plugin} 的设置",
+  "admin_plugins_one_per_line": "每行一个。"
 }

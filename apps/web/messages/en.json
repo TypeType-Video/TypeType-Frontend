@@ -2521,5 +2521,17 @@
   "admin_plugins_stats": "{calls} calls · {errors} errors · 95% under {p95} ms",
   "admin_plugins_last_error": "Last error: {code} ({source}) {detail} · request {requestId}",
   "admin_plugins_load_error": "The plugin could not start: {detail}",
-  "admin_plugins_tier_local": "Local"
+  "admin_plugins_tier_local": "Local",
+  "admin_plugins_approval_title": "Allow {plugin} to reach these sites?",
+  "admin_plugins_approval_description": "The plugin cannot reach anything else. You are asked again whenever this list grows.",
+  "admin_plugins_policy_fetch": "Data it reads",
+  "admin_plugins_policy_media": "Video and images it streams",
+  "admin_plugins_policy_urls": "Links it opens",
+  "admin_plugins_any_host": "Any public site",
+  "admin_plugins_no_host": "None",
+  "admin_plugins_approve": "Allow",
+  "admin_plugins_settings": "Settings",
+  "admin_plugins_save_settings": "Save settings",
+  "admin_plugins_settings_saved": "{plugin} settings saved",
+  "admin_plugins_one_per_line": "One per line."
 }

@@ -1,13 +1,13 @@
 type PluginTier = "official" | "community" | "local";
 
-type PluginPolicy = {
+export type PluginPolicy = {
   fetch: string[];
   media: string[];
   urls: string[];
   anyMedia: boolean;
 };
 
-type PluginSetting = {
+export type PluginSetting = {
   key: string;
   label: string;
   description?: string;

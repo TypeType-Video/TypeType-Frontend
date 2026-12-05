@@ -1,10 +1,12 @@
-import { Power, Trash2 } from "lucide-react";
+import { Power, Settings2, Trash2 } from "lucide-react";
+import type { ReactNode } from "react";
 import { m } from "../paraglide/messages.js";
 import type { InstalledPlugin } from "../types/plugins";
 import { ActionButton } from "./admin-action-button";
 
 type PluginRowActions = {
   onToggle: () => void;
+  onSettings: () => void;
   onRemove: () => void;
 };
 
@@ -12,9 +14,10 @@ type Props = {
   plugin: InstalledPlugin;
   pending: boolean;
   actions: PluginRowActions;
+  children?: ReactNode;
 };
 
-export function AdminPluginRow({ plugin, pending, actions }: Props) {
+export function AdminPluginRow({ plugin, pending, actions, children }: Props) {
   const status = plugin.status;
   const name = status?.manifest?.name ?? plugin.id;
   const state = pluginState(plugin);
@@ -42,6 +45,15 @@ export function AdminPluginRow({ plugin, pending, actions }: Props) {
           >
             <Power size={14} />
           </ActionButton>
+          {(status?.manifest?.settings?.length ?? 0) > 0 && (
+            <ActionButton
+              label={m.admin_plugins_settings()}
+              disabled={pending}
+              onClick={actions.onSettings}
+            >
+              <Settings2 size={14} />
+            </ActionButton>
+          )}
           <ActionButton
             label={m.admin_plugins_remove()}
             disabled={pending}
@@ -74,6 +86,7 @@ export function AdminPluginRow({ plugin, pending, actions }: Props) {
               })}
         </p>
       )}
+      {children}
     </article>
   );
 }

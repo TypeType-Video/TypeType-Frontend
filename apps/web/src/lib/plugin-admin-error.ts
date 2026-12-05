@@ -1,5 +1,14 @@
 import { m } from "../paraglide/messages.js";
+import type { PluginPolicy } from "../types/plugins";
 import { ApiError } from "./api";
+
+// The server answers a change that widens what a plugin may reach with the policy to approve; the change is
+// sent again with that policy once the administrator agrees.
+export function approvalPolicy(error: unknown): PluginPolicy | null {
+  if (!(error instanceof ApiError) || error.code !== "plugin_approval_required") return null;
+  const policy = error.details?.policy;
+  return policy && typeof policy === "object" ? (policy as PluginPolicy) : null;
+}
 
 export function adminPluginErrorMessage(error: unknown): string {
   if (!(error instanceof ApiError)) return m.admin_plugins_error_unknown();

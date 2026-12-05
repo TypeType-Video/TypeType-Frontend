@@ -2521,5 +2521,17 @@
   "admin_plugins_stats": "{calls} Aufrufe · {errors} Fehler · 95 % unter {p95} ms",
   "admin_plugins_last_error": "Letzter Fehler: {code} ({source}) {detail} · Anfrage {requestId}",
   "admin_plugins_load_error": "Das Plugin konnte nicht starten: {detail}",
-  "admin_plugins_tier_local": "Lokal"
+  "admin_plugins_tier_local": "Lokal",
+  "admin_plugins_approval_title": "{plugin} den Zugriff auf diese Seiten erlauben?",
+  "admin_plugins_approval_description": "Das Plugin kann nichts anderes erreichen. Du wirst erneut gefragt, sobald diese Liste wächst.",
+  "admin_plugins_policy_fetch": "Daten, die es liest",
+  "admin_plugins_policy_media": "Videos und Bilder, die es streamt",
+  "admin_plugins_policy_urls": "Links, die es öffnet",
+  "admin_plugins_any_host": "Jede öffentliche Seite",
+  "admin_plugins_no_host": "Keine",
+  "admin_plugins_approve": "Erlauben",
+  "admin_plugins_settings": "Einstellungen",
+  "admin_plugins_save_settings": "Einstellungen speichern",
+  "admin_plugins_settings_saved": "Einstellungen von {plugin} gespeichert",
+  "admin_plugins_one_per_line": "Einer pro Zeile."
 }

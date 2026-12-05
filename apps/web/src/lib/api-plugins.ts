@@ -1,4 +1,4 @@
-import type { InstalledPlugin, PluginSource } from "../types/plugins";
+import type { InstalledPlugin, PluginPolicy, PluginSource } from "../types/plugins";
 import { authedJson } from "./authed";
 import { API_BASE as BASE } from "./env";
 
@@ -38,6 +38,18 @@ export function setPluginSource(
 
 export function setPluginEnabled(id: string, enabled: boolean) {
   return post(pluginPath(id, enabled ? "enable" : "disable"));
+}
+
+export function savePluginSettings(
+  id: string,
+  settings: Record<string, unknown>,
+  approve: PluginPolicy | null,
+): Promise<{ ok: boolean }> {
+  return authedJson(`${BASE}/admin/plugins${pluginPath(id, "settings")}`, {
+    method: "PUT",
+    headers: JSON_HEADERS,
+    body: JSON.stringify({ settings, approve }),
+  });
 }
 
 export function removePlugin(id: string): Promise<{ ok: boolean }> {

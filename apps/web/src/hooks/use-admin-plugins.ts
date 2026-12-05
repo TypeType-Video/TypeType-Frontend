@@ -3,11 +3,15 @@ import {
   fetchInstalledPlugins,
   fetchPluginSources,
   removePlugin,
+  savePluginSettings,
   setPluginEnabled,
   setPluginSource,
 } from "../lib/api-plugins";
+import type { PluginPolicy } from "../types/plugins";
 
 const PLUGINS_KEY = ["admin-plugins"];
+
+type Approvable = { id: string; approve: PluginPolicy | null };
 
 export function useAdminPlugins(enabled: boolean) {
   const queryClient = useQueryClient();
@@ -21,6 +25,11 @@ export function useAdminPlugins(enabled: boolean) {
     queryKey: [...PLUGINS_KEY, "sources"],
     queryFn: fetchPluginSources,
     enabled,
+  });
+  const settings = useMutation({
+    mutationFn: ({ id, approve, value }: Approvable & { value: Record<string, unknown> }) =>
+      savePluginSettings(id, value, approve),
+    onSuccess: refresh,
   });
   const remove = useMutation({ mutationFn: removePlugin, onSuccess: refresh });
   const toggle = useMutation({
@@ -39,5 +48,5 @@ export function useAdminPlugins(enabled: boolean) {
     }) => setPluginSource(url, value, acknowledge),
     onSuccess: refresh,
   });
-  return { installed, sources, remove, toggle, source };
+  return { installed, sources, settings, remove, toggle, source };
 }

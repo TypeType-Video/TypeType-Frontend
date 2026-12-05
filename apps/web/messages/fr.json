@@ -2521,5 +2521,17 @@
   "admin_plugins_stats": "{calls} appels · {errors} erreurs · 95 % sous {p95} ms",
   "admin_plugins_last_error": "Dernière erreur : {code} ({source}) {detail} · requête {requestId}",
   "admin_plugins_load_error": "Le plugin n'a pas pu démarrer : {detail}",
-  "admin_plugins_tier_local": "Local"
+  "admin_plugins_tier_local": "Local",
+  "admin_plugins_approval_title": "Autoriser {plugin} à contacter ces sites ?",
+  "admin_plugins_approval_description": "Le plugin ne peut rien contacter d'autre. La question revient dès que cette liste s'agrandit.",
+  "admin_plugins_policy_fetch": "Données qu'il lit",
+  "admin_plugins_policy_media": "Vidéos et images qu'il diffuse",
+  "admin_plugins_policy_urls": "Liens qu'il ouvre",
+  "admin_plugins_any_host": "N'importe quel site public",
+  "admin_plugins_no_host": "Aucun",
+  "admin_plugins_approve": "Autoriser",
+  "admin_plugins_settings": "Réglages",
+  "admin_plugins_save_settings": "Enregistrer les réglages",
+  "admin_plugins_settings_saved": "Réglages de {plugin} enregistrés",
+  "admin_plugins_one_per_line": "Un par ligne."
 }

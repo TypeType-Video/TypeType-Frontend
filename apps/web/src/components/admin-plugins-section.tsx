@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useAdminPlugins } from "../hooks/use-admin-plugins";
-import { adminPluginErrorMessage } from "../lib/plugin-admin-error";
+import { adminPluginErrorMessage, approvalPolicy } from "../lib/plugin-admin-error";
 import { m } from "../paraglide/messages.js";
-import type { InstalledPlugin } from "../types/plugins";
+import type { InstalledPlugin, PluginPolicy } from "../types/plugins";
+import { AdminPluginApproval } from "./admin-plugin-approval";
 import { AdminPluginRow } from "./admin-plugin-row";
+import { AdminPluginSettings } from "./admin-plugin-settings";
 import { AdminPluginSources } from "./admin-plugin-sources";
 import { ConfirmModal } from "./confirm-modal";
 
@@ -12,8 +14,17 @@ type Props = {
   onToast: (message: string) => void;
 };
 
+type Approval = {
+  name: string;
+  policy: PluginPolicy;
+  done: string;
+  run: (approve: PluginPolicy) => Promise<unknown>;
+};
+
 export function AdminPluginsSection({ enabled, onToast }: Props) {
   const plugins = useAdminPlugins(enabled);
+  const [settingsFor, setSettingsFor] = useState<string | null>(null);
+  const [approval, setApproval] = useState<Approval | null>(null);
   const [removing, setRemoving] = useState<InstalledPlugin | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -24,6 +35,25 @@ export function AdminPluginsSection({ enabled, onToast }: Props) {
       onToast(done);
     } catch (error) {
       onToast(adminPluginErrorMessage(error));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // A change that widens what the plugin reaches comes back with the policy to approve, then runs again with it.
+  async function approvable(
+    name: string,
+    run: (approve: PluginPolicy | null) => Promise<unknown>,
+    done: string,
+  ) {
+    setBusy(true);
+    try {
+      await run(null);
+      onToast(done);
+    } catch (error) {
+      const policy = approvalPolicy(error);
+      if (policy) setApproval({ name, policy, done, run });
+      else onToast(adminPluginErrorMessage(error));
     } finally {
       setBusy(false);
     }
@@ -64,9 +94,26 @@ export function AdminPluginsSection({ enabled, onToast }: Props) {
                           ? m.admin_plugins_disabled({ plugin: name })
                           : m.admin_plugins_enabled({ plugin: name }),
                       ),
+                    onSettings: () => setSettingsFor(settingsFor === plugin.id ? null : plugin.id),
                     onRemove: () => setRemoving(plugin),
                   }}
-                />
+                >
+                  {settingsFor === plugin.id && plugin.status?.manifest?.settings && (
+                    <AdminPluginSettings
+                      settings={plugin.status.manifest.settings}
+                      values={plugin.settings}
+                      pending={busy}
+                      onSave={(value) =>
+                        approvable(
+                          name,
+                          (approve) =>
+                            plugins.settings.mutateAsync({ id: plugin.id, approve, value }),
+                          m.admin_plugins_settings_saved({ plugin: name }),
+                        )
+                      }
+                    />
+                  )}
+                </AdminPluginRow>
               );
             })}
           </div>
@@ -82,6 +129,19 @@ export function AdminPluginsSection({ enabled, onToast }: Props) {
           )
         }
       />
+      {approval && (
+        <AdminPluginApproval
+          name={approval.name}
+          policy={approval.policy}
+          pending={busy}
+          onCancel={() => setApproval(null)}
+          onApprove={() => {
+            const { policy, done, run } = approval;
+            setApproval(null);
+            void act(() => run(policy), done);
+          }}
+        />
+      )}
       {removing && (
         <ConfirmModal
           title={m.admin_plugins_remove_title({
