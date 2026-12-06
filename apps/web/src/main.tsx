@@ -11,6 +11,7 @@ import { installConsoleWarningFilter } from "./lib/console-warning-filter";
 import { initializeDefaultLandingRedirect } from "./lib/default-landing";
 import { initErrorCapture } from "./lib/error-capture";
 import { clearProfileQueries, resetProfileQueries } from "./lib/profile-query-cache";
+import { stringifyReadableSearch } from "./lib/readable-search";
 import { getLocale, getTextDirection } from "./paraglide/runtime.js";
 import { routeTree } from "./routeTree.gen";
 import { useAuthStore } from "./stores/auth-store";
@@ -27,6 +28,7 @@ const router = createRouter({
   defaultNotFoundComponent: NotFoundPage,
   defaultPendingComponent: PageSpinner,
   scrollRestoration: true,
+  stringifySearch: stringifyReadableSearch,
 });
 const queryClient = new QueryClient({
   defaultOptions: {

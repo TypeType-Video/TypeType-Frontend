@@ -70,10 +70,9 @@ test("keeps recommendation fallback on the watched provider", () => {
 });
 
 test("restricts v parameter extraction to valid IDs matching the host", () => {
-  // Generic URLs without a supported host are not rewritten
-  expect(toPublicWatchParam("https://example.com/watch?v=abc")).toBe(
-    "https://example.com/watch?v=abc",
-  );
+  // A URL from another host is a plugin video: it only loses its scheme, its own v stays inside
+  expect(toPublicWatchParam("https://example.com/watch?v=abc")).toBe("example.com/watch?v=abc");
+  expect(toWatchSourceUrl("example.com/watch?v=abc")).toBe("https://example.com/watch?v=abc");
   expect(toWatchSourceUrl("https://example.com/watch?v=abc")).toBe(
     "https://example.com/watch?v=abc",
   );
@@ -127,4 +126,20 @@ test("gives NicoNico and Bilibili lives a short watch param and maps it back", (
   expect(toWatchSourceUrl("nicolive.lv345678912")).toBe(
     "https://live.nicovideo.jp/watch/lv345678912",
   );
+});
+
+test("shortens a plugin watch URL to its address without the scheme and expands it back", () => {
+  const source = "https://framatube.org/w/eJnnfc8qq5LkqM6vFuHWPe";
+  expect(toPublicWatchParam(source)).toBe("framatube.org/w/eJnnfc8qq5LkqM6vFuHWPe");
+  expect(toWatchSourceUrl("framatube.org/w/eJnnfc8qq5LkqM6vFuHWPe")).toBe(source);
+  expect(toWatchSourceUrl(source)).toBe(source);
+  expect(toPublicWatchParam("https://peertube.example:8443/videos/watch/9c9de5e8")).toBe(
+    "peertube.example:8443/videos/watch/9c9de5e8",
+  );
+});
+
+test("keeps the built-in short params ahead of the plugin form", () => {
+  expect(toPublicWatchParam("https://www.youtube.com/watch?v=Z05XGDSTe7U")).toBe("Z05XGDSTe7U");
+  expect(toPublicWatchParam("https://www.nicovideo.jp/watch/sm9")).toBe("sm9");
+  expect(toPublicWatchParam("http://insecure.example/w/abc")).toBe("http://insecure.example/w/abc");
 });
