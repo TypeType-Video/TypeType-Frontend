@@ -3,6 +3,7 @@ import { bilibiliFlvMediaSrc, selectBilibiliFlvUrl } from "./bilibili-flv-source
 import { buildBilibiliDashManifest } from "./bilibili-manifest";
 import { API_BASE as BASE, toApiUrl } from "./env";
 import { buildNicoHlsManifest } from "./nico-hls-manifest";
+import { isPluginMediaUrl, pluginProgressiveSrc } from "./plugin-stream-src";
 import { detectProvider } from "./provider";
 import { isMediaHandleUrl, proxyDashManifest } from "./proxy";
 import { hasCompatibleMp4, pickCompatibleProgressiveSrc } from "./stream-compatibility";
@@ -84,6 +85,9 @@ export function resolveManifestSrc(
     };
   }
 
+  const pluginSrc = provider === "unknown" ? pluginProgressiveSrc(stream, safeMaxHeight) : null;
+  if (pluginSrc) return pluginSrc;
+
   if (provider === "nicovideo") {
     const built = buildNicoHlsManifest(stream.videoOnlyStreams ?? [], stream.audioStreams ?? []);
     if (built) return { src: built, type: "application/x-mpegurl" };
@@ -143,9 +147,4 @@ export function resolveManifestSrc(
     maxCompactAudioTracks,
     allowServerManifests,
   );
-}
-
-// Plugin media links are already signed by the server for one plugin and one host: they play as they are.
-function isPluginMediaUrl(url: string): boolean {
-  return url.startsWith("/plugins/media/");
 }
