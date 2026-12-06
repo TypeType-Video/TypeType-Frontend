@@ -53,3 +53,16 @@ export function nextTwitchSearchRoute(
   if (pathname !== "/search") return null;
   return { to: "/twitch/search", search: { q: new URLSearchParams(searchStr).get("q") ?? "" } };
 }
+
+// The search page keeps the service its link names, plugin services included; a missing or broken id falls back to
+// the viewer's default service.
+export function searchRouteService(
+  pathname: string,
+  searchStr: string,
+  fallback: ServiceId,
+): ServiceId {
+  const params = new URLSearchParams(searchStr);
+  const requested =
+    pathname === "/search" && params.has("service") ? Number(params.get("service")) : fallback;
+  return Number.isInteger(requested) && requested >= 0 ? requested : 0;
+}
