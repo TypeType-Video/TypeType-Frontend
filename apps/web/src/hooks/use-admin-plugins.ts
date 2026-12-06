@@ -21,7 +21,12 @@ type Approvable = { id: string; approve: PluginPolicy | null };
 
 export function useAdminPlugins(enabled: boolean, query: string) {
   const queryClient = useQueryClient();
-  const refresh = () => queryClient.invalidateQueries({ queryKey: PLUGINS_KEY });
+  // Installing, removing or pausing a plugin changes the services every picker offers, not only the admin list.
+  const refresh = () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: PLUGINS_KEY }),
+      queryClient.invalidateQueries({ queryKey: ["services"] }),
+    ]);
   const system = useQuery({
     queryKey: [...PLUGINS_KEY, "system"],
     queryFn: fetchPluginSystem,
