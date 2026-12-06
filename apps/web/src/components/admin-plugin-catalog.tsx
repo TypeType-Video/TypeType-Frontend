@@ -2,9 +2,8 @@ import { ExternalLink } from "lucide-react";
 import { sourceProblemMessage } from "../lib/plugin-source-problem";
 import { m } from "../paraglide/messages.js";
 import type { CatalogEntry, PluginCatalog } from "../types/plugins";
+import { PluginAgentStart } from "./plugin-agent-start";
 import { PluginIcon } from "./plugin-icon";
-
-const CREATE_PLUGIN_DOCS_URL = "https://typetype-video.github.io/Docs-TypeType/developers/plugins/";
 
 type Props = {
   query: string;
@@ -50,15 +49,7 @@ export function AdminPluginCatalog({
       ) : entries.length === 0 ? (
         <div className="rounded-xl border border-dashed border-border px-4 py-6 text-center">
           <p className="text-sm text-fg">{m.admin_plugins_no_match()}</p>
-          <a
-            href={CREATE_PLUGIN_DOCS_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
-          >
-            {m.admin_plugins_create_your_own()}
-            <ExternalLink size={13} />
-          </a>
+          <PluginAgentStart />
         </div>
       ) : (
         <div className="grid gap-3 md:grid-cols-2">
