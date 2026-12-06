@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   fetchInstalledPlugins,
   fetchPluginCatalog,
@@ -47,6 +47,7 @@ export function useAdminPlugins(enabled: boolean, query: string) {
     queryKey: [...PLUGINS_KEY, "catalog", query],
     queryFn: () => fetchPluginCatalog(query),
     enabled: on,
+    placeholderData: keepPreviousData,
   });
   const turn = useMutation({ mutationFn: setPluginSystem, onSuccess: refresh });
   const install = useMutation({

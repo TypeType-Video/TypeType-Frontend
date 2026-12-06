@@ -1,5 +1,6 @@
-import { useDeferredValue, useState } from "react";
+import { useState } from "react";
 import { useAdminPlugins } from "../hooks/use-admin-plugins";
+import { useDebouncedValue } from "../hooks/use-debounced-value";
 import { adminPluginErrorMessage, approvalPolicy } from "../lib/plugin-admin-error";
 import { m } from "../paraglide/messages.js";
 import type { InstalledPlugin, PluginPolicy } from "../types/plugins";
@@ -25,7 +26,7 @@ type Approval = {
 
 export function AdminPluginsSection({ enabled, onToast }: Props) {
   const [query, setQuery] = useState("");
-  const plugins = useAdminPlugins(enabled, useDeferredValue(query.trim()));
+  const plugins = useAdminPlugins(enabled, useDebouncedValue(query.trim(), 300));
   const [settingsFor, setSettingsFor] = useState<string | null>(null);
   const [approval, setApproval] = useState<Approval | null>(null);
   const [removing, setRemoving] = useState<InstalledPlugin | null>(null);
