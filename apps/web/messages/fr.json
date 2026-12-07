@@ -1059,6 +1059,8 @@
   "ui_error_private_video": "Cette vidéo est privée ou n’est plus disponible.",
   "ui_skipping_to_next_video": "Passage à la vidéo suivante…",
   "ui_error_age_restricted": "Cette vidéo nécessite une vérification de l’âge. Connectez YouTube puis réessayez.",
+  "ui_error_age_restricted_blocked": "YouTube bloque cette vidéo soumise à une limite d’âge sur ce serveur.",
+  "ui_watch_on_youtube": "Regarder sur YouTube",
   "ui_error_stream_unavailable": "Le service vidéo n’a pas pu fournir de flux lisible. Réessayez plus tard.",
   "ui_mute_zen_music": "Mute zen music",
   "ui_completing_sign_in_with_your_provider": "Completing sign-in with your provider.",

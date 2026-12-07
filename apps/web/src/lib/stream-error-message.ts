@@ -2,6 +2,7 @@ import { m } from "../paraglide/messages.js";
 import { ApiError } from "./api";
 import { isTemporaryApiError } from "./api-retry";
 import { resolvePluginErrorMessage } from "./plugin-error-message";
+import { isYoutubeLoginUnavailable } from "./youtube-block";
 
 const OVERLOAD_CODES = new Set(["provider_rate_limited", "provider_paced", "rate_limited"]);
 
@@ -27,7 +28,9 @@ export function resolveStreamErrorMessage(error: unknown): string | null {
     case "content_unavailable":
       return m.ui_error_private_video();
     case "age_restricted":
-      return m.ui_error_age_restricted();
+      return isYoutubeLoginUnavailable(error)
+        ? m.ui_error_age_restricted_blocked()
+        : m.ui_error_age_restricted();
     case "provider_rate_limited":
     case "provider_paced":
     case "upstream_timeout":

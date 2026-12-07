@@ -917,6 +917,8 @@
   "ui_episode_count": "{count} 集",
   "ui_episodes_count": "{count} 集",
   "ui_error_age_restricted": "此视频需要年龄验证，请连接 YouTube 后再试",
+  "ui_error_age_restricted_blocked": "YouTube 在此服务器上屏蔽了这个有年龄限制的视频。",
+  "ui_watch_on_youtube": "在 YouTube 上观看",
   "ui_error_no_playable_stream": "TypeType 无法找到此视频的兼容流，请稍后再试或播放其他视频",
   "ui_error_occurs_when_fetching_the_page_try_increase_the_loading_timeout": "Error occurs when fetching the page. Try increase the loading timeout in Settings.",
   "ui_error_private_video": "此视频为私密视频或已失效",

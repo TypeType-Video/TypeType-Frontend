@@ -9,6 +9,7 @@ import {
   resolveStreamErrorMessage,
 } from "../lib/stream-error-message";
 import { resolveVideoAvailability, videoAvailabilityCopy } from "../lib/video-availability";
+import { youtubeBlockLink } from "../lib/youtube-block";
 import { youtubeSessionReturnToForWatch } from "../lib/youtube-session-route";
 import { m } from "../paraglide/messages.js";
 import { PlaylistSkipUnavailable } from "./playlist-skip-unavailable";
@@ -36,6 +37,7 @@ export function WatchStreamError({ error, publicParam, list, shuffle, poster, on
   const needsYoutubeSession = youtubeSessionAction !== null;
   const familyListBlocked = isChannelNotAllowedError(error);
   const focusBlock: FocusBlockInfo | null = parseFocusBlockError(error);
+  const youtubeUrl = youtubeBlockLink(error) ?? undefined;
   const youtubeSessionReturnTo = needsYoutubeSession
     ? youtubeSessionReturnToForWatch(publicParam, list, shuffle)
     : undefined;
@@ -73,12 +75,13 @@ export function WatchStreamError({ error, publicParam, list, shuffle, poster, on
         availability={availability ?? undefined}
         poster={poster}
         onRetry={
-          availability || needsYoutubeSession || familyListBlocked || focusBlock
+          availability || needsYoutubeSession || familyListBlocked || focusBlock || youtubeUrl
             ? undefined
             : onRetry
         }
         youtubeSessionReturnTo={youtubeSessionReturnTo}
         youtubeSessionAction={youtubeSessionAction ?? undefined}
+        youtubeUrl={youtubeUrl}
       />
     </>
   );
