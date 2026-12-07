@@ -5,6 +5,7 @@ const GRID_BY_COLUMNS: Record<VideoGridColumns, string> = {
   4: "grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 sm:gap-y-8 md:grid-cols-3 lg:grid-cols-4",
   5: "grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 sm:gap-y-8 md:grid-cols-3 lg:grid-cols-5",
   6: "grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 sm:gap-y-8 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6",
+  7: "grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 sm:gap-y-8 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7",
 };
 
 export function videoGridClassName(columns: VideoGridColumns): string {

@@ -103,7 +103,7 @@ export type CaptionStyles = {
   displayBgOpacity: string;
 };
 
-export type VideoGridColumns = 0 | 4 | 5 | 6;
+export type VideoGridColumns = 0 | 4 | 5 | 6 | 7;
 export type RelatedVideoSize = "default" | "large";
 export type SettingsItem = {
   defaultService: ServiceId;

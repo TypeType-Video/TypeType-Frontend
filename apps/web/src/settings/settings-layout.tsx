@@ -1,6 +1,7 @@
 import { useSettings } from "../hooks/use-settings";
 import { m } from "../paraglide/messages.js";
 import { type AppTheme, useThemeStore } from "../stores/theme-store";
+import type { VideoGridColumns } from "../types/user";
 import { ROW } from "./settings-toggle-switch";
 
 const SECTION_LABEL = "px-1 text-xs font-medium text-fg-soft uppercase tracking-wider";
@@ -29,7 +30,7 @@ export function SettingsLayoutPreferences() {
             value={settings.videoGridColumns}
             onChange={(event) =>
               update.mutate({
-                videoGridColumns: Number(event.target.value) as 0 | 4 | 5 | 6,
+                videoGridColumns: Number(event.target.value) as VideoGridColumns,
               })
             }
             className={SELECT}
@@ -38,6 +39,7 @@ export function SettingsLayoutPreferences() {
             <option value={4}>4</option>
             <option value={5}>5</option>
             <option value={6}>6</option>
+            <option value={7}>7</option>
           </select>
         </div>
         <div className={ROW}>
