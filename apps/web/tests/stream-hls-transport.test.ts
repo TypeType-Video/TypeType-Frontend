@@ -94,3 +94,17 @@ test("does not treat signed-looking media paths with a query as handles", () => 
 test("uses provider media handles as HLS sources even without a DASH pair", () => {
   expect(shouldUseHls(MEDIA_HANDLE, false, false, true)).toBe(true);
 });
+
+test("plays a plugin's signed media link as it is, never through a server manifest", () => {
+  const stream = {
+    id: "https://framatube.org/w/abc",
+    hlsUrl: "/plugins/media/pm1.token/master.m3u8",
+    videoOnlyStreams: [],
+    audioStreams: [],
+  } as unknown as VideoStream;
+
+  expect(resolveManifestSrc(stream, false, false)).toEqual({
+    src: "/api/plugins/media/pm1.token/master.m3u8",
+    type: "application/x-mpegurl",
+  });
+});

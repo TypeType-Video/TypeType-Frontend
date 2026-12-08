@@ -9,6 +9,8 @@ const BILIBILI_WATCH_PARAM_PATTERN = /^(BV[A-Za-z0-9]{10})(?:\?p=(\d+))?$/i;
 const NICONICO_LIVE_ID_PATTERN = /^(?:lv|ch)\d{1,12}$/i;
 const NICONICO_LIVE_PARAM_PATTERN = /^nicolive\.((?:lv|ch)\d{1,12})$/i;
 const BILIBILI_LIVE_PARAM_PATTERN = /^bililive\.(\d{1,12})$/i;
+// Plugin videos keep their own address in the watch param, only without "https://": framatube.org/w/eJnnfc8qq5.
+const PLUGIN_WATCH_PARAM_PATTERN = /^[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d{1,5})?\/\S+$/i;
 
 type WatchRouteSearch = {
   v: string;
@@ -160,7 +162,16 @@ export function toWatchSourceUrl(value: string): string {
       return `${parsed.origin}${parsed.pathname}${parsed.search}${parsed.hash}`;
     }
   }
-  return trimmed;
+  return PLUGIN_WATCH_PARAM_PATTERN.test(trimmed) ? `https://${trimmed}` : trimmed;
+}
+
+function pluginWatchParamFromUrl(value: string): string | null {
+  const parsed = value.startsWith("https://") ? parseUrl(value) : null;
+  const host = parsed?.hostname.toLowerCase();
+  // Saved Twitch videos keep their full address: the watch route reads it to send them to the Twitch player.
+  if (!host || isSupportedVideoHost(host) || hostMatches(host, "twitch.tv")) return null;
+  const param = value.slice("https://".length);
+  return PLUGIN_WATCH_PARAM_PATTERN.test(param) ? param : null;
 }
 
 export function toPublicWatchParam(sourceUrl: string): string {
@@ -186,6 +197,7 @@ export function toPublicWatchParam(sourceUrl: string): string {
     niconicoLiveIdFromUrl(trimmed) ??
     bilibiliWatchParamFromUrl(trimmed) ??
     bilibiliLiveParamFromUrl(trimmed) ??
+    pluginWatchParamFromUrl(trimmed) ??
     trimmed
   );
 }

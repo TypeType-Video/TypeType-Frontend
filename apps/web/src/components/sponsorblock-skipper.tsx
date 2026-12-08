@@ -56,7 +56,7 @@ export function SponsorBlockSkipper({
 
       for (const seg of segments) {
         if (seg.action !== "skip") continue;
-        const startTime = getSponsorBlockStartTime(seg, duration);
+        const startTime = getSponsorBlockStartTime(seg);
         const key = `${seg.category}:${seg.startTime}:${seg.endTime}`;
         if (currentTime < startTime - 1) {
           clearSponsorBlockEndedPosition(media);
@@ -79,7 +79,7 @@ export function SponsorBlockSkipper({
       let activeMute: string | null = null;
       for (const seg of segments) {
         if (seg.action !== "skip") continue;
-        const startTime = getSponsorBlockStartTime(seg, duration);
+        const startTime = getSponsorBlockStartTime(seg);
         const endTime = getSponsorBlockEndTime(seg, duration);
         if (currentTime >= startTime && currentTime < endTime) {
           if (!muteInsteadOfSkip) {

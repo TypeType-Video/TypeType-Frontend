@@ -7,6 +7,7 @@ import {
   isInteractiveTarget,
   isMouseClickPastTap,
 } from "../components/player-hotkeys-utils";
+import { HoldSpeedSteps } from "../lib/hold-speed-steps";
 import { usePlayerEngine } from "../lib/player-engine";
 import { useHoldFastForward } from "./use-hold-fast-forward";
 
@@ -16,7 +17,8 @@ const MOUSE_HOLD_DELAY_MS = 500;
 
 export function usePlayerGestures(canSeek: boolean, enabled = true) {
   const engine = usePlayerEngine();
-  const { holding, isActive, start, restore } = useHoldFastForward();
+  const { holding, rate, isActive, start, setRate, restore } = useHoldFastForward();
+  const stepsRef = useRef<{ steps: HoldSpeedSteps; originY: number } | null>(null);
   const pointerIdRef = useRef<number | null>(null);
   const startXRef = useRef(0);
   const startYRef = useRef(0);
@@ -46,12 +48,23 @@ export function usePlayerGestures(canSeek: boolean, enabled = true) {
       startTimeRef.current = engine.currentTime();
       pressedAtRef.current = Date.now();
       suppressTapRef.current = false;
+      stepsRef.current = null;
       start(event.pointerType === "mouse" ? MOUSE_HOLD_DELAY_MS : undefined);
     }
 
     function onPointerMove(event: PointerEvent) {
-      if (pointerIdRef.current !== event.pointerId || !canSeek) return;
-      if (event.pointerType === "mouse") return;
+      if (pointerIdRef.current !== event.pointerId) return;
+      if (isActive()) {
+        stepsRef.current ??= {
+          steps: new HoldSpeedSteps(engine.playbackRate()),
+          originY: event.clientY,
+        };
+        const { steps, originY } = stepsRef.current;
+        const next = steps.update(event.clientY - originY);
+        if (next !== engine.playbackRate()) setRate(next);
+        return;
+      }
+      if (!canSeek || event.pointerType === "mouse") return;
       const dx = event.clientX - startXRef.current;
       if (!scrubbingRef.current) {
         if (!exceededDragThreshold(dx, event.clientY - startYRef.current)) return;
@@ -97,6 +110,10 @@ export function usePlayerGestures(canSeek: boolean, enabled = true) {
       }
     }
 
+    function onTouchMove(event: TouchEvent) {
+      if (isActive() && event.cancelable) event.preventDefault();
+    }
+
     function onTouchEnd(event: TouchEvent) {
       if (suppressTapRef.current || scrubbingRef.current || isActive()) {
         event.stopImmediatePropagation();
@@ -117,6 +134,7 @@ export function usePlayerGestures(canSeek: boolean, enabled = true) {
     window.addEventListener("pointermove", onPointerMove, options);
     window.addEventListener("pointerup", onPointerEnd, options);
     window.addEventListener("pointercancel", onPointerEnd, options);
+    el?.addEventListener("touchmove", onTouchMove, touchOptions);
     el?.addEventListener("touchend", onTouchEnd, touchOptions);
     window.addEventListener("contextmenu", onContextMenu, options);
     return () => {
@@ -124,12 +142,13 @@ export function usePlayerGestures(canSeek: boolean, enabled = true) {
       window.removeEventListener("pointermove", onPointerMove, options);
       window.removeEventListener("pointerup", onPointerEnd, options);
       window.removeEventListener("pointercancel", onPointerEnd, options);
+      el?.removeEventListener("touchmove", onTouchMove, touchOptions);
       el?.removeEventListener("touchend", onTouchEnd, touchOptions);
       window.removeEventListener("contextmenu", onContextMenu, options);
       endScrub(false);
       restore(false);
     };
-  }, [canSeek, enabled, engine, start, restore, isActive]);
+  }, [canSeek, enabled, engine, start, restore, isActive, setRate]);
 
-  return holding;
+  return { holding, rate };
 }

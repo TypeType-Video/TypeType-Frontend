@@ -2,6 +2,7 @@ import { Plus, X } from "lucide-react";
 import { type FormEvent, type MouseEvent, useState } from "react";
 import { ChannelAvatar } from "../components/channel-avatar";
 import { useBlocked } from "../hooks/use-blocked";
+import { proxyImage } from "../lib/proxy";
 import { m } from "../paraglide/messages.js";
 import type { BlockedItem } from "../types/user";
 
@@ -24,7 +25,7 @@ function ChannelBubble({ item, onClick, onRemove }: ChannelBubbleProps) {
         className="block rounded-full focus:outline-none focus:ring-2 focus:ring-border-strong"
       >
         <ChannelAvatar
-          src={item.thumbnailUrl ?? ""}
+          src={proxyImage(item.thumbnailUrl ?? "")}
           name={label}
           className="w-12 h-12 opacity-80 group-hover:opacity-100 transition-opacity"
         />
@@ -62,7 +63,11 @@ function BlockedChannelModal({ item, onUnblock, onClose }: ModalProps) {
         onClick={onClose}
       />
       <div className="relative flex w-64 flex-col items-center gap-4 rounded-md border border-border bg-surface p-6">
-        <ChannelAvatar src={item.thumbnailUrl ?? ""} name={label} className="w-16 h-16" />
+        <ChannelAvatar
+          src={proxyImage(item.thumbnailUrl ?? "")}
+          name={label}
+          className="w-16 h-16"
+        />
         <p className="text-sm text-fg font-medium text-center break-all">{label}</p>
         <div className="flex gap-2 w-full">
           <button

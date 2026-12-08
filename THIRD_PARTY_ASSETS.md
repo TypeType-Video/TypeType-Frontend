@@ -16,6 +16,12 @@ trademark rules; the repository's MIT license does not relicense these files.
 The remaining brand marks come from the `simple-icons` package or the TypeType
 and PipePipe project assets already present in the web application.
 
+## Audio
+
+| Asset | Source | Author | License |
+|---|---|---|---|
+| `audio/ambient-relaxing-loop.m4a` | [Ambient Relaxing Loop](https://opengameart.org/content/ambient-relaxing-loop), re-encoded to AAC from the original WAV | isaiah658 | CC0 1.0 |
+
 # Third-party code
 
 The ambient light (`apps/web/src/lib/ambient-light.ts` and

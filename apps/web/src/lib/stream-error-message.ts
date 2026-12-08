@@ -1,6 +1,8 @@
 import { m } from "../paraglide/messages.js";
 import { ApiError } from "./api";
 import { isTemporaryApiError } from "./api-retry";
+import { resolvePluginErrorMessage } from "./plugin-error-message";
+import { isYoutubeLoginUnavailable } from "./youtube-block";
 
 const OVERLOAD_CODES = new Set(["provider_rate_limited", "provider_paced", "rate_limited"]);
 
@@ -12,6 +14,8 @@ const PERMANENT_CODES = new Set([
 
 export function resolveStreamErrorMessage(error: unknown): string | null {
   if (!(error instanceof ApiError)) return null;
+  const pluginMessage = resolvePluginErrorMessage(error);
+  if (pluginMessage) return pluginMessage;
 
   switch (error.code) {
     case "provider_access_blocked":
@@ -24,7 +28,9 @@ export function resolveStreamErrorMessage(error: unknown): string | null {
     case "content_unavailable":
       return m.ui_error_private_video();
     case "age_restricted":
-      return m.ui_error_age_restricted();
+      return isYoutubeLoginUnavailable(error)
+        ? m.ui_error_age_restricted_blocked()
+        : m.ui_error_age_restricted();
     case "provider_rate_limited":
     case "provider_paced":
     case "upstream_timeout":
@@ -53,6 +59,8 @@ export function isPermanentlyUnavailableError(error: unknown): boolean {
 export function streamRetryNotice(error: unknown, retrying: boolean): string | undefined {
   if (!retrying || !(error instanceof ApiError) || !isTemporaryApiError(error)) return undefined;
   if (error.code === "token_service_unavailable") return m.ui_error_token_service_unavailable();
+  const plugin = resolvePluginErrorMessage(error);
+  if (plugin) return plugin;
   if (error.status === 429 || OVERLOAD_CODES.has(error.code ?? "")) {
     return m.ui_error_temporarily_unavailable_retrying();
   }

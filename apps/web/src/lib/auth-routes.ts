@@ -24,7 +24,6 @@ const PROTECTED_PREFIXES = [
   "/import",
   "/history",
   "/playlists",
-  "/privacy",
   "/profile",
   "/settings",
   "/subscriptions",
@@ -34,6 +33,11 @@ const PROTECTED_PREFIXES = [
 ];
 const AUTH_PAGES = ["/login", "/register", "/reset-password", "/auth/oidc/callback"];
 const OIDC_CALLBACK_PAGE = "/auth/oidc/callback";
+
+// Readable before signing in, even where guests are refused: people decide on an account after reading it.
+export function isPublicPage(pathname: string): boolean {
+  return pathname === "/privacy";
+}
 
 export function requiresAuth(pathname: string): boolean {
   return PROTECTED_PREFIXES.some(

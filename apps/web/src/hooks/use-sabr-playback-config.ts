@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from "react";
+import { connectionSpeed } from "../lib/connection-speed";
 import { defaultSabrAudioTrackId, sabrAudioOptions } from "../lib/sabr-audio";
 import {
   automaticSabrQuality,
@@ -74,5 +75,6 @@ export function resolvePreferredSabrQuality(
     window.devicePixelRatio,
     connection?.saveData,
     connection?.effectiveType,
+    connectionSpeed(),
   );
 }

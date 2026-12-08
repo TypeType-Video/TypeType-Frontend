@@ -49,6 +49,7 @@ export function HideEverythingToggle() {
       hideComments: true,
       hideShorts: true,
       hideSubscriptionLiveStreams: true,
+      hideSubscriptionUpcomingStreams: true,
       hideMembersOnlyContent: true,
     });
     allowHideEverything();

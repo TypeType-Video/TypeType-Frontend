@@ -31,6 +31,22 @@
   animation-delay: 190ms;
 }
 
+.release-notice-row:nth-child(4) {
+  animation-delay: 240ms;
+}
+
+.release-notice-row:nth-child(5) {
+  animation-delay: 290ms;
+}
+
+.release-notice-row:nth-child(6) {
+  animation-delay: 340ms;
+}
+
+.release-notice-row:nth-child(7) {
+  animation-delay: 390ms;
+}
+
 @keyframes release-notice-fade {
   from {
     opacity: 0;

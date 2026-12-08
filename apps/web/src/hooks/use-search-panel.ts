@@ -7,6 +7,7 @@ import {
   resolveInitialSearchOverlayQuery,
   writeSearchOverlayQuery,
 } from "../lib/search-overlay-query";
+import { searchRouteService } from "../lib/service-options";
 import type { ServiceId } from "../types/user";
 import { useDebouncedValue } from "./use-debounced-value";
 import { useSearchHistory } from "./use-search-history";
@@ -17,11 +18,7 @@ export function useSearchPanel(onClose: () => void, open: boolean, restoreDraft 
   const { service: defaultService, navigateAndClose } = useSearchOverlayNavigation({ onClose });
   const params = new URLSearchParams(location.searchStr);
   const routeQuery = location.pathname === "/search" ? (params.get("q") ?? "") : "";
-  const requestedService =
-    location.pathname === "/search" && params.has("service")
-      ? Number(params.get("service"))
-      : defaultService;
-  const routeService = requestedService === 5 || requestedService === 6 ? requestedService : 0;
+  const routeService = searchRouteService(location.pathname, location.searchStr, defaultService);
   const [query, setQuery] = useState(() =>
     restoreDraft
       ? resolveInitialSearchOverlayQuery(location.pathname, location.searchStr)

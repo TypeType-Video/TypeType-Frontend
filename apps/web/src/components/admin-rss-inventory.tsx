@@ -2,6 +2,7 @@ import { Power, ShieldCheck, ShieldOff, Trash2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { m } from "../paraglide/messages.js";
 import type { AdminRssFeedItem } from "../types/rss";
+import { ActionButton } from "./admin-action-button";
 
 type FeedRowProps = {
   item: AdminRssFeedItem;
@@ -128,33 +129,6 @@ export function AdminRssStatus({ children, danger }: { children: ReactNode; dang
     >
       {children}
     </div>
-  );
-}
-
-function ActionButton({
-  label,
-  disabled,
-  onClick,
-  danger,
-  children,
-}: {
-  label: string;
-  disabled: boolean;
-  onClick: () => void;
-  danger?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      disabled={disabled}
-      onClick={onClick}
-      className={`flex h-8 w-8 items-center justify-center rounded-md disabled:opacity-40 ${danger ? "text-fg-soft hover:bg-danger/10 hover:text-danger" : "text-fg-soft hover:bg-surface-strong hover:text-fg"}`}
-    >
-      {children}
-    </button>
   );
 }
 

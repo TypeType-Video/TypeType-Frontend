@@ -22,6 +22,7 @@ import { releaseAppLoader } from "../lib/app-loader";
 import {
   isAdminRoute,
   isAuthPage,
+  isPublicPage,
   requiresAuth,
   shouldEnforceBootstrapRegistration,
 } from "../lib/auth-routes";
@@ -66,6 +67,7 @@ function RootLayoutContent() {
   const hideEverythingPage = pathname === "/hide-everything";
   const shortsPage = pathname === "/shorts";
   const embedPage = pathname.startsWith("/embed/");
+  const publicPage = isPublicPage(pathname);
   const framedEmbedPage = embedPage && isEmbeddedFrame();
   const registerStatus = useRegisterStatus(status !== "loading" && !framedEmbedPage);
   const watchPage = pathname === "/watch";
@@ -134,7 +136,7 @@ function RootLayoutContent() {
         !registerStatus.data.bootstrapAvailable,
     );
     if (isGuestDisabled && isRegistrationDisabled && (!isAuthed || isGuest)) {
-      if (!isAuthPage(pathname) && !embedPage) {
+      if (!isAuthPage(pathname) && !embedPage && !publicPage) {
         const redirect =
           pathname === "/" && !location.searchStr
             ? ""
@@ -174,6 +176,7 @@ function RootLayoutContent() {
     pathWithSearch,
     location.searchStr,
     embedPage,
+    publicPage,
     setSignedOut,
   ]);
 
@@ -201,7 +204,14 @@ function RootLayoutContent() {
       !registerStatus.data.bootstrapAvailable,
   );
 
-  if (isGuestDisabled && authReady && (!isAuthed || isGuest) && !authPage && !embedPage) {
+  if (
+    isGuestDisabled &&
+    authReady &&
+    (!isAuthed || isGuest) &&
+    !authPage &&
+    !embedPage &&
+    !publicPage
+  ) {
     if (
       isRegistrationDisabled ||
       registerStatus.isLoading ||
@@ -218,6 +228,14 @@ function RootLayoutContent() {
 
   if (authPage) {
     return <AuthShell />;
+  }
+
+  if (publicPage && !isAuthed) {
+    return (
+      <div className="min-h-screen bg-app text-fg">
+        <Outlet />
+      </div>
+    );
   }
 
   if (hideEverythingPage) {

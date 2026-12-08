@@ -124,7 +124,7 @@ export function WatchLayout({
     audioOnly.active,
   );
   const { toast, setToast } = useWatchToast(audioOnly.unavailable, sponsor.unavailable);
-  const { retryStartTime, handlePlayerError } = usePlayerErrorResume(
+  const { retryStartTime, handlePlayerError, startOver } = usePlayerErrorResume(
     stream.id,
     stream.duration,
     playerEvents.positionRef,
@@ -230,6 +230,14 @@ export function WatchLayout({
           audioOnly.fail() ? setToast(m.ui_audio_only_unavailable()) : handlePlayerError(positionMs)
         }
         onReset={player.reset}
+        onStartOver={
+          sourceState.startTime > 0
+            ? () => {
+                startOver();
+                player.reset();
+              }
+            : undefined
+        }
       />
       {(!isMobile || cinemaMode) && !webFullscreen && secondaryContent}
       <Toast message={toast} />

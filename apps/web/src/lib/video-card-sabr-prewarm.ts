@@ -30,7 +30,7 @@ export function resolveVideoCardSabrConfig(
   const qualityOptions = sabrQualityOptions(stream);
   const defaultItag = defaultSabrItag(
     qualityOptions,
-    resolvePreferredSabrQuality(settings?.defaultQuality ?? "1080p"),
+    resolvePreferredSabrQuality(settings?.defaultQuality ?? "auto"),
   );
   const qualityState = useSabrQualityStore.getState();
   const selectedItag =

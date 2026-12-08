@@ -46,6 +46,15 @@ test("keeps direct route entries stable and replaces placeholders with feed meta
   expect(mergeShortsRouteEntries([direct], [matching, next])).toEqual([matching, next]);
 });
 
+test("loads the direct route thumbnail through the instance proxy", () => {
+  const direct = createShortsRouteEntry("2-J9d2VbA6o");
+  if (!direct) throw new Error("Expected a direct route entry");
+
+  expect(direct.rawThumbnail).toBe("https://i.ytimg.com/vi/2-J9d2VbA6o/hq720.jpg");
+  expect(direct.thumbnail).toContain("/proxy?url=");
+  expect(direct.thumbnail).not.toMatch(/^https:\/\/i\.ytimg\.com/);
+});
+
 test("rejects unsupported direct route values", () => {
   expect(resolveShortsRouteTarget("not a video")).toBeNull();
   expect(createShortsRouteEntry("https://example.com/video/2-J9d2VbA6o")).toBeNull();

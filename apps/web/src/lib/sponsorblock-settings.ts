@@ -111,26 +111,18 @@ function isMusicVideo(category: string | undefined) {
 function isFullVideoSponsorBlockSegment(segment: SponsorBlockSegmentItem, duration: number) {
   if (duration <= 0) return false;
   return (
-    getSponsorBlockStartTime(segment, duration) <= 5 &&
+    getSponsorBlockStartTime(segment) <= 5 &&
     getSponsorBlockEndTime(segment, duration) >= duration * 0.9
   );
 }
 
-export function getSponsorBlockStartTime(segment: SponsorBlockSegmentItem, duration: number) {
-  return shouldNormalizeMilliseconds(segment, duration)
-    ? segment.startTime / 1000
-    : segment.startTime;
+export function getSponsorBlockStartTime(segment: SponsorBlockSegmentItem) {
+  return segment.startTime / 1000;
 }
 
 export function getSponsorBlockEndTime(segment: SponsorBlockSegmentItem, duration: number) {
-  const end = shouldNormalizeMilliseconds(segment, duration)
-    ? segment.endTime / 1000
-    : segment.endTime;
+  const end = segment.endTime / 1000;
   return duration > 0 ? Math.min(duration, Math.max(0, end)) : Math.max(0, end);
-}
-
-function shouldNormalizeMilliseconds(segment: SponsorBlockSegmentItem, duration: number) {
-  return duration > 0 && segment.endTime > duration + 30;
 }
 
 export function filterSponsorBlockSegments(
@@ -143,7 +135,7 @@ export function filterSponsorBlockSegments(
   const visible = segments.filter((segment) => {
     const action = settings.sponsorBlockCategoryActions[segment.category] ?? "mark_only";
     const segmentDuration =
-      getSponsorBlockEndTime(segment, duration) - getSponsorBlockStartTime(segment, duration);
+      getSponsorBlockEndTime(segment, duration) - getSponsorBlockStartTime(segment);
     if (action === "disabled" || segmentDuration < minimumSeconds) return false;
     return (
       settings.sponsorBlockShowFullVideoLabels || !isFullVideoSponsorBlockSegment(segment, duration)
@@ -161,7 +153,7 @@ export function filterAutoSkipSponsorBlockSegments(
   if (!segments || settings.sponsorBlockMode !== "auto_skip") return undefined;
   const skipped = segments.filter((segment) => {
     if (settings.sponsorBlockCategoryActions[segment.category] !== "auto_skip") return false;
-    const start = getSponsorBlockStartTime(segment, duration);
+    const start = getSponsorBlockStartTime(segment);
     const end = getSponsorBlockEndTime(segment, duration);
     const segmentDuration = end - start;
     if (segmentDuration > 1800 || (duration > 0 && segmentDuration > duration * 0.5)) return false;

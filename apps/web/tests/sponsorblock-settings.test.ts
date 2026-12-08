@@ -28,12 +28,12 @@ const defaultSettings = {
 
 test("clamps SponsorBlock end time to video duration", () => {
   const normalSegment: SponsorBlockSegmentItem = {
-    startTime: 10,
-    endTime: 30,
+    startTime: 10_000,
+    endTime: 30_000,
     category: "sponsor",
     action: "skip",
   };
-  expect(getSponsorBlockStartTime(normalSegment, 100)).toBe(10);
+  expect(getSponsorBlockStartTime(normalSegment)).toBe(10);
   expect(getSponsorBlockEndTime(normalSegment, 100)).toBe(30);
 
   const trollSegment: SponsorBlockSegmentItem = {
@@ -55,8 +55,8 @@ test("filters out troll segments and excessively long segments from auto-skip", 
     action: "skip",
   };
   const normalSegment: SponsorBlockSegmentItem = {
-    startTime: 60,
-    endTime: 90,
+    startTime: 60_000,
+    endTime: 90_000,
     category: "sponsor",
     action: "skip",
   };
@@ -69,4 +69,17 @@ test("filters out troll segments and excessively long segments from auto-skip", 
   );
 
   expect(filtered).toEqual([normalSegment]);
+});
+
+test("reads an early segment of a long video in milliseconds", () => {
+  const preview: SponsorBlockSegmentItem = {
+    startTime: 0,
+    endTime: 6399,
+    category: "preview",
+    action: "skip",
+  };
+  expect(getSponsorBlockEndTime(preview, 9464)).toBe(6.399);
+  expect(filterAutoSkipSponsorBlockSegments([preview], defaultSettings, 9464, undefined)).toEqual([
+    preview,
+  ]);
 });

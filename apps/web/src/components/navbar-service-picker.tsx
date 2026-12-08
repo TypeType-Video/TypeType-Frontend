@@ -1,19 +1,19 @@
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useServiceOptions } from "../hooks/use-service-options";
 import { useSettings } from "../hooks/use-settings";
 import { useTwitchEnabled } from "../hooks/use-twitch";
 import {
   nextServiceRoute,
   nextTwitchSearchRoute,
-  SERVICE_OPTIONS,
   serviceAlternatives,
   TWITCH_SEARCH_OPTION,
 } from "../lib/service-options";
 import { m } from "../paraglide/messages.js";
 import { useUiStore } from "../stores/ui-store";
 import type { ServiceId } from "../types/user";
-import { ServiceIcon } from "./service-icon";
+import { ServiceOptionIcon } from "./service-option-icon";
 
 type Props = {
   compact?: boolean;
@@ -28,12 +28,12 @@ export function NavbarServicePicker({ compact = false }: Props) {
   const twitchEnabled = useTwitchEnabled();
   const searchTwitch = useUiStore((state) => state.searchTwitch) && twitchEnabled;
   const setSearchTwitch = useUiStore((state) => state.setSearchTwitch);
-  const service =
-    SERVICE_OPTIONS.find((option) => option.id === settings.defaultService) ?? SERVICE_OPTIONS[0];
+  const options = useServiceOptions();
+  const service = options.find((option) => option.id === settings.defaultService) ?? options[0];
   const active = searchTwitch ? TWITCH_SEARCH_OPTION : service;
   const alternatives = searchTwitch
-    ? SERVICE_OPTIONS
-    : serviceAlternatives(settings.defaultService);
+    ? options
+    : serviceAlternatives(options, settings.defaultService);
 
   useEffect(() => {
     if (!open) return;
@@ -78,7 +78,7 @@ export function NavbarServicePicker({ compact = false }: Props) {
           compact ? "w-9 justify-center px-0" : "gap-2 px-2"
         }`}
       >
-        <ServiceIcon path={active.path} color={active.color} label={active.label} />
+        <ServiceOptionIcon option={active} />
         {!compact && <span className="hidden text-xs font-medium xl:inline">{active.label}</span>}
         <ChevronDown
           size={12}
@@ -106,7 +106,7 @@ export function NavbarServicePicker({ compact = false }: Props) {
             onClick={() => selectService(service.id)}
             className="flex min-h-10 w-full items-center gap-2 rounded-sm px-2 text-left text-xs text-fg-muted transition-colors hover:bg-surface hover:text-fg"
           >
-            <ServiceIcon path={service.path} color={service.color} label={service.label} />
+            <ServiceOptionIcon option={service} />
             <span className="flex-1">{service.label}</span>
           </button>
         ))}
@@ -118,11 +118,7 @@ export function NavbarServicePicker({ compact = false }: Props) {
             onClick={selectTwitch}
             className="flex min-h-10 w-full items-center gap-2 rounded-sm px-2 text-left text-xs text-fg-muted transition-colors hover:bg-surface hover:text-fg"
           >
-            <ServiceIcon
-              path={TWITCH_SEARCH_OPTION.path}
-              color={TWITCH_SEARCH_OPTION.color}
-              label={TWITCH_SEARCH_OPTION.label}
-            />
+            <ServiceOptionIcon option={TWITCH_SEARCH_OPTION} />
             <span className="flex-1">{TWITCH_SEARCH_OPTION.label}</span>
           </button>
         )}

@@ -16,6 +16,7 @@ const HIDE_KEYS = [
   "hideComments",
   "hideShorts",
   "hideSubscriptionLiveStreams",
+  "hideSubscriptionUpcomingStreams",
   "hideMembersOnlyContent",
 ] as const;
 
@@ -47,6 +48,7 @@ type ToggleKey = Extract<
   | "hideShorts"
   | "hideSearchShorts"
   | "hideSubscriptionLiveStreams"
+  | "hideSubscriptionUpcomingStreams"
   | "hideWatchedSubscriptionVideos"
   | "hideMembersOnlyContent"
 >;
@@ -131,7 +133,13 @@ export function discoveryOptions(): ToggleOption[] {
     {
       key: "hideSubscriptionLiveStreams",
       label: m.ui_live_streams(),
-      description: m.ui_hide_active_and_scheduled_live_streams_from_the_subscriptions_feed(),
+      description: m.ui_hide_live_streams_running_now_from_the_subscriptions_feed(),
+      area: m.nav_subscriptions(),
+    },
+    {
+      key: "hideSubscriptionUpcomingStreams",
+      label: m.ui_upcoming_streams(),
+      description: m.ui_hide_upcoming_streams_from_the_subscriptions_feed(),
       area: m.nav_subscriptions(),
     },
     {

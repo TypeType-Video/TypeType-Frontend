@@ -16,3 +16,9 @@ test("loads NicoNico thumbnails, posters and avatars through the instance proxy"
     expect(target(proxyImage(image))).toBe(image);
   }
 });
+
+test("serves plugin images, signed by the server, under the API", () => {
+  expect(proxyImage("/plugins/media/pm1.token/thumb.jpg")).toEndWith(
+    "/api/plugins/media/pm1.token/thumb.jpg",
+  );
+});

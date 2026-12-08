@@ -1,10 +1,11 @@
-import { KeyRound, ShieldBan, ShieldCheck, X } from "lucide-react";
-import { useEffect } from "react";
+import { KeyRound, ShieldBan, ShieldCheck, Trash2, X } from "lucide-react";
+import { useEffect, useState } from "react";
 import { adminRoleLabel } from "../lib/admin-console";
 import { m } from "../paraglide/messages.js";
 import type { AuthRole, AuthUser } from "../types/auth";
 import { AdminUserAvatar } from "./admin-user-avatar";
 import { AdminUserIdentityForm } from "./admin-user-identity-form";
+import { ConfirmModal } from "./confirm-modal";
 
 type AdminUserDetailPanelProps = {
   user: AuthUser;
@@ -13,6 +14,7 @@ type AdminUserDetailPanelProps = {
   onRole: (id: string, role: AuthRole) => void;
   onSuspend: (id: string, suspended: boolean) => void;
   onReset: (id: string, email: string) => void;
+  onDelete: (id: string) => void;
   onMessage: (message: string) => void;
 };
 
@@ -25,8 +27,10 @@ export function AdminUserDetailPanel({
   onRole,
   onSuspend,
   onReset,
+  onDelete,
   onMessage,
 }: AdminUserDetailPanelProps) {
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -128,10 +132,31 @@ export function AdminUserDetailPanel({
                 <KeyRound className="size-4" />
                 {m.admin_users_reset_token()}
               </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => setConfirmingDelete(true)}
+                className="flex h-10 items-center justify-center gap-2 rounded-md border border-danger/40 px-3 text-xs font-medium text-danger-strong transition-colors hover:bg-danger/10 disabled:opacity-50 sm:col-span-2"
+              >
+                <Trash2 className="size-4" />
+                {m.admin_users_delete()}
+              </button>
             </div>
           </section>
         </div>
       </aside>
+      {confirmingDelete && (
+        <ConfirmModal
+          title={m.admin_users_delete_question({ email: user.email })}
+          description={m.admin_users_delete_description()}
+          confirmLabel={m.admin_users_delete()}
+          onConfirm={() => {
+            setConfirmingDelete(false);
+            onDelete(user.id);
+          }}
+          onCancel={() => setConfirmingDelete(false)}
+        />
+      )}
     </div>
   );
 }

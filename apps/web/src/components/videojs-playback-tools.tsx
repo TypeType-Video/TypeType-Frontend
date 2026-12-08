@@ -9,11 +9,12 @@ type Props = { player: VideoJsVideoPlayerProps; sabrVideo: HTMLVideoElement | nu
 
 export function VideoJsPlaybackTools({ player, sabrVideo }: Props) {
   const live = player.streamType === "live";
+  const canSeek = !live || Boolean(player.liveRecording);
   const segments = player.sponsorBlockSegments;
   const autoSkip = player.autoSkipSponsorBlock !== false && player.autoSkipSponsorBlockSegments;
   return (
     <>
-      <PlayerHotkeys canSeek={!live} />
+      <PlayerHotkeys canSeek={canSeek} />
       {autoSkip && (
         <SponsorBlockSkipper
           segments={player.autoSkipSponsorBlockSegments ?? []}
@@ -32,7 +33,7 @@ export function VideoJsPlaybackTools({ player, sabrVideo }: Props) {
       <MediaSessionSync
         title={player.title}
         artwork={player.poster}
-        canSeek={!live}
+        canSeek={canSeek}
         isLive={live}
         sabrVideo={sabrVideo}
         onPreviousTrack={player.onPreviousVideo}

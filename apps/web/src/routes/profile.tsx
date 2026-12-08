@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
+import { AccountDeleteSettings } from "../components/account-delete-settings";
 import { AccountIdentitySettings } from "../components/account-identity-settings";
 import { ProfileAvatar } from "../components/profile-avatar";
 import { ProfileAvatarSettings } from "../components/profile-avatar-settings";
@@ -169,6 +170,10 @@ function ProfilePage() {
         </section>
       )}
       <ProfileAvatarSettings />
+      <AccountDeleteSettings
+        enabled={Boolean(me && !me.id.startsWith("guest:"))}
+        onMessage={setToast}
+      />
       <Toast message={toast} />
     </div>
   );

@@ -13,8 +13,9 @@ export function DownloadModeButton({ active, onClick, label, mode }: Props) {
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center justify-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors ${
-        active ? "bg-fg text-app" : "bg-surface-strong text-fg-muted hover:bg-surface-soft"
+      aria-pressed={active}
+      className={`inline-flex items-center justify-center gap-2 rounded-lg px-2 py-2 text-sm font-medium transition-colors ${
+        active ? "bg-app text-fg shadow-sm" : "text-fg-muted hover:text-fg"
       }`}
     >
       <Icon size={14} aria-hidden="true" />

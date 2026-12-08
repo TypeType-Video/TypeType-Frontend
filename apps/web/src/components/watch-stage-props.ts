@@ -55,4 +55,5 @@ export type WatchStageProps = {
   onNextVideo?: () => void;
   onError: (positionMs?: number) => void;
   onReset: () => void;
+  onStartOver?: () => void;
 };

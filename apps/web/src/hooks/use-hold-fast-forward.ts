@@ -8,8 +8,10 @@ const HOLD_DELAY_MS = 180;
 
 type HoldFastForward = {
   holding: boolean;
+  rate: number;
   isActive: () => boolean;
   start: (delayMs?: number) => void;
+  setRate: (rate: number) => void;
   restore: (updateIndicator?: boolean) => void;
 };
 
@@ -17,6 +19,7 @@ export function useHoldFastForward(): HoldFastForward {
   const engine = usePlayerEngine();
   const { settings } = useSettings();
   const [holding, setHolding] = useState(false);
+  const [rate, setRateState] = useState(2);
   const timerRef = useRef<number | null>(null);
   const activeRef = useRef(false);
   const startedPausedRef = useRef(false);
@@ -41,6 +44,7 @@ export function useHoldFastForward(): HoldFastForward {
         engine.element()?.toggleAttribute(HOLD_FAST_FORWARD_ATTRIBUTE, true);
         startedPausedRef.current = engine.paused();
         restoreRateRef.current = engine.playbackRate();
+        setRateState(holdSpeedRef.current);
         engine.setPlaybackRate(holdSpeedRef.current);
         if (startedPausedRef.current) engine.play();
       }, delayMs);
@@ -62,7 +66,16 @@ export function useHoldFastForward(): HoldFastForward {
     [clear, engine],
   );
 
+  const setRate = useCallback(
+    (next: number) => {
+      if (!activeRef.current) return;
+      setRateState(next);
+      engine.setPlaybackRate(next);
+    },
+    [engine],
+  );
+
   const isActive = useCallback(() => activeRef.current, []);
 
-  return { holding, isActive, start, restore };
+  return { holding, rate, isActive, start, setRate, restore };
 }

@@ -59,7 +59,7 @@ export function SponsorBlockCurrentSegment({
       const currentTime = Number.isFinite(media.currentTime) ? media.currentTime : 0;
       const segment = segments.find(
         (item) =>
-          currentTime >= getSponsorBlockStartTime(item, duration) &&
+          currentTime >= getSponsorBlockStartTime(item) &&
           currentTime < getSponsorBlockEndTime(item, duration),
       );
       const nextKey = segment ? `${segment.category}:${segment.startTime}:${duration}` : "";

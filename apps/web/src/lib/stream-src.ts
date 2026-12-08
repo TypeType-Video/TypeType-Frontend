@@ -3,6 +3,7 @@ import { bilibiliFlvMediaSrc, selectBilibiliFlvUrl } from "./bilibili-flv-source
 import { buildBilibiliDashManifest } from "./bilibili-manifest";
 import { API_BASE as BASE, toApiUrl } from "./env";
 import { buildNicoHlsManifest } from "./nico-hls-manifest";
+import { isPluginMediaUrl, pluginProgressiveSrc } from "./plugin-stream-src";
 import { detectProvider } from "./provider";
 import { isMediaHandleUrl, proxyDashManifest } from "./proxy";
 import { hasCompatibleMp4, pickCompatibleProgressiveSrc } from "./stream-compatibility";
@@ -33,7 +34,12 @@ export function isSignedHlsManifestUrl(value: string): boolean {
 }
 
 export function resolveHlsManifestUrl(stream: VideoStream): string {
-  if (stream.hlsUrl && (isSignedHlsManifestUrl(stream.hlsUrl) || isMediaHandleUrl(stream.hlsUrl))) {
+  if (
+    stream.hlsUrl &&
+    (isSignedHlsManifestUrl(stream.hlsUrl) ||
+      isMediaHandleUrl(stream.hlsUrl) ||
+      isPluginMediaUrl(stream.hlsUrl))
+  ) {
     return toApiUrl(stream.hlsUrl);
   }
   return proxyDashManifest(`${BASE}/streams/hls-manifest?url=${encodeURIComponent(stream.id)}`);
@@ -78,6 +84,9 @@ export function resolveManifestSrc(
       type: "application/x-mpegurl",
     };
   }
+
+  const pluginSrc = provider === "unknown" ? pluginProgressiveSrc(stream, safeMaxHeight) : null;
+  if (pluginSrc) return pluginSrc;
 
   if (provider === "nicovideo") {
     const built = buildNicoHlsManifest(stream.videoOnlyStreams ?? [], stream.audioStreams ?? []);

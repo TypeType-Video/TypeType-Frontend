@@ -3,6 +3,7 @@ import {
   Bug,
   ListChecks,
   MonitorDot,
+  Puzzle,
   Radio,
   ServerCog,
   SlidersHorizontal,
@@ -11,6 +12,7 @@ import {
 import { useEffect, useState } from "react";
 import { AdminAllowListSection } from "../components/admin-allow-list-section";
 import { AdminBugReportsSection } from "../components/admin-bug-reports-section";
+import { AdminPluginsSection } from "../components/admin-plugins-section";
 import { AdminRecommenderSection } from "../components/admin-recommender-section";
 import { AdminRssSection } from "../components/admin-rss-section";
 import { AdminSessionsSection } from "../components/admin-sessions-section";
@@ -36,9 +38,18 @@ function availableSections(
   recommenderInstalled: boolean,
 ): AdminSection[] {
   if (isAdmin && recommenderInstalled) {
-    return ["settings", "allow-list", "users", "sessions", "rss", "recommender", "issues"];
+    return [
+      "settings",
+      "allow-list",
+      "users",
+      "sessions",
+      "rss",
+      "plugins",
+      "recommender",
+      "issues",
+    ];
   }
-  if (isAdmin) return ["settings", "allow-list", "users", "sessions", "rss", "issues"];
+  if (isAdmin) return ["settings", "allow-list", "users", "sessions", "rss", "plugins", "issues"];
   if (isModerator) return ["issues"];
   return [];
 }
@@ -74,6 +85,12 @@ function adminItems(): Record<AdminSection, SectionShellItem<AdminSection>> {
       label: "RSS",
       description: m.admin_rss_description(),
       icon: Radio,
+    },
+    plugins: {
+      key: "plugins",
+      label: m.admin_plugins_label(),
+      description: m.admin_plugins_description(),
+      icon: Puzzle,
     },
     recommender: {
       key: "recommender",
@@ -148,6 +165,9 @@ function AdminConsolePage() {
       {activeSection === "sessions" && isAdmin && <AdminSessionsSection enabled={isAdmin} />}
       {activeSection === "rss" && isAdmin && (
         <AdminRssSection enabled={isAdmin} onToast={setToast} />
+      )}
+      {activeSection === "plugins" && isAdmin && (
+        <AdminPluginsSection enabled={isAdmin} onToast={setToast} />
       )}
       {activeSection === "recommender" && isAdmin && (
         <AdminRecommenderSection enabled={isAdmin} onToast={setToast} />

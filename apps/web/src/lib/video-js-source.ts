@@ -43,8 +43,19 @@ type EngineChoice = {
   audioOnly: boolean;
 };
 
-export function videoJsSourceFor(choice: EngineChoice): VideoJsSource | null {
+function playsHlsNatively(): boolean {
+  if (typeof document === "undefined") return false;
+  return document.createElement("video").canPlayType("application/vnd.apple.mpegurl") !== "";
+}
+
+export function videoJsSourceFor(
+  choice: EngineChoice,
+  nativeHls: () => boolean = playsHlsNatively,
+): VideoJsSource | null {
   if (choice.engine !== "videojs") return null;
   if (choice.sabr) return { kind: "sabr", src: "" };
-  return videoJsSource(choice.source);
+  const source = videoJsSource(choice.source);
+  // iOS keeps a native HLS track playing in the background and on the lock screen, not an MSE one.
+  if (source?.kind === "hls" && choice.audioOnly && nativeHls()) return { ...source, kind: "file" };
+  return source;
 }

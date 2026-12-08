@@ -21,6 +21,8 @@ export type DownloadOption = {
   bitrate?: number;
   format: string;
   qualityHint: string;
+  bytes: number | null;
+  estimated: boolean;
 };
 
 function formatBytes(bytes: number): string {
@@ -34,6 +36,11 @@ function formatBytes(bytes: number): string {
   }
   const decimals = value >= 100 ? 0 : value >= 10 ? 1 : 2;
   return `${value.toFixed(decimals)} ${units[unitIndex]}`;
+}
+
+export function formatSize(bytes: number | null, estimated = false): string {
+  if (bytes === null) return m.ui_unknown_size();
+  return estimated ? `~${formatBytes(bytes)}` : formatBytes(bytes);
 }
 
 function parseContainer(mimeType: string): string {
@@ -75,6 +82,15 @@ function pickRecommendedVideoIndex(videos: DownloadOption[]): number {
   return videos.length - 1;
 }
 
+// Bilibili and NicoNico give no size: the bitrate over the duration estimates it. Video bitrates come in bits per
+// second, audio ones in kilobits per second.
+function trackBytes(contentLength: number, bitsPerSecond: number, durationSeconds: number) {
+  if (contentLength > 0) return { bytes: contentLength, estimated: false };
+  if (bitsPerSecond > 0 && durationSeconds > 0)
+    return { bytes: Math.round((bitsPerSecond * durationSeconds) / 8), estimated: true };
+  return { bytes: null, estimated: false };
+}
+
 export function buildDownloadOptions(stream: VideoStream): DownloadOption[] {
   const videos = [...(stream.videoOnlyStreams ?? [])]
     .sort((left, right) => right.height - left.height || right.fps - left.fps)
@@ -97,6 +113,7 @@ export function buildDownloadOptions(stream: VideoStream): DownloadOption[] {
         videoCodec: item.codec ?? undefined,
         format: container.toLowerCase(),
         qualityHint: pickVideoQuality(item.height, item.width),
+        ...trackBytes(item.contentLength, item.bitrate ?? 0, stream.duration),
       };
     });
 
@@ -119,6 +136,7 @@ export function buildDownloadOptions(stream: VideoStream): DownloadOption[] {
         audioCodec: item.codec ?? undefined,
         format: container.toLowerCase(),
         qualityHint: pickAudioQuality(bitrate),
+        ...trackBytes(item.contentLength, bitrate * 1000, stream.duration),
       };
     });
 
@@ -135,8 +153,10 @@ export function buildDownloadOptions(stream: VideoStream): DownloadOption[] {
     audios[index] = { ...audios[index], recommended: true };
   }
 
-  const merged = [...videos, ...audios];
-  return merged;
+  return [...videos, ...audios].map((option) => ({
+    ...option,
+    size: formatSize(option.bytes, option.estimated),
+  }));
 }
 
 export function buildDownloaderCreatePayload(

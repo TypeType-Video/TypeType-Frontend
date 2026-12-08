@@ -50,7 +50,7 @@ export function buildSponsorBlockChaptersVtt(
   sorted.forEach((segment, index) => {
     lines.push(String(index + 1));
     lines.push(
-      `${formatVttTime(getSponsorBlockStartTime(segment, durationSeconds))} --> ${formatVttTime(getSponsorBlockEndTime(segment, durationSeconds))}`,
+      `${formatVttTime(getSponsorBlockStartTime(segment))} --> ${formatVttTime(getSponsorBlockEndTime(segment, durationSeconds))}`,
     );
     lines.push(getSponsorBlockCategoryLabel(segment.category));
     lines.push("");

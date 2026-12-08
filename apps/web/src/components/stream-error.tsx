@@ -22,6 +22,7 @@ type Props = {
   focusBlock?: FocusBlockInfo | null;
   availability?: VideoAvailability;
   poster?: string;
+  youtubeUrl?: string;
 };
 
 export function StreamError({
@@ -34,6 +35,7 @@ export function StreamError({
   focusBlock,
   availability,
   poster,
+  youtubeUrl,
 }: Props) {
   const router = useRouter();
   const { canGlobalBlock } = useAuth();
@@ -124,6 +126,17 @@ export function StreamError({
                 : m.ui_connect_with_youtube()}
             </span>
           </Link>
+        )}
+        {youtubeUrl && !youtubeSessionReturnTo && (
+          <a
+            href={youtubeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-fg px-5 py-2 text-sm font-medium text-app transition-colors hover:bg-fg-strong"
+          >
+            <YoutubeIcon className="h-4 w-4 text-[#ff0000]" />
+            <span>{m.ui_watch_on_youtube()}</span>
+          </a>
         )}
         {familyListBlocked && canGlobalBlock && (
           <Link

@@ -1,6 +1,6 @@
 export type PlayerEngine = "vidstack" | "videojs";
 
-export type ServiceId = 0 | 5 | 6;
+export type ServiceId = number;
 export type SponsorBlockMode = "auto_skip" | "mark_only" | "disabled";
 export type SponsorBlockCategoryAction = "auto_skip" | "mark_only" | "disabled";
 export type AccessMode = "unrestricted" | "allow_list";
@@ -103,7 +103,7 @@ export type CaptionStyles = {
   displayBgOpacity: string;
 };
 
-export type VideoGridColumns = 0 | 4 | 5 | 6;
+export type VideoGridColumns = 0 | 4 | 5 | 6 | 7;
 export type RelatedVideoSize = "default" | "large";
 export type SettingsItem = {
   defaultService: ServiceId;
@@ -152,6 +152,7 @@ export type SettingsItem = {
   hideComments: boolean;
   hideShorts: boolean;
   hideSubscriptionLiveStreams: boolean;
+  hideSubscriptionUpcomingStreams: boolean;
   hideMembersOnlyContent: boolean;
   accessMode: AccessMode;
   captionStyles: CaptionStyles;

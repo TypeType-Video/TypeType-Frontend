@@ -10,6 +10,7 @@ export type AdminSettings = {
   allowGuest: boolean;
   forceEmailVerification: boolean;
   activeSessionsEnabled: boolean;
+  privacyNotice: string | null;
   localLoginEnabled: boolean;
   oidcAutoRedirect: boolean;
   accessMode: AccessMode;

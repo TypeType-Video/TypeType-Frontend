@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useAdminUsers } from "../hooks/use-admin-users";
 import { useInterfaceLocale } from "../hooks/use-interface-locale";
 import { type AdminFilter, matchesAdminFilter } from "../lib/admin-console";
+import { ApiError } from "../lib/api";
 import { m } from "../paraglide/messages.js";
 import { AdminUserDetailPanel } from "./admin-user-detail-panel";
 import { AdminUserGrid } from "./admin-user-grid";
@@ -25,7 +26,7 @@ export function AdminUsersSection({ enabled, onToast }: Props) {
   const [resetTokenData, setResetTokenData] = useState<{ email: string; token: string } | null>(
     null,
   );
-  const { query, role, suspend, resetToken } = useAdminUsers(enabled, page, PAGE_SIZE);
+  const { query, role, suspend, resetToken, remove } = useAdminUsers(enabled, page, PAGE_SIZE);
 
   const users = query.data?.items ?? [];
   const total = query.data?.total ?? 0;
@@ -34,7 +35,7 @@ export function AdminUsersSection({ enabled, onToast }: Props) {
   const pageStart = total === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1;
   const pageEnd = total === 0 ? 0 : Math.min(currentPage * PAGE_SIZE, total);
   const searchTerm = search.trim().toLowerCase();
-  const busy = role.isPending || suspend.isPending || resetToken.isPending;
+  const busy = role.isPending || suspend.isPending || resetToken.isPending || remove.isPending;
 
   const filtered = useMemo(
     () =>
@@ -118,6 +119,20 @@ export function AdminUsersSection({ enabled, onToast }: Props) {
                 onError: () => onToast(m.admin_users_update_failed()),
               },
             );
+          }}
+          onDelete={(id) => {
+            remove.mutate(id, {
+              onSuccess: () => {
+                setSelectedUserId(null);
+                onToast(m.admin_users_deleted());
+              },
+              onError: (error) =>
+                onToast(
+                  error instanceof ApiError && error.status === 409
+                    ? m.account_delete_last_admin()
+                    : m.admin_users_delete_failed(),
+                ),
+            });
           }}
           onReset={(id, email) => {
             resetToken.mutate(id, {

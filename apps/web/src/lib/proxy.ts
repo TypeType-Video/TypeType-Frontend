@@ -116,6 +116,8 @@ function needsProxy(url: string): boolean {
 
 export function proxyImage(url: string, size: ImageSize = "card"): string {
   if (!url) return url;
+  // Plugin images come already signed by the server, as a path under the API.
+  if (url.startsWith("/plugins/media/")) return `${absoluteBase()}${url}`;
   const raw = extractProxyTarget(url) ?? url;
   const normalized = normalizeBilibiliImageUrl(
     raw.startsWith("httpss://") ? `https://${raw.slice(9)}` : raw,

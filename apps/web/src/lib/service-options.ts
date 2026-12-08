@@ -4,7 +4,8 @@ import type { ServiceId } from "../types/user";
 export type ServiceOption = {
   id: ServiceId;
   label: string;
-  path: string;
+  path?: string;
+  image?: string;
   color: string;
 };
 
@@ -14,8 +15,11 @@ export const SERVICE_OPTIONS: ServiceOption[] = [
   { id: 5, label: "BiliBili", path: siBilibili.path, color: "#00A1D6" },
 ];
 
-export function serviceAlternatives(activeService: ServiceId): ServiceOption[] {
-  return SERVICE_OPTIONS.filter((service) => service.id !== activeService);
+export function serviceAlternatives(
+  options: ServiceOption[],
+  activeService: ServiceId,
+): ServiceOption[] {
+  return options.filter((service) => service.id !== activeService);
 }
 
 export const TWITCH_SEARCH_OPTION = { label: "Twitch", path: siTwitch.path, color: "#9146FF" };
@@ -48,4 +52,17 @@ export function nextTwitchSearchRoute(
 ): ServiceNavigation | null {
   if (pathname !== "/search") return null;
   return { to: "/twitch/search", search: { q: new URLSearchParams(searchStr).get("q") ?? "" } };
+}
+
+// The search page keeps the service its link names, plugin services included; a missing or broken id falls back to
+// the viewer's default service.
+export function searchRouteService(
+  pathname: string,
+  searchStr: string,
+  fallback: ServiceId,
+): ServiceId {
+  const params = new URLSearchParams(searchStr);
+  const requested =
+    pathname === "/search" && params.has("service") ? Number(params.get("service")) : fallback;
+  return Number.isInteger(requested) && requested >= 0 ? requested : 0;
 }
