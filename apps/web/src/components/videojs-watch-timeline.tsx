@@ -28,7 +28,7 @@ function SponsorBlockLayer({ segments, adBreak }: LayerProps) {
       {segments.map((segment) => {
         const color = getSponsorBlockCategoryColor(segment.category);
         if (!color) return null;
-        const start = getSponsorBlockStartTime(segment, duration);
+        const start = getSponsorBlockStartTime(segment);
         const end = getSponsorBlockEndTime(segment, duration);
         return (
           <span

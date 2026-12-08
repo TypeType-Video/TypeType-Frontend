@@ -21,7 +21,7 @@ type SegmentBarProps = {
 function SegmentBar({ segment, duration }: SegmentBarProps) {
   const color = getSponsorBlockCategoryColor(segment.category);
   if (!color) return null;
-  const startTime = getSponsorBlockStartTime(segment, duration);
+  const startTime = getSponsorBlockStartTime(segment);
   const endTime = getSponsorBlockEndTime(segment, duration);
   const left = (startTime / duration) * 100;
   const width = ((endTime - startTime) / duration) * 100;
