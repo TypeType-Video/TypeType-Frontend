@@ -21,13 +21,19 @@ export function vodResumeAt(
     : positionMs;
 }
 
+// A recording grows while its live runs: the length known when the page opened soon sits behind the viewer, and
+// every save past it would be refused as the end of the video. Its saves go without a length until it is over.
+export function progressDurationSec(durationSec: number, recording: boolean): number {
+  return recording ? 0 : durationSec;
+}
+
 export function useTwitchVodProgress(id: string, durationSec: number, recording = false) {
   const url = twitchVodProgressUrl(id);
   const progress = useProgress(url);
   const save = useSaveProgress(url);
   const watchedThreshold = useWatchedThreshold();
   const persistence = useWatchProgressPersistence({
-    durationSec,
+    durationSec: progressDurationSec(durationSec, recording),
     isLive: false,
     mutate: (position, keepalive) => save.mutate({ position, keepalive }),
   });
