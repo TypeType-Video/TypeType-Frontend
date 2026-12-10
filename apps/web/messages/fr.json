@@ -2579,6 +2579,22 @@
   "admin_plugins_error_host_taken": "Les liens de {host} vont déjà vers {plugin}. Désactive d'abord {plugin}.",
   "admin_plugins_policy_playback": "Les utilisateurs qui l'activent lui envoient ce qu'ils regardent.",
   "admin_plugins_policy_sockets": "Garde des connexions ouvertes vers",
+  "settings_plugins_description": "Les plugins qui fonctionnent avec votre compte",
+  "settings_plugins_empty": "Aucun plugin de ce serveur ne fonctionne avec les comptes.",
+  "settings_plugins_error": "Les réglages du plugin n'ont pas pu être enregistrés.",
+  "settings_plugins_error_field": "Le champ {field} n'est pas valide.",
+  "settings_plugins_intro": "L'administrateur de ce serveur a ajouté ces plugins. Un plugin que vous activez sait ce que vous regardez et peut agir pour vous avec ce que vous lui donnez. Le désactiver supprime ce que vous lui avez donné.",
+  "settings_plugins_label": "Plugins",
+  "settings_plugins_off_confirm": "Désactiver",
+  "settings_plugins_off_description": "Il ne sait plus ce que vous regardez, et tout ce que vous lui avez donné est supprimé.",
+  "settings_plugins_off_title": "Désactiver {plugin} ?",
   "settings_plugins_secret_stored": "Enregistré, saisissez pour le remplacer",
-  "settings_plugins_secrets_unavailable": "Ce serveur ne peut pas encore stocker de secrets. Demandez à son administrateur de définir la clé des secrets des plugins."
+  "settings_plugins_secrets_unavailable": "Ce serveur ne peut pas encore stocker de secrets. Demandez à son administrateur de définir la clé des secrets des plugins.",
+  "settings_plugins_toggle": "Utiliser {plugin} avec mon compte",
+  "settings_plugins_warning_community": "TypeType ne vérifie pas les plugins de la communauté. Activez-le seulement si vous faites confiance à son auteur.",
+  "settings_plugins_warning_confirm": "Activer",
+  "settings_plugins_warning_hosts": "Il peut contacter ces sites pour vous",
+  "settings_plugins_warning_receives": "Il sait ce que vous regardez sur tous vos appareils : le titre, la chaîne, la position, et quand vous mettez en pause ou arrêtez.",
+  "settings_plugins_warning_secrets": "Ce que vous saisissez dans ses champs secrets est stocké chiffré, n'est plus jamais affiché et n'est donné qu'à ce plugin.",
+  "settings_plugins_warning_title": "Activer {plugin} ?"
 }

@@ -2579,6 +2579,22 @@
   "admin_plugins_error_host_taken": "{host} 的链接已由 {plugin} 处理。请先停用 {plugin}。",
   "admin_plugins_policy_playback": "开启它的用户会把播放内容发送给它。",
   "admin_plugins_policy_sockets": "保持连接到",
+  "settings_plugins_description": "与你的账户配合使用的插件",
+  "settings_plugins_empty": "本服务器没有与账户配合使用的插件。",
+  "settings_plugins_error": "无法保存插件设置。",
+  "settings_plugins_error_field": "字段 {field} 无效。",
+  "settings_plugins_intro": "这些插件由本服务器的管理员添加。你开启的插件会知道你在播放什么，并能用你提供的信息代你操作。关闭插件会删除你提供给它的一切。",
+  "settings_plugins_label": "插件",
+  "settings_plugins_off_confirm": "关闭",
+  "settings_plugins_off_description": "它将不再知道你在播放什么，你提供给它的一切都会被删除。",
+  "settings_plugins_off_title": "关闭 {plugin}？",
   "settings_plugins_secret_stored": "已保存，输入新内容可替换",
-  "settings_plugins_secrets_unavailable": "本服务器尚不能保存机密信息。请让管理员设置插件机密密钥。"
+  "settings_plugins_secrets_unavailable": "本服务器尚不能保存机密信息。请让管理员设置插件机密密钥。",
+  "settings_plugins_toggle": "在我的账户中使用 {plugin}",
+  "settings_plugins_warning_community": "TypeType 不审核社区插件。只有在你信任其作者时才开启。",
+  "settings_plugins_warning_confirm": "开启",
+  "settings_plugins_warning_hosts": "它可以代你访问这些网站",
+  "settings_plugins_warning_receives": "它会知道你在所有设备上播放的内容：标题、频道、播放位置，以及你何时暂停或停止。",
+  "settings_plugins_warning_secrets": "你在其保密字段中输入的内容会加密保存，不会再显示，且只提供给此插件。",
+  "settings_plugins_warning_title": "开启 {plugin}？"
 }

@@ -2579,6 +2579,22 @@
   "admin_plugins_error_host_taken": "Links auf {host} gehen bereits an {plugin}. Deaktiviere zuerst {plugin}.",
   "admin_plugins_policy_playback": "Nutzer, die es einschalten, senden ihm, was sie abspielen.",
   "admin_plugins_policy_sockets": "Hält Verbindungen offen zu",
+  "settings_plugins_description": "Plugins, die mit deinem Konto arbeiten",
+  "settings_plugins_empty": "Kein Plugin auf diesem Server arbeitet mit Konten.",
+  "settings_plugins_error": "Die Plugin-Einstellungen konnten nicht gespeichert werden.",
+  "settings_plugins_error_field": "Das Feld {field} ist ungültig.",
+  "settings_plugins_intro": "Der Admin dieses Servers hat diese Plugins hinzugefügt. Ein Plugin, das du einschaltest, erfährt, was du abspielst, und kann mit dem, was du ihm gibst, für dich handeln. Beim Ausschalten wird alles gelöscht, was du ihm gegeben hast.",
+  "settings_plugins_label": "Plugins",
+  "settings_plugins_off_confirm": "Ausschalten",
+  "settings_plugins_off_description": "Es erfährt nicht mehr, was du abspielst, und alles, was du ihm gegeben hast, wird gelöscht.",
+  "settings_plugins_off_title": "{plugin} ausschalten?",
   "settings_plugins_secret_stored": "Gespeichert, zum Ersetzen neu eingeben",
-  "settings_plugins_secrets_unavailable": "Dieser Server kann noch keine Geheimnisse speichern. Bitte den Admin, den Plugin-Geheimnisschlüssel zu setzen."
+  "settings_plugins_secrets_unavailable": "Dieser Server kann noch keine Geheimnisse speichern. Bitte den Admin, den Plugin-Geheimnisschlüssel zu setzen.",
+  "settings_plugins_toggle": "{plugin} mit meinem Konto verwenden",
+  "settings_plugins_warning_community": "TypeType prüft Community-Plugins nicht. Schalte es nur ein, wenn du seinem Autor vertraust.",
+  "settings_plugins_warning_confirm": "Einschalten",
+  "settings_plugins_warning_hosts": "Es kann diese Seiten für dich erreichen",
+  "settings_plugins_warning_receives": "Es erfährt auf allen Geräten, was du abspielst: Titel, Kanal, Position und wann du pausierst oder stoppst.",
+  "settings_plugins_warning_secrets": "Was du in seine geheimen Felder eingibst, wird verschlüsselt gespeichert, nie wieder angezeigt und nur diesem Plugin gegeben.",
+  "settings_plugins_warning_title": "{plugin} einschalten?"
 }

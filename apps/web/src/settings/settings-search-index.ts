@@ -59,6 +59,7 @@ function sectionRows(): Record<SettingsSection, Row[]> {
       { title: m.data_portability_title() },
     ],
     api: [{ title: m.presence_title() }],
+    plugins: [],
     privacy: [
       { title: m.ui_watch_history_tracking() },
       { title: m.portability_category_history() },

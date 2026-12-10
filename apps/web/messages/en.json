@@ -2579,6 +2579,22 @@
   "admin_plugins_error_host_taken": "Links on {host} already go to {plugin}. Disable {plugin} first.",
   "admin_plugins_policy_playback": "Users who turn it on send it what they play.",
   "admin_plugins_policy_sockets": "Keeps connections open to",
+  "settings_plugins_description": "Plugins that work with your account",
+  "settings_plugins_empty": "No plugin on this server works with accounts.",
+  "settings_plugins_error": "The plugin settings could not be saved.",
+  "settings_plugins_error_field": "The field {field} is not valid.",
+  "settings_plugins_intro": "The admin of this server added these plugins. A plugin you turn on hears what you play and can act for you with what you give it. Turning it off deletes what you gave it.",
+  "settings_plugins_label": "Plugins",
+  "settings_plugins_off_confirm": "Turn off",
+  "settings_plugins_off_description": "It stops hearing what you play, and everything you gave it is deleted.",
+  "settings_plugins_off_title": "Turn off {plugin}?",
   "settings_plugins_secret_stored": "Saved, type to replace it",
-  "settings_plugins_secrets_unavailable": "This server cannot store secrets yet. Ask its admin to set the plugin secret key."
+  "settings_plugins_secrets_unavailable": "This server cannot store secrets yet. Ask its admin to set the plugin secret key.",
+  "settings_plugins_toggle": "Use {plugin} with my account",
+  "settings_plugins_warning_community": "TypeType does not review community plugins. Turn it on only if you trust its author.",
+  "settings_plugins_warning_confirm": "Turn on",
+  "settings_plugins_warning_hosts": "It can reach these sites for you",
+  "settings_plugins_warning_receives": "It hears what you play on every device: the title, the channel, the position, and when you pause or stop.",
+  "settings_plugins_warning_secrets": "What you type in its secret fields is stored encrypted, never shown again, and only given to this plugin.",
+  "settings_plugins_warning_title": "Turn on {plugin}?"
 }

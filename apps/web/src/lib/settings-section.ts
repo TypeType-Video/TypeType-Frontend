@@ -7,6 +7,7 @@ export type SettingsSection =
   | "notifications"
   | "import"
   | "api"
+  | "plugins"
   | "privacy"
   | "blocked"
   | "focus"
@@ -25,6 +26,7 @@ export function isSettingsSection(value: unknown): value is SettingsSection {
     value === "notifications" ||
     value === "import" ||
     value === "api" ||
+    value === "plugins" ||
     value === "privacy" ||
     value === "blocked" ||
     value === "focus" ||
