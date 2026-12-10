@@ -4,27 +4,21 @@ import {
   reportPlaybackStart,
   reportPlaybackStop,
   type SessionPlaybackPayload,
-  type SessionPlaybackStartPayload,
 } from "../lib/api-admin-sessions";
 import { getSessionDevicePayload } from "../lib/session-device";
-import type { VideoStream } from "../types/stream";
+import { type SessionVideo, sessionPlaybackPayload } from "../lib/session-playback-payload";
 import { useAuth } from "./use-auth";
 
 const PROGRESS_INTERVAL_MS = 15_000;
 
 type Args = {
-  stream: VideoStream;
+  stream: SessionVideo;
   isLive: boolean;
   onTimeUpdate: (positionMs: number) => void;
   onPause: () => void;
   onSeeked: () => void;
   onEnded: () => void;
 };
-
-function durationMs(durationSec: number): number | null {
-  if (!Number.isFinite(durationSec) || durationSec <= 0) return null;
-  return Math.round(durationSec * 1000);
-}
 
 export function useWatchSessionReporting({
   stream,
@@ -35,23 +29,15 @@ export function useWatchSessionReporting({
   onEnded,
 }: Args) {
   const { status } = useAuth();
-  const enabled = status === "authenticated" && !isLive;
+  const enabled = status === "authenticated";
   const startedRef = useRef(false);
   const lastReportRef = useRef(0);
   const positionRef = useRef(0);
 
   const buildPayload = useCallback(
-    (positionMs: number, paused: boolean): SessionPlaybackStartPayload => ({
-      ...getSessionDevicePayload(),
-      videoUrl: stream.id,
-      title: stream.title,
-      thumbnail: stream.thumbnail,
-      channelName: stream.channelName,
-      positionMs: Math.max(0, Math.round(positionMs)),
-      durationMs: durationMs(stream.duration),
-      paused,
-    }),
-    [stream.channelName, stream.duration, stream.id, stream.thumbnail, stream.title],
+    (positionMs: number, paused: boolean) =>
+      sessionPlaybackPayload(stream, isLive, positionMs, paused, getSessionDevicePayload()),
+    [stream, isLive],
   );
 
   const start = useCallback(

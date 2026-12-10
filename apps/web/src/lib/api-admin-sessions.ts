@@ -16,8 +16,10 @@ export type SessionPlaybackPayload = SessionDevicePayload & {
   title?: string;
   thumbnail?: string | null;
   channelName?: string | null;
+  channelUrl?: string | null;
   positionMs?: number;
   durationMs?: number | null;
+  isLive?: boolean;
   paused?: boolean;
 };
 
@@ -26,8 +28,10 @@ export type SessionPlaybackStartPayload = SessionDevicePayload & {
   title: string;
   thumbnail?: string | null;
   channelName?: string | null;
+  channelUrl?: string | null;
   positionMs?: number;
   durationMs?: number | null;
+  isLive?: boolean;
   paused?: boolean;
 };
 
