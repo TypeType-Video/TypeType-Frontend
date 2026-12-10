@@ -91,7 +91,7 @@ export const VISIT_STEPS: PrivacyBlock[] = [
       },
     ],
     code: [
-      { text: m.privacy_code_media_proxy, href: serverCode("internal/api/proxy.go#L145") },
+      { text: m.privacy_code_media_proxy, href: serverCode("internal/api/proxy.go#L128") },
       { text: m.privacy_code_image_proxy, href: webCode("apps/web/src/lib/proxy.ts#L117") },
       {
         text: m.privacy_code_sponsorblock,
@@ -183,7 +183,7 @@ export const VISIT_STEPS: PrivacyBlock[] = [
       { text: m.privacy_code_export, href: serverCode("internal/api/backup.go#L235") },
       {
         text: m.privacy_code_account_delete,
-        href: serverCode("internal/auth/account_delete.go#L55-L108"),
+        href: serverCode("internal/auth/account_delete.go#L56-L109"),
       },
     ],
   },

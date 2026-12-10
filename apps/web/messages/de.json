@@ -2596,5 +2596,16 @@
   "settings_plugins_warning_hosts": "Es kann diese Seiten für dich erreichen",
   "settings_plugins_warning_receives": "Es erfährt auf allen Geräten, was du abspielst: Titel, Kanal, Position und wann du pausierst oder stoppst.",
   "settings_plugins_warning_secrets": "Was du in seine geheimen Felder eingibst, wird verschlüsselt gespeichert, nie wieder angezeigt und nur diesem Plugin gegeben.",
-  "settings_plugins_warning_title": "{plugin} einschalten?"
+  "settings_plugins_warning_title": "{plugin} einschalten?",
+  "privacy_plugins_title": "Mit deinem Konto verknüpfte Plugins",
+  "privacy_plugins_on": "Du, Plugin für Plugin, sobald der Administrator es installiert und ihm erlaubt hat, zu empfangen, was Nutzer abspielen.",
+  "privacy_plugins_stored_fields": "Die Felder, die du ausfüllst. Geheime Felder werden mit einem Schlüssel außerhalb der Datenbank verschlüsselt und öffnen sich nur für dich und dieses Plugin.",
+  "privacy_plugins_stored_removed": "Das Ausschalten des Plugins oder das Löschen deines Kontos löscht sie.",
+  "privacy_plugins_sent_plugin": "An das Plugin, das im Server läuft: was du abspielst (Titel, Kanal, Position, Pause und Stopp) und deine Felder. Es kennt dich über eine Kennung nur für dieses Plugin, nie dein Konto oder deine E-Mail.",
+  "privacy_plugins_sent_hosts": "Vom Plugin nur an die Seiten, die der Administrator freigegeben hat. Du siehst sie, bevor du es einschaltest.",
+  "privacy_code_plugins_table": "Was gespeichert wird",
+  "privacy_code_plugins_sealed": "Verschlüsselte geheime Felder",
+  "privacy_code_plugins_id": "Die Kennung, die ein Plugin sieht",
+  "privacy_code_plugins_logs": "Geheimnisse bleiben aus Logs und Fehlern heraus",
+  "privacy_code_plugins_removed": "Ein Plugin ausschalten"
 }

@@ -2596,5 +2596,16 @@
   "settings_plugins_warning_hosts": "它可以代你访问这些网站",
   "settings_plugins_warning_receives": "它会知道你在所有设备上播放的内容：标题、频道、播放位置，以及你何时暂停或停止。",
   "settings_plugins_warning_secrets": "你在其保密字段中输入的内容会加密保存，不会再显示，且只提供给此插件。",
-  "settings_plugins_warning_title": "开启 {plugin}？"
+  "settings_plugins_warning_title": "开启 {plugin}？",
+  "privacy_plugins_title": "与你的账户关联的插件",
+  "privacy_plugins_on": "由你逐个开启，前提是管理员已安装该插件并允许它接收用户的播放内容。",
+  "privacy_plugins_stored_fields": "你填写的字段。保密字段使用保存在数据库之外的密钥加密，只能为你和该插件解开。",
+  "privacy_plugins_stored_removed": "关闭插件或删除账户会将其删除。",
+  "privacy_plugins_sent_plugin": "发送给在服务器内运行的插件：你播放的内容（标题、频道、位置、暂停和停止）以及你的字段。它通过只属于该插件的标识符识别你，绝不会得到你的账户或邮箱。",
+  "privacy_plugins_sent_hosts": "插件只会访问管理员批准的网站。你在开启前就能看到它们。",
+  "privacy_code_plugins_table": "保存的内容",
+  "privacy_code_plugins_sealed": "加密的保密字段",
+  "privacy_code_plugins_id": "插件看到的标识符",
+  "privacy_code_plugins_logs": "机密信息不进入日志和错误",
+  "privacy_code_plugins_removed": "关闭插件"
 }

@@ -92,10 +92,10 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
       nothing,
     ],
     code: [
-      { text: m.privacy_code_sessions_kept, href: serverCode("internal/api/sessions.go#L17-L48") },
+      { text: m.privacy_code_sessions_kept, href: serverCode("internal/api/sessions.go#L19-L50") },
       {
         text: m.privacy_code_sessions_switch,
-        href: serverCode("internal/api/sessions.go#L115-L117"),
+        href: serverCode("internal/api/sessions.go#L123-L126"),
       },
     ],
     activeOn: (instance) => instance.activeSessions.enabled,
@@ -125,6 +125,40 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
       { label: m.privacy_fact_sent, items: [m.privacy_presence_sent] },
     ],
     code: [{ text: m.privacy_code_presence, href: serverCode("internal/api/presence.go#L15-L16") }],
+  },
+  {
+    id: "plugins",
+    title: m.privacy_plugins_title,
+    facts: [
+      { label: m.privacy_fact_turned_on_by, items: [m.privacy_plugins_on] },
+      {
+        label: m.privacy_fact_stored,
+        items: [m.privacy_plugins_stored_fields, m.privacy_plugins_stored_removed],
+      },
+      {
+        label: m.privacy_fact_sent,
+        items: [m.privacy_plugins_sent_plugin, m.privacy_plugins_sent_hosts],
+      },
+    ],
+    code: [
+      {
+        text: m.privacy_code_plugins_table,
+        href: serverCode("internal/db/migrations.sql#L724-L733"),
+      },
+      {
+        text: m.privacy_code_plugins_sealed,
+        href: serverCode("internal/plugins/vault.go#L37-L53"),
+      },
+      { text: m.privacy_code_plugins_id, href: serverCode("internal/plugins/vault.go#L75-L77") },
+      {
+        text: m.privacy_code_plugins_logs,
+        href: serverCode("internal/plugins/account_call.go#L17-L18"),
+      },
+      {
+        text: m.privacy_code_plugins_removed,
+        href: serverCode("internal/plugins/accounts.go#L189-L199"),
+      },
+    ],
   },
   {
     id: "rss",

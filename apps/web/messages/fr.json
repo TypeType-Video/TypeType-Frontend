@@ -2596,5 +2596,16 @@
   "settings_plugins_warning_hosts": "Il peut contacter ces sites pour vous",
   "settings_plugins_warning_receives": "Il sait ce que vous regardez sur tous vos appareils : le titre, la chaîne, la position, et quand vous mettez en pause ou arrêtez.",
   "settings_plugins_warning_secrets": "Ce que vous saisissez dans ses champs secrets est stocké chiffré, n'est plus jamais affiché et n'est donné qu'à ce plugin.",
-  "settings_plugins_warning_title": "Activer {plugin} ?"
+  "settings_plugins_warning_title": "Activer {plugin} ?",
+  "privacy_plugins_title": "Plugins liés à votre compte",
+  "privacy_plugins_on": "Vous, plugin par plugin, une fois que l'administrateur l'a installé et l'a autorisé à recevoir ce que les utilisateurs regardent.",
+  "privacy_plugins_stored_fields": "Les champs que vous remplissez. Les champs secrets sont chiffrés avec une clé gardée hors de la base de données et ne s'ouvrent que pour vous et ce plugin.",
+  "privacy_plugins_stored_removed": "Désactiver le plugin, ou supprimer votre compte, les supprime.",
+  "privacy_plugins_sent_plugin": "Au plugin, qui tourne dans le serveur : ce que vous regardez (titre, chaîne, position, pause et arrêt) et vos champs. Il vous connaît par un identifiant fait pour ce seul plugin, jamais votre compte ni votre e-mail.",
+  "privacy_plugins_sent_hosts": "Depuis le plugin, seulement vers les sites que l'administrateur a approuvés. Vous les voyez avant de l'activer.",
+  "privacy_code_plugins_table": "Ce qui est conservé",
+  "privacy_code_plugins_sealed": "Champs secrets chiffrés",
+  "privacy_code_plugins_id": "L'identifiant que voit un plugin",
+  "privacy_code_plugins_logs": "Secrets tenus hors des journaux et des erreurs",
+  "privacy_code_plugins_removed": "Désactiver un plugin"
 }

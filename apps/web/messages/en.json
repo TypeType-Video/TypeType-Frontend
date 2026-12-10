@@ -2596,5 +2596,16 @@
   "settings_plugins_warning_hosts": "It can reach these sites for you",
   "settings_plugins_warning_receives": "It hears what you play on every device: the title, the channel, the position, and when you pause or stop.",
   "settings_plugins_warning_secrets": "What you type in its secret fields is stored encrypted, never shown again, and only given to this plugin.",
-  "settings_plugins_warning_title": "Turn on {plugin}?"
+  "settings_plugins_warning_title": "Turn on {plugin}?",
+  "privacy_plugins_title": "Plugins linked to your account",
+  "privacy_plugins_on": "You, plugin by plugin, once the administrator installed it and allowed it to receive what users play.",
+  "privacy_plugins_stored_fields": "The fields you fill in. Secret fields are encrypted with a key kept outside the database and only open for you and that plugin.",
+  "privacy_plugins_stored_removed": "Turning the plugin off, or deleting your account, deletes them.",
+  "privacy_plugins_sent_plugin": "To the plugin, which runs inside the server: what you play (title, channel, position, pause and stop) and your fields. It knows you by an identifier made for that plugin alone, never your account or email.",
+  "privacy_plugins_sent_hosts": "From the plugin, only to the sites the administrator approved. You see them before you turn it on.",
+  "privacy_code_plugins_table": "What is kept",
+  "privacy_code_plugins_sealed": "Encrypted secret fields",
+  "privacy_code_plugins_id": "The identifier a plugin sees",
+  "privacy_code_plugins_logs": "Secrets kept out of logs and errors",
+  "privacy_code_plugins_removed": "Turning a plugin off"
 }
