@@ -2607,5 +2607,6 @@
   "privacy_code_plugins_sealed": "加密的保密字段",
   "privacy_code_plugins_id": "插件看到的标识符",
   "privacy_code_plugins_logs": "机密信息不进入日志和错误",
-  "privacy_code_plugins_removed": "关闭插件"
+  "privacy_code_plugins_removed": "关闭插件",
+  "settings_plugins_warning_acts": "它会用你提供的信息在另一个网站上操作。该网站可能拒绝它，或限制、关闭你在那里的账户。"
 }

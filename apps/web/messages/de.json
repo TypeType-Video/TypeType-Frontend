@@ -2607,5 +2607,6 @@
   "privacy_code_plugins_sealed": "Verschlüsselte geheime Felder",
   "privacy_code_plugins_id": "Die Kennung, die ein Plugin sieht",
   "privacy_code_plugins_logs": "Geheimnisse bleiben aus Logs und Fehlern heraus",
-  "privacy_code_plugins_removed": "Ein Plugin ausschalten"
+  "privacy_code_plugins_removed": "Ein Plugin ausschalten",
+  "settings_plugins_warning_acts": "Es handelt mit dem, was du ihm gibst, auf einer anderen Seite. Diese Seite kann das ablehnen oder dein Konto dort einschränken oder schließen."
 }

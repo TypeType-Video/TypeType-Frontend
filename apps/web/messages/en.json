@@ -2607,5 +2607,6 @@
   "privacy_code_plugins_sealed": "Encrypted secret fields",
   "privacy_code_plugins_id": "The identifier a plugin sees",
   "privacy_code_plugins_logs": "Secrets kept out of logs and errors",
-  "privacy_code_plugins_removed": "Turning a plugin off"
+  "privacy_code_plugins_removed": "Turning a plugin off",
+  "settings_plugins_warning_acts": "It acts on another site with what you give it. That site may refuse it, or limit or close your account there."
 }

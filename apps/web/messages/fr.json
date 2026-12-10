@@ -2607,5 +2607,6 @@
   "privacy_code_plugins_sealed": "Champs secrets chiffrés",
   "privacy_code_plugins_id": "L'identifiant que voit un plugin",
   "privacy_code_plugins_logs": "Secrets tenus hors des journaux et des erreurs",
-  "privacy_code_plugins_removed": "Désactiver un plugin"
+  "privacy_code_plugins_removed": "Désactiver un plugin",
+  "settings_plugins_warning_acts": "Il agit sur un autre site avec ce que vous lui donnez. Ce site peut le refuser, ou limiter ou fermer votre compte chez lui."
 }

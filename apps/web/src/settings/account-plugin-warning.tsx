@@ -39,6 +39,7 @@ export function AccountPluginWarning({ plugin, pending, onConfirm, onCancel }: P
           {m.settings_plugins_warning_title({ plugin: plugin.name })}
         </p>
         <p className="text-xs text-fg-muted">{m.settings_plugins_warning_receives()}</p>
+        <p className="text-xs text-fg-muted">{m.settings_plugins_warning_acts()}</p>
         <div className="space-y-1.5">
           <p className="text-xs font-medium text-fg-muted">{m.settings_plugins_warning_hosts()}</p>
           {hosts.length === 0 ? (
