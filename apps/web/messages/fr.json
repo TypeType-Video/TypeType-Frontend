@@ -2608,5 +2608,10 @@
   "privacy_code_plugins_id": "L'identifiant que voit un plugin",
   "privacy_code_plugins_logs": "Secrets tenus hors des journaux et des erreurs",
   "privacy_code_plugins_removed": "Désactiver un plugin",
-  "settings_plugins_warning_acts": "Il agit sur un autre site avec ce que vous lui donnez. Ce site peut le refuser, ou limiter ou fermer votre compte chez lui."
+  "settings_plugins_warning_acts": "Il agit sur un autre site avec ce que vous lui donnez. Ce site peut le refuser, ou limiter ou fermer votre compte chez lui.",
+  "sg_hide_from_all": "Masquer de Tous les abonnements",
+  "sg_show_in_all": "Afficher dans Tous les abonnements",
+  "sg_hidden_from_all": "Masqué de Tous les abonnements : ses chaînes ne s'affichent que dans ce groupe",
+  "sg_group_hidden": "{group} n'apparaît plus dans Tous les abonnements.",
+  "sg_group_shown": "{group} apparaît de nouveau dans Tous les abonnements."
 }

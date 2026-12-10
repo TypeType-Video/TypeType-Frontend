@@ -1,4 +1,4 @@
-import { MoreHorizontal } from "lucide-react";
+import { EyeOff, MoreHorizontal } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useGroupActionMenu } from "../../hooks/use-group-action-menu";
 import { m } from "../../paraglide/messages.js";
@@ -12,6 +12,7 @@ type Props = {
   onSelect: () => void;
   onRename: (name: string) => Promise<boolean>;
   onCancelRename: () => void;
+  onToggleHidden: () => void;
   onDelete: () => void;
 };
 
@@ -22,6 +23,7 @@ export function GroupSidebarItem({
   onSelect,
   onRename,
   onCancelRename,
+  onToggleHidden,
   onDelete,
 }: Props): React.JSX.Element {
   const [renaming, setRenaming] = useState(false);
@@ -59,8 +61,15 @@ export function GroupSidebarItem({
         aria-current={active ? "true" : undefined}
         className="flex h-full min-w-0 flex-1 items-center justify-between gap-2 px-2 text-left text-sm hover:bg-surface-strong hover:text-fg disabled:opacity-50"
       >
-        <span className="truncate" title={group.name}>
-          {group.name}
+        <span className="flex min-w-0 items-center gap-1.5">
+          <span className="truncate" title={group.name}>
+            {group.name}
+          </span>
+          {group.hiddenFromAll && (
+            <span role="img" aria-label={m.sg_hidden_from_all()} title={m.sg_hidden_from_all()}>
+              <EyeOff size={13} className="shrink-0 text-fg-muted" aria-hidden="true" />
+            </span>
+          )}
         </span>
         <span className="text-xs text-fg-muted tabular-nums">{group.channelCount}</span>
       </button>
@@ -100,6 +109,20 @@ export function GroupSidebarItem({
             }}
           >
             {m.sg_rename_group()}
+          </button>
+          <button
+            type="button"
+            role="menuitemcheckbox"
+            aria-checked={Boolean(group.hiddenFromAll)}
+            tabIndex={-1}
+            disabled={disabled}
+            className="sg-menu-item"
+            onClick={() => {
+              menu.close(true);
+              onToggleHidden();
+            }}
+          >
+            {group.hiddenFromAll ? m.sg_show_in_all() : m.sg_hide_from_all()}
           </button>
           <button
             type="button"

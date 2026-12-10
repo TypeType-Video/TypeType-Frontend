@@ -5,6 +5,7 @@ import { useSubscriptionGroups } from "../../hooks/use-subscription-groups";
 import {
   createSubscriptionGroup,
   renameSubscriptionGroup,
+  setGroupHiddenFromAll,
   updateGroupMemberships,
 } from "../../lib/api-subscription-groups";
 import { channelMembershipChanges } from "../../lib/subscription-group-selection";
@@ -76,6 +77,14 @@ export function GroupManager(): React.JSX.Element {
           }
           onRename={(id, name) =>
             actions.run(() => renameSubscriptionGroup(id, name), m.sg_group_renamed(), "groups")
+          }
+          onToggleHidden={(group) =>
+            actions.run(
+              () => setGroupHiddenFromAll(group.id, !group.hiddenFromAll),
+              group.hiddenFromAll
+                ? m.sg_group_shown({ group: group.name })
+                : m.sg_group_hidden({ group: group.name }),
+            )
           }
           onDelete={setConfirmation}
           onCancelRename={actions.clearError}

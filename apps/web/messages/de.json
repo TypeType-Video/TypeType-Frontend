@@ -2608,5 +2608,10 @@
   "privacy_code_plugins_id": "Die Kennung, die ein Plugin sieht",
   "privacy_code_plugins_logs": "Geheimnisse bleiben aus Logs und Fehlern heraus",
   "privacy_code_plugins_removed": "Ein Plugin ausschalten",
-  "settings_plugins_warning_acts": "Es handelt mit dem, was du ihm gibst, auf einer anderen Seite. Diese Seite kann das ablehnen oder dein Konto dort einschränken oder schließen."
+  "settings_plugins_warning_acts": "Es handelt mit dem, was du ihm gibst, auf einer anderen Seite. Diese Seite kann das ablehnen oder dein Konto dort einschränken oder schließen.",
+  "sg_hide_from_all": "In Alle Abonnements ausblenden",
+  "sg_show_in_all": "In Alle Abonnements anzeigen",
+  "sg_hidden_from_all": "In Alle Abonnements ausgeblendet: seine Kanäle erscheinen nur in dieser Gruppe",
+  "sg_group_hidden": "{group} erscheint nicht mehr in Alle Abonnements.",
+  "sg_group_shown": "{group} erscheint wieder in Alle Abonnements."
 }

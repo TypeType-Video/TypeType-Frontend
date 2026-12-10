@@ -2608,5 +2608,10 @@
   "privacy_code_plugins_id": "The identifier a plugin sees",
   "privacy_code_plugins_logs": "Secrets kept out of logs and errors",
   "privacy_code_plugins_removed": "Turning a plugin off",
-  "settings_plugins_warning_acts": "It acts on another site with what you give it. That site may refuse it, or limit or close your account there."
+  "settings_plugins_warning_acts": "It acts on another site with what you give it. That site may refuse it, or limit or close your account there.",
+  "sg_hide_from_all": "Hide from All subscriptions",
+  "sg_show_in_all": "Show in All subscriptions",
+  "sg_hidden_from_all": "Hidden from All subscriptions: its channels show only in this group",
+  "sg_group_hidden": "{group} no longer shows in All subscriptions.",
+  "sg_group_shown": "{group} shows in All subscriptions again."
 }

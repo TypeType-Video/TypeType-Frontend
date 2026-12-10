@@ -27,7 +27,9 @@ export function useGroupActionMenu(disabled: boolean): {
       setOpen(false);
       return;
     }
-    const items = menu.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]');
+    const items = menu.current?.querySelectorAll<HTMLButtonElement>(
+      '[role="menuitem"], [role="menuitemcheckbox"]',
+    );
     items?.[startAtEnd.current ? items.length - 1 : 0]?.focus();
     function dismiss(event: Event): void {
       const target = event.target;
@@ -73,7 +75,9 @@ export function useGroupActionMenu(disabled: boolean): {
       } else if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
         event.preventDefault();
         const items = Array.from(
-          menu.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]') ?? [],
+          menu.current?.querySelectorAll<HTMLButtonElement>(
+            '[role="menuitem"], [role="menuitemcheckbox"]',
+          ) ?? [],
         );
         const current =
           document.activeElement instanceof HTMLButtonElement
