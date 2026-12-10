@@ -2576,5 +2576,7 @@
   "admin_plugins_rollback": "Zurück zu {version}",
   "admin_plugins_rolled_back": "{plugin} ist zur vorherigen Version zurückgekehrt",
   "ui_search_failed": "Die Suche konnte nicht geladen werden.",
-  "admin_plugins_error_host_taken": "Links auf {host} gehen bereits an {plugin}. Deaktiviere zuerst {plugin}."
+  "admin_plugins_error_host_taken": "Links auf {host} gehen bereits an {plugin}. Deaktiviere zuerst {plugin}.",
+  "admin_plugins_policy_playback": "Nutzer, die es einschalten, senden ihm, was sie abspielen.",
+  "admin_plugins_policy_sockets": "Hält Verbindungen offen zu"
 }
