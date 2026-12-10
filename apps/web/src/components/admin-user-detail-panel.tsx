@@ -1,6 +1,7 @@
 import { KeyRound, ShieldBan, ShieldCheck, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { adminRoleLabel } from "../lib/admin-console";
+import { overlayLayer } from "../lib/overlay-layers";
 import { m } from "../paraglide/messages.js";
 import type { AuthRole, AuthUser } from "../types/auth";
 import { AdminUserAvatar } from "./admin-user-avatar";
@@ -46,7 +47,7 @@ export function AdminUserDetailPanel({
 
   return (
     <div
-      className="fixed inset-0 z-[80]"
+      className={`fixed inset-0 ${overlayLayer.panel}`}
       role="dialog"
       aria-modal="true"
       aria-label={m.admin_users_details()}

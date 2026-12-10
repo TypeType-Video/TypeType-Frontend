@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
+import { overlayLayer } from "../lib/overlay-layers";
 import { m } from "../paraglide/messages.js";
 
 type Props = {
@@ -34,14 +35,14 @@ export function ConfirmModal({
     <>
       <div
         role="none"
-        className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
+        className={`fixed inset-0 ${overlayLayer.confirm} bg-black/60 backdrop-blur-sm`}
         onClick={onCancel}
       />
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="confirm-title"
-        className="fixed z-50 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-80 bg-surface border border-border-strong rounded-xl shadow-2xl p-5 flex flex-col gap-4"
+        className={`fixed ${overlayLayer.confirm} left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-80 bg-surface border border-border-strong rounded-xl shadow-2xl p-5 flex flex-col gap-4`}
       >
         <div className="flex flex-col gap-1">
           <p id="confirm-title" className="text-sm font-semibold text-fg">
