@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { useTwitchChannel, useTwitchLive } from "../hooks/use-twitch";
 import { useTwitchLiveArchiveProgress } from "../hooks/use-twitch-live-archive-progress";
 import { useTwitchLiveRecovery } from "../hooks/use-twitch-live-recovery";
+import { useTwitchSessionReporting } from "../hooks/use-twitch-session-reporting";
 import { ApiError } from "../lib/api";
 import { rewindRangeMs, rewindTarget } from "../lib/twitch-rewind";
 import { useTwitchRewindStore } from "../stores/twitch-rewind-store";
@@ -33,6 +34,18 @@ export function TwitchLiveView({
   const live = channel.data?.live ?? data?.channel.live;
   const ended = channel.data !== undefined && channel.data.live === undefined && data !== undefined;
   const watchArchive = useTwitchLiveArchiveProgress(live?.archive);
+  const channelUrl = `https://www.twitch.tv/${login.toLowerCase()}`;
+  const session = useTwitchSessionReporting(
+    {
+      id: channelUrl,
+      title: live?.title ?? login,
+      thumbnail: live?.previewUrl ?? "",
+      channelName: data?.channel.displayName ?? login,
+      channelUrl,
+      duration: 0,
+    },
+    true,
+  );
   const archiveId = live?.archive?.id;
   const archiveStart = live?.archive?.startedAt;
   const setChannel = useTwitchRewindStore((state) => state.setChannel);
@@ -101,10 +114,14 @@ export function TwitchLiveView({
               retryKey={recovery.retryKey}
               enabled={!ended}
               onError={recovery.onError}
-              onTimeUpdate={() => {
+              onTimeUpdate={(positionMs) => {
                 recovery.onPlaying();
                 watchArchive();
+                session.handleTimeUpdate(positionMs);
               }}
+              onPause={session.handlePause}
+              onSeeked={session.handleSeeked}
+              onEnded={session.handleEnded}
             >
               {ended && <TwitchLiveEnded login={login} />}
               {!ended && recovery.failed && <TwitchLiveFailed onRetry={recovery.retry} />}
