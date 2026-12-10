@@ -2578,5 +2578,7 @@
   "ui_search_failed": "无法加载搜索结果。",
   "admin_plugins_error_host_taken": "{host} 的链接已由 {plugin} 处理。请先停用 {plugin}。",
   "admin_plugins_policy_playback": "开启它的用户会把播放内容发送给它。",
-  "admin_plugins_policy_sockets": "保持连接到"
+  "admin_plugins_policy_sockets": "保持连接到",
+  "settings_plugins_secret_stored": "已保存，输入新内容可替换",
+  "settings_plugins_secrets_unavailable": "本服务器尚不能保存机密信息。请让管理员设置插件机密密钥。"
 }

@@ -2578,5 +2578,7 @@
   "ui_search_failed": "La recherche n'a pas pu être chargée.",
   "admin_plugins_error_host_taken": "Les liens de {host} vont déjà vers {plugin}. Désactive d'abord {plugin}.",
   "admin_plugins_policy_playback": "Les utilisateurs qui l'activent lui envoient ce qu'ils regardent.",
-  "admin_plugins_policy_sockets": "Garde des connexions ouvertes vers"
+  "admin_plugins_policy_sockets": "Garde des connexions ouvertes vers",
+  "settings_plugins_secret_stored": "Enregistré, saisissez pour le remplacer",
+  "settings_plugins_secrets_unavailable": "Ce serveur ne peut pas encore stocker de secrets. Demandez à son administrateur de définir la clé des secrets des plugins."
 }

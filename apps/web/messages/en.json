@@ -2578,5 +2578,7 @@
   "ui_search_failed": "The search could not be loaded.",
   "admin_plugins_error_host_taken": "Links on {host} already go to {plugin}. Disable {plugin} first.",
   "admin_plugins_policy_playback": "Users who turn it on send it what they play.",
-  "admin_plugins_policy_sockets": "Keeps connections open to"
+  "admin_plugins_policy_sockets": "Keeps connections open to",
+  "settings_plugins_secret_stored": "Saved, type to replace it",
+  "settings_plugins_secrets_unavailable": "This server cannot store secrets yet. Ask its admin to set the plugin secret key."
 }
