@@ -69,6 +69,8 @@ export function ShortsPlayerShell({ targetUrl }: Props) {
   useShortsPrefetch(
     shorts.map((item) => item.id),
     index,
+    useAuthenticatedStream,
+    streamEnabled,
   );
 
   useShortsRouteSync({
