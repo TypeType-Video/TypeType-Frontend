@@ -6,6 +6,7 @@ import { useFocusVisualFilter } from "../hooks/use-focus-visual-filter";
 import { useWatchedThreshold } from "../hooks/use-watched-threshold";
 import { formatDuration, formatPublishedDate, formatViews } from "../lib/format";
 import { relatedVideoThumbnailClassName } from "../lib/layout-preferences";
+import { liveStatus } from "../lib/live-status";
 import { isVideoWatched } from "../lib/watch-progress";
 import { watchRouteSearch } from "../lib/watch-url";
 import { useWatchNavigationStore } from "../stores/watch-navigation-store";
@@ -68,7 +69,7 @@ function RelatedCardComponent({ stream, relatedStreams, size = "default", progre
             <VideoMembershipBadge compact />
           </span>
         )}
-        {(stream.isLive || stream.isPostLive) && (
+        {liveStatus(stream) && (
           <span className="absolute bottom-1 left-1">
             <VideoStatusBadge stream={stream} compact />
           </span>

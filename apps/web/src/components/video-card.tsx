@@ -7,6 +7,7 @@ import { useVideoCardPreview } from "../hooks/use-video-card-preview";
 import { useVideoCardPreflight } from "../hooks/use-video-card-sabr-preflight";
 import { useWatchedThreshold } from "../hooks/use-watched-threshold";
 import { formatDuration, formatPublishedDate, formatViews } from "../lib/format";
+import { liveStatus } from "../lib/live-status";
 import { markWatchIntent } from "../lib/startup-report";
 import { isVideoWatched } from "../lib/watch-progress";
 import { watchListSearch } from "../lib/watch-url";
@@ -126,7 +127,7 @@ function VideoCardComponent({
               <VideoMembershipBadge />
             </span>
           )}
-          {(stream.isLive || stream.isPostLive) && (
+          {liveStatus(stream) && (
             <span className="absolute bottom-1.5 left-1.5">
               <VideoStatusBadge stream={stream} />
             </span>

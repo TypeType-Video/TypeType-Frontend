@@ -10,6 +10,7 @@ import { AllowChannelButton } from "./allow-channel-button";
 import { ChannelAvatar } from "./channel-avatar";
 import { ChannelRouteLink } from "./channel-route-link";
 import { Toast } from "./toast";
+import { VideoStatusBadge } from "./video-status-badge";
 import { VerifiedBadgeIcon } from "./watch-icons";
 import { WatchLikeDislike } from "./watch-like-dislike";
 
@@ -70,6 +71,7 @@ export function WatchInfo({ stream }: Props) {
           {stream.title}
         </h1>
         <span className="mt-0.5 flex flex-shrink-0 items-center gap-1.5 text-base text-fg-muted">
+          <VideoStatusBadge stream={stream} />
           <Eye className="size-4" aria-hidden="true" />
           {formatViews(stream.views)}
         </span>
