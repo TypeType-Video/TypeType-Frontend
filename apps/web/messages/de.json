@@ -2613,5 +2613,10 @@
   "sg_show_in_all": "In Alle Abonnements anzeigen",
   "sg_hidden_from_all": "In Alle Abonnements ausgeblendet: seine Kanäle erscheinen nur in dieser Gruppe",
   "sg_group_hidden": "{group} erscheint nicht mehr in Alle Abonnements.",
-  "sg_group_shown": "{group} erscheint wieder in Alle Abonnements."
+  "sg_group_shown": "{group} erscheint wieder in Alle Abonnements.",
+  "ui_hide_from_continue": "Aus „Ansehen fortsetzen“ entfernen",
+  "ui_hidden_from_continue": "Aus „Ansehen fortsetzen“ entfernt",
+  "ui_hide_from_subscriptions": "In Abonnements ausblenden",
+  "ui_hidden_from_subscriptions": "In deinen Abonnements ausgeblendet",
+  "ui_hide_video_failed": "Das hat nicht geklappt. Versuche es erneut."
 }

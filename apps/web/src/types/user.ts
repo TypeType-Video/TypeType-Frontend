@@ -23,7 +23,10 @@ export type HistoryItem = {
   watchedAt: number;
   publishedAt?: number;
   viewCount?: number;
+  hiddenFromContinue?: boolean;
 };
+
+export type HiddenVideoPlace = "continue" | "subscriptions";
 
 export type SubscriptionItem = {
   channelUrl: string;

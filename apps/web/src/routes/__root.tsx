@@ -4,6 +4,7 @@ import { AmbientLightHost } from "../components/ambient-light";
 import { AppFooter } from "../components/app-footer";
 import { AuthBackdrop } from "../components/auth-backdrop";
 import { GuestDisabledScreen } from "../components/guest-disabled-screen";
+import { HiddenVideoToast } from "../components/hidden-video-toast";
 import { MobileTabBar } from "../components/mobile-tab-bar";
 import { Navbar } from "../components/navbar";
 import { NotFoundPage } from "../components/not-found-page";
@@ -304,6 +305,7 @@ function RootLayoutContent() {
     >
       <PersistentWatchPlayer />
       <ServerStatusHost />
+      <HiddenVideoToast />
       {!watchWebFullscreenPage && <ReleaseNotice />}
       <AmbientLightHost disabled={watchWebFullscreenPage} />
       {!watchWebFullscreenPage && (

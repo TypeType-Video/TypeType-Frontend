@@ -2613,5 +2613,10 @@
   "sg_show_in_all": "在全部订阅中显示",
   "sg_hidden_from_all": "已在全部订阅中隐藏：其频道只在此分组中显示",
   "sg_group_hidden": "{group} 不再显示在全部订阅中。",
-  "sg_group_shown": "{group} 重新显示在全部订阅中。"
+  "sg_group_shown": "{group} 重新显示在全部订阅中。",
+  "ui_hide_from_continue": "从“继续观看”中移除",
+  "ui_hidden_from_continue": "已从“继续观看”中移除",
+  "ui_hide_from_subscriptions": "在订阅中隐藏",
+  "ui_hidden_from_subscriptions": "已在你的订阅中隐藏",
+  "ui_hide_video_failed": "操作失败，请重试。"
 }

@@ -3,6 +3,7 @@ import type {
   BlockedItem,
   BlockedKeywordItem,
   FavoriteItem,
+  HiddenVideoPlace,
   ProgressItem,
   WatchLaterItem,
 } from "../types/user";
@@ -208,4 +209,17 @@ export async function removeWatchLater(videoUrl: string): Promise<void> {
     method: "DELETE",
   });
   await throwIfFailed(res, "remove failed");
+}
+
+export async function setVideoHidden(
+  url: string,
+  place: HiddenVideoPlace,
+  hidden: boolean,
+): Promise<void> {
+  const res = await authed(`${BASE}/hidden-videos`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ url, place, hidden }),
+  });
+  await throwIfFailed(res, "video visibility update failed");
 }

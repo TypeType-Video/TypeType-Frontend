@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useBlockedFilter } from "../hooks/use-blocked-filter";
 import { useSubscriptionFeed } from "../hooks/use-subscription-feed";
 import { useSubscriptions } from "../hooks/use-subscriptions";
+import { HiddenVideoPlaceContext } from "../lib/hidden-video-place";
 import { m } from "../paraglide/messages.js";
 import { ScrollSentinel } from "./scroll-sentinel";
 import { VideoGrid } from "./video-grid";
@@ -15,7 +16,9 @@ function FeedSection() {
   if (isLoading || isPreparing) return <VideoGridSkeleton idPrefix="home-feed" />;
   return (
     <>
-      <VideoGrid streams={filtered} />
+      <HiddenVideoPlaceContext value="subscriptions">
+        <VideoGrid streams={filtered} />
+      </HiddenVideoPlaceContext>
       {isFetchingNextPage && <VideoGridSkeleton idPrefix="home-feed-next" />}
       <ScrollSentinel onIntersect={fetchNextPage} enabled={hasNextPage && !isFetchingNextPage} />
     </>
