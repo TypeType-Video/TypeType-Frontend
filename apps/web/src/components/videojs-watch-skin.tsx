@@ -1,9 +1,10 @@
 import { Controls, ErrorDialog, Gesture, Hotkey, Time } from "@videojs/react";
 import { type CSSProperties, createContext, type ReactNode, useContext, useState } from "react";
 import { PlayerBarSlotContext } from "../hooks/use-player-bar-slot";
-import { BAR_PILL } from "../lib/videojs-menu-classes";
+import { BAR_BUTTON, BAR_PILL } from "../lib/videojs-menu-classes";
 import type { SponsorBlockSegmentItem } from "../types/api";
 import type { CaptionStyles } from "../types/user";
+import { PlayerReactionButtons } from "./player-reaction-buttons";
 import { VideoJsChapterMenu } from "./videojs-chapter-menu";
 import { VideoJsMiniControls } from "./videojs-mini-controls";
 import { SkinRemoteButtons } from "./videojs-remote-buttons";
@@ -119,6 +120,9 @@ export function VideoJsWatchSkin({
               className={options.flat ? group : `${BAR_PILL} px-1`}
             >
               <span ref={setBarSlot} className="flex items-center" />
+              {!options.flat && (
+                <PlayerReactionButtons className={BAR_BUTTON} iconClassName="size-5" />
+              )}
               <SkinCaptionsButton />
               <VideoJsWatchSettings
                 danmaku={options.danmaku}

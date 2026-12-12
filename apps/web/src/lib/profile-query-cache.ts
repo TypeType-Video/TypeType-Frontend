@@ -7,6 +7,7 @@ const PROFILE_QUERIES = new Set([
   "blocked-channels",
   "blocked-keywords",
   "blocked-videos",
+  "dislikes",
   "downloader-job",
   "favorites",
   "focus",

@@ -36,6 +36,7 @@ export function ShortsActionButton({
       disabled={disabled}
       className={rootClass}
       aria-label={label}
+      aria-pressed={active}
     >
       <div
         className={`flex ${sizeClass} items-center justify-center rounded-full border transition-colors ${

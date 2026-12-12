@@ -192,6 +192,18 @@ export async function removeFavorite(videoUrl: string): Promise<void> {
   await throwIfFailed(res, "remove failed");
 }
 
+export async function fetchDislikes(): Promise<string[]> {
+  const items = await authedJson<{ videoUrl: string }[]>(`${BASE}/dislikes`);
+  return items.map((item) => item.videoUrl);
+}
+
+export async function setDislike(videoUrl: string, disliked: boolean): Promise<void> {
+  const res = await authed(`${BASE}/dislikes/${encodeURIComponent(videoUrl)}`, {
+    method: disliked ? "POST" : "DELETE",
+  });
+  if (res.status !== 404) await throwIfFailed(res, "dislike update failed");
+}
+
 export function fetchWatchLater(): Promise<WatchLaterItem[]> {
   return authedJson(`${BASE}/watch-later`);
 }

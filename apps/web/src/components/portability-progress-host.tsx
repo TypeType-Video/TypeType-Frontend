@@ -25,6 +25,7 @@ const IMPORT_QUERY_KEYS = [
   ["history"],
   ["history-all"],
   ["favorites"],
+  ["dislikes"],
   ["watch-later"],
   ["home-recommendations"],
   ["recommender"],
@@ -34,7 +35,7 @@ function queryKeysForCategory(category: PortabilityCategory | null | undefined) 
   if (category === "subscriptions") return [["subscriptions"], SUBSCRIPTION_FEED_KEY];
   if (category === "playlists") return [["playlists"], ["saved-playlists"]];
   if (category === "history") return [["history"], ["history-all"]] as const;
-  if (category === "favorites") return [["favorites"]];
+  if (category === "favorites") return [["favorites"], ["dislikes"]];
   if (category === "watchLater") return [["watch-later"]];
   return [];
 }

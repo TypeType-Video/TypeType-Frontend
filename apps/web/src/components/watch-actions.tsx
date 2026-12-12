@@ -1,7 +1,6 @@
 import { MessageCircle } from "lucide-react";
 import { useRef, useState } from "react";
 import { useAuth } from "../hooks/use-auth";
-import { useFavoriteStatus } from "../hooks/use-favorite-status";
 import { useInterfaceLocale } from "../hooks/use-interface-locale";
 import { useSettings } from "../hooks/use-settings";
 import { useShareUrl } from "../hooks/use-share-url";
@@ -9,7 +8,6 @@ import type { WatchAudioOnlyControls } from "../hooks/use-watch-audio-only-playb
 import { prepareAudioSpectrum } from "../lib/audio-spectrum";
 import { useLiveChatStore } from "../lib/live-chat-store";
 import { detectProvider, supportsBulletComments } from "../lib/provider";
-import { goto } from "../lib/route-redirect";
 import { toPublicWatchUrl } from "../lib/watch-url";
 import { m } from "../paraglide/messages.js";
 import type { VideoStream } from "../types/stream";
@@ -20,14 +18,7 @@ import { ReportBugModal } from "./report-bug-modal";
 import { ShareSheet } from "./share-sheet";
 import { Toast } from "./toast";
 import { WatchActionButton } from "./watch-action-button";
-import {
-  BugIcon,
-  DownloadIcon,
-  HeadphonesIcon,
-  ListPlusIcon,
-  ShareIcon,
-  StarIcon,
-} from "./watch-icons";
+import { BugIcon, DownloadIcon, HeadphonesIcon, ListPlusIcon, ShareIcon } from "./watch-icons";
 import { WatchMoreActions } from "./watch-more-actions";
 
 type Props = {
@@ -46,12 +37,6 @@ export function WatchActions({ stream, audioOnly }: Props) {
   const saveAnchorRef = useRef<HTMLButtonElement>(null);
   const shareAnchorRef = useRef<HTMLButtonElement>(null);
   const { authReady, isAuthed } = useAuth();
-  const {
-    add: addFavorite,
-    remove: removeFavorite,
-    isFavorite: favorited,
-    isPending: favPending,
-  } = useFavoriteStatus(stream.id);
   const isLive = stream.streamType === "live_stream" || stream.streamType === "audio_live_stream";
   const liveChatOpen = useLiveChatStore((state) => state.open && state.videoId === stream.id);
   const toggleLiveChat = useLiveChatStore((state) => state.toggle);
@@ -61,19 +46,6 @@ export function WatchActions({ stream, audioOnly }: Props) {
   function handleSaved(label: string) {
     setToastLabel(label);
     setTimeout(() => setToastLabel(null), 2000);
-  }
-  async function handleFavorite() {
-    if (!isAuthed) {
-      goto("/");
-      return;
-    }
-    if (favorited) {
-      await removeFavorite();
-      handleSaved(m.watch_removed_favorites({}, { locale }));
-    } else {
-      await addFavorite();
-      handleSaved(m.watch_saved_favorites({}, { locale }));
-    }
   }
 
   function handleDownloadMock() {
@@ -91,21 +63,6 @@ export function WatchActions({ stream, audioOnly }: Props) {
 
   return (
     <div className="flex items-center gap-1 flex-wrap">
-      <WatchActionButton
-        onClick={handleFavorite}
-        disabled={favPending || !isAuthed}
-        pressed={favorited}
-        active={favorited}
-      >
-        <StarIcon filled={favorited} />
-        <span className="typetype-adaptive-label">
-          {favPending
-            ? m.watch_saving({}, { locale })
-            : favorited
-              ? m.watch_favorited({}, { locale })
-              : m.watch_favorite({}, { locale })}
-        </span>
-      </WatchActionButton>
       <WatchActionButton onClick={handleDownloadMock}>
         <DownloadIcon />
         <span className="typetype-adaptive-label">{m.watch_download({}, { locale })}</span>

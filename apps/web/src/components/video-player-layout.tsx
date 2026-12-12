@@ -18,6 +18,7 @@ import { CompactPlayerControls } from "./compact-player-controls";
 import { DanmakuSelector } from "./danmaku-selector";
 import { FormatSelector } from "./format-selector";
 import { LoopToggle } from "./loop-toggle";
+import { PlayerReactionButtons } from "./player-reaction-buttons";
 import { PlayerTrackButton } from "./player-track-button";
 import { PlayerVolumeControl, PlayerVolumeSlider } from "./player-volume-control";
 import { QualitySelector } from "./quality-selector";
@@ -175,6 +176,9 @@ export function VideoPlayerLayout({
         afterPlayButton: <PlayerTrackButton direction="next" onClick={onNextVideo} />,
         beforeFullscreenButton: (
           <>
+            {!hideCinemaMode && (
+              <PlayerReactionButtons className="vds-button" iconClassName="vds-icon p-1" />
+            )}
             <PlayerVolumeControl />
             {!hideCinemaMode && <CinemaModeControl />}
             {!hideCinemaMode && <WebFullscreenControl />}
