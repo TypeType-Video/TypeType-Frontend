@@ -25,3 +25,11 @@ export function searchComments(
   if (cursor) params.set("cursor", cursor);
   return requestWithSession(`${BASE}/comments/search?${params}`);
 }
+
+export function translateComment(text: string, language: string): Promise<{ text: string }> {
+  return requestWithSession(`${BASE}/comments/translate`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text, language }),
+  });
+}
