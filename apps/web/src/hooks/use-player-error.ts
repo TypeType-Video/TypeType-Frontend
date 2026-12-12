@@ -5,7 +5,12 @@ import { sanitizeVideoContext } from "../lib/debug-sanitize";
 import { isIosDevice } from "../lib/ios-device";
 import { OfflinePlayerRecovery } from "../lib/offline-player-recovery";
 import { detectProvider } from "../lib/provider";
-import { claimAutomaticSabrRecovery, resetAutomaticSabrRecovery } from "../lib/sabr-error-recovery";
+import {
+  claimAutomaticSabrRecovery,
+  claimLiveSabrRetry,
+  resetAutomaticSabrRecovery,
+} from "../lib/sabr-error-recovery";
+import { liveNeedsSabr } from "../lib/sabr-source";
 import { isServerAvailable } from "../lib/server-status";
 import {
   directProgressiveStreams,
@@ -68,6 +73,7 @@ export function usePlayerError(
     provider === "youtube";
   const hlsEnabled = shouldUseHls(stream.hlsUrl, isLive, false, directDashPair);
   const [hlsFailed, setHlsFailed] = useState(false);
+  const [liveSabrFailed, setLiveSabrFailed] = useState(false);
   const [highQualityFailed, setHighQualityFailed] = useState(false);
   const [qualityFailed, setQualityFailed] = useState(false);
   const [compatibilityFallback, setCompatibilityFallback] = useState(false);
@@ -75,6 +81,7 @@ export function usePlayerError(
   const [playerFailed, setPlayerFailed] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
   const sabrRecoveryRef = useRef(false);
+  const liveSabrRetryRef = useRef<number | null>(null);
   const streamRefreshRef = useRef<StreamRefreshClaim>({ refreshedFor: null });
   const freshnessRef = useRef(freshness);
   freshnessRef.current = freshness;
@@ -86,8 +93,12 @@ export function usePlayerError(
     provider === "bilibili"
       ? bilibiliVariantCount(stream.videoOnlyStreams ?? [], stream.audioStreams ?? [])
       : 0;
-  const isYoutubeLive = provider === "youtube" && isLive;
-  const sabrSelected = provider === "youtube" && !isLive;
+  const liveSabr = useMemo(
+    () => provider === "youtube" && isLive && !liveSabrFailed && liveNeedsSabr(stream),
+    [provider, isLive, liveSabrFailed, stream],
+  );
+  const isYoutubeLive = provider === "youtube" && isLive && !liveSabr;
+  const sabrSelected = provider === "youtube" && (!isLive || liveSabr);
   const sabrEnabled = sabrSelected && hasSabrPlayback(stream);
 
   const fallbackSrc = useMemo(
@@ -128,12 +139,20 @@ export function usePlayerError(
       recordClientEvent("player.hls_failed", { video: debugVideo });
       setPlayerFailed(true);
     } else if (sabrSelected) {
-      if (claimAutomaticSabrRecovery(sabrRecoveryRef)) {
+      const retry = liveSabr
+        ? claimLiveSabrRetry(liveSabrRetryRef, Date.now())
+        : claimAutomaticSabrRecovery(sabrRecoveryRef);
+      if (retry) {
         recordClientEvent("player.sabr_recovering", { video: debugVideo });
         setRetryKey((k) => k + 1);
         return;
       }
       recordClientEvent("player.sabr_failed", { video: debugVideo });
+      if (liveSabr && stream.hlsUrl) {
+        setLiveSabrFailed(true);
+        setRetryKey((k) => k + 1);
+        return;
+      }
       setPlayerFailed(true);
     } else if (hlsEnabled && !hlsFailed) {
       recordClientEvent("player.hls_failed", { video: debugVideo });
@@ -176,6 +195,8 @@ export function usePlayerError(
     hlsFailed,
     isYoutubeLive,
     sabrSelected,
+    liveSabr,
+    stream.hlsUrl,
     hasDirectPlaybackFallback,
     provider,
     bilibiliVariant,
@@ -217,6 +238,8 @@ export function usePlayerError(
   const reset = useCallback(() => {
     offlineRecoveryRef.current?.reset();
     setHlsFailed(false);
+    setLiveSabrFailed(false);
+    liveSabrRetryRef.current = null;
     setHighQualityFailed(false);
     setQualityFailed(false);
     setCompatibilityFallback(false);
@@ -235,6 +258,8 @@ export function usePlayerError(
     if (playbackSourceId.length === 0) return;
     offlineRecoveryRef.current?.reset();
     setHlsFailed(false);
+    setLiveSabrFailed(false);
+    liveSabrRetryRef.current = null;
     setHighQualityFailed(false);
     setQualityFailed(false);
     setCompatibilityFallback(false);

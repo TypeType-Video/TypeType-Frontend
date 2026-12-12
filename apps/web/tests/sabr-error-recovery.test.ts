@@ -5,6 +5,7 @@ import {
 } from "../src/hooks/use-player-error-resume";
 import {
   claimAutomaticSabrRecovery,
+  claimLiveSabrRetry,
   resetAutomaticSabrRecovery,
 } from "../src/lib/sabr-error-recovery";
 
@@ -26,6 +27,19 @@ test("allows a later recovery after successful playback resets the episode", () 
   resetAutomaticSabrRecovery(recoveryRef);
   expect(claimAutomaticSabrRecovery(recoveryRef)).toBe(true);
   expect(claimAutomaticSabrRecovery(recoveryRef)).toBe(false);
+});
+
+test("gives a live up to HLS when SABR fails twice in a row, not hours apart", () => {
+  const lastRetryAt: { current: number | null } = { current: null };
+  const minute = 60_000;
+
+  expect(claimLiveSabrRetry(lastRetryAt, 0)).toBe(true);
+  expect(claimLiveSabrRetry(lastRetryAt, minute)).toBe(false);
+  expect(claimLiveSabrRetry(lastRetryAt, 60 * minute)).toBe(true);
+});
+
+test("sends a failed live back to its edge", () => {
+  expect(playerErrorResumePosition(0, 22_321_208_333, 0)).toBe(0);
 });
 
 test("prefers the captured SABR position during player recovery", () => {

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { sabrQualityOptions } from "../src/lib/sabr-source";
+import { liveNeedsSabr, sabrQualityOptions } from "../src/lib/sabr-source";
 import type { VideoStreamItem } from "../src/types/api";
 import type { VideoStream } from "../src/types/stream";
 
@@ -61,6 +61,43 @@ test("offers HDR formats only on an HDR display", () => {
   try {
     expect(sabrQualityOptions(stream, false).map((option) => option.itag)).toEqual([315]);
     expect(sabrQualityOptions(stream, true).map((option) => option.itag)).toEqual([337]);
+  } finally {
+    if (original) Object.defineProperty(globalThis, "MediaSource", original);
+    else delete (globalThis as { MediaSource?: unknown }).MediaSource;
+  }
+});
+
+test("moves a live to SABR only for a quality HLS lacks and the browser decodes", () => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, "MediaSource");
+  const decode = (supported: (type: string) => boolean) =>
+    Object.defineProperty(globalThis, "MediaSource", {
+      configurable: true,
+      value: { isTypeSupported: supported },
+    });
+  const format = (itag: number, codec: string, height: number) =>
+    ({
+      itag,
+      codec,
+      mimeType: codec === "vp9" ? "video/webm" : "video/mp4",
+      resolution: `${height}p`,
+      width: Math.round((height * 16) / 9),
+      height,
+      fps: 30,
+      bitrate: height * 1000,
+      deliveryMethod: "sabr",
+      sabrSessionUrl: "/api/sabr/playback/live",
+    }) as VideoStreamItem;
+  const live = (...videoOnlyStreams: VideoStreamItem[]) =>
+    ({ id: "live", isLive: true, videoOnlyStreams }) as VideoStream;
+  const full = live(format(137, "avc1.640028", 1080), format(313, "vp9", 2160));
+
+  try {
+    decode(() => true);
+    expect(liveNeedsSabr(full)).toBe(true);
+    expect(liveNeedsSabr(live(format(137, "avc1.640028", 1080)))).toBe(false);
+    expect(liveNeedsSabr(live())).toBe(false);
+    decode((type) => !type.includes("vp9"));
+    expect(liveNeedsSabr(full)).toBe(false);
   } finally {
     if (original) Object.defineProperty(globalThis, "MediaSource", original);
     else delete (globalThis as { MediaSource?: unknown }).MediaSource;

@@ -187,6 +187,13 @@ export function resolveSabrPlaybackConfig(
   };
 }
 
+const HLS_LIVE_HEIGHT = 1080;
+
+// HLS stays the safe way to play a live: SABR only takes over for what HLS does not carry and this browser decodes.
+export function liveNeedsSabr(stream: VideoStream): boolean {
+  return sabrQualityOptions(stream).some((option) => sabrQualityTier(option) > HLS_LIVE_HEIGHT);
+}
+
 export function hasSabrSession(stream: VideoStream): boolean {
   return playableVideos(stream).length > 0;
 }
