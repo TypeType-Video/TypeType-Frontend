@@ -4,6 +4,7 @@ import { PlayerBarSlotContext } from "../hooks/use-player-bar-slot";
 import { m } from "../paraglide/messages.js";
 import { useTwitchRewindStore } from "../stores/twitch-rewind-store";
 import { useReturnToLive, VideoJsLiveRewind } from "./videojs-live-rewind";
+import { VideoJsLiveTimeline } from "./videojs-live-timeline";
 import { VideoJsMiniControls } from "./videojs-mini-controls";
 import { SkinRemoteButtons } from "./videojs-remote-buttons";
 import { VideoJsSettingsMenu } from "./videojs-settings-menu";
@@ -73,7 +74,7 @@ export function VideoJsLiveSkin({
             <SkinVolume pill={false} />
             <LiveBadge />
           </Controls.Group>
-          {flat && <VideoJsLiveRewind />}
+          {flat ? <VideoJsLiveRewind /> : <VideoJsLiveTimeline />}
           <Controls.Group data-skin-right="" className="ml-auto flex items-center">
             <span ref={setBarSlot} className="flex items-center" />
             <VideoJsSettingsMenu speed={false} latency={flat} />

@@ -1,5 +1,6 @@
 import { MediaTracksMixin } from "@videojs/media/media-tracks";
 import { HTMLVideoAdapter } from "@videojs/react";
+import { LIVE_REWIND_STEP_SECONDS } from "./live-rewind";
 import { SabrMediaReadout } from "./sabr-media-readout";
 import { mirrorSabrRenditions } from "./sabr-video-renditions";
 import {
@@ -57,6 +58,16 @@ export class SabrVideoAdapter extends MediaTracksMixin(HTMLVideoAdapter) {
     if (resetToStart) return;
     this.#readout.target(seconds);
     requestSabrSeek(video, seconds);
+  }
+
+  override get targetLiveWindow(): number {
+    return this.duration === Number.POSITIVE_INFINITY ? Number.POSITIVE_INFINITY : Number.NaN;
+  }
+
+  override get liveEdgeStart(): number {
+    const ranges = this.seekable;
+    if (Number.isNaN(this.targetLiveWindow) || ranges.length === 0) return Number.NaN;
+    return ranges.end(ranges.length - 1) - LIVE_REWIND_STEP_SECONDS;
   }
 
   #video(): HTMLVideoElement | null {
