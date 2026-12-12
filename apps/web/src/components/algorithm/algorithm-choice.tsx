@@ -5,10 +5,10 @@ import { m } from "../../paraglide/messages.js";
 import { AlgorithmChoiceList } from "./algorithm-choice-list";
 import { TEXT_ACTION } from "./algorithm-classes";
 import { ParameterControl } from "./algorithm-controls";
-import { AlgorithmSwitch } from "./algorithm-switch";
 import { Group } from "./algorithm-group";
 import { dataLabel } from "./algorithm-labels";
 import { Row } from "./algorithm-row";
+import { AlgorithmSwitch } from "./algorithm-switch";
 
 type Props = { recommender: Recommender; onOpen: (section: AlgorithmSection) => void };
 
