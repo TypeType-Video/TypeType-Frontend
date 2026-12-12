@@ -17,7 +17,6 @@ export type InstanceCapabilities = {
 const RECOMMENDER_ABSENT: RecommenderCapability = {
   installed: false,
   enabled: false,
-  experimental: true,
 };
 
 function isRecommenderCapability(value: unknown): value is RecommenderCapability {

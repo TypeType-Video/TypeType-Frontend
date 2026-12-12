@@ -1,7 +1,6 @@
 export type RecommenderCapability = {
   installed: boolean;
   enabled: boolean;
-  experimental: boolean;
 };
 
 export type ParameterValue = number | boolean;

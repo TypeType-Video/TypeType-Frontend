@@ -5,7 +5,7 @@ import { m } from "../../paraglide/messages.js";
 import { AlgorithmChoiceList } from "./algorithm-choice-list";
 import { TEXT_ACTION } from "./algorithm-classes";
 import { ParameterControl } from "./algorithm-controls";
-import { AlgorithmExperimental } from "./algorithm-experimental";
+import { AlgorithmSwitch } from "./algorithm-switch";
 import { Group } from "./algorithm-group";
 import { dataLabel } from "./algorithm-labels";
 import { Row } from "./algorithm-row";
@@ -20,7 +20,7 @@ export function AlgorithmChoice({ recommender, onOpen }: Props) {
 
   return (
     <div className="flex flex-col gap-8">
-      <AlgorithmExperimental recommender={recommender} />
+      <AlgorithmSwitch recommender={recommender} />
       <AlgorithmChoiceList recommender={recommender} onOpenGuide={() => onOpen("guide")} />
 
       <Group label={m.algo_settings_of({ name: current.name })} icon={SlidersHorizontal}>
