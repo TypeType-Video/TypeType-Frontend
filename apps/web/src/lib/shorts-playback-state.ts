@@ -1,9 +1,5 @@
 export type ShortsPlaybackState =
-  | "loading"
-  | "query-error"
-  | "source-unavailable"
-  | "playback-error"
-  | "ready";
+  "loading" | "query-error" | "source-unavailable" | "playback-error" | "ready";
 
 export type ShortsPlaybackSourceKind = "sabr" | "manifest";
 

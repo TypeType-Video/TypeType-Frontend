@@ -1,12 +1,5 @@
 export type AdminSection =
-  | "settings"
-  | "allow-list"
-  | "users"
-  | "sessions"
-  | "rss"
-  | "plugins"
-  | "recommender"
-  | "issues";
+  "settings" | "allow-list" | "users" | "sessions" | "rss" | "plugins" | "recommender" | "issues";
 
 const ADMIN_SECTION_KEY = "typetype-admin-section";
 

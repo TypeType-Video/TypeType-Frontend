@@ -3,8 +3,7 @@ import { resolveInternalLink } from "./internal-link";
 
 export type VideoIdMention = { raw: string; id: string; url: string; path: string; start: number };
 export type VideoIdPart =
-  | { type: "text"; value: string; start: number }
-  | ({ type: "video" } & VideoIdMention);
+  { type: "text"; value: string; start: number } | ({ type: "video" } & VideoIdMention);
 
 // Two digits at least for av ids, so the AV1 codec named in a comment stays plain text.
 const VIDEO_ID = /BV[A-Za-z0-9]{10}|[aA][vV]\d{2,16}|(?:[sS][mM]|[sS][oO]|[nN][mM])\d{1,12}/g;

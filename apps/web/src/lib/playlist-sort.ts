@@ -2,12 +2,7 @@ import { m } from "../paraglide/messages.js";
 import type { PlaylistVideoItem } from "../types/user";
 
 export type PlaylistSortMode =
-  | "manual"
-  | "added-new"
-  | "added-old"
-  | "posted-new"
-  | "posted-old"
-  | "popular";
+  "manual" | "added-new" | "added-old" | "posted-new" | "posted-old" | "popular";
 
 export const PLAYLIST_SORT_OPTIONS: { value: PlaylistSortMode; label: () => string }[] = [
   { value: "manual", label: () => m.playlist_sort_manual() },

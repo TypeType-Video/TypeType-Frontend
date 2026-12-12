@@ -1,10 +1,5 @@
 import { expect, test } from "bun:test";
-import {
-  liveKeyStep,
-  liveRewindRange,
-  liveRewindTarget,
-  secondsBehindLive,
-} from "../src/lib/live-rewind";
+import { liveRewindRange, liveRewindTarget, secondsBehindLive } from "../src/lib/live-rewind";
 
 const live = { start: 1_000, end: 4_605, current: 4_598 };
 

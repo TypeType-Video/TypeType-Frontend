@@ -66,7 +66,7 @@ export class SabrVideoAdapter extends MediaTracksMixin(HTMLVideoAdapter) {
 
   override get liveEdgeStart(): number {
     const ranges = this.seekable;
-    if (Number.isNaN(this.targetLiveWindow) || ranges.length === 0) return Number.NaN;
+    if (Number.isNaN(this.targetLiveWindow) || !ranges?.length) return Number.NaN;
     return ranges.end(ranges.length - 1) - LIVE_REWIND_STEP_SECONDS;
   }
 
