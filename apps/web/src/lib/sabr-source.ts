@@ -110,6 +110,11 @@ const SPEED_NEEDED: ReadonlyArray<[number, number]> = [
   [480, 1_800_000],
 ];
 
+function speedQuality(bytesPerSecond: number): number {
+  const bits = bytesPerSecond * 8;
+  return SPEED_NEEDED.find(([, needed]) => bits >= needed)?.[0] ?? 360;
+}
+
 export function automaticSabrQuality(
   screenShortSide: number,
   devicePixelRatio: number,
@@ -124,9 +129,7 @@ export function automaticSabrQuality(
   const screenHeight =
     [2160, 1440, 1080, 720, 480, 360].find((candidate) => candidate <= physicalHeight) ?? 360;
   if (bytesPerSecond === null || bytesPerSecond <= 0) return `${screenHeight}p`;
-  const bits = bytesPerSecond * 8;
-  const speedHeight = SPEED_NEEDED.find(([, needed]) => bits >= needed)?.[0] ?? 360;
-  return `${Math.min(screenHeight, speedHeight)}p`;
+  return `${Math.min(screenHeight, speedQuality(bytesPerSecond))}p`;
 }
 
 function searchParam(source: string | null | undefined, name: string): string | null {
@@ -190,7 +193,9 @@ export function resolveSabrPlaybackConfig(
 const HLS_LIVE_HEIGHT = 1080;
 
 // HLS stays the safe way to play a live: SABR only takes over for what HLS does not carry and this browser decodes.
-export function liveNeedsSabr(stream: VideoStream): boolean {
+// It stays on one quality while HLS follows the connection, so a connection too slow for more than HLS keeps it.
+export function liveNeedsSabr(stream: VideoStream, bytesPerSecond: number | null): boolean {
+  if (bytesPerSecond !== null && speedQuality(bytesPerSecond) <= HLS_LIVE_HEIGHT) return false;
   return sabrQualityOptions(stream).some((option) => sabrQualityTier(option) > HLS_LIVE_HEIGHT);
 }
 

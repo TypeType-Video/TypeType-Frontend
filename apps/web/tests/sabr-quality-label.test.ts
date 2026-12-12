@@ -93,11 +93,13 @@ test("moves a live to SABR only for a quality HLS lacks and the browser decodes"
 
   try {
     decode(() => true);
-    expect(liveNeedsSabr(full)).toBe(true);
-    expect(liveNeedsSabr(live(format(137, "avc1.640028", 1080)))).toBe(false);
-    expect(liveNeedsSabr(live())).toBe(false);
+    expect(liveNeedsSabr(full, null)).toBe(true);
+    expect(liveNeedsSabr(full, 30_000_000 / 8)).toBe(true);
+    expect(liveNeedsSabr(full, 8_000_000 / 8)).toBe(false);
+    expect(liveNeedsSabr(live(format(137, "avc1.640028", 1080)), null)).toBe(false);
+    expect(liveNeedsSabr(live(), null)).toBe(false);
     decode((type) => !type.includes("vp9"));
-    expect(liveNeedsSabr(full)).toBe(false);
+    expect(liveNeedsSabr(full, null)).toBe(false);
   } finally {
     if (original) Object.defineProperty(globalThis, "MediaSource", original);
     else delete (globalThis as { MediaSource?: unknown }).MediaSource;

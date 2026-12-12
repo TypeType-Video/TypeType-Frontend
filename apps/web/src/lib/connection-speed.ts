@@ -50,9 +50,15 @@ export function recordSpeed(bytesPerSecond: number, now = Date.now()): number {
   return estimate;
 }
 
-export function connectionSpeed(now = Date.now()): number | null {
+// Null until this browser has loaded enough to tell: the browser's own figure below stops at 10 Mbit/s.
+export function measuredSpeed(now = Date.now()): number | null {
   if (estimate === null) estimate = load(now);
-  if (estimate !== null) return estimate;
+  return estimate;
+}
+
+export function connectionSpeed(now = Date.now()): number | null {
+  const measured = measuredSpeed(now);
+  if (measured !== null) return measured;
   const downlink = (navigator as Navigator & { connection?: { downlink?: number } }).connection
     ?.downlink;
   return typeof downlink === "number" && downlink > 0 ? (downlink * 1_000_000) / 8 : null;

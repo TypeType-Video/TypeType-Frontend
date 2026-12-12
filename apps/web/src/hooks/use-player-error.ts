@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { bilibiliVariantCount } from "../lib/bilibili-manifest";
 import { recordClientEvent } from "../lib/client-debug-log";
+import { measuredSpeed } from "../lib/connection-speed";
 import { sanitizeVideoContext } from "../lib/debug-sanitize";
 import { isIosDevice } from "../lib/ios-device";
 import { OfflinePlayerRecovery } from "../lib/offline-player-recovery";
@@ -93,9 +94,15 @@ export function usePlayerError(
     provider === "bilibili"
       ? bilibiliVariantCount(stream.videoOnlyStreams ?? [], stream.audioStreams ?? [])
       : 0;
+  // Read once per live: a speed that moves while it plays must not switch players under the viewer.
+  const openingSpeedRef = useRef<{ id: string; speed: number | null } | null>(null);
+  if (openingSpeedRef.current?.id !== playbackSourceId)
+    openingSpeedRef.current = { id: playbackSourceId, speed: measuredSpeed() };
+  const openingSpeed = openingSpeedRef.current.speed;
   const liveSabr = useMemo(
-    () => provider === "youtube" && isLive && !liveSabrFailed && liveNeedsSabr(stream),
-    [provider, isLive, liveSabrFailed, stream],
+    () =>
+      provider === "youtube" && isLive && !liveSabrFailed && liveNeedsSabr(stream, openingSpeed),
+    [provider, isLive, liveSabrFailed, stream, openingSpeed],
   );
   const isYoutubeLive = provider === "youtube" && isLive && !liveSabr;
   const sabrSelected = provider === "youtube" && (!isLive || liveSabr);
