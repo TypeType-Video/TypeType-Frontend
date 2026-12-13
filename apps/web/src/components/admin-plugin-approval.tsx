@@ -43,6 +43,12 @@ export function AdminPluginApproval({ name, policy, pending, onApprove, onCancel
         <HostList label={m.admin_plugins_policy_fetch()} hosts={policy.fetch} />
         <HostList label={m.admin_plugins_policy_media()} hosts={media} />
         <HostList label={m.admin_plugins_policy_urls()} hosts={policy.urls} />
+        {policy.playback && (
+          <>
+            <p className="text-xs text-fg">{m.admin_plugins_policy_playback()}</p>
+            <HostList label={m.admin_plugins_policy_sockets()} hosts={policy.sockets ?? []} />
+          </>
+        )}
         <div className="flex justify-end gap-2">
           <button
             type="button"

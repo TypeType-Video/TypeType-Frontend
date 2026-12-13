@@ -7,20 +7,9 @@ import { API_BASE } from "./env";
 type PortabilityDirection = "import" | "export";
 export type PortabilityFidelity = "complete" | "partial";
 type PortabilityJobState =
-  | "queued"
-  | "analyzing"
-  | "ready"
-  | "applying"
-  | "encoding"
-  | "completed"
-  | "failed"
-  | "cancelled";
+  "queued" | "analyzing" | "ready" | "applying" | "encoding" | "completed" | "failed" | "cancelled";
 export type PortabilityImportStage =
-  | "subscriptions"
-  | "recentHistory"
-  | "playlists"
-  | "history"
-  | "remaining";
+  "subscriptions" | "recentHistory" | "playlists" | "history" | "remaining";
 
 export type PortabilityCategory =
   | "subscriptions"

@@ -6,6 +6,7 @@ import { useSabrErrorReporter } from "../hooks/use-sabr-error-reporter";
 import { useSabrMediaSettings } from "../hooks/use-sabr-media-settings";
 import { useSabrModeSwitch } from "../hooks/use-sabr-mode-switch";
 import { useSabrQualitySwitch } from "../hooks/use-sabr-quality-switch";
+import { useSabrYoutubeRepair } from "../hooks/use-sabr-youtube-repair";
 import { extractBearerToken, resolveUnauthorizedRetryToken } from "../lib/authed";
 import { recordClientEvent } from "../lib/client-debug-log";
 import { toAbsoluteApiUrl } from "../lib/env";
@@ -21,6 +22,7 @@ import * as sabrNativePause from "../lib/sabr-native-pause";
 import { SabrPlaybackRatePreference } from "../lib/sabr-playback-rate-preference";
 import { isAbortError } from "../lib/sabr-playback-retry";
 import { cancelPendingSabrSeek, positionMs, runSabrSeek } from "../lib/sabr-player-seek";
+import { sabrResumePositionMs } from "../lib/sabr-starvation";
 import { SabrVideoHandoff } from "../lib/sabr-video-handoff";
 import {
   captureSabrVideoHandoffCleanupPosition as captureCleanupPosition,
@@ -51,6 +53,7 @@ export function SabrMsePlayer({
   const qualityRef = useRef<TypeTypeMseQuality | null>(null);
   const pendingPlayRef = useRef(false);
   const seekingRef = useRef(false);
+  const seekRef = useRef({ targetMs: 0, play: false });
   const errorReportedRef = useRef(false);
   const videoHandoffRef = useRef(new SabrVideoHandoff());
   const fallbackPlaybackRateRef = useRef(new SabrPlaybackRatePreference());
@@ -68,7 +71,10 @@ export function SabrMsePlayer({
     onPositionReaderChange,
     onVolumeChange,
   });
-  const reportError = useSabrErrorReporter(errorReportedRef, onError, video, config);
+  const { repair, restarts, reportError } = useSabrYoutubeRepair(
+    video,
+    useSabrErrorReporter(errorReportedRef, onError, video, config),
+  );
   const { latestEngineHandlers, setQualityTransitioning } = useSabrEngineHandlers(
     latestHandlers,
     reportError,
@@ -85,14 +91,16 @@ export function SabrMsePlayer({
   useSabrMediaSettings(video, settingsReady, initialVolume, initialMuted);
   useEffect(() => {
     if (!video) return;
-    if (retryKey > 0) {
-      recordClientEvent("player.sabr_engine_retry", { attempt: retryKey });
+    if (retryKey + restarts > 0) {
+      recordClientEvent("player.sabr_engine_retry", { attempt: retryKey + restarts });
     }
     errorReportedRef.current = false;
+    const resume = repair.begin();
+    const wantsAutoplay = () => (resume ? resume.play : latestHandlers().autoplay);
     const { startTimeMs: initialStartTimeMs, replacingVideo } = videoHandoffRef.current.attach(
       video,
       config.videoId,
-      latestStartTime(),
+      resume?.positionMs ?? latestStartTime(),
     );
     const autoplayAttempt = new SabrAutoplayAttempt();
     const initialConfig = latestConfig();
@@ -144,6 +152,10 @@ export function SabrMsePlayer({
     const playEngine = () => engine.play().then(settlePlaybackRate);
     const seekEngine = (seconds: number) => {
       const targetMs = Math.max(0, Math.round(seconds * 1000));
+      seekRef.current = {
+        targetMs,
+        play: seekingRef.current ? seekRef.current.play : !video.paused,
+      };
       runSabrSeek(
         engine,
         targetMs,
@@ -169,7 +181,7 @@ export function SabrMsePlayer({
     const unguardAutoplay = guardAutoplay(video, autoplayAttempt, () => engine.pause());
     const startAutoplay = () => {
       if (!engineLoaded || video.readyState < 3) return;
-      if (!latestHandlers().autoplay && !pendingPlayRef.current) return;
+      if (!wantsAutoplay() && !pendingPlayRef.current) return;
       if (!autoplayAttempt.begin()) return;
       autoplayDeadline.arm();
       void playEngine()
@@ -191,6 +203,7 @@ export function SabrMsePlayer({
     const unregisterControls = registerSabrVidstackControls(video, {
       play: () => {
         pendingPlayRef.current = true;
+        seekRef.current.play = true;
         video.autoplay = true;
         if (!engineLoaded) return Promise.resolve();
         return playEngine();
@@ -198,6 +211,7 @@ export function SabrMsePlayer({
       pause: (userInitiated = false) => {
         if (!userInitiated && pendingPlayRef.current && !autoplayAttempt.isConfirmed) return;
         pendingPlayRef.current = false;
+        seekRef.current.play = false;
         autoplayAttempt.resolve();
         video.autoplay = false;
         return engine.pause();
@@ -206,6 +220,17 @@ export function SabrMsePlayer({
       isTransitioning: () => seekingRef.current,
       isApplyingTransientMediaState: () => engine.isApplyingTransientMediaState(),
     });
+    repair.follow(() =>
+      seekingRef.current
+        ? { positionMs: seekRef.current.targetMs, play: seekRef.current.play }
+        : {
+            positionMs: sabrResumePositionMs(video),
+            play:
+              !video.paused ||
+              pendingPlayRef.current ||
+              (wantsAutoplay() && !autoplayAttempt.isConfirmed),
+          },
+    );
     void engine
       .load()
       .then(() => {
@@ -250,7 +275,9 @@ export function SabrMsePlayer({
     latestHandlers,
     latestStartTime,
     playbackRate,
+    repair,
     reportError,
+    restarts,
     retryKey,
     video,
   ]);

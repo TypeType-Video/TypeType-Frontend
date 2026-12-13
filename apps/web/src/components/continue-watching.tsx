@@ -3,6 +3,7 @@ import { useAuth } from "../hooks/use-auth";
 import { useBlockedFilter } from "../hooks/use-blocked-filter";
 import { useHistory } from "../hooks/use-history";
 import { useWatchedThreshold } from "../hooks/use-watched-threshold";
+import { HiddenVideoPlaceContext } from "../lib/hidden-video-place";
 import { isVideoInProgress } from "../lib/watch-progress";
 import { m } from "../paraglide/messages.js";
 import { ContinueCard } from "./continue-card";
@@ -17,7 +18,10 @@ export function ContinueWatching() {
   const displayed = useMemo(
     () =>
       filter(items)
-        .filter((h) => isVideoInProgress(h.progress, h.duration, watchedThreshold))
+        .filter(
+          (h) =>
+            !h.hiddenFromContinue && isVideoInProgress(h.progress, h.duration, watchedThreshold),
+        )
         .sort((a, b) => b.watchedAt - a.watchedAt)
         .slice(0, MAX_ITEMS),
     [filter, items, watchedThreshold],
@@ -36,7 +40,9 @@ export function ContinueWatching() {
             className="animate-card-pop-in first:pl-0.5 sm:first:pl-0"
             style={{ animationDelay: `${Math.min(index * 45, 270)}ms` }}
           >
-            <ContinueCard item={item} />
+            <HiddenVideoPlaceContext value="continue">
+              <ContinueCard item={item} />
+            </HiddenVideoPlaceContext>
           </div>
         ))}
       </div>

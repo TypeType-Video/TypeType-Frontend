@@ -13,7 +13,7 @@ import { WatchCommentSkeleton } from "./watch-comment-skeleton";
 import { WatchComments } from "./watch-comments";
 import { WatchInfo } from "./watch-info";
 import { getWatchLayoutClasses } from "./watch-layout-classes";
-import { WatchLoadingIndicator } from "./watch-loading-indicator";
+import { WatchPlayerPlaceholder, type WatchPlayerWait } from "./watch-player-placeholder";
 import { WatchPlaylistSkeleton } from "./watch-playlist-skeleton";
 
 const RELATED_KEYS = ["related-1", "related-2", "related-3", "related-4", "related-5"];
@@ -27,7 +27,7 @@ type Props = {
   showRelated?: boolean;
   list?: string;
   currentParam?: string;
-  notice?: string;
+  wait?: WatchPlayerWait;
 };
 
 export function WatchPageSkeleton({
@@ -38,7 +38,7 @@ export function WatchPageSkeleton({
   showRelated = true,
   list,
   currentParam,
-  notice,
+  wait,
 }: Props) {
   const isMobile = useMobile();
   const cinemaMode = useWatchLayoutStore((state) => state.cinemaMode);
@@ -128,7 +128,7 @@ export function WatchPageSkeleton({
         <div className={classes.playerWrapClass}>
           <div className={classes.playerBoxClass}>
             <div className="aspect-video w-full overflow-hidden bg-black flex items-center justify-center">
-              <WatchLoadingIndicator notice={notice} />
+              <WatchPlayerPlaceholder {...wait} />
             </div>
           </div>
         </div>
@@ -147,7 +147,7 @@ export function WatchPageSkeleton({
       <div className={classes.playerWrapClass}>
         <div className={classes.playerBoxClass}>
           <div className="aspect-video w-full overflow-hidden rounded-lg bg-black flex items-center justify-center">
-            <WatchLoadingIndicator notice={notice} />
+            <WatchPlayerPlaceholder {...wait} />
           </div>
         </div>
         {isMobile && playlistSkeleton && <div className="mt-4">{playlistSkeleton}</div>}

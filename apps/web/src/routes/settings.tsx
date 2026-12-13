@@ -9,6 +9,7 @@ import {
   House,
   KeyRound,
   Languages,
+  Puzzle,
   Radio,
   Server,
   Shield,
@@ -36,6 +37,7 @@ import { SettingsLandingPage } from "../settings/settings-landing-page";
 import { SettingsLanguage } from "../settings/settings-language";
 import { SettingsNotifications } from "../settings/settings-notifications";
 import { SettingsPlayback } from "../settings/settings-playback";
+import { SettingsPlugins } from "../settings/settings-plugins";
 import { SettingsPrivacy } from "../settings/settings-privacy";
 import { SettingsRss } from "../settings/settings-rss";
 import {
@@ -120,7 +122,7 @@ function baseItems(): Item[] {
   ];
 }
 
-function settingsItems(showRss: boolean, showFocus: boolean): Item[] {
+function settingsItems(showRss: boolean, signedIn: boolean): Item[] {
   const base = baseItems();
   const items = [
     base[0],
@@ -134,7 +136,14 @@ function settingsItems(showRss: boolean, showFocus: boolean): Item[] {
     } as Item,
     ...base.slice(3),
   ];
-  if (showFocus)
+  if (signedIn)
+    items.splice(items.findIndex((item) => item.key === "service") + 1, 0, {
+      key: "plugins",
+      label: m.settings_plugins_label(),
+      description: m.settings_plugins_description(),
+      icon: Puzzle,
+    });
+  if (signedIn)
     items.splice(items.findIndex((item) => item.key === "blocked") + 1, 0, {
       key: "focus",
       label: m.settings_focus_label(),
@@ -160,11 +169,11 @@ function SettingsPage() {
   const showRss = instance.data?.rss.enabled === true && isAuthed && !isGuest;
   const items = settingsItems(showRss, isAuthed && !isGuest);
   const pendingRssDecision = section === "rss" && (!authReady || instance.isPending);
-  const pendingFocusDecision = section === "focus" && !authReady;
+  const pendingFocusDecision = (section === "focus" || section === "plugins") && !authReady;
   const activeSection = pendingRssDecision
     ? "rss"
     : pendingFocusDecision
-      ? "focus"
+      ? section
       : items.some((item) => item.key === section)
         ? section
         : items[0].key;
@@ -217,6 +226,7 @@ function SettingsPage() {
       {activeSection === "notifications" && <SettingsNotifications />}
       {activeSection === "import" && <SettingsBackup />}
       {activeSection === "api" && <SettingsApi />}
+      {activeSection === "plugins" && <SettingsPlugins />}
       {activeSection === "privacy" && <SettingsPrivacy />}
       {activeSection === "blocked" && <SettingsBlocked />}
       {activeSection === "focus" && <SettingsFocus />}

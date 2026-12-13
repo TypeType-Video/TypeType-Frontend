@@ -2,10 +2,7 @@ import { m } from "../paraglide/messages.js";
 import { isMemberOnlyMessage } from "./member-only";
 
 export type VideoAvailability =
-  | "scheduled_premiere"
-  | "live_not_started"
-  | "paid_content"
-  | "members_only";
+  "scheduled_premiere" | "live_not_started" | "paid_content" | "members_only";
 
 type AvailabilityCopy = {
   heading: string;

@@ -1,3 +1,4 @@
+import { useCommentTranslation } from "../hooks/use-comment-translation";
 import { useInterfaceLocale } from "../hooks/use-interface-locale";
 import { formatCommentPublishedTime } from "../lib/comment-time";
 import { formatLikes } from "../lib/format";
@@ -5,6 +6,7 @@ import { m } from "../paraglide/messages.js";
 import type { Comment } from "../types/comment";
 import { CommentMedia } from "./comment-media";
 import { RichText } from "./rich-text";
+import { WatchCommentTranslate } from "./watch-comment-translate";
 
 type Props = {
   reply: Comment;
@@ -15,6 +17,7 @@ type Props = {
 
 export function WatchReply({ reply, videoUrl, locale, onSeekTimestamp }: Props) {
   const { locale: interfaceLocale } = useInterfaceLocale();
+  const translation = useCommentTranslation(reply.text, videoUrl);
   const publishedTime = formatCommentPublishedTime(reply.publishedAt, reply.publishedTime, locale);
 
   return (
@@ -32,14 +35,17 @@ export function WatchReply({ reply, videoUrl, locale, onSeekTimestamp }: Props) 
           {publishedTime && <span className="text-xs text-fg-soft">{publishedTime}</span>}
         </div>
         <p className="text-sm text-fg leading-relaxed whitespace-pre-wrap">
-          <RichText text={reply.text} videoUrl={videoUrl} onSeekTimestamp={onSeekTimestamp} />
+          <RichText text={translation.text} videoUrl={videoUrl} onSeekTimestamp={onSeekTimestamp} />
         </p>
         <CommentMedia image={reply.image} voiceReply={reply.voiceReply} locale={interfaceLocale} />
-        {reply.likeCount >= 0 && (
-          <span className="text-xs text-fg-soft">
-            {formatLikes(reply.likeCount)} {m.watch_likes({}, { locale: interfaceLocale })}
-          </span>
-        )}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+          {reply.likeCount >= 0 && (
+            <span className="text-fg-soft">
+              {formatLikes(reply.likeCount)} {m.watch_likes({}, { locale: interfaceLocale })}
+            </span>
+          )}
+          <WatchCommentTranslate translation={translation} />
+        </div>
       </div>
     </div>
   );

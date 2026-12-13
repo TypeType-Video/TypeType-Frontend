@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useAuth } from "../hooks/use-auth";
 import { useBlocked } from "../hooks/use-blocked";
 import { useBlockedFilter } from "../hooks/use-blocked-filter";
+import { useHideVideo } from "../hooks/use-hide-video";
 import { usePlaybackQueueActions } from "../hooks/use-playback-queue-actions";
 import { useProgress, useSaveProgress } from "../hooks/use-progress";
 import { useWatchLaterPlaylist } from "../hooks/use-watch-later-playlist";
 import { useWatchedThreshold } from "../hooks/use-watched-threshold";
+import { HiddenVideoPlaceContext } from "../lib/hidden-video-place";
 import { goto } from "../lib/route-redirect";
 import { videoProgressUrl } from "../lib/video-progress";
 import { watchLaterResultLabel } from "../lib/watch-later-labels";
@@ -26,6 +28,8 @@ type Props = {
 export function VideoCardFeedbackPanel({ stream, anchorEl, onClose, onSaved }: Props) {
   const { isAuthed } = useAuth();
   const [playlistOpen, setPlaylistOpen] = useState(false);
+  const place = useContext(HiddenVideoPlaceContext);
+  const { hide } = useHideVideo();
   const watchLater = useWatchLaterPlaylist();
   const queueVideo = usePlaybackQueueActions();
   const { addChannel, removeChannel, addVideo, removeVideo } = useBlocked();
@@ -115,6 +119,10 @@ export function VideoCardFeedbackPanel({ stream, anchorEl, onClose, onSaved }: P
           onToggleWatchLater={() => void toggleWatchLater()}
           onToggleWatched={canMarkWatched ? toggleWatched : undefined}
           onSaveToPlaylist={openPlaylist}
+          hideLabel={
+            place === "continue" ? m.ui_hide_from_continue() : m.ui_hide_from_subscriptions()
+          }
+          onHide={place && isAuthed ? () => void hide(place, stream.id) : undefined}
           onToggleVideoBlock={toggleVideoBlock}
           onToggleChannelBlock={stream.channelUrl ? toggleChannelBlock : undefined}
           watchLaterSaved={watchLater.isInWatchLater(stream.id)}

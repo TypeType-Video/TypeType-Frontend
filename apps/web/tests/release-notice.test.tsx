@@ -21,44 +21,40 @@ function links(html: string): string[] {
   );
 }
 
-test("announces 1.22 in the order of the release", () => {
-  const html = renderToStaticMarkup(<ReleaseNoticeRows />);
-  const texts = [
-    m.release_notice_stars(),
-    m.release_notice_discord(),
-    m.release_notice_plugins(),
-    m.release_notice_kodi(),
-    m.release_notice_quality(),
-    m.release_notice_privacy(),
-    m.release_notice_improvements(),
-  ];
+const NEWS = [
+  m.release_notice_blocked,
+  m.release_notice_lives,
+  m.release_notice_sponsorblock,
+  m.release_notice_comments,
+  m.release_notice_home,
+  m.release_notice_discord,
+];
 
-  expect(RELEASE_NOTICE).toBe("1.22");
-  expect(rows(html)).toHaveLength(texts.length);
+function expectRows(html: string, messages: (() => string)[]) {
+  expect(rows(html)).toHaveLength(messages.length);
   rows(html).forEach((row, index) => {
-    expect(row).toContain(texts[index].replaceAll("'", "&#x27;"));
+    expect(row).toContain(messages[index]().replaceAll("'", "&#x27;"));
   });
+}
+
+test("announces 1.23 without the server move to a viewer who cannot act on it", () => {
+  const html = renderToStaticMarkup(<ReleaseNoticeRows isAdmin={false} />);
+
+  expect(RELEASE_NOTICE).toBe("1.23");
+  expectRows(html, NEWS);
+  expect(links(html)).toEqual([DISCORD_INVITE_URL]);
 });
 
-test("links GitHub, Discord, the plugins docs and the Kodi install steps in new tabs", () => {
-  const html = renderToStaticMarkup(<ReleaseNoticeRows />);
+test("tells an admin first that the Kotlin server is archived", () => {
+  const html = renderToStaticMarkup(<ReleaseNoticeRows isAdmin />);
 
+  expectRows(html, [m.release_notice_kotlin, ...NEWS]);
   expect(links(html)).toEqual([
-    "https://github.com/TypeType-Video/TypeType",
+    "https://typetype-video.github.io/Docs-TypeType/self-hosting/migrate-to-go",
     DISCORD_INVITE_URL,
-    "https://typetype-video.github.io/Docs-TypeType/self-hosting/plugins",
-    "https://github.com/TypeType-Video/TypeType-Kodi#install",
   ]);
-  expect(html.match(/target="_blank" rel="noreferrer"/g)).toHaveLength(4);
-  expect(html).toContain(`aria-label="${m.release_notice_plugins_action_label()}"`);
-  expect(html).toContain(`aria-label="${m.release_notice_kodi_action_label()}"`);
-});
-
-test("draws the Discord and Kodi rows with their brand marks", () => {
-  const html = renderToStaticMarkup(<ReleaseNoticeRows />);
-
-  expect(html).toContain('aria-label="Discord"');
-  expect(html).toContain('aria-label="Kodi"');
+  expect(html.match(/target="_blank" rel="noreferrer"/g)).toHaveLength(2);
+  expect(html).toContain(`aria-label="${m.release_notice_kotlin_action_label()}"`);
 });
 
 test("shows the notice until the viewer closes it, then never again for this release", () => {
@@ -67,11 +63,11 @@ test("shows the notice until the viewer closes it, then never again for this rel
   markNoticeSeen();
 
   expect(noticeSeen()).toBe(true);
-  expect(window.localStorage.getItem(SEEN_KEY)).toBe("1.22");
+  expect(window.localStorage.getItem(SEEN_KEY)).toBe("1.23");
 });
 
 test("shows the new notice to a viewer who only closed the previous one", () => {
-  window.localStorage.setItem(SEEN_KEY, "1.21");
+  window.localStorage.setItem(SEEN_KEY, "1.22");
 
   expect(noticeSeen()).toBe(false);
 });

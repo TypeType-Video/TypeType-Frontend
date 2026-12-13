@@ -5,13 +5,15 @@ export type PluginPolicy = {
   media: string[];
   urls: string[];
   anyMedia: boolean;
+  sockets?: string[];
+  playback?: boolean;
 };
 
 export type PluginSetting = {
   key: string;
   label: string;
   description?: string;
-  type: "string" | "list" | "bool";
+  type: "string" | "list" | "bool" | "secret";
   default?: unknown;
 };
 
@@ -98,7 +100,7 @@ export type CatalogEntry = {
   iconData?: string;
   name: string;
   description: string;
-  category: "service" | "integration";
+  category: "service" | "integration" | "account";
   repository: string;
   author: string;
   license: string;
@@ -118,3 +120,26 @@ export type SourceProblem = {
 };
 
 export type PluginCatalog = { entries: CatalogEntry[]; problems: SourceProblem[] };
+
+export type AccountPlugin = {
+  id: string;
+  name: string;
+  description: string;
+  version: string;
+  tier: PluginTier;
+  icon?: string;
+  receives: string[];
+  fetch: string[] | null;
+  sockets: string[] | null;
+  fields: PluginSetting[];
+  enabled: boolean;
+  values: Record<string, unknown>;
+  secretsSet: Record<string, boolean>;
+  canStoreSecrets: boolean;
+};
+
+export type AccountPluginChange = {
+  settings?: Record<string, unknown>;
+  secrets?: Record<string, string | null>;
+  acknowledged?: boolean;
+};

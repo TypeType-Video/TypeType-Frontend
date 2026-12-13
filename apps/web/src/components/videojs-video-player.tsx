@@ -27,6 +27,7 @@ import { VideoJsRecoveryCover } from "./videojs-recovery-cover";
 import { VideoJsSabrEngine } from "./videojs-sabr-engine";
 import { VideoJsSingleSubtitle } from "./videojs-single-subtitle";
 import { VideoJsWatchSkin, WatchSkinOptionsContext } from "./videojs-watch-skin";
+import { YoutubeRepairCover } from "./youtube-repair-cover";
 
 export type VideoJsVideoPlayerProps = VideoPlayerProps & {
   source: VideoJsSource;
@@ -152,6 +153,7 @@ export default function VideoJsVideoPlayer(props: VideoJsVideoPlayerProps) {
                   policyMuted={policyMuted}
                 />
                 <VideoJsRecoveryCover />
+                {sabr && <YoutubeRepairCover video={video} poster={poster} />}
                 <VideoJsKeyboardFeedback video={video} />
                 <VideoJsCaptionsHotkey />
                 <VideoJsSingleSubtitle video={video} />

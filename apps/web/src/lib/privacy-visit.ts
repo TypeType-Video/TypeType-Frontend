@@ -1,6 +1,6 @@
 import { m } from "../paraglide/messages.js";
 import type { PrivacyBlock } from "./privacy-blocks";
-import { schema, serverCode, webCode } from "./privacy-links";
+import { newServerCode, schema, serverCode, webCode } from "./privacy-links";
 
 const nothing = { label: m.privacy_fact_sent, items: [m.privacy_nothing], quiet: true };
 
@@ -80,7 +80,10 @@ export const VISIT_STEPS: PrivacyBlock[] = [
     id: "video",
     title: m.privacy_video_title,
     facts: [
-      { label: m.privacy_fact_stored, items: [m.privacy_video_stored] },
+      {
+        label: m.privacy_fact_stored,
+        items: [m.privacy_video_stored, m.privacy_video_stored_last],
+      },
       {
         label: m.privacy_fact_sent,
         items: [
@@ -91,13 +94,17 @@ export const VISIT_STEPS: PrivacyBlock[] = [
       },
     ],
     code: [
-      { text: m.privacy_code_media_proxy, href: serverCode("internal/api/proxy.go#L145") },
+      { text: m.privacy_code_media_proxy, href: serverCode("internal/api/proxy.go#L128") },
       { text: m.privacy_code_image_proxy, href: webCode("apps/web/src/lib/proxy.ts#L117") },
       {
         text: m.privacy_code_sponsorblock,
         href: serverCode("internal/api/sponsorblock.go#L101-L102"),
       },
       { text: m.privacy_code_dearrow, href: serverCode("internal/api/dearrow.go#L183") },
+      {
+        text: m.privacy_code_last_video,
+        href: newServerCode("internal/api/exit_memory.go#L11-L36"),
+      },
       { text: m.privacy_code_viewer_kind, href: serverCode("internal/api/sabr_trace.go#L41-L47") },
     ],
   },
@@ -183,7 +190,7 @@ export const VISIT_STEPS: PrivacyBlock[] = [
       { text: m.privacy_code_export, href: serverCode("internal/api/backup.go#L235") },
       {
         text: m.privacy_code_account_delete,
-        href: serverCode("internal/auth/account_delete.go#L55-L108"),
+        href: serverCode("internal/auth/account_delete.go#L56-L109"),
       },
     ],
   },

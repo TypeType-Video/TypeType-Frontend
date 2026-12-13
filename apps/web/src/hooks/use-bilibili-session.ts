@@ -14,13 +14,7 @@ import { useAuth } from "./use-auth";
 const BILIBILI_SESSION_KEY = ["bilibili-session"];
 
 export type BiliBiliQrPhase =
-  | "idle"
-  | "generating"
-  | "waiting"
-  | "scanned"
-  | "confirmed"
-  | "expired"
-  | "error";
+  "idle" | "generating" | "waiting" | "scanned" | "confirmed" | "expired" | "error";
 
 function getQrErrorMessage(error: unknown): string {
   if (error instanceof ApiError) {

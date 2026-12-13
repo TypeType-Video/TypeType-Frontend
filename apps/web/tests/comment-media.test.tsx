@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   createMemoryHistory,
   createRootRoute,
@@ -109,9 +110,11 @@ describe("comment media", () => {
       },
     });
     const html = await render(
-      <InterfaceLocaleProvider>
-        <WatchReply reply={reply} videoUrl="https://www.youtube.com/shorts/x" />
-      </InterfaceLocaleProvider>,
+      <QueryClientProvider client={new QueryClient()}>
+        <InterfaceLocaleProvider>
+          <WatchReply reply={reply} videoUrl="https://www.youtube.com/shorts/x" />
+        </InterfaceLocaleProvider>
+      </QueryClientProvider>,
     );
 
     expect(html).toContain("Voice reply");

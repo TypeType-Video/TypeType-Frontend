@@ -1,3 +1,4 @@
+import { liveStatus } from "../lib/live-status";
 import { m } from "../paraglide/messages.js";
 import type { VideoStream } from "../types/stream";
 
@@ -7,15 +8,15 @@ type Props = {
 };
 
 export function VideoStatusBadge({ stream, compact = false }: Props) {
-  const label = stream.isLive ? m.ui_live() : stream.isPostLive ? m.ui_replay() : null;
-  if (!label) return null;
+  const status = liveStatus(stream);
+  if (!status) return null;
   return (
     <span
       className={`rounded px-1.5 py-0.5 font-semibold text-white ${
-        stream.isLive ? "bg-red-600" : "bg-black/80"
+        status === "live" ? "bg-red-600" : "bg-black/80"
       } ${compact ? "text-[10px]" : "text-xs"}`}
     >
-      {label}
+      {status === "live" ? m.ui_live() : m.ui_replay()}
     </span>
   );
 }

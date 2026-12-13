@@ -78,7 +78,8 @@ export function MediaSessionSync({
       });
       safeSetActionHandler(session, "seekforward", (details) => {
         const step = details.seekOffset ?? 10;
-        const max = durationRef.current > 0 ? durationRef.current : Number.POSITIVE_INFINITY;
+        const max =
+          !isLive && durationRef.current > 0 ? durationRef.current : Number.POSITIVE_INFINITY;
         const target = Math.min(max, currentTimeRef.current + step);
         remote.seek(target);
       });

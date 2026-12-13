@@ -4,6 +4,7 @@ import { ApiError, request } from "./api";
 import { API_BASE as BASE } from "./env";
 
 export type InstanceCapabilities = {
+  version: string | null;
   guestAllowed: boolean;
   parentalControlsEnabled: boolean;
   rss: RssInstanceCapability;
@@ -17,7 +18,6 @@ export type InstanceCapabilities = {
 const RECOMMENDER_ABSENT: RecommenderCapability = {
   installed: false,
   enabled: false,
-  experimental: true,
 };
 
 function isRecommenderCapability(value: unknown): value is RecommenderCapability {
@@ -51,6 +51,7 @@ function isEnabledCapability(value: unknown): boolean {
 }
 
 function isInstanceCapabilities(value: unknown): value is {
+  version?: unknown;
   guestAllowed: boolean;
   parentalControlsEnabled?: unknown;
   rss?: unknown;
@@ -72,6 +73,7 @@ export function normalizeInstanceCapabilities(value: unknown): InstanceCapabilit
   if (!isInstanceCapabilities(value)) return null;
   return {
     ...value,
+    version: typeof value.version === "string" ? value.version : null,
     parentalControlsEnabled:
       "parentalControlsEnabled" in value && typeof value.parentalControlsEnabled === "boolean"
         ? value.parentalControlsEnabled

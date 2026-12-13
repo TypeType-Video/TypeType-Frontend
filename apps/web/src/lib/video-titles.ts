@@ -18,7 +18,7 @@ export function createVideoTitleStore(
   const queued = new Set<string>();
   const inFlight = new Set<string>();
   const listeners = new Set<Listener>();
-  let timer: ReturnType<typeof setTimeout> | null = null;
+  let scheduled = false;
 
   function remember(id: string, title: string | null) {
     if (titles.size >= MAX_ENTRIES) {
@@ -28,14 +28,20 @@ export function createVideoTitleStore(
     titles.set(id, title);
   }
 
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    setTimeout(flush, delayMs);
+  }
+
   async function flush() {
-    timer = null;
+    scheduled = false;
     const ids = [...queued].slice(0, BATCH_SIZE);
     for (const id of ids) {
       queued.delete(id);
       inFlight.add(id);
     }
-    if (queued.size > 0) timer = setTimeout(flush, delayMs);
+    if (queued.size > 0) schedule();
     const found = await fetchTitles(ids).catch(() => ({}) as Record<string, string>);
     for (const id of ids) {
       inFlight.delete(id);
@@ -48,7 +54,7 @@ export function createVideoTitleStore(
     request(id: string) {
       if (titles.has(id) || queued.has(id) || inFlight.has(id)) return;
       queued.add(id);
-      timer ??= setTimeout(flush, delayMs);
+      schedule();
     },
     title(id: string): string | null {
       return titles.get(id) ?? null;

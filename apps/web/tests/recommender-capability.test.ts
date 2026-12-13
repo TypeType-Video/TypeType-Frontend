@@ -20,7 +20,6 @@ describe("recommender instance capability", () => {
     expect(normalizeInstanceCapabilities(base)?.recommender).toEqual({
       installed: false,
       enabled: false,
-      experimental: true,
     });
   });
 
@@ -35,12 +34,11 @@ describe("recommender instance capability", () => {
   test("an installed and switched-on service is offered", () => {
     const capabilities = normalizeInstanceCapabilities({
       ...base,
-      recommender: { installed: true, enabled: true, experimental: true },
+      recommender: { installed: true, enabled: true },
     });
     expect(capabilities?.recommender).toEqual({
       installed: true,
       enabled: true,
-      experimental: true,
     });
   });
 });

@@ -8,6 +8,7 @@ import { useAuth } from "../hooks/use-auth";
 import { useInterfaceLocale } from "../hooks/use-interface-locale";
 import { useOidcStatus } from "../hooks/use-oidc-status";
 import { useRegisterStatus } from "../hooks/use-register-status";
+import { isAccountSuspended } from "../lib/api-auth";
 import { startOidc } from "../lib/api-oidc";
 import { sanitizeRedirect } from "../lib/auth-routes";
 import { loginSession } from "../lib/auth-session";
@@ -63,8 +64,12 @@ function LoginPage() {
       await loginSession({ identifier: identifier.trim(), password });
       setToast(m.login_signed_in({}, { locale }));
       goto(target);
-    } catch {
-      setError(m.login_invalid_credentials({}, { locale }));
+    } catch (cause) {
+      setError(
+        isAccountSuspended(cause)
+          ? m.login_account_suspended({}, { locale })
+          : m.login_invalid_credentials({}, { locale }),
+      );
     }
     setPending(false);
   }

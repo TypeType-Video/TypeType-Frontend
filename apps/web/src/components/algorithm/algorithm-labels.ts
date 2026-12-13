@@ -5,7 +5,6 @@ import {
   Compass,
   Database,
   Dices,
-  Heart,
   Hourglass,
   Inbox,
   LayoutList,
@@ -15,6 +14,7 @@ import {
   Scale,
   SlidersHorizontal,
   ThumbsDown,
+  ThumbsUp,
   Tv,
 } from "lucide-react";
 import { m } from "../../paraglide/messages.js";
@@ -38,7 +38,7 @@ const DATA_LABEL: Record<string, Text> = {
 const DATA_ICON: Record<string, LucideIcon> = {
   history: Tv,
   shorts_history: Clapperboard,
-  favorites: Heart,
+  favorites: ThumbsUp,
   subscriptions: Bell,
   blocked: Ban,
   not_interested: ThumbsDown,

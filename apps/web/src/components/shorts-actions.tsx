@@ -1,8 +1,8 @@
-import { Clock3, MessageCircle, Share2, Star } from "lucide-react";
+import { Clock3, MessageCircle, Share2, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useRef, useState } from "react";
 import { useAuth } from "../hooks/use-auth";
-import { useFavoriteStatus } from "../hooks/use-favorite-status";
 import { useShareUrl } from "../hooks/use-share-url";
+import { useVideoReaction, type VideoReaction } from "../hooks/use-video-reaction";
 import { useWatchLaterPlaylist } from "../hooks/use-watch-later-playlist";
 import { shortsRouteKey, toPublicShortsUrl } from "../lib/shorts-route";
 import { toWatchLaterPayload } from "../lib/watch-later-mappers";
@@ -30,12 +30,7 @@ export function ShortsActions({
   const { copied, share } = useShareUrl();
   const [shareOpen, setShareOpen] = useState(false);
   const shareAnchorRef = useRef<HTMLButtonElement>(null);
-  const {
-    add: addFavorite,
-    remove: removeFavorite,
-    isFavorite: favorited,
-    isPending: favoritesPending,
-  } = useFavoriteStatus(stream.id);
+  const { reaction, press, isPending: reactionPending } = useVideoReaction(stream.id);
   const watchLater = useWatchLaterPlaylist();
 
   const savedForLater = watchLater.isInWatchLater(stream.id);
@@ -47,13 +42,8 @@ export function ShortsActions({
     return false;
   }
 
-  async function toggleFavorite() {
-    if (!requireAuth()) return;
-    if (favorited) {
-      await removeFavorite();
-      return;
-    }
-    await addFavorite();
+  function pressThumb(thumb: VideoReaction) {
+    if (requireAuth()) void press(thumb);
   }
 
   async function toggleWatchLater() {
@@ -64,13 +54,20 @@ export function ShortsActions({
   return (
     <div className={`pointer-events-auto flex flex-col items-center gap-3 ${className ?? ""}`}>
       <ShortsActionButton
-        icon={Star}
-        label={m.watch_favorite()}
-        stateLabel={favorited ? m.watch_saved_favorites() : m.watch_save()}
-        active={favorited}
-        disabled={favoritesPending}
+        icon={ThumbsUp}
+        label={m.watch_like()}
+        active={reaction === "like"}
+        disabled={reactionPending}
         compact={compact}
-        onClick={() => void toggleFavorite()}
+        onClick={() => pressThumb("like")}
+      />
+      <ShortsActionButton
+        icon={ThumbsDown}
+        label={m.watch_dislike()}
+        active={reaction === "dislike"}
+        disabled={reactionPending}
+        compact={compact}
+        onClick={() => pressThumb("dislike")}
       />
       <ShortsActionButton
         icon={Clock3}

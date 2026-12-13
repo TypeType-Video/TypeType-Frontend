@@ -40,6 +40,7 @@ import {
   toWatchSourceUrl,
   youtubeThumbnailUrl,
 } from "../lib/watch-url";
+import { isYoutubeRepairing, youtubeRefusal } from "../lib/youtube-repair";
 import { useWatchNavigationStore } from "../stores/watch-navigation-store";
 
 function WatchPage() {
@@ -96,6 +97,11 @@ function WatchPage() {
   const shortContentHidden =
     activeStream !== undefined && isShortFormContentHidden(activeStream, settings.hideShorts);
   useDocumentTitle(activeStream?.title ?? previewStream?.title);
+  const streamFailure = streamQuery.failureReason ?? bootstrap.failureReason;
+  const retryStream = () => {
+    void streamQuery.refetch();
+    void bootstrap.refetch();
+  };
   const loadingPage = (
     <WatchPageSkeleton
       stream={previewStream}
@@ -105,10 +111,12 @@ function WatchPage() {
       showRelated={showRelated}
       list={list}
       currentParam={publicParam}
-      notice={streamRetryNotice(
-        streamQuery.failureReason ?? bootstrap.failureReason,
-        streamQuery.isFetching || bootstrap.isFetching,
-      )}
+      wait={{
+        notice: streamRetryNotice(streamFailure, streamQuery.isFetching || bootstrap.isFetching),
+        repairing: isYoutubeRepairing(streamFailure),
+        poster: availabilityPoster,
+        onRetry: youtubeRefusal(streamFailure) === "blocked" ? retryStream : undefined,
+      }}
     />
   );
 
@@ -178,6 +186,8 @@ function WatchPage() {
   if (resumePending || !renderReady) return loadingPage;
   if (!activeStream && pending) return loadingPage;
 
+  if (!activeStream && youtubeRefusal(streamFailure) === "blocked") return loadingPage;
+
   if (!activeStream) {
     const activeError = streamQuery.error ?? bootstrap.error;
     return (
@@ -187,10 +197,7 @@ function WatchPage() {
         list={list}
         shuffle={shuffle}
         poster={availabilityPoster}
-        onRetry={() => {
-          void streamQuery.refetch();
-          void bootstrap.refetch();
-        }}
+        onRetry={retryStream}
       />
     );
   }

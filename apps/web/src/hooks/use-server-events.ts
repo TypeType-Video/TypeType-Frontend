@@ -36,6 +36,7 @@ export function useServerEvents() {
       onReachable: () => back(() => store.getState().reached()),
       onNotice: (notice) => store.getState().announced(notice),
       onCleared: () => store.getState().cleared(),
+      onYoutube: (access) => store.getState().youtubeAnswered(access),
       onLost: () => {
         store.getState().lost();
         grace ??= setTimeout(() => {

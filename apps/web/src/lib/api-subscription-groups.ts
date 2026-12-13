@@ -33,6 +33,10 @@ export async function renameSubscriptionGroup(id: string, name: string): Promise
   await groupRequest(`/${encodeURIComponent(id)}`, "PUT", { name: name.trim() });
 }
 
+export async function setGroupHiddenFromAll(id: string, hidden: boolean): Promise<void> {
+  await groupRequest(`/${encodeURIComponent(id)}`, "PUT", { hiddenFromAll: hidden });
+}
+
 export async function deleteSubscriptionGroup(id: string): Promise<void> {
   await groupRequest(`/${encodeURIComponent(id)}`, "DELETE");
 }

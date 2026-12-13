@@ -3,6 +3,7 @@ import { EmbedError } from "../components/embed-error";
 import { EmbedGuestRequired } from "../components/embed-guest-required";
 import { EmbedLoading } from "../components/embed-loading";
 import { EmbedPlayerShell } from "../components/embed-player-shell";
+import { YoutubeBlocked } from "../components/youtube-blocked";
 import { useAuth } from "../hooks/use-auth";
 import { useInstance } from "../hooks/use-instance";
 import { useSettings } from "../hooks/use-settings";
@@ -18,6 +19,7 @@ import { proxyImage } from "../lib/proxy";
 import { resolveStreamErrorMessage } from "../lib/stream-error-message";
 import { resolveVideoAvailability, videoAvailabilityCopy } from "../lib/video-availability";
 import { toPublicWatchParam, toWatchSourceUrl, youtubeThumbnailUrl } from "../lib/watch-url";
+import { isYoutubeRepairing, youtubeRefusal } from "../lib/youtube-repair";
 import { m } from "../paraglide/messages.js";
 
 type EmbedSearch = {
@@ -85,7 +87,20 @@ function EmbedPage() {
     return <EmbedGuestRequired watchUrl={watchUrl} />;
 
   const pending = streamQuery.isLoading || bootstrap.isLoading;
-  if (!activeStream && (!access.streamEnabled || pending)) return <EmbedLoading />;
+  const failure = streamQuery.failureReason ?? bootstrap.failureReason;
+  const retryStream = () => {
+    void streamQuery.refetch();
+    void bootstrap.refetch();
+  };
+  if (!activeStream && (!access.streamEnabled || pending))
+    return <EmbedLoading repairing={isYoutubeRepairing(failure)} poster={availabilityPoster} />;
+
+  if (!activeStream && youtubeRefusal(failure) === "blocked")
+    return (
+      <div className="fixed inset-0">
+        <YoutubeBlocked poster={availabilityPoster} onRetry={retryStream} />
+      </div>
+    );
 
   if (!activeStream) {
     const activeError = streamQuery.error ?? bootstrap.error;
@@ -130,10 +145,7 @@ function EmbedPage() {
         onRetry={
           availability || needsYoutubeSession || familyListBlocked || focusBlock
             ? undefined
-            : () => {
-                void streamQuery.refetch();
-                void bootstrap.refetch();
-              }
+            : retryStream
         }
       />
     );

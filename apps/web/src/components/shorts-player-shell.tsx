@@ -51,6 +51,7 @@ export function ShortsPlayerShell({ targetUrl }: Props) {
     stream,
     current,
     streamLoading,
+    repairing,
     streamError,
     retry,
     errorMessage,
@@ -69,6 +70,8 @@ export function ShortsPlayerShell({ targetUrl }: Props) {
   useShortsPrefetch(
     shorts.map((item) => item.id),
     index,
+    useAuthenticatedStream,
+    streamEnabled,
   );
 
   useShortsRouteSync({
@@ -137,6 +140,7 @@ export function ShortsPlayerShell({ targetUrl }: Props) {
       current={current}
       stream={stream}
       streamLoading={streamLoading}
+      repairing={repairing}
       streamError={streamError}
       errorMessage={errorMessage}
       isMemberOnlyShort={isMemberOnlyShort}

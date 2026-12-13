@@ -6,6 +6,7 @@ import { useOverlayLock } from "../hooks/use-overlay-lock";
 import { useSmoothDismiss } from "../hooks/use-smooth-dismiss";
 import { deleteDownloaderJob } from "../lib/api-downloader";
 import { connectionSpeed } from "../lib/connection-speed";
+import { overlayLayer } from "../lib/overlay-layers";
 import { m } from "../paraglide/messages.js";
 import type { VideoStream } from "../types/stream";
 import { buildChoices } from "./download-choices";
@@ -101,7 +102,7 @@ export function DownloadSheet({ stream, onClose, onDone }: Props) {
   }
 
   return (
-    <div className="fixed inset-0 z-[90]" role="dialog" aria-modal="true">
+    <div className={`fixed inset-0 ${overlayLayer.sheet}`} role="dialog" aria-modal="true">
       <button
         type="button"
         aria-label={m.ui_close_download()}

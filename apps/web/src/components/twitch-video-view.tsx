@@ -3,8 +3,10 @@ import { type RefObject, useEffect, useRef, useState } from "react";
 import { useServerResumeRetry } from "../hooks/use-server-resume-retry";
 import { useTwitchChannel, useTwitchVideoPlayback } from "../hooks/use-twitch";
 import { useTwitchChaptersVtt } from "../hooks/use-twitch-chapters-vtt";
+import { useTwitchSessionReporting } from "../hooks/use-twitch-session-reporting";
 import { useTwitchVodProgress } from "../hooks/use-twitch-vod-progress";
 import { TWITCH_STAGE_SIZE } from "../lib/twitch-stage-size";
+import { twitchVodProgressUrl } from "../lib/twitch-vod-progress-url";
 import type { TwitchVideoPlayback } from "../types/twitch";
 import { TwitchPlayer } from "./twitch-player";
 import { TwitchVideoSaveActions } from "./twitch-video-save-actions";
@@ -36,6 +38,18 @@ function ResumablePlayer({
 }: ResumableProps) {
   const progress = useTwitchVodProgress(id, data.video.lengthSeconds, data.video.recording);
   const chaptersVtt = useTwitchChaptersVtt(id, data.video.lengthSeconds);
+  const owner = data.video.owner;
+  const session = useTwitchSessionReporting(
+    {
+      id: twitchVodProgressUrl(id),
+      title: data.video.title,
+      thumbnail: data.video.previewUrl,
+      channelName: owner.displayName,
+      channelUrl: `https://www.twitch.tv/${owner.login}`,
+      duration: data.video.lengthSeconds,
+    },
+    false,
+  );
   if (!progress.ready)
     return <div className={`animate-pulse rounded-xl bg-surface-strong ${TWITCH_STAGE_SIZE}`} />;
   return (
@@ -52,11 +66,21 @@ function ResumablePlayer({
       onTimeUpdate={(positionMs) => {
         positionRef.current = positionMs;
         progress.onTimeUpdate(positionMs);
+        session.handleTimeUpdate(positionMs);
         onSecond(Math.floor(positionMs / 1000));
       }}
-      onPause={progress.onPause}
-      onSeeked={progress.onSeeked}
-      onEnded={progress.onEnded}
+      onPause={() => {
+        progress.onPause();
+        session.handlePause();
+      }}
+      onSeeked={() => {
+        progress.onSeeked();
+        session.handleSeeked();
+      }}
+      onEnded={() => {
+        progress.onEnded();
+        session.handleEnded();
+      }}
       onError={onError}
     />
   );

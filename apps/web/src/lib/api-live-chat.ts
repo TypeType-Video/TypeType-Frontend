@@ -33,9 +33,7 @@ export function liveChatRetryDelay(error: unknown, attempt: number): number | nu
 }
 
 export type LiveChatEvent =
-  | { type: "connected" }
-  | { type: "message"; message: LiveChatMessage }
-  | { type: "ended" };
+  { type: "connected" } | { type: "message"; message: LiveChatMessage } | { type: "ended" };
 
 export async function connectYoutubeLiveChat(
   videoUrl: string,

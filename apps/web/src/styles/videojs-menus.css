@@ -11,10 +11,13 @@
   transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
+/* Scroll anchoring would chase the highlight as it moves to the row under the pointer: in Firefox one wheel notch ran
+   the list to its end. */
 .typetype-settings-menu .typetype-menu-content {
   position: absolute;
   max-height: inherit;
   overflow: auto;
+  overflow-anchor: none;
   overscroll-behavior: contain;
   anchor-scope: --typetype-menu-highlight;
   transition-property: translate, filter;

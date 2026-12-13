@@ -111,11 +111,12 @@ export function AdminUsersSection({ enabled, onToast }: Props) {
               },
             );
           }}
-          onSuspend={(id, suspendedFlag) => {
+          onSuspend={(id, suspended) => {
             suspend.mutate(
-              { id, suspended: !suspendedFlag },
+              { id, suspended },
               {
-                onSuccess: () => onToast(m.admin_users_suspend_updated()),
+                onSuccess: () =>
+                  onToast(suspended ? m.ui_account_suspended() : m.admin_users_reactivated()),
                 onError: () => onToast(m.admin_users_update_failed()),
               },
             );

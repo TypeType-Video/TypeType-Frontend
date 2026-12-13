@@ -35,3 +35,10 @@ test("uses an isolated YouTube SABR bootstrap request", () => {
   expect(sabrBootstrapQueryKey(VIDEO_URL, true)).toEqual(["stream-bootstrap", VIDEO_URL, "auth"]);
   expect(sabrBootstrapEndpoint("https://www.nicovideo.jp/watch/test")).toBeNull();
 });
+
+test("asks YouTube, and nobody else, for the live qualities HLS leaves out", () => {
+  expect(streamEndpoint(VIDEO_URL)).toContain("&liveSabr=true");
+  expect(streamEndpoint(VIDEO_URL, true)).toContain("&liveSabr=true");
+  expect(sabrBootstrapEndpoint(VIDEO_URL)).toContain("&liveSabr=true");
+  expect(streamEndpoint("https://www.bilibili.com/video/test")).not.toContain("liveSabr");
+});

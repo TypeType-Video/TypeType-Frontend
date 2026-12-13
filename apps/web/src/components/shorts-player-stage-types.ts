@@ -8,6 +8,7 @@ export type ShortsPlayerStageProps = {
   current: VideoStream;
   stream: VideoStream | undefined;
   streamLoading: boolean;
+  repairing: boolean;
   streamError: boolean;
   errorMessage: string;
   isMemberOnlyShort: boolean;

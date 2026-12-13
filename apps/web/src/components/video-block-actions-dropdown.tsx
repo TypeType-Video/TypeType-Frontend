@@ -13,6 +13,8 @@ type Props = {
   onSaveToPlaylist?: () => void;
   onToggleWatchLater?: () => void;
   onToggleWatched?: () => void;
+  hideLabel?: string;
+  onHide?: () => void;
   onToggleVideoBlock?: () => void;
   onToggleChannelBlock?: () => void;
   watchLaterSaved?: boolean;
@@ -30,6 +32,8 @@ export function VideoBlockActionsDropdown({
   onSaveToPlaylist,
   onToggleWatchLater,
   onToggleWatched,
+  hideLabel,
+  onHide,
   onToggleVideoBlock,
   onToggleChannelBlock,
   watchLaterSaved = false,
@@ -145,6 +149,18 @@ export function VideoBlockActionsDropdown({
           className="w-full px-3 py-2 text-left text-sm text-fg transition-colors hover:bg-surface-strong"
         >
           {m.watch_save_playlist({}, { locale })}
+        </button>
+      )}
+      {onHide && (
+        <button
+          type="button"
+          onClick={() => {
+            onHide();
+            onClose();
+          }}
+          className="w-full px-3 py-2 text-left text-sm text-fg transition-colors hover:bg-surface-strong"
+        >
+          {hideLabel}
         </button>
       )}
       {onToggleVideoBlock && (

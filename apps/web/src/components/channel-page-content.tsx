@@ -110,7 +110,7 @@ export function ChannelPageContent({ sourceUrl, sort, searchQuery, tab, onNaviga
         />
       );
     }
-    return <ChannelLoadError fetching={isFetching} onRetry={() => void refetch()} />;
+    if (!meta) return <ChannelLoadError fetching={isFetching} onRetry={() => void refetch()} />;
   }
   if (meta && isChannelIdentityBlocked({ url: sourceUrl, name: meta.name })) {
     return (
@@ -196,9 +196,15 @@ export function ChannelPageContent({ sourceUrl, sort, searchQuery, tab, onNaviga
                 </div>
               )}
               {isFetchingNextPage && <VideoGridSkeleton idPrefix="channel-next" />}
+              {isError && !isFetching && (
+                <ChannelLoadError
+                  fetching={false}
+                  onRetry={() => void (videos.length > 0 ? fetchNextPage() : refetch())}
+                />
+              )}
               <ScrollSentinel
                 onIntersect={fetchNextPage}
-                enabled={hasNextPage && !isFetchingNextPage && !isReplacingVideos}
+                enabled={hasNextPage && !isFetchingNextPage && !isReplacingVideos && !isError}
               />
             </>
           )}

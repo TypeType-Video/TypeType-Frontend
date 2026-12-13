@@ -24,6 +24,7 @@ import type { VideoPlayerProps } from "./video-player-types";
 import { VidstackPlayerEngine } from "./vidstack-player-engine";
 import { VidstackPlayerMedia } from "./vidstack-player-media";
 import { VolumeRestorer } from "./volume-restorer";
+import { YoutubeRepairCover } from "./youtube-repair-cover";
 
 patchVidstackProviderLoaders();
 
@@ -131,6 +132,7 @@ export function VideoPlayer({
       >
         <VideoPlayerTracks subtitles={subtitles} chaptersVtt={chaptersVtt} />
       </MediaProvider>
+      {sabrConfig && <YoutubeRepairCover video={sabrState.video} poster={poster} />}
       <VidstackPlayerMedia>
         {sabrConfig && (
           <SabrMsePlayer

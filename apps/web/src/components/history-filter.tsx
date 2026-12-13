@@ -3,8 +3,7 @@ import { m } from "../paraglide/messages.js";
 import { HistoryCalendar } from "./history-calendar";
 
 export type FilterState =
-  | { kind: "preset"; value: "today" | "week" | "month" }
-  | { kind: "date"; date: Date };
+  { kind: "preset"; value: "today" | "week" | "month" } | { kind: "date"; date: Date };
 
 type Props = {
   searchQuery: string;

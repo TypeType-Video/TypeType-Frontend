@@ -1,15 +1,19 @@
 import { API_BASE as BASE } from "./env";
 import { detectProvider } from "./provider";
 
+// Asks for the qualities of a live that YouTube's HLS leaves out; a server that does not know it answers HLS alone.
+const LIVE_SABR = "&liveSabr=true";
+
 export function streamEndpoint(url: string, knownLive = false, preview = false): string {
   const provider = detectProvider(url);
   const path = providerStreamPath(provider, knownLive);
-  return `${BASE}${path}?url=${encodeURIComponent(url)}${preview ? "&intent=preview" : ""}`;
+  const live = provider === "youtube" ? LIVE_SABR : "";
+  return `${BASE}${path}?url=${encodeURIComponent(url)}${live}${preview ? "&intent=preview" : ""}`;
 }
 
 export function sabrBootstrapEndpoint(url: string): string | null {
   if (detectProvider(url) !== "youtube") return null;
-  return `${BASE}/streams/youtube/sabr/bootstrap?url=${encodeURIComponent(url)}`;
+  return `${BASE}/streams/youtube/sabr/bootstrap?url=${encodeURIComponent(url)}${LIVE_SABR}`;
 }
 
 function providerStreamPath(provider: ReturnType<typeof detectProvider>, knownLive: boolean) {

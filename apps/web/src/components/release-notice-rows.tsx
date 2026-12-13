@@ -1,20 +1,18 @@
-import { Heart, Puzzle, Shield, Sparkles, Zap } from "lucide-react";
+import { Archive, Languages, Radio, RefreshCw, ShieldCheck, ThumbsUp } from "lucide-react";
 import type { ReactNode } from "react";
-import { siDiscord, siKodi } from "simple-icons";
+import { siDiscord } from "simple-icons";
 import { DISCORD_INVITE_URL } from "../lib/discord";
 import { m } from "../paraglide/messages.js";
 import { ServiceIcon } from "./service-icon";
 
-const GITHUB_URL = "https://github.com/TypeType-Video/TypeType";
-const PLUGINS_DOCS_URL = "https://typetype-video.github.io/Docs-TypeType/self-hosting/plugins";
-const KODI_INSTALL_URL = "https://github.com/TypeType-Video/TypeType-Kodi#install";
+const MIGRATE_URL = "https://typetype-video.github.io/Docs-TypeType/self-hosting/migrate-to-go";
 const ACTION =
   "shrink-0 rounded-lg bg-surface-strong px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:bg-surface-soft";
 const ACCENT = "var(--color-accent)";
 
-type RowProps = { icon: ReactNode; tint: string; text: string; action?: ReactNode };
+type RowProps = { icon: ReactNode; tint: string; lead: string; text: string; action?: ReactNode };
 
-function NoticeRow({ icon, tint, text, action }: RowProps) {
+function NoticeRow({ icon, tint, lead, text, action }: RowProps) {
   return (
     <li className="release-notice-row flex items-center gap-3">
       <span
@@ -23,7 +21,9 @@ function NoticeRow({ icon, tint, text, action }: RowProps) {
       >
         {icon}
       </span>
-      <p className="min-w-0 flex-1 text-xs text-fg-muted">{text}</p>
+      <p className="min-w-0 flex-1 text-xs text-fg-muted">
+        <strong className="font-semibold text-fg">{lead}</strong> {text}
+      </p>
       {action}
     </li>
   );
@@ -45,59 +45,60 @@ function NoticeLink({
   );
 }
 
-export function ReleaseNoticeRows() {
+export function ReleaseNoticeRows({ isAdmin }: { isAdmin: boolean }) {
   return (
     <ul className="flex flex-col gap-4">
+      {isAdmin && (
+        <NoticeRow
+          icon={<Archive className="size-4" aria-hidden="true" />}
+          tint="var(--color-danger)"
+          lead={m.release_notice_kotlin_lead()}
+          text={m.release_notice_kotlin()}
+          action={
+            <NoticeLink
+              href={MIGRATE_URL}
+              label={m.release_notice_kotlin_action()}
+              ariaLabel={m.release_notice_kotlin_action_label()}
+            />
+          }
+        />
+      )}
       <NoticeRow
-        icon={<Heart className="size-4" aria-hidden="true" />}
-        tint="var(--color-danger)"
-        text={m.release_notice_stars()}
-        action={<NoticeLink href={GITHUB_URL} label={m.release_notice_stars_action()} />}
+        icon={<RefreshCw className="size-4" aria-hidden="true" />}
+        tint={ACCENT}
+        lead={m.release_notice_blocked_lead()}
+        text={m.release_notice_blocked()}
+      />
+      <NoticeRow
+        icon={<Radio className="size-4" aria-hidden="true" />}
+        tint={ACCENT}
+        lead={m.release_notice_lives_lead()}
+        text={m.release_notice_lives()}
+      />
+      <NoticeRow
+        icon={<ShieldCheck className="size-4" aria-hidden="true" />}
+        tint={ACCENT}
+        lead={m.release_notice_sponsorblock_lead()}
+        text={m.release_notice_sponsorblock()}
+      />
+      <NoticeRow
+        icon={<Languages className="size-4" aria-hidden="true" />}
+        tint={ACCENT}
+        lead={m.release_notice_comments_lead()}
+        text={m.release_notice_comments()}
+      />
+      <NoticeRow
+        icon={<ThumbsUp className="size-4" aria-hidden="true" />}
+        tint={ACCENT}
+        lead={m.release_notice_home_lead()}
+        text={m.release_notice_home()}
       />
       <NoticeRow
         icon={<ServiceIcon path={siDiscord.path} color="currentColor" label="Discord" />}
         tint={`#${siDiscord.hex}`}
+        lead={m.release_notice_discord_lead()}
         text={m.release_notice_discord()}
         action={<NoticeLink href={DISCORD_INVITE_URL} label={m.release_notice_discord_action()} />}
-      />
-      <NoticeRow
-        icon={<Puzzle className="size-4" aria-hidden="true" />}
-        tint={ACCENT}
-        text={m.release_notice_plugins()}
-        action={
-          <NoticeLink
-            href={PLUGINS_DOCS_URL}
-            label={m.release_notice_plugins_action()}
-            ariaLabel={m.release_notice_plugins_action_label()}
-          />
-        }
-      />
-      <NoticeRow
-        icon={<ServiceIcon path={siKodi.path} color="currentColor" label="Kodi" />}
-        tint={`#${siKodi.hex}`}
-        text={m.release_notice_kodi()}
-        action={
-          <NoticeLink
-            href={KODI_INSTALL_URL}
-            label={m.release_notice_kodi_action()}
-            ariaLabel={m.release_notice_kodi_action_label()}
-          />
-        }
-      />
-      <NoticeRow
-        icon={<Zap className="size-4" aria-hidden="true" />}
-        tint={ACCENT}
-        text={m.release_notice_quality()}
-      />
-      <NoticeRow
-        icon={<Shield className="size-4" aria-hidden="true" />}
-        tint={ACCENT}
-        text={m.release_notice_privacy()}
-      />
-      <NoticeRow
-        icon={<Sparkles className="size-4" aria-hidden="true" />}
-        tint={ACCENT}
-        text={m.release_notice_improvements()}
       />
     </ul>
   );

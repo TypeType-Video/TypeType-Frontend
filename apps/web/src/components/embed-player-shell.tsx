@@ -12,9 +12,11 @@ import { useWatchSponsorBlock } from "../hooks/use-watch-sponsorblock";
 import { getOriginalAudioLocale } from "../lib/audio-track";
 import { resolveEmbedAutoplay } from "../lib/embed-playback";
 import { toPublicWatchParam } from "../lib/watch-url";
+import { useServerStatusStore } from "../stores/server-status-store";
 import type { VideoStream } from "../types/stream";
 import { EmbedError, playbackFailedMessage } from "./embed-error";
 import { EmbedVideoPlayer } from "./embed-player";
+import { YoutubeBlocked } from "./youtube-blocked";
 
 type Props = {
   stream: VideoStream;
@@ -36,6 +38,7 @@ export function EmbedPlayerShell({
   });
   const isLive = stream.streamType === "live_stream" || stream.streamType === "audio_live_stream";
   const player = usePlayerError(stream, isLive);
+  const refused = useServerStatusStore((state) => state.youtube === "blocked");
   const handleVolumeChange = useVolumeSync(update.mutate, settings);
 
   const positionRef = useRef(0);
@@ -89,6 +92,8 @@ export function EmbedPlayerShell({
   ].join(":");
 
   if (player.playerFailed) {
+    if (refused && player.sabrEnabled)
+      return <YoutubeBlocked poster={stream.thumbnail} onRetry={player.reset} />;
     return <EmbedError message={playbackFailedMessage()} onRetry={player.reset} />;
   }
 

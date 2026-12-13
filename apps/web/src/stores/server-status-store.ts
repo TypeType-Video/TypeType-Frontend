@@ -10,6 +10,8 @@ import {
   serverLost,
   serverNoticeCleared,
   serverReached,
+  type YoutubeAccess,
+  youtubeChanged,
 } from "../lib/server-status";
 
 type ServerStatusStore = ServerStatus & {
@@ -19,6 +21,7 @@ type ServerStatusStore = ServerStatus & {
   lost: () => void;
   lossConfirmed: () => void;
   reached: () => void;
+  youtubeAnswered: (youtube: YoutubeAccess) => void;
 };
 
 export const useServerStatusStore = create<ServerStatusStore>((set) => ({
@@ -29,4 +32,5 @@ export const useServerStatusStore = create<ServerStatusStore>((set) => ({
   lost: () => set((state) => serverLost(state)),
   lossConfirmed: () => set((state) => serverLossConfirmed(state)),
   reached: () => set((state) => serverReached(state)),
+  youtubeAnswered: (youtube) => set((state) => youtubeChanged(state, youtube)),
 }));

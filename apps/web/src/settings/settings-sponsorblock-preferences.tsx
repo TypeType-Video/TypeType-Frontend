@@ -3,6 +3,7 @@ import { SPONSORBLOCK_CATEGORIES, type SponsorBlockCategory } from "../lib/spons
 import { m } from "../paraglide/messages.js";
 import type { SponsorBlockCategoryAction, SponsorBlockMode } from "../types/user";
 import { AdModeRow } from "./settings-ad-mode";
+import { SettingsSponsorBlockIdentity } from "./settings-sponsorblock-identity";
 import { ROW, ToggleSwitch } from "./settings-toggle-switch";
 
 function actions(): { value: SponsorBlockCategoryAction; label: string }[] {
@@ -177,6 +178,7 @@ export function SettingsSponsorBlockPreferences() {
         />
       </div>
       <ExtraToggles />
+      <SettingsSponsorBlockIdentity />
     </>
   );
 }

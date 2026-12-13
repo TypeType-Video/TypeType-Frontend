@@ -18,6 +18,7 @@ import { useSubscriptionFeed } from "../hooks/use-subscription-feed";
 import { useSubscriptions } from "../hooks/use-subscriptions";
 import { useUnwatchedStreams } from "../hooks/use-unwatched-streams";
 import { ApiError } from "../lib/api";
+import { HiddenVideoPlaceContext } from "../lib/hidden-video-place";
 import {
   subscriptionFeedQueryOptions,
   subscriptionsQueryOptions,
@@ -189,19 +190,21 @@ function SubscriptionsPage() {
                 : m.sg_empty_feed()}
             </p>
           )}
-          <VideoGrid
-            streams={visible}
-            progressByUrl={progressByUrl}
-            selection={
-              selecting
-                ? {
-                    selected,
-                    onToggle: (stream) => toggleSelected(stream.id),
-                    canSelect: canMarkWatched,
-                  }
-                : undefined
-            }
-          />
+          <HiddenVideoPlaceContext value="subscriptions">
+            <VideoGrid
+              streams={visible}
+              progressByUrl={progressByUrl}
+              selection={
+                selecting
+                  ? {
+                      selected,
+                      onToggle: (stream) => toggleSelected(stream.id),
+                      canSelect: canMarkWatched,
+                    }
+                  : undefined
+              }
+            />
+          </HiddenVideoPlaceContext>
           {isFetchingNextPage && <VideoGridSkeleton idPrefix="subscriptions-next" />}
           {isFetchNextPageError && (
             <div

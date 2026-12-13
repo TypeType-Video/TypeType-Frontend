@@ -3,6 +3,7 @@ import type {
   BlockedItem,
   BlockedKeywordItem,
   FavoriteItem,
+  HiddenVideoPlace,
   ProgressItem,
   WatchLaterItem,
 } from "../types/user";
@@ -191,6 +192,18 @@ export async function removeFavorite(videoUrl: string): Promise<void> {
   await throwIfFailed(res, "remove failed");
 }
 
+export async function fetchDislikes(): Promise<string[]> {
+  const items = await authedJson<{ videoUrl: string }[]>(`${BASE}/dislikes`);
+  return items.map((item) => item.videoUrl);
+}
+
+export async function setDislike(videoUrl: string, disliked: boolean): Promise<void> {
+  const res = await authed(`${BASE}/dislikes/${encodeURIComponent(videoUrl)}`, {
+    method: disliked ? "POST" : "DELETE",
+  });
+  if (res.status !== 404) await throwIfFailed(res, "dislike update failed");
+}
+
 export function fetchWatchLater(): Promise<WatchLaterItem[]> {
   return authedJson(`${BASE}/watch-later`);
 }
@@ -208,4 +221,17 @@ export async function removeWatchLater(videoUrl: string): Promise<void> {
     method: "DELETE",
   });
   await throwIfFailed(res, "remove failed");
+}
+
+export async function setVideoHidden(
+  url: string,
+  place: HiddenVideoPlace,
+  hidden: boolean,
+): Promise<void> {
+  const res = await authed(`${BASE}/hidden-videos`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ url, place, hidden }),
+  });
+  await throwIfFailed(res, "video visibility update failed");
 }

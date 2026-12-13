@@ -1,5 +1,6 @@
 import { Pin } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
+import { useCommentTranslation } from "../hooks/use-comment-translation";
 import { useInterfaceLocale } from "../hooks/use-interface-locale";
 import { formatCommentPublishedTime } from "../lib/comment-time";
 import { formatLikes } from "../lib/format";
@@ -8,6 +9,7 @@ import type { Comment } from "../types/comment";
 import { CommentMedia } from "./comment-media";
 import { RichText } from "./rich-text";
 import { WatchCommentReplies } from "./watch-comment-replies";
+import { WatchCommentTranslate } from "./watch-comment-translate";
 
 type Props = {
   comment: Comment;
@@ -21,6 +23,7 @@ export function WatchComment({ comment, videoUrl, onSeekTimestamp }: Props) {
   const [expanded, setExpanded] = useState(false);
   const [overflows, setOverflows] = useState(false);
   const textRef = useRef<HTMLParagraphElement>(null);
+  const translation = useCommentTranslation(comment.text, videoUrl);
   const publishedTime = formatCommentPublishedTime(
     comment.publishedAt,
     comment.publishedTime,
@@ -29,9 +32,9 @@ export function WatchComment({ comment, videoUrl, onSeekTimestamp }: Props) {
 
   useLayoutEffect(() => {
     const el = textRef.current;
-    if (!el) return;
+    if (!el || expanded || !translation.text) return;
     setOverflows(el.scrollHeight > el.clientHeight);
-  }, []);
+  }, [translation.text, expanded]);
 
   const repliesLabel =
     comment.replyCount > 0
@@ -73,7 +76,7 @@ export function WatchComment({ comment, videoUrl, onSeekTimestamp }: Props) {
           ref={textRef}
           className={`max-w-[100ch] text-base text-fg leading-relaxed whitespace-pre-wrap${expanded ? "" : " line-clamp-5"}`}
         >
-          <RichText text={comment.text} videoUrl={videoUrl} onSeekTimestamp={onSeekTimestamp} />
+          <RichText text={translation.text} videoUrl={videoUrl} onSeekTimestamp={onSeekTimestamp} />
         </p>
         {(overflows || expanded) && (
           <button
@@ -85,11 +88,14 @@ export function WatchComment({ comment, videoUrl, onSeekTimestamp }: Props) {
           </button>
         )}
         <CommentMedia image={comment.image} voiceReply={comment.voiceReply} locale={locale} />
-        {comment.likeCount >= 0 && (
-          <span className="text-sm text-fg-soft">
-            {likeDisplay} {m.watch_likes({}, { locale })}
-          </span>
-        )}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          {comment.likeCount >= 0 && (
+            <span className="text-fg-soft">
+              {likeDisplay} {m.watch_likes({}, { locale })}
+            </span>
+          )}
+          <WatchCommentTranslate translation={translation} />
+        </div>
         {comment.repliesPage !== null && (
           <button
             type="button"

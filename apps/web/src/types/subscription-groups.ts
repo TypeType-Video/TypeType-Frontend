@@ -4,6 +4,7 @@ export type SubscriptionGroup = {
   id: string;
   name: string;
   channelCount: number;
+  hiddenFromAll?: boolean;
   createdAt: number;
   updatedAt: number;
 };

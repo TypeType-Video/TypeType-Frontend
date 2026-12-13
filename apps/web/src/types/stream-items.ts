@@ -49,6 +49,7 @@ export type SponsorBlockSegmentItem = {
   endTime: number;
   category: string;
   action: string;
+  uuid?: string;
 };
 
 export type SubtitleItem = {

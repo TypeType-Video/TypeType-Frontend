@@ -1,10 +1,7 @@
 const USERNAME_REGEX = /^[a-zA-Z0-9._-]+$/;
 
 export type ProfileValidationErrorCode =
-  | "USERNAME_TOO_SHORT"
-  | "USERNAME_TOO_LONG"
-  | "USERNAME_INVALID_FORMAT"
-  | "BIO_TOO_LONG";
+  "USERNAME_TOO_SHORT" | "USERNAME_TOO_LONG" | "USERNAME_INVALID_FORMAT" | "BIO_TOO_LONG";
 
 export function normalizeField(value: string): string | null {
   const trimmed = value.trim();

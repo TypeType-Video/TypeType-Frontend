@@ -17,6 +17,7 @@ type Props = {
   onCreate: (name: string) => Promise<boolean>;
   onRename: (id: string, name: string) => Promise<boolean>;
   onCancelRename: () => void;
+  onToggleHidden: (group: SubscriptionGroup) => void;
   onDelete: (group: SubscriptionGroup) => void;
 };
 
@@ -75,6 +76,7 @@ export function GroupSidebar(props: Props): React.JSX.Element {
             onSelect={() => props.onFilter(group.id)}
             onRename={(name) => props.onRename(group.id, name)}
             onCancelRename={props.onCancelRename}
+            onToggleHidden={() => props.onToggleHidden(group)}
             onDelete={() => props.onDelete(group)}
           />
         ))}

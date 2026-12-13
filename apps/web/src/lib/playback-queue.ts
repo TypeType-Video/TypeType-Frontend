@@ -12,11 +12,7 @@ export type PlaybackQueue = {
 };
 
 export type PlaybackQueueResult =
-  | "added"
-  | "moved"
-  | "alreadyQueued"
-  | "alreadyPlaying"
-  | "started";
+  "added" | "moved" | "alreadyQueued" | "alreadyPlaying" | "started";
 
 export const EMPTY_PLAYBACK_QUEUE: PlaybackQueue = { entries: [], currentIndex: -1 };
 

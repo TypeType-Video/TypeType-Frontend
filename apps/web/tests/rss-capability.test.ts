@@ -12,12 +12,14 @@ if (!("localStorage" in globalThis)) {
 
 const { normalizeInstanceCapabilities } = await import("../src/lib/api-instance");
 
-const recommender = { installed: false, enabled: false, experimental: true };
+const recommender = { installed: false, enabled: false };
 const privacy = { activeSessions: { enabled: false }, oidcEnabled: false, privacyNotice: null };
+const version = null;
 
 describe("RSS instance capability", () => {
   test("keeps RSS hidden when an older Server omits the capability", () => {
     expect(normalizeInstanceCapabilities({ guestAllowed: true })).toEqual({
+      version,
       guestAllowed: true,
       parentalControlsEnabled: false,
       rss: {
@@ -48,6 +50,7 @@ describe("RSS instance capability", () => {
         rss,
       }),
     ).toEqual({
+      version,
       guestAllowed: false,
       parentalControlsEnabled: true,
       rss,

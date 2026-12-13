@@ -107,13 +107,20 @@ export function AdminSessionCard({ session, user }: Props) {
                 {formatDuration(nowPlaying.positionMs)}
               </span>
             </div>
-            <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10">
-              <div className="h-full rounded-full bg-[#00a4dc]" style={{ width: `${progress}%` }} />
-            </div>
-            <div className="mt-2 flex items-center justify-between text-xs text-white/50">
-              <span>{formatDuration(nowPlaying.positionMs)}</span>
-              <span>{formatDuration(nowPlaying.durationMs)}</span>
-            </div>
+            {nowPlaying.durationMs ? (
+              <>
+                <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10">
+                  <div
+                    className="h-full rounded-full bg-[#00a4dc]"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
+                <div className="mt-2 flex items-center justify-between text-xs text-white/50">
+                  <span>{formatDuration(nowPlaying.positionMs)}</span>
+                  <span>{formatDuration(nowPlaying.durationMs)}</span>
+                </div>
+              </>
+            ) : null}
           </div>
         ) : (
           <div className="rounded-md border border-white/10 bg-[#0c1524] p-4">
