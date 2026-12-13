@@ -1884,5 +1884,17 @@
   "release_notice_discord_lead": "Discord:",
   "release_notice_discord": "присоединяйтесь к официальному Discord, чтобы общаться и сообщать об ошибках.",
   "release_notice_discord_action": "Присоединиться",
-  "release_notice_confirm": "Понятно"
+  "release_notice_confirm": "Понятно",
+  "xmas_button": "Новый год",
+  "xmas_button_title": "Открыть новогодний сюрприз",
+  "xmas_overlay_label": "Новогодний сюрприз",
+  "xmas_hint": "Стреляй в Деда Мороза",
+  "xmas_close": "Закрыть",
+  "xmas_loading": "Загрузка игры...",
+  "xmas_frame_title": "Новогодняя игра",
+  "xmas_acceleration_title": "Нужно графическое ускорение",
+  "xmas_acceleration_body": "Для этой игры нужно графическое ускорение, а ваш браузер, похоже, работает без него. Включите его в настройках браузера (Chrome: «Использовать аппаратное ускорение, если доступно», Firefox: «Использовать аппаратное ускорение, если возможно») и перезапустите браузер.",
+  "xmas_acceleration_confirm": "Графическое ускорение включено, всё равно играть",
+  "xmas_acceleration_continue": "Продолжить",
+  "xmas_error": "Не удалось загрузить игру. Повторите попытку позже."
 }

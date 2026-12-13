@@ -1361,5 +1361,17 @@
   "release_notice_discord_lead": "Discord：",
   "release_notice_discord": "公式 Discord に参加して、会話やバグ報告ができます。",
   "release_notice_discord_action": "参加",
-  "release_notice_confirm": "OK"
+  "release_notice_confirm": "OK",
+  "xmas_button": "クリスマス",
+  "xmas_button_title": "クリスマスのサプライズを開く",
+  "xmas_overlay_label": "クリスマスのサプライズ",
+  "xmas_hint": "サンタを撃て",
+  "xmas_close": "閉じる",
+  "xmas_loading": "ゲームを読み込み中...",
+  "xmas_frame_title": "クリスマスゲーム",
+  "xmas_acceleration_title": "グラフィックアクセラレーションが必要です",
+  "xmas_acceleration_body": "このゲームにはグラフィックアクセラレーションが必要ですが、お使いのブラウザでは無効のようです。ブラウザの設定で有効にしてください（Chrome：「ハードウェア アクセラレーションが使用可能な場合は使用する」、Firefox：「可能な場合はハードウェアアクセラレーションを使用する」）。その後、ブラウザを再起動してください。",
+  "xmas_acceleration_confirm": "グラフィックアクセラレーションを有効にしました。そのままプレイする",
+  "xmas_acceleration_continue": "続ける",
+  "xmas_error": "ゲームを読み込めませんでした。しばらくしてからもう一度お試しください。"
 }

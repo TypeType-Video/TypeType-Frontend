@@ -2659,5 +2659,17 @@
   "privacy_sponsorblock_sent": "Ihr Browser kontaktiert SponsorBlock direkt, nicht über diese Instanz. SponsorBlock sieht Ihre IP-Adresse, die Adresse dieser Seite, das Video, das Segment oder die Stimme und diese ID.",
   "privacy_code_last_video": "Zuletzt gespeichertes Video",
   "privacy_code_sponsorblock_id": "Private ID",
-  "privacy_code_sponsorblock_direct": "Was Ihr Browser sendet"
+  "privacy_code_sponsorblock_direct": "Was Ihr Browser sendet",
+  "xmas_button": "X-Mas",
+  "xmas_button_title": "Die X-Mas-Überraschung öffnen",
+  "xmas_overlay_label": "X-Mas-Überraschung",
+  "xmas_hint": "Schieß auf den Weihnachtsmann",
+  "xmas_close": "Schließen",
+  "xmas_loading": "Spiel wird geladen...",
+  "xmas_frame_title": "X-Mas-Spiel",
+  "xmas_acceleration_title": "Grafikbeschleunigung ist erforderlich",
+  "xmas_acceleration_body": "Dieses Spiel braucht Grafikbeschleunigung, und dein Browser scheint ohne sie zu laufen. Aktiviere sie in den Browsereinstellungen (Chrome: „Grafikbeschleunigung verwenden, wenn verfügbar“, Firefox: „Hardwarebeschleunigung verwenden, wenn verfügbar“) und starte den Browser neu.",
+  "xmas_acceleration_confirm": "Grafikbeschleunigung ist aktiviert, trotzdem spielen",
+  "xmas_acceleration_continue": "Weiter",
+  "xmas_error": "Das Spiel konnte nicht geladen werden. Bitte versuche es später erneut."
 }

@@ -2659,5 +2659,17 @@
   "privacy_sponsorblock_sent": "Your browser contacts SponsorBlock directly, not through this instance. SponsorBlock sees your IP address, this site's address, the video, the segment or vote, and that ID.",
   "privacy_code_last_video": "Last video kept",
   "privacy_code_sponsorblock_id": "Private ID",
-  "privacy_code_sponsorblock_direct": "What your browser sends"
+  "privacy_code_sponsorblock_direct": "What your browser sends",
+  "xmas_button": "X-Mas",
+  "xmas_button_title": "Open the X-Mas surprise",
+  "xmas_overlay_label": "X-Mas surprise",
+  "xmas_hint": "Shoot Santa",
+  "xmas_close": "Close",
+  "xmas_loading": "Loading the game...",
+  "xmas_frame_title": "X-Mas game",
+  "xmas_acceleration_title": "Graphics acceleration is required",
+  "xmas_acceleration_body": "This game needs graphics acceleration and your browser seems to run without it. Turn it on in your browser settings (Chrome: \"Use graphics acceleration when available\", Firefox: \"Use hardware acceleration when available\"), then restart the browser.",
+  "xmas_acceleration_confirm": "Graphics acceleration is on, play anyway",
+  "xmas_acceleration_continue": "Continue",
+  "xmas_error": "The game could not be loaded. Please try again later."
 }
