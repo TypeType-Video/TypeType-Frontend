@@ -15,7 +15,7 @@ export function AdminPluginSources({ sources, pending, onChange }: Props) {
 
   function toggle(source: PluginSource) {
     const enabling = !source.enabled;
-    if (enabling && source.tier === "community" && source.acknowledgedAt === null) {
+    if (enabling && source.tier === "community") {
       setWarning(source);
       return;
     }
