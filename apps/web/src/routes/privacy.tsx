@@ -12,7 +12,7 @@ const SECTION_INTRO = "mb-6 text-fg-muted";
 const ROW = "border-b border-border py-4";
 
 const LICENSE_NAMES: Record<(typeof LICENSES)[number]["repo"], () => string> = {
-  "TypeType-Server-Go": m.privacy_license_server,
+  "TypeType-Server": m.privacy_license_server,
   "TypeType-Live": m.privacy_license_live,
   "TypeType-Downloader": m.privacy_license_downloader,
   "TypeType-Frontend": m.privacy_license_web,
@@ -139,7 +139,7 @@ function PrivacyPage() {
               </a>
             </dt>
             <dd className={`${ROW} text-fg-muted`}>
-              {repo === "TypeType-Server-Go" ? m.privacy_license_server_note() : spdx}
+              {repo === "TypeType-Server" ? m.privacy_license_server_note() : spdx}
             </dd>
           </div>
         ))}

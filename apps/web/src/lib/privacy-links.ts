@@ -10,11 +10,10 @@ const DOWNLOADER_REF = "3f17dbadf0b36519fcec538ecd4c1ad480b01601";
 
 const GITHUB = "https://github.com/TypeType-Video";
 
-export const serverCode = (path: string) =>
-  `${GITHUB}/TypeType-Server-Go/blob/${SERVER_REF}/${path}`;
+export const serverCode = (path: string) => `${GITHUB}/TypeType-Server/blob/${SERVER_REF}/${path}`;
 export const webCode = (path: string) => `${GITHUB}/TypeType-Frontend/blob/${WEB_REF}/${path}`;
 export const newServerCode = (path: string) =>
-  `${GITHUB}/TypeType-Server-Go/blob/${SERVER_NEW_REF}/${path}`;
+  `${GITHUB}/TypeType-Server/blob/${SERVER_NEW_REF}/${path}`;
 export const newWebCode = (path: string) =>
   `${GITHUB}/TypeType-Frontend/blob/${WEB_NEW_REF}/${path}`;
 export const liveCode = (path: string) => `${GITHUB}/TypeType-Live/blob/${LIVE_REF}/${path}`;
@@ -27,7 +26,7 @@ export const INSTALL_COMMAND = "curl -fsSL https://watch.typetype.video/install 
 export const INSTALL_SCRIPT = `${GITHUB}/TypeType/blob/main/scripts/install-stack.sh`;
 
 export const LICENSES = [
-  { repo: "TypeType-Server-Go", spdx: "AGPL-3.0" },
+  { repo: "TypeType-Server", spdx: "AGPL-3.0" },
   { repo: "TypeType-Live", spdx: "AGPL-3.0" },
   { repo: "TypeType-Downloader", spdx: "GPL-3.0-or-later" },
   { repo: "TypeType-Frontend", spdx: "MIT" },
