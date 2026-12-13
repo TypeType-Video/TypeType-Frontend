@@ -19,7 +19,7 @@ RUN find apps/web/dist -type f \
 
 FROM alpine:3.24 AS xmas
 ARG XMAS_URL=https://github.com/TypeType-Video/TypeType-Easter/releases/download/xmas-v1.0.0/xmas.tar.gz
-ARG XMAS_SHA256=a7a00a1f2994fa8456079aa78ee9df26548b3bcb3dc053561c9e9694ecc86cad
+ARG XMAS_SHA256=894a4a4110a21408edcc29737ad81a2f7249442196ce87adcf788cb1c2a04625
 ADD --checksum=sha256:${XMAS_SHA256} ${XMAS_URL} /xmas.tar.gz
 RUN mkdir /play && tar -xzf /xmas.tar.gz -C /play
 
