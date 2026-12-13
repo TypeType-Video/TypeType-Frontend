@@ -1,5 +1,10 @@
-import { PageSpinner } from "./page-spinner";
+import { YoutubeOpeningWait } from "./youtube-opening-wait";
 
-export function EmbedLoading() {
-  return <PageSpinner fullScreen />;
+type Props = {
+  repairing?: boolean;
+  poster?: string;
+};
+
+export function EmbedLoading({ repairing = false, poster }: Props) {
+  return <YoutubeOpeningWait waiting={repairing} poster={poster} fullScreen />;
 }

@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect } from "react";
 import { AmbientLightHost } from "../components/ambient-light";
 import { AppFooter } from "../components/app-footer";
 import { AuthBackdrop } from "../components/auth-backdrop";
+import { EmbedFrame } from "../components/embed-frame";
 import { GuestDisabledScreen } from "../components/guest-disabled-screen";
 import { HiddenVideoToast } from "../components/hidden-video-toast";
 import { MobileTabBar } from "../components/mobile-tab-bar";
@@ -68,6 +69,7 @@ function RootLayoutContent() {
   const hideEverythingPage = pathname === "/hide-everything";
   const shortsPage = pathname === "/shorts";
   const embedPage = pathname.startsWith("/embed/");
+  const embedAutoplay = new URLSearchParams(location.searchStr).get("autoplay") === "1";
   const publicPage = isPublicPage(pathname);
   const framedEmbedPage = embedPage && isEmbeddedFrame();
   const registerStatus = useRegisterStatus(status !== "loading" && !framedEmbedPage);
@@ -253,6 +255,7 @@ function RootLayoutContent() {
     }`;
     return (
       <div className="min-h-screen bg-app text-fg">
+        <ServerStatusHost />
         <Navbar />
         <Sidebar />
         <main
@@ -267,9 +270,9 @@ function RootLayoutContent() {
 
   if (embedPage) {
     return (
-      <div className="dark-surface fixed inset-0 bg-black">
+      <EmbedFrame autoplay={embedAutoplay}>
         <Outlet />
-      </div>
+      </EmbedFrame>
     );
   }
 

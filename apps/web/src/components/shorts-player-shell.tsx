@@ -51,6 +51,7 @@ export function ShortsPlayerShell({ targetUrl }: Props) {
     stream,
     current,
     streamLoading,
+    repairing,
     streamError,
     retry,
     errorMessage,
@@ -139,6 +140,7 @@ export function ShortsPlayerShell({ targetUrl }: Props) {
       current={current}
       stream={stream}
       streamLoading={streamLoading}
+      repairing={repairing}
       streamError={streamError}
       errorMessage={errorMessage}
       isMemberOnlyShort={isMemberOnlyShort}

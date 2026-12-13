@@ -1,11 +1,10 @@
 import { PageSpinner } from "./page-spinner";
 
 type Props = {
-  notice?: string;
+  notice: string;
 };
 
 export function WatchLoadingIndicator({ notice }: Props) {
-  if (!notice) return <PageSpinner fullScreen={false} />;
   return (
     <div className="relative h-full w-full">
       <PageSpinner fullScreen={false} />

@@ -3,6 +3,7 @@ import { selectProgressiveWatchStream } from "../lib/progressive-watch-stream";
 import { detectProvider } from "../lib/provider";
 import { resolveStreamErrorMessage } from "../lib/stream-error-message";
 import { toPublicWatchParam } from "../lib/watch-url";
+import { isYoutubeRepairing } from "../lib/youtube-repair";
 import { m } from "../paraglide/messages.js";
 import type { VideoStream } from "../types/stream";
 import { isMemberOnlyApiError, useSabrBootstrap, useStream } from "./use-stream";
@@ -51,6 +52,8 @@ export function useShortsActiveStream({ shorts, index, useAuthenticatedStream, e
     activeId,
     stream,
     streamLoading: pending,
+    repairing:
+      pending && isYoutubeRepairing(streamQuery.failureReason ?? bootstrapQuery.failureReason),
     streamError: failed,
     retry: () => {
       void streamQuery.refetch();

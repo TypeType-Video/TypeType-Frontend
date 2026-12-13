@@ -4,7 +4,7 @@ import { detectProvider } from "../lib/provider";
 import { shortsPlaybackSourceKind, shortsPlaybackState } from "../lib/shorts-playback-state";
 import { resolveManifestSrc } from "../lib/stream-src";
 import { m } from "../paraglide/messages.js";
-import { PageSpinner } from "./page-spinner";
+import { useServerStatusStore } from "../stores/server-status-store";
 import { ShortsActions } from "./shorts-actions";
 import { ShortsCommentsSheetSlot } from "./shorts-comments-sheet-slot";
 import { ShortsError } from "./shorts-error";
@@ -12,6 +12,7 @@ import { ShortsInfoOverlay } from "./shorts-info-overlay";
 import { ShortsNavigation } from "./shorts-navigation";
 import type { ShortsPlayerStageProps } from "./shorts-player-stage-types";
 import { ShortsVideoPlayer } from "./shorts-video-player";
+import { YoutubeOpeningWait } from "./youtube-opening-wait";
 
 export function ShortsPlayerStage({
   sectionClass,
@@ -21,6 +22,7 @@ export function ShortsPlayerStage({
   current,
   stream,
   streamLoading,
+  repairing,
   streamError,
   errorMessage,
   isMemberOnlyShort,
@@ -55,6 +57,7 @@ export function ShortsPlayerStage({
 }: ShortsPlayerStageProps) {
   const [playbackError, setPlaybackError] = useState(false);
   const [playbackAttempt, setPlaybackAttempt] = useState(0);
+  const refused = useServerStatusStore((state) => state.youtube === "blocked");
   const provider = detectProvider(stream?.id ?? current.id);
   const youtube = provider === "youtube";
   const sabrConfig = useSabrPlaybackConfig(
@@ -100,7 +103,9 @@ export function ShortsPlayerStage({
         ? m.ui_sabr_playback_is_unavailable_for_this_short()
         : m.ui_playback_unavailable_for_short()
       : state === "playback-error"
-        ? m.ui_this_short_stopped_playing()
+        ? refused && youtube
+          ? m.player_youtube_blocked()
+          : m.ui_this_short_stopped_playing()
         : isMemberOnlyShort
           ? m.ui_this_short_is_only_available_for_members()
           : errorMessage;
@@ -121,8 +126,8 @@ export function ShortsPlayerStage({
             }
           >
             {state === "loading" && (
-              <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/70">
-                <PageSpinner fullScreen={false} />
+              <div className="absolute inset-0 z-20">
+                <YoutubeOpeningWait waiting={repairing} poster={current.thumbnail} />
               </div>
             )}
             {state !== "loading" && state !== "ready" && (
