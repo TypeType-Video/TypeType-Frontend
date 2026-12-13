@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { isXmasSeason } from "../lib/xmas-season";
 import { m } from "../paraglide/messages.js";
 
 const XmasExperience = lazy(() =>
@@ -18,7 +19,7 @@ export function XmasButton() {
     wasOpen.current = open;
   }, [open]);
 
-  if (window.matchMedia(COARSE_POINTER_QUERY).matches) return null;
+  if (!isXmasSeason() || window.matchMedia(COARSE_POINTER_QUERY).matches) return null;
   return (
     <>
       <button
