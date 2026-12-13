@@ -552,7 +552,7 @@
   "admin_users_identity_updated": "User identity updated",
   "admin_users_update_failed": "Update failed",
   "admin_users_role_updated": "Role updated",
-  "admin_users_suspend_updated": "Account access updated",
+  "admin_users_reactivated": "Account reactivated",
   "admin_users_reset_failed": "Unable to generate reset token",
   "admin_users_token_copied": "Token copied to clipboard",
   "admin_users_reset_title": "Password reset token",

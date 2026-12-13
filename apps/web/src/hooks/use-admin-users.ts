@@ -3,8 +3,7 @@ import { deleteUserAccount } from "../lib/api-account-delete";
 import {
   createPasswordResetToken,
   fetchAdminUsers,
-  suspendUser,
-  unsuspendUser,
+  setUserSuspended,
   updateUserRole,
 } from "../lib/api-admin";
 import type { AuthRole } from "../types/auth";
@@ -28,7 +27,7 @@ export function useAdminUsers(enabled: boolean, page: number, limit: number) {
 
   const suspend = useMutation({
     mutationFn: ({ id, suspended }: { id: string; suspended: boolean }) =>
-      suspended ? unsuspendUser(id) : suspendUser(id),
+      setUserSuspended(id, suspended),
     onSuccess: () => qc.invalidateQueries({ queryKey: KEY }),
   });
 

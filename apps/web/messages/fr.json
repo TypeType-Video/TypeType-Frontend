@@ -552,7 +552,7 @@
   "admin_users_identity_updated": "Identité de l'utilisateur mise à jour",
   "admin_users_update_failed": "Échec de la mise à jour",
   "admin_users_role_updated": "Rôle mis à jour",
-  "admin_users_suspend_updated": "Accès au compte mis à jour",
+  "admin_users_reactivated": "Compte réactivé",
   "admin_users_reset_failed": "Impossible de générer le jeton de réinitialisation",
   "admin_users_token_copied": "Jeton copié dans le presse-papiers",
   "admin_users_reset_title": "Jeton de réinitialisation du mot de passe",

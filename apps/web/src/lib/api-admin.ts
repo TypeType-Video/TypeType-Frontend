@@ -100,27 +100,13 @@ export async function updateUserRole(id: string, role: AuthRole): Promise<void> 
   }
 }
 
-export async function suspendUser(id: string): Promise<void> {
+export async function setUserSuspended(id: string, suspended: boolean): Promise<void> {
   const res = await authed(`${BASE}/admin/users/${encodeURIComponent(id)}/suspend`, {
-    method: "POST",
+    method: suspended ? "POST" : "DELETE",
   });
   if (res.status !== 204) {
-    const errorBody = (await res.json().catch(() => ({
-      error: "Failed to suspend user",
-    }))) as Partial<{ error: string }>;
-    throw new ApiError(errorBody.error ?? "Failed to suspend user", res.status);
-  }
-}
-
-export async function unsuspendUser(id: string): Promise<void> {
-  const res = await authed(`${BASE}/admin/users/${encodeURIComponent(id)}/suspend`, {
-    method: "DELETE",
-  });
-  if (res.status !== 204) {
-    const errorBody = (await res.json().catch(() => ({
-      error: "Failed to unsuspend user",
-    }))) as Partial<{ error: string }>;
-    throw new ApiError(errorBody.error ?? "Failed to unsuspend user", res.status);
+    const body = (await res.json().catch(() => ({}))) as Partial<{ error: string }>;
+    throw new ApiError(body.error ?? "Failed to update account access", res.status);
   }
 }
 

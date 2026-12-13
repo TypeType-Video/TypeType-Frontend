@@ -105,12 +105,17 @@ export function AdminUserDetailPanel({
           </section>
 
           <section className="mt-6 border-t border-border pt-5">
-            <h4 className="text-xs font-medium text-fg-muted">{m.admin_users_account_access()}</h4>
+            <div className="flex items-center justify-between gap-3 text-xs font-medium">
+              <h4 className="text-fg-muted">{m.admin_users_account_access()}</h4>
+              {user.suspended && (
+                <span className="text-danger-strong">{m.ui_account_suspended()}</span>
+              )}
+            </div>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               <button
                 type="button"
                 disabled={busy}
-                onClick={() => onSuspend(user.id, user.suspended)}
+                onClick={() => onSuspend(user.id, !user.suspended)}
                 className={`flex h-10 items-center justify-center gap-2 rounded-md border px-3 text-xs font-medium transition-colors disabled:opacity-50 ${
                   user.suspended
                     ? "border-emerald-500/40 text-emerald-600 hover:bg-emerald-500/10 dark:text-emerald-300"
