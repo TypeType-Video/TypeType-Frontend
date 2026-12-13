@@ -4,27 +4,38 @@ import { m } from "../paraglide/messages.js";
 import { useXmasFrame } from "./use-xmas-frame";
 import { useXmasLock } from "./use-xmas-lock";
 import { useXmasShow } from "./use-xmas-show";
-import { hasHardwareWebgl } from "./webgl-check";
 import { XmasCloseButton } from "./xmas-close-button";
+import { XmasError } from "./xmas-error";
 import { XmasFrame } from "./xmas-frame";
-import { XmasNotice } from "./xmas-notice";
+import { XmasGraphicsNotice } from "./xmas-graphics-notice";
 
 type Props = {
   onClose: () => void;
 };
 
+const SLOW_AFTER_MS = 800;
+
 export function XmasExperience({ onClose }: Props) {
+  const [started, setStarted] = useState(false);
+  return createPortal(
+    started ? (
+      <XmasStage onClose={onClose} />
+    ) : (
+      <XmasGraphicsNotice onContinue={() => setStarted(true)} onClose={onClose} />
+    ),
+    document.body,
+  );
+}
+
+function XmasStage({ onClose }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
-  const [accelerated] = useState(hasHardwareWebgl);
-  const [confirmed, setConfirmed] = useState(false);
   const [dark, setDark] = useState(false);
   const [shot, setShot] = useState(false);
-  const [dim, setDim] = useState(false);
-  const frameAllowed = accelerated || confirmed;
-  const frame = useXmasFrame(frameRef, frameAllowed, onClose);
-  const revealed = dark && frameAllowed && frame.ready && !frame.failed;
+  const [slow, setSlow] = useState(false);
+  const frame = useXmasFrame(frameRef, dark, onClose);
+  const revealed = dark && frame.ready && !frame.failed;
   const show = useXmasShow(canvasRef, {
     onShot: () => setShot(true),
     onDark: () => setDark(true),
@@ -33,9 +44,10 @@ export function XmasExperience({ onClose }: Props) {
   useXmasLock(rootRef, !revealed, show.close);
 
   useEffect(() => {
-    const id = requestAnimationFrame(() => setDim(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
+    if (!dark) return;
+    const timer = window.setTimeout(() => setSlow(true), SLOW_AFTER_MS);
+    return () => window.clearTimeout(timer);
+  }, [dark]);
 
   useEffect(() => {
     if (!revealed) return;
@@ -43,8 +55,8 @@ export function XmasExperience({ onClose }: Props) {
     frameRef.current?.focus();
   }, [revealed, show]);
 
-  const waiting = dark && frameAllowed && !frame.ready && !frame.failed;
-  return createPortal(
+  const waiting = slow && !frame.ready && !frame.failed;
+  return (
     <div
       ref={rootRef}
       role="dialog"
@@ -52,21 +64,16 @@ export function XmasExperience({ onClose }: Props) {
       aria-label={m.xmas_overlay_label()}
       className="fixed inset-0 z-[100] overflow-hidden"
     >
-      {frameAllowed && <XmasFrame frameRef={frameRef} revealed={revealed} onFail={frame.fail} />}
+      {dark && <XmasFrame frameRef={frameRef} revealed={revealed} onFail={frame.fail} />}
       {!revealed && (
         <>
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[#07102b]/55 transition-opacity duration-[1600ms]"
-            style={{ opacity: dim ? 1 : 0 }}
-          />
           <canvas
             ref={canvasRef}
             className="absolute top-0 left-0 touch-none"
             style={{ imageRendering: "pixelated", cursor: dark ? "default" : "none" }}
           />
           {!dark && !shot && (
-            <p className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 border-2 border-[#fff6e0] bg-[#0a0f24]/80 px-3 py-1 font-mono text-sm font-bold tracking-widest text-[#fff6e0] uppercase">
+            <p className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 border-2 border-[#fff6e0] bg-black px-3 py-1 font-mono text-sm font-bold tracking-widest text-[#fff6e0] uppercase">
               {m.xmas_hint()}
             </p>
           )}
@@ -78,18 +85,10 @@ export function XmasExperience({ onClose }: Props) {
               {m.xmas_loading()}
             </p>
           )}
-          {dark && !frameAllowed && (
-            <XmasNotice
-              kind="acceleration"
-              onConfirm={() => setConfirmed(true)}
-              onClose={show.close}
-            />
-          )}
-          {dark && frame.failed && <XmasNotice kind="error" onClose={show.close} />}
+          {dark && frame.failed && <XmasError onClose={show.close} />}
           <XmasCloseButton onClose={show.close} />
         </>
       )}
-    </div>,
-    document.body,
+    </div>
   );
 }

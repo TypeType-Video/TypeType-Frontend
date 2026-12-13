@@ -2667,9 +2667,11 @@
   "xmas_close": "Close",
   "xmas_loading": "Loading the game...",
   "xmas_frame_title": "X-Mas game",
-  "xmas_acceleration_title": "Graphics acceleration is required",
-  "xmas_acceleration_body": "This game needs graphics acceleration and your browser seems to run without it. Turn it on in your browser settings (Chrome: \"Use graphics acceleration when available\", Firefox: \"Use hardware acceleration when available\"), then restart the browser.",
-  "xmas_acceleration_confirm": "Graphics acceleration is on, play anyway",
-  "xmas_acceleration_continue": "Continue",
+  "xmas_graphics_title": "Turn on graphics acceleration",
+  "xmas_graphics_body": "The surprise hides a 3D game. Without graphics acceleration it will be very slow. Check that it is on, then restart the browser if you just changed it.",
+  "xmas_graphics_off": "Your browser seems to run without it.",
+  "xmas_graphics_safari": "Always on, keep Safari up to date",
+  "xmas_graphics_help": "Help",
+  "xmas_graphics_continue": "It is on, continue",
   "xmas_error": "The game could not be loaded. Please try again later."
 }

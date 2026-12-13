@@ -1892,9 +1892,11 @@
   "xmas_close": "Закрыть",
   "xmas_loading": "Загрузка игры...",
   "xmas_frame_title": "Новогодняя игра",
-  "xmas_acceleration_title": "Нужно графическое ускорение",
-  "xmas_acceleration_body": "Для этой игры нужно графическое ускорение, а ваш браузер, похоже, работает без него. Включите его в настройках браузера (Chrome: «Использовать аппаратное ускорение, если доступно», Firefox: «Использовать аппаратное ускорение, если возможно») и перезапустите браузер.",
-  "xmas_acceleration_confirm": "Графическое ускорение включено, всё равно играть",
-  "xmas_acceleration_continue": "Продолжить",
+  "xmas_graphics_title": "",
+  "xmas_graphics_body": "",
+  "xmas_graphics_off": "",
+  "xmas_graphics_safari": "",
+  "xmas_graphics_help": "",
+  "xmas_graphics_continue": "",
   "xmas_error": "Не удалось загрузить игру. Повторите попытку позже."
 }

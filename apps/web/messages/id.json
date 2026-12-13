@@ -1867,9 +1867,11 @@
   "xmas_close": "Tutup",
   "xmas_loading": "Memuat game...",
   "xmas_frame_title": "Game X-Mas",
-  "xmas_acceleration_title": "Akselerasi grafis diperlukan",
-  "xmas_acceleration_body": "Game ini membutuhkan akselerasi grafis dan browser Anda tampaknya berjalan tanpanya. Aktifkan di pengaturan browser (Chrome: \"Gunakan akselerasi grafis jika tersedia\", Firefox: \"Gunakan akselerasi perangkat keras jika tersedia\"), lalu mulai ulang browser.",
-  "xmas_acceleration_confirm": "Akselerasi grafis sudah aktif, tetap main",
-  "xmas_acceleration_continue": "Lanjutkan",
+  "xmas_graphics_title": "",
+  "xmas_graphics_body": "",
+  "xmas_graphics_off": "",
+  "xmas_graphics_safari": "",
+  "xmas_graphics_help": "",
+  "xmas_graphics_continue": "",
   "xmas_error": "Game tidak dapat dimuat. Silakan coba lagi nanti."
 }

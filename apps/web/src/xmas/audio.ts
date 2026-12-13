@@ -23,6 +23,8 @@ export type Sfx = {
   dispose: () => void;
 };
 
+const MASTER_VOLUME = 0.4;
+
 const SILENT: Sfx = {
   play: () => undefined,
   bells: () => undefined,
@@ -55,6 +57,7 @@ export async function createSfx(): Promise<Sfx> {
   if (!Ctor) return SILENT;
   const ctx = new Ctor();
   const master = ctx.createGain();
+  master.gain.value = MASTER_VOLUME;
   master.connect(ctx.destination);
   const ext = extension();
   const loaded = await Promise.all(SOUND_NAMES.map((name) => decode(ctx, name, ext)));

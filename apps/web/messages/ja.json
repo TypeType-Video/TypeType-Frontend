@@ -1369,9 +1369,11 @@
   "xmas_close": "閉じる",
   "xmas_loading": "ゲームを読み込み中...",
   "xmas_frame_title": "クリスマスゲーム",
-  "xmas_acceleration_title": "グラフィックアクセラレーションが必要です",
-  "xmas_acceleration_body": "このゲームにはグラフィックアクセラレーションが必要ですが、お使いのブラウザでは無効のようです。ブラウザの設定で有効にしてください（Chrome：「ハードウェア アクセラレーションが使用可能な場合は使用する」、Firefox：「可能な場合はハードウェアアクセラレーションを使用する」）。その後、ブラウザを再起動してください。",
-  "xmas_acceleration_confirm": "グラフィックアクセラレーションを有効にしました。そのままプレイする",
-  "xmas_acceleration_continue": "続ける",
+  "xmas_graphics_title": "",
+  "xmas_graphics_body": "",
+  "xmas_graphics_off": "",
+  "xmas_graphics_safari": "",
+  "xmas_graphics_help": "",
+  "xmas_graphics_continue": "",
   "xmas_error": "ゲームを読み込めませんでした。しばらくしてからもう一度お試しください。"
 }

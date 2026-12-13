@@ -5,8 +5,9 @@ import { blockFilled } from "./mosaic";
 import type { Show } from "./show";
 import { mosaicProgress } from "./show-finale";
 
-const NIGHT = "#04060e";
+const NIGHT = "#000";
 const RECOIL = 0.14;
+const SLOW_AFTER = 0.8;
 
 export function drawSnowfall(ctx: CanvasRenderingContext2D, sprites: Sprites, show: Show): void {
   const { snow } = show;
@@ -38,9 +39,10 @@ export function drawMosaic(ctx: CanvasRenderingContext2D, show: Show): void {
 export function drawWaiting(ctx: CanvasRenderingContext2D, sprites: Sprites, show: Show): void {
   const image = sprites.bulbs;
   if (show.phase !== "dark" || !image) return;
+  if (show.time < show.mosaicAt + show.mosaicLength + SLOW_AFTER) return;
   const cx = Math.round(show.width / 2);
   const cy = Math.round(show.height / 2) - 14;
-  ctx.fillStyle = "#2a3550";
+  ctx.fillStyle = "#3a3a3a";
   ctx.fillRect(cx - 60, cy, 120, 1);
   for (let i = 0; i < 5; i++) {
     const lit = Math.floor(show.time * 4) % 5 === i;

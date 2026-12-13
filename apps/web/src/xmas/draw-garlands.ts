@@ -14,6 +14,7 @@ function plot(
   x1: number,
   y1: number,
   tick: { n: number },
+  color: number,
 ): void {
   let x = Math.round(x0);
   let y = Math.round(y0);
@@ -25,8 +26,7 @@ function plot(
   const sy = y < ty ? 1 : -1;
   let err = dx + dy;
   for (let guard = 0; guard < 600; guard++) {
-    ctx.fillStyle = Math.floor(tick.n / 3) % 2 === 0 ? ROPE_A : ROPE_B;
-    ctx.fillRect(x, y, 1, 1);
+    if (Math.floor(tick.n / 3) % 2 === color) ctx.fillRect(x, y, 1, 1);
     tick.n += 1;
     if (x === tx && y === ty) break;
     const e2 = 2 * err;
@@ -79,13 +79,16 @@ function drawBulb(
 export function drawGarlands(ctx: CanvasRenderingContext2D, sprites: Sprites, show: Show): void {
   for (const garland of show.garlands) {
     if (garland.age < garland.delay) continue;
-    const tick = { n: 0 };
     const pts = garland.rope.points;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const a = pts[i];
-      const b = pts[i + 1];
-      if (a && b) plot(ctx, a.x, a.y, b.x, b.y, tick);
-    }
+    [ROPE_A, ROPE_B].forEach((style, color) => {
+      ctx.fillStyle = style;
+      const tick = { n: 0 };
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i];
+        const b = pts[i + 1];
+        if (a && b) plot(ctx, a.x, a.y, b.x, b.y, tick, color);
+      }
+    });
     garland.bulbs.forEach((bulb, i) => {
       drawBulb(ctx, sprites, garland, bulb, i, show.time);
     });
