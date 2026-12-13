@@ -13,6 +13,7 @@ import {
   streamQueryKey,
 } from "../lib/stream-request";
 import { preloadLiveMedia } from "../lib/videojs-media-loaders";
+import { repairWaiter } from "../lib/youtube-repair";
 import { useAuthStore } from "../stores/auth-store";
 
 export function streamQueryOptions(
@@ -23,10 +24,12 @@ export function streamQueryOptions(
   preview = false,
 ) {
   const ownerId = useAuthenticatedStream ? useAuthStore.getState().me?.id : null;
+  const repair = repairWaiter();
   return queryOptions({
     queryKey: streamQueryKey(url, useAuthenticatedStream, ownerId, knownLive),
-    queryFn: ({ signal }) =>
-      fetchStream(
+    queryFn: ({ client, queryKey, signal }) => {
+      repair.follow(client, queryKey);
+      return fetchStream(
         url,
         useAuthenticatedStream ? "authenticated_first" : "anonymous_first",
         signal,
@@ -35,11 +38,13 @@ export function streamQueryOptions(
       ).then((r) => {
         preloadLiveMedia(r);
         return mapStreamResponse(r, url);
-      }),
+      });
+    },
     enabled: enabled && url.startsWith("http"),
     staleTime: 3 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
     retry: (count, error) => {
+      if (repair.waits(error)) return true;
       if (
         error instanceof ApiError &&
         (error.status === 400 ||
@@ -91,18 +96,22 @@ export function sabrBootstrapQueryOptions(
     ? useAuthStore.getState().me?.id
     : null,
 ) {
+  const repair = repairWaiter();
   return queryOptions({
     queryKey: sabrBootstrapQueryKey(url, useAuthenticatedStream, ownerId),
-    queryFn: ({ signal }) =>
-      fetchSabrBootstrap(
+    queryFn: ({ client, queryKey, signal }) => {
+      repair.follow(client, queryKey);
+      return fetchSabrBootstrap(
         url,
         useAuthenticatedStream ? "authenticated_first" : "anonymous_first",
         signal,
-      ).then((response) => mapStreamResponse(response, url)),
+      ).then((response) => mapStreamResponse(response, url));
+    },
     enabled: enabled && url.startsWith("http") && !!sabrBootstrapEndpoint(url),
     staleTime: 3 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
     retry: (count, error) => {
+      if (repair.waits(error)) return true;
       if (error instanceof ApiError && [400, 403, 404, 409, 422].includes(error.status))
         return false;
       return count < 2 && shouldRetryApiError(count, error);

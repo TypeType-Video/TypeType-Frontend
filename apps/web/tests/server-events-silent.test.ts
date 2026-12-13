@@ -21,6 +21,7 @@ test("a dropped stream that comes back silent is reported reachable", async () =
       onHello: () => seen.push("hello"),
       onNotice: () => undefined,
       onCleared: () => undefined,
+      onYoutube: () => undefined,
       onLost: () => seen.push("lost"),
       onReachable: () => {
         seen.push("reachable");

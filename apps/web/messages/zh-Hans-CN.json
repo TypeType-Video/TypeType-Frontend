@@ -2623,5 +2623,8 @@
   "ui_hide_video_failed": "操作失败，请重试。",
   "watch_like": "赞",
   "watch_dislike": "踩",
-  "watch_disliked": "将减少此类视频"
+  "watch_disliked": "将减少此类视频",
+  "player_youtube_repairing": "YouTube 正在屏蔽此服务器，正在切换到其他连接...",
+  "player_youtube_repairing_long": "所需时间比平时长，视频会自动开始播放。",
+  "player_youtube_blocked": "YouTube 目前正在屏蔽此服务器，请稍后再试。"
 }

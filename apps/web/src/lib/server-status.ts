@@ -1,3 +1,5 @@
+export type YoutubeAccess = "ok" | "recovering" | "blocked";
+
 type ServerNoticeKind = "restart" | "update" | "maintenance";
 
 export type ServerNotice = {
@@ -10,6 +12,7 @@ export type ServerNotice = {
 export type ServerHello = {
   bootId: string;
   notice: ServerNotice | null;
+  youtube?: YoutubeAccess;
 };
 
 export type ServerPhase = "online" | "restarting" | "unreachable";
@@ -21,6 +24,7 @@ export type ServerStatus = {
   bootId: string | null;
   resumes: number;
   resumedAt: number | null;
+  youtube: YoutubeAccess;
 };
 
 export const INITIAL_SERVER_STATUS: ServerStatus = {
@@ -30,12 +34,17 @@ export const INITIAL_SERVER_STATUS: ServerStatus = {
   bootId: null,
   resumes: 0,
   resumedAt: null,
+  youtube: "ok",
 };
 
 const KINDS = new Set<string>(["restart", "update", "maintenance"]);
 
 function record(value: unknown): Record<string, unknown> | null {
   return typeof value === "object" && value !== null ? (value as Record<string, unknown>) : null;
+}
+
+export function parseYoutubeAccess(value: unknown): YoutubeAccess | null {
+  return value === "ok" || value === "recovering" || value === "blocked" ? value : null;
 }
 
 export function parseServerNotice(value: unknown): ServerNotice | null {
@@ -52,7 +61,8 @@ export function parseServerNotice(value: unknown): ServerNotice | null {
 export function parseServerHello(value: unknown): ServerHello | null {
   const raw = record(value);
   if (!raw || typeof raw.bootId !== "string" || !raw.bootId) return null;
-  return { bootId: raw.bootId, notice: parseServerNotice(raw.notice) };
+  const youtube = parseYoutubeAccess(raw.youtube) ?? "ok";
+  return { bootId: raw.bootId, notice: parseServerNotice(raw.notice), youtube };
 }
 
 export function isServerAvailable(status: ServerStatus): boolean {
@@ -75,7 +85,12 @@ export function serverGreeted(
     phase: restarting ? "restarting" : "online",
     resumes: resumed ? status.resumes + 1 : status.resumes,
     resumedAt: resumed ? now : status.resumedAt,
+    youtube: hello.youtube ?? "ok",
   };
+}
+
+export function youtubeChanged(status: ServerStatus, youtube: YoutubeAccess): ServerStatus {
+  return status.youtube === youtube ? status : { ...status, youtube };
 }
 
 export function serverAnnounced(status: ServerStatus, notice: ServerNotice): ServerStatus {

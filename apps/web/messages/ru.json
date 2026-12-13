@@ -1833,5 +1833,8 @@
   "halloween_credits_models": "",
   "halloween_credits_images": "",
   "halloween_credits_code": "",
-  "halloween_flashlight_toggle": ""
+  "halloween_flashlight_toggle": "",
+  "player_youtube_repairing": "YouTube блокирует этот сервер. Переключаемся на другое соединение...",
+  "player_youtube_repairing_long": "Это занимает больше времени, чем обычно. Видео начнётся само.",
+  "player_youtube_blocked": "YouTube сейчас блокирует этот сервер. Попробуйте позже."
 }

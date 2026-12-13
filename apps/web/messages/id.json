@@ -1808,5 +1808,8 @@
   "ui_youtube_device_sign_in_hint": "",
   "ui_youtube_device_sign_in_failed": "",
   "ui_error_temporarily_unavailable": "",
-  "ui_error_temporarily_unavailable_retrying": ""
+  "ui_error_temporarily_unavailable_retrying": "",
+  "player_youtube_repairing": "YouTube memblokir server ini. Beralih ke koneksi lain...",
+  "player_youtube_repairing_long": "Ini lebih lama dari biasanya. Video Anda akan mulai sendiri.",
+  "player_youtube_blocked": "YouTube sedang memblokir server ini. Coba lagi nanti."
 }

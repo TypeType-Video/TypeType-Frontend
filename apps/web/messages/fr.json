@@ -2623,5 +2623,8 @@
   "ui_hide_video_failed": "Cela n'a pas fonctionné. Réessayez.",
   "watch_like": "J'aime",
   "watch_dislike": "Je n'aime pas",
-  "watch_disliked": "Vous verrez moins de vidéos de ce genre"
+  "watch_disliked": "Vous verrez moins de vidéos de ce genre",
+  "player_youtube_repairing": "YouTube bloque ce serveur. Passage à une autre connexion...",
+  "player_youtube_repairing_long": "C'est plus long que d'habitude. Votre vidéo démarrera toute seule.",
+  "player_youtube_blocked": "YouTube bloque ce serveur en ce moment. Réessayez plus tard."
 }

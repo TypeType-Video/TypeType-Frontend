@@ -2,8 +2,10 @@ import { toApiUrl } from "./env";
 import {
   parseServerHello,
   parseServerNotice,
+  parseYoutubeAccess,
   type ServerHello,
   type ServerNotice,
+  type YoutubeAccess,
 } from "./server-status";
 
 const MAX_RETRY_MS = 5_000;
@@ -17,6 +19,7 @@ export type ServerEventHandlers = {
   onHello: (hello: ServerHello) => void;
   onNotice: (notice: ServerNotice) => void;
   onCleared: () => void;
+  onYoutube: (access: YoutubeAccess) => void;
   onLost: () => void;
   onReachable: () => void;
 };
@@ -50,6 +53,10 @@ function dispatch(block: string, handlers: ServerEventHandlers): void {
   } else if (parsed.event === "notice") {
     const notice = parseServerNotice(payload);
     if (notice) handlers.onNotice(notice);
+  } else if (parsed.event === "youtube") {
+    const state = payload && typeof payload === "object" && "state" in payload ? payload.state : "";
+    const access = parseYoutubeAccess(state);
+    if (access) handlers.onYoutube(access);
   }
 }
 

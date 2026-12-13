@@ -1310,5 +1310,8 @@
   "ui_remote_phase_capturing_session": "",
   "ui_remote_phase_connected": "",
   "ui_remote_phase_closed": "",
-  "ui_remote_phase_error": ""
+  "ui_remote_phase_error": "",
+  "player_youtube_repairing": "YouTube がこのサーバーをブロックしています。別の接続に切り替えています...",
+  "player_youtube_repairing_long": "通常より時間がかかっています。動画は自動的に始まります。",
+  "player_youtube_blocked": "現在 YouTube がこのサーバーをブロックしています。しばらくしてからもう一度お試しください。"
 }

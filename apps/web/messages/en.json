@@ -2623,5 +2623,8 @@
   "ui_hide_video_failed": "That did not work. Try again.",
   "watch_like": "Like",
   "watch_dislike": "Dislike",
-  "watch_disliked": "You will see less like this"
+  "watch_disliked": "You will see less like this",
+  "player_youtube_repairing": "YouTube is blocking this server. Switching to another connection...",
+  "player_youtube_repairing_long": "This is taking longer than usual. Your video will start on its own.",
+  "player_youtube_blocked": "YouTube is blocking this server right now. Try again later."
 }

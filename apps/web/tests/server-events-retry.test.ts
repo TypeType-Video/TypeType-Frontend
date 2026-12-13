@@ -46,6 +46,7 @@ function watchUntilHellos(count: number, seen: string[]): Promise<void> {
       },
       onNotice: () => undefined,
       onCleared: () => undefined,
+      onYoutube: () => undefined,
       onLost: () => seen.push("lost"),
       onReachable: () => seen.push("reachable"),
     };
@@ -97,6 +98,7 @@ test("a first connect that holds its headers back is not reported lost", async (
     onHello: () => seen.push("hello"),
     onNotice: () => undefined,
     onCleared: () => undefined,
+    onYoutube: () => undefined,
     onLost: () => seen.push("lost"),
     onReachable: () => seen.push("reachable"),
   });

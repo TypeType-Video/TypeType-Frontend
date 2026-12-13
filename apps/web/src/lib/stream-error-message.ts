@@ -3,6 +3,7 @@ import { ApiError } from "./api";
 import { isTemporaryApiError } from "./api-retry";
 import { resolvePluginErrorMessage } from "./plugin-error-message";
 import { isYoutubeLoginUnavailable } from "./youtube-block";
+import { isYoutubeRepairing, youtubeRefusal } from "./youtube-repair";
 
 const OVERLOAD_CODES = new Set(["provider_rate_limited", "provider_paced", "rate_limited"]);
 
@@ -19,6 +20,7 @@ export function resolveStreamErrorMessage(error: unknown): string | null {
 
   switch (error.code) {
     case "provider_access_blocked":
+      if (youtubeRefusal(error)) return m.player_youtube_blocked();
       return m.ui_error_provider_blocked();
     case "geographic_restriction":
       return m.ui_error_region_restricted();
@@ -58,6 +60,7 @@ export function isPermanentlyUnavailableError(error: unknown): boolean {
 // reach YouTube is not an overload, and the second one needs its owner to look at it.
 export function streamRetryNotice(error: unknown, retrying: boolean): string | undefined {
   if (!retrying || !(error instanceof ApiError) || !isTemporaryApiError(error)) return undefined;
+  if (isYoutubeRepairing(error)) return undefined;
   if (error.code === "token_service_unavailable") return m.ui_error_token_service_unavailable();
   const plugin = resolvePluginErrorMessage(error);
   if (plugin) return plugin;
