@@ -1,6 +1,7 @@
 import { Sparkles } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useAuth } from "../hooks/use-auth";
 import { useSettings } from "../hooks/use-settings";
 import { markNoticeSeen, noticeSeen } from "../lib/release-notice";
 import { m } from "../paraglide/messages.js";
@@ -13,6 +14,7 @@ const PRIMARY_ACTION =
 // What the release brings, shown once per release after the page had a moment to settle.
 export function ReleaseNotice() {
   const { settingsReady } = useSettings();
+  const { isAdmin } = useAuth();
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const confirmRef = useRef<HTMLButtonElement>(null);
@@ -45,7 +47,7 @@ export function ReleaseNotice() {
       onClick={(event) => {
         if (event.target === event.currentTarget) close();
       }}
-      className="release-notice-backdrop fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overscroll-contain bg-black/60 p-4"
+      className="release-notice-backdrop fixed inset-0 z-50 flex overflow-y-auto overscroll-contain bg-black/60 p-4"
     >
       <div
         role="dialog"
@@ -55,7 +57,7 @@ export function ReleaseNotice() {
         onAnimationEnd={(event) => {
           if (closing && event.target === event.currentTarget) setOpen(false);
         }}
-        className="release-notice flex w-full max-w-md flex-col gap-5 rounded-2xl border border-border-strong bg-surface p-5 shadow-2xl"
+        className="release-notice m-auto flex w-full max-w-md flex-col gap-5 rounded-2xl border border-border-strong bg-surface p-5 shadow-2xl"
       >
         <p
           id="release-notice-title"
@@ -64,7 +66,7 @@ export function ReleaseNotice() {
           <Sparkles className="size-5 text-accent" aria-hidden="true" />
           {m.release_notice_title()}
         </p>
-        <ReleaseNoticeRows />
+        <ReleaseNoticeRows isAdmin={isAdmin} />
         <button ref={confirmRef} type="button" onClick={close} className={PRIMARY_ACTION}>
           {m.release_notice_confirm()}
         </button>
