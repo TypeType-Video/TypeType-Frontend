@@ -22,7 +22,11 @@ export class SabrYoutubeRepair {
   private resume: SabrPlaybackPoint | null = null;
   private point: () => SabrPlaybackPoint = () => ({ positionMs: null, play: false });
 
-  constructor(private readonly options: Options) {}
+  private readonly options: Options;
+
+  constructor(options: Options) {
+    this.options = options;
+  }
 
   /** Starts following a new engine, and tells where it resumes when a repair caused it. */
   begin(): SabrPlaybackPoint | null {
