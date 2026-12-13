@@ -56,6 +56,10 @@ function getSabrVidstackControls(video: HTMLVideoElement): SabrVidstackControls 
   return controlsByVideo.get(video) ?? null;
 }
 
+export function isSabrSeeking(video: HTMLVideoElement): boolean {
+  return getSabrVidstackControls(video)?.isTransitioning?.() === true;
+}
+
 export function isSabrPlaybackEventTransient(video: HTMLVideoElement): boolean {
   if (getSabrVidstackControls(video)?.isApplyingTransientMediaState?.() === true) return true;
   // A recovered session briefly detaches the MediaSource; 0 ms at HAVE_NOTHING is not a position.

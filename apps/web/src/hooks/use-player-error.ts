@@ -142,7 +142,10 @@ export function usePlayerError(
       recordClientEvent("player.network_retry_waiting", { video: debugVideo });
       return;
     }
-    if (isYoutubeLive) {
+    if (sabrSelected && useServerStatusStore.getState().youtube === "blocked") {
+      recordClientEvent("player.youtube_blocked", { video: debugVideo });
+      setPlayerFailed(true);
+    } else if (isYoutubeLive) {
       recordClientEvent("player.hls_failed", { video: debugVideo });
       setPlayerFailed(true);
     } else if (sabrSelected) {

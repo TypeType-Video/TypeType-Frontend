@@ -1,12 +1,15 @@
 import { useAdBreak } from "../hooks/use-ad-break";
 import { usePersistentWatchPlayer } from "../hooks/use-persistent-watch-player";
 import { detectProvider } from "../lib/provider";
+import { markWatchAutoplayIntent } from "../lib/watch-autoplay-intent";
+import { useServerStatusStore } from "../stores/server-status-store";
 import { PageSpinner } from "./page-spinner";
 import { PlayerError } from "./player-error";
 import { WatchMeta } from "./watch-meta";
 import { WatchStageOverlays } from "./watch-stage-overlays";
 import type { WatchStagePlayerProps } from "./watch-stage-player";
 import type { WatchStageProps } from "./watch-stage-props";
+import { YoutubeBlocked } from "./youtube-blocked";
 
 export function WatchStage({
   classes,
@@ -57,6 +60,13 @@ export function WatchStage({
   onReset,
   onStartOver,
 }: WatchStageProps) {
+  const refused = useServerStatusStore((state) => state.youtube === "blocked");
+  const provider = detectProvider(stream.id);
+  const playAgain = () => {
+    markWatchAutoplayIntent();
+    onReset();
+  };
+  const youtubeBlocked = refused && provider === "youtube";
   const adBreak = useAdBreak(stream.id, !isLive && !audioOnly);
   const playerOverlay = (
     <WatchStageOverlays
@@ -77,7 +87,7 @@ export function WatchStage({
     playerKey,
     sabrRetryKey,
     manifestSrc,
-    provider: detectProvider(stream.id),
+    provider,
     sabrConfig,
     isLive,
     startTime,
@@ -116,7 +126,11 @@ export function WatchStage({
     </div>
   ) : playerFailed ? (
     <div className="flex aspect-video w-full items-center justify-center bg-black">
-      <PlayerError onRetry={onReset} onStartOver={onStartOver} />
+      {youtubeBlocked ? (
+        <YoutubeBlocked poster={stream.thumbnail} onRetry={playAgain} />
+      ) : (
+        <PlayerError onRetry={onReset} onStartOver={onStartOver} />
+      )}
     </div>
   ) : (
     <div aria-hidden="true" className="aspect-video h-full w-full bg-black" />
