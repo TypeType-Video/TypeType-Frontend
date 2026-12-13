@@ -2670,7 +2670,7 @@
   "xmas_graphics_title": "请开启图形加速",
   "xmas_graphics_body": "惊喜里藏着一个 3D 游戏。没有图形加速，游戏会非常慢。请确认已开启；如果刚刚更改了设置，请重新启动浏览器。",
   "xmas_graphics_off": "你的浏览器似乎没有启用图形加速。",
-  "xmas_graphics_safari": "始终开启，请保持 Safari 为最新版本",
+  "xmas_graphics_safari": "无需设置：Safari 始终开启",
   "xmas_graphics_help": "帮助",
   "xmas_graphics_continue": "已开启，继续",
   "xmas_error": "游戏无法加载，请稍后再试。"

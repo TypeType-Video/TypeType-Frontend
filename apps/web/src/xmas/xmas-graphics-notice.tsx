@@ -11,7 +11,7 @@ type Props = {
   onClose: () => void;
 };
 
-type Engine = { name: string; icon: string; where: () => string; help: string };
+type Engine = { name: string; icon: string; where: () => string; help?: string };
 
 const ENGINES: Engine[] = [
   {
@@ -30,7 +30,6 @@ const ENGINES: Engine[] = [
     name: "Safari (WebKit)",
     icon: siSafari.path,
     where: m.xmas_graphics_safari,
-    help: "https://support.apple.com/102665",
   },
 ];
 
@@ -69,15 +68,17 @@ export function XmasGraphicsNotice({ onContinue, onClose }: Props) {
                   {engine.where()}
                 </span>
               </span>
-              <a
-                href={engine.help}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${m.xmas_graphics_help()}: ${engine.name}`}
-                className="shrink-0 text-[#ffd34a] underline underline-offset-4 hover:text-[#fff6e0] focus-visible:outline-2 focus-visible:outline-[#ffd34a]"
-              >
-                {m.xmas_graphics_help()}
-              </a>
+              {engine.help && (
+                <a
+                  href={engine.help}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${m.xmas_graphics_help()}: ${engine.name}`}
+                  className="shrink-0 text-[#ffd34a] underline underline-offset-4 hover:text-[#fff6e0] focus-visible:outline-2 focus-visible:outline-[#ffd34a]"
+                >
+                  {m.xmas_graphics_help()}
+                </a>
+              )}
             </li>
           ))}
         </ul>

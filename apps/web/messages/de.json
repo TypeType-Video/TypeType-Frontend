@@ -2670,7 +2670,7 @@
   "xmas_graphics_title": "Grafikbeschleunigung aktivieren",
   "xmas_graphics_body": "Hinter der Überraschung steckt ein 3D-Spiel. Ohne Grafikbeschleunigung läuft es sehr langsam. Prüfe, ob sie aktiviert ist, und starte den Browser neu, wenn du sie gerade geändert hast.",
   "xmas_graphics_off": "Dein Browser scheint ohne sie zu laufen.",
-  "xmas_graphics_safari": "Immer aktiv, halte Safari aktuell",
+  "xmas_graphics_safari": "Nichts einzuschalten: Safari nutzt sie immer",
   "xmas_graphics_help": "Hilfe",
   "xmas_graphics_continue": "Alles bereit, weiter",
   "xmas_error": "Das Spiel konnte nicht geladen werden. Bitte versuche es später erneut."

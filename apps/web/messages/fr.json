@@ -2670,7 +2670,7 @@
   "xmas_graphics_title": "Activez l'accélération graphique",
   "xmas_graphics_body": "La surprise cache un jeu en 3D. Sans l'accélération graphique, il sera très lent. Vérifiez qu'elle est activée, puis redémarrez le navigateur si vous venez de la changer.",
   "xmas_graphics_off": "Votre navigateur semble tourner sans elle.",
-  "xmas_graphics_safari": "Toujours active, gardez Safari à jour",
+  "xmas_graphics_safari": "Rien à activer : Safari l'utilise toujours",
   "xmas_graphics_help": "Aide",
   "xmas_graphics_continue": "C'est bon, continuer",
   "xmas_error": "Le jeu n'a pas pu être chargé. Réessayez plus tard."
