@@ -40,7 +40,6 @@ export function useXmasLock(
       }
       const target = event.target;
       if (target instanceof Node && rootRef.current?.contains(target)) return;
-      event.preventDefault();
       event.stopImmediatePropagation();
     };
     window.addEventListener("keydown", onKeyDown, { capture: true });
