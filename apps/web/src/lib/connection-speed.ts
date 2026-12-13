@@ -3,7 +3,9 @@
 // moving average and is kept between visits.
 const STORAGE_KEY = "typetype-connection-speed";
 const MIN_SAMPLE_BYTES = 256 * 1024;
+// A faster answer counts as this long: what it proves is at least that speed.
 const MIN_SAMPLE_MS = 20;
+const UNMEASURED_MBPS = 10;
 const WEIGHT = 0.3;
 const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 const MEDIA_PATHS = ["/sabr/", "/proxy", "/media/", "/streams/", "/downloader/"];
@@ -39,8 +41,8 @@ export type ResourceSample = {
 export function sampleSpeed(entry: ResourceSample): number | null {
   if (!MEDIA_PATHS.some((path) => entry.name.includes(path))) return null;
   const ms = entry.responseEnd - entry.responseStart;
-  if (entry.transferSize < MIN_SAMPLE_BYTES || ms < MIN_SAMPLE_MS) return null;
-  return entry.transferSize / (ms / 1000);
+  if (entry.transferSize < MIN_SAMPLE_BYTES) return null;
+  return entry.transferSize / (Math.max(ms, MIN_SAMPLE_MS) / 1000);
 }
 
 export function recordSpeed(bytesPerSecond: number, now = Date.now()): number {
@@ -59,9 +61,13 @@ export function measuredSpeed(now = Date.now()): number | null {
 export function connectionSpeed(now = Date.now()): number | null {
   const measured = measuredSpeed(now);
   if (measured !== null) return measured;
-  const downlink = (navigator as Navigator & { connection?: { downlink?: number } }).connection
-    ?.downlink;
-  return typeof downlink === "number" && downlink > 0 ? (downlink * 1_000_000) / 8 : null;
+  const { downlink, rtt } =
+    (navigator as Navigator & { connection?: { downlink?: number; rtt?: number } }).connection ??
+    {};
+  if (typeof downlink !== "number" || downlink <= 0) return null;
+  // Chrome never measures a server on the local network: it reports no delay and a made-up low speed.
+  const mbps = rtt === 0 ? Math.max(downlink, UNMEASURED_MBPS) : downlink;
+  return (mbps * 1_000_000) / 8;
 }
 
 export function startConnectionSpeed(): void {
