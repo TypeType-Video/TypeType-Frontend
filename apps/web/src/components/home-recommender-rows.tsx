@@ -5,7 +5,7 @@ import { useVideoProgressMap } from "../hooks/use-progress";
 import { useRecommenderFeedback } from "../hooks/use-recommender-feedback";
 import { useSettings } from "../hooks/use-settings";
 import { HiddenVideoPlaceContext } from "../lib/hidden-video-place";
-import { visibleHomeRows } from "../lib/home-recommendation-rows";
+import { seenVideoLabels, visibleHomeRows } from "../lib/home-recommendation-rows";
 import { videoGridClassName } from "../lib/layout-preferences";
 import { spreadCreators } from "../lib/spread-creators";
 import { videoProgressUrl } from "../lib/video-progress";
@@ -74,6 +74,7 @@ export function HomeRecommenderRows({ rows: allRows, streams, flat = false }: Pr
     () => new Set(rows.flatMap((row) => (row.reason === "continue" ? row.videoUrls : []))),
     [rows],
   );
+  const seenLabels = useMemo(() => (flat ? seenVideoLabels(rows) : null), [flat, rows]);
   const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
   // The order each row already showed: when more videos arrive, those stay in place.
   const settled = useRef(new Map<string, string[]>());
@@ -146,6 +147,11 @@ export function HomeRecommenderRows({ rows: allRows, streams, flat = false }: Pr
                         progressMs={progressByUrl.get(videoProgressUrl(stream))?.position}
                       />
                     </HiddenVideoPlaceContext>
+                    {seenLabels?.has(stream.id) && (
+                      <span className="text-xs font-medium text-fg-muted">
+                        {seenLabels.get(stream.id)}
+                      </span>
+                    )}
                     <button
                       type="button"
                       onClick={() => notForMe(stream)}
