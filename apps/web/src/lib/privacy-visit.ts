@@ -86,6 +86,7 @@ export const VISIT_STEPS: PrivacyBlock[] = [
         items: [
           m.privacy_video_sent_proxy,
           m.privacy_video_sent_sponsorblock,
+          m.privacy_video_sent_sponsorblock_direct,
           m.privacy_video_sent_dearrow,
         ],
       },
