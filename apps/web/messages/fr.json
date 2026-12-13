@@ -2647,5 +2647,12 @@
   "sponsorblock_identity_title": "Identifiant privé SponsorBlock",
   "sponsorblock_identity_description": "Signe les segments et les votes que vous envoyez. Collez celui de l'extension officielle pour garder votre historique. Ne le partagez jamais.",
   "sponsorblock_identity_invalid": "Utilisez au moins 30 caractères : lettres, chiffres, - et _.",
-  "privacy_video_sent_sponsorblock_direct": "Si vous envoyez ou notez un segment SponsorBlock, votre navigateur contacte SponsorBlock directement : il voit donc votre adresse IP et la vidéo."
+  "privacy_video_stored_last": "La dernière vidéo lue sur cette instance : une seule pour tout le monde, sans dire par qui. Elle sert à vérifier que YouTube répond encore.",
+  "privacy_sponsorblock_title": "Segments et votes SponsorBlock",
+  "privacy_sponsorblock_on": "Vous, quand vous envoyez ou notez un segment.",
+  "privacy_sponsorblock_stored": "Un identifiant privé pour votre compte, créé quand vous ouvrez les réglages SponsorBlock, envoyez un segment ou votez pour la première fois. Vous pouvez le remplacer dans les réglages. Il est supprimé avec votre compte.",
+  "privacy_sponsorblock_sent": "Votre navigateur contacte SponsorBlock directement, sans passer par cette instance. SponsorBlock voit votre adresse IP, l'adresse de ce site, la vidéo, le segment ou le vote, et cet identifiant.",
+  "privacy_code_last_video": "Dernière vidéo gardée",
+  "privacy_code_sponsorblock_id": "Identifiant privé",
+  "privacy_code_sponsorblock_direct": "Ce que votre navigateur envoie"
 }

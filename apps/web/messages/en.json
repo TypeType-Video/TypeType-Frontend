@@ -2647,5 +2647,12 @@
   "sponsorblock_identity_title": "SponsorBlock private ID",
   "sponsorblock_identity_description": "Signs the segments and votes you send. Paste the one of the official extension to keep your history. Never share it.",
   "sponsorblock_identity_invalid": "Use 30 characters or more: letters, digits, - and _.",
-  "privacy_video_sent_sponsorblock_direct": "If you send or rate a SponsorBlock segment, your browser contacts SponsorBlock directly, so it sees your IP address and the video."
+  "privacy_video_stored_last": "The last video played on this instance: one for everyone, without who played it. It is used to check that YouTube still answers.",
+  "privacy_sponsorblock_title": "SponsorBlock segments and votes",
+  "privacy_sponsorblock_on": "You, when you send or rate a segment.",
+  "privacy_sponsorblock_stored": "One private ID for your account, made when you first open the SponsorBlock settings, send a segment or vote. You can replace it in Settings. It is deleted with your account.",
+  "privacy_sponsorblock_sent": "Your browser contacts SponsorBlock directly, not through this instance. SponsorBlock sees your IP address, this site's address, the video, the segment or vote, and that ID.",
+  "privacy_code_last_video": "Last video kept",
+  "privacy_code_sponsorblock_id": "Private ID",
+  "privacy_code_sponsorblock_direct": "What your browser sends"
 }

@@ -2647,5 +2647,12 @@
   "sponsorblock_identity_title": "Private SponsorBlock-ID",
   "sponsorblock_identity_description": "Signiert die Segmente und Stimmen, die Sie senden. Fügen Sie die ID der offiziellen Erweiterung ein, um Ihren Verlauf zu behalten. Geben Sie sie nie weiter.",
   "sponsorblock_identity_invalid": "Mindestens 30 Zeichen: Buchstaben, Ziffern, - und _.",
-  "privacy_video_sent_sponsorblock_direct": "Wenn Sie ein SponsorBlock-Segment senden oder bewerten, kontaktiert Ihr Browser SponsorBlock direkt. Es sieht dann Ihre IP-Adresse und das Video."
+  "privacy_video_stored_last": "Das zuletzt auf dieser Instanz abgespielte Video: eines für alle, ohne wer es abgespielt hat. Damit wird geprüft, ob YouTube noch antwortet.",
+  "privacy_sponsorblock_title": "SponsorBlock-Segmente und -Stimmen",
+  "privacy_sponsorblock_on": "Sie, wenn Sie ein Segment senden oder bewerten.",
+  "privacy_sponsorblock_stored": "Eine private ID für Ihr Konto, erstellt, wenn Sie zum ersten Mal die SponsorBlock-Einstellungen öffnen, ein Segment senden oder abstimmen. Sie können sie in den Einstellungen ersetzen. Sie wird mit Ihrem Konto gelöscht.",
+  "privacy_sponsorblock_sent": "Ihr Browser kontaktiert SponsorBlock direkt, nicht über diese Instanz. SponsorBlock sieht Ihre IP-Adresse, die Adresse dieser Seite, das Video, das Segment oder die Stimme und diese ID.",
+  "privacy_code_last_video": "Zuletzt gespeichertes Video",
+  "privacy_code_sponsorblock_id": "Private ID",
+  "privacy_code_sponsorblock_direct": "Was Ihr Browser sendet"
 }

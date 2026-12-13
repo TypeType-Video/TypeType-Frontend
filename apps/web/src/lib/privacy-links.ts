@@ -2,6 +2,9 @@
 // Move a ref only after checking that the linked lines still say the same thing.
 const SERVER_REF = "2415655a390f3374081e0833bac8e0c26547f8f2";
 const WEB_REF = "964ad4147c2452f2ca8b7ccff415262a10add02a";
+// What came later is pinned on its own, so the older links keep the lines they were checked against.
+const SERVER_NEW_REF = "897b5d46d9bf1bf194a5753704c0020328afa11b";
+const WEB_NEW_REF = "8c2a7893f622e765d83dfad585aed35b4dfcb29e";
 const LIVE_REF = "09204c166941524bd4a361f32bb70fde936e3935";
 const DOWNLOADER_REF = "3f17dbadf0b36519fcec538ecd4c1ad480b01601";
 
@@ -10,6 +13,10 @@ const GITHUB = "https://github.com/TypeType-Video";
 export const serverCode = (path: string) =>
   `${GITHUB}/TypeType-Server-Go/blob/${SERVER_REF}/${path}`;
 export const webCode = (path: string) => `${GITHUB}/TypeType-Frontend/blob/${WEB_REF}/${path}`;
+export const newServerCode = (path: string) =>
+  `${GITHUB}/TypeType-Server-Go/blob/${SERVER_NEW_REF}/${path}`;
+export const newWebCode = (path: string) =>
+  `${GITHUB}/TypeType-Frontend/blob/${WEB_NEW_REF}/${path}`;
 export const liveCode = (path: string) => `${GITHUB}/TypeType-Live/blob/${LIVE_REF}/${path}`;
 export const downloaderCode = (path: string) =>
   `${GITHUB}/TypeType-Downloader/blob/${DOWNLOADER_REF}/${path}`;

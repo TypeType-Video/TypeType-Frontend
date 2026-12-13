@@ -1857,5 +1857,12 @@
   "sponsorblock_identity_title": "Личный ID SponsorBlock",
   "sponsorblock_identity_description": "Подписывает отправленные вами сегменты и голоса. Вставьте ID из официального расширения, чтобы сохранить историю. Никому его не показывайте.",
   "sponsorblock_identity_invalid": "Не менее 30 символов: буквы, цифры, - и _.",
-  "privacy_video_sent_sponsorblock_direct": "Если вы отправляете или оцениваете сегмент SponsorBlock, браузер обращается к SponsorBlock напрямую, и тот видит ваш IP-адрес и видео."
+  "privacy_video_stored_last": "Последнее видео, воспроизведённое на этом сервере: одно на всех, без указания, кто его смотрел. Нужно, чтобы проверять, отвечает ли YouTube.",
+  "privacy_sponsorblock_title": "Сегменты и голоса SponsorBlock",
+  "privacy_sponsorblock_on": "Вы, когда отправляете или оцениваете сегмент.",
+  "privacy_sponsorblock_stored": "Один личный ID вашего аккаунта. Он создаётся, когда вы впервые открываете настройки SponsorBlock, отправляете сегмент или голосуете. Его можно заменить в настройках. Он удаляется вместе с аккаунтом.",
+  "privacy_sponsorblock_sent": "Ваш браузер обращается к SponsorBlock напрямую, минуя этот сервер. SponsorBlock видит ваш IP-адрес, адрес этого сайта, видео, сегмент или голос и этот ID.",
+  "privacy_code_last_video": "Последнее сохранённое видео",
+  "privacy_code_sponsorblock_id": "Личный ID",
+  "privacy_code_sponsorblock_direct": "Что отправляет ваш браузер"
 }

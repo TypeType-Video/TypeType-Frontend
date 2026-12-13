@@ -2647,5 +2647,12 @@
   "sponsorblock_identity_title": "SponsorBlock 私有 ID",
   "sponsorblock_identity_description": "用于签名你发送的片段和投票。粘贴官方扩展的 ID 可保留你的记录。切勿分享。",
   "sponsorblock_identity_invalid": "至少 30 个字符：字母、数字、- 和 _。",
-  "privacy_video_sent_sponsorblock_direct": "如果你提交或评价 SponsorBlock 片段，浏览器会直接联系 SponsorBlock，因此它会看到你的 IP 地址和该视频。"
+  "privacy_video_stored_last": "此实例上最近播放的一个视频：所有人共用一条，不记录是谁播放的，用于检查 YouTube 是否仍有响应。",
+  "privacy_sponsorblock_title": "SponsorBlock 片段与投票",
+  "privacy_sponsorblock_on": "你，在提交或评价片段时。",
+  "privacy_sponsorblock_stored": "你账号的一个私有 ID，在你首次打开 SponsorBlock 设置、提交片段或投票时生成。可在设置中更换，并会随账号一起删除。",
+  "privacy_sponsorblock_sent": "你的浏览器会直接联系 SponsorBlock，不经过此实例。SponsorBlock 会看到你的 IP 地址、本站地址、视频、片段或投票，以及该 ID。",
+  "privacy_code_last_video": "保留的最近视频",
+  "privacy_code_sponsorblock_id": "私有 ID",
+  "privacy_code_sponsorblock_direct": "浏览器发送的内容"
 }

@@ -1334,5 +1334,12 @@
   "sponsorblock_identity_title": "SponsorBlock の非公開 ID",
   "sponsorblock_identity_description": "送信する区間と投票に付く ID です。公式拡張機能の ID を貼り付けると履歴を引き継げます。他人に教えないでください。",
   "sponsorblock_identity_invalid": "30 文字以上で、英数字、-、_ を使ってください。",
-  "privacy_video_sent_sponsorblock_direct": "SponsorBlock の区間を送信または評価すると、ブラウザーが SponsorBlock に直接接続するため、IP アドレスと動画が伝わります。"
+  "privacy_video_stored_last": "このインスタンスで最後に再生された動画。全員で 1 件だけで、誰が再生したかは含みません。YouTube が応答するかの確認に使います。",
+  "privacy_sponsorblock_title": "SponsorBlock の区間と投票",
+  "privacy_sponsorblock_on": "あなたが区間を送信または評価したとき。",
+  "privacy_sponsorblock_stored": "アカウントごとに 1 つの非公開 ID。SponsorBlock の設定を初めて開いたとき、または初めて区間の送信や投票をしたときに作られます。設定で変更でき、アカウントと一緒に削除されます。",
+  "privacy_sponsorblock_sent": "ブラウザーはこのインスタンスを経由せず、SponsorBlock に直接接続します。SponsorBlock には IP アドレス、このサイトのアドレス、動画、区間または投票、その ID が伝わります。",
+  "privacy_code_last_video": "保存される最後の動画",
+  "privacy_code_sponsorblock_id": "非公開 ID",
+  "privacy_code_sponsorblock_direct": "ブラウザーが送信する内容"
 }

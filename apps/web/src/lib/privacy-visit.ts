@@ -1,6 +1,6 @@
 import { m } from "../paraglide/messages.js";
 import type { PrivacyBlock } from "./privacy-blocks";
-import { schema, serverCode, webCode } from "./privacy-links";
+import { newServerCode, schema, serverCode, webCode } from "./privacy-links";
 
 const nothing = { label: m.privacy_fact_sent, items: [m.privacy_nothing], quiet: true };
 
@@ -80,13 +80,15 @@ export const VISIT_STEPS: PrivacyBlock[] = [
     id: "video",
     title: m.privacy_video_title,
     facts: [
-      { label: m.privacy_fact_stored, items: [m.privacy_video_stored] },
+      {
+        label: m.privacy_fact_stored,
+        items: [m.privacy_video_stored, m.privacy_video_stored_last],
+      },
       {
         label: m.privacy_fact_sent,
         items: [
           m.privacy_video_sent_proxy,
           m.privacy_video_sent_sponsorblock,
-          m.privacy_video_sent_sponsorblock_direct,
           m.privacy_video_sent_dearrow,
         ],
       },
@@ -99,6 +101,10 @@ export const VISIT_STEPS: PrivacyBlock[] = [
         href: serverCode("internal/api/sponsorblock.go#L101-L102"),
       },
       { text: m.privacy_code_dearrow, href: serverCode("internal/api/dearrow.go#L183") },
+      {
+        text: m.privacy_code_last_video,
+        href: newServerCode("internal/api/exit_memory.go#L11-L36"),
+      },
       { text: m.privacy_code_viewer_kind, href: serverCode("internal/api/sabr_trace.go#L41-L47") },
     ],
   },

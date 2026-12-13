@@ -1,6 +1,13 @@
 import { m } from "../paraglide/messages.js";
 import type { PrivacyBlock, PrivacyFact } from "./privacy-blocks";
-import { downloaderCode, liveCode, schema, serverCode } from "./privacy-links";
+import {
+  downloaderCode,
+  liveCode,
+  newServerCode,
+  newWebCode,
+  schema,
+  serverCode,
+} from "./privacy-links";
 
 const nothing: PrivacyFact = {
   label: m.privacy_fact_sent,
@@ -9,6 +16,25 @@ const nothing: PrivacyFact = {
 };
 
 export const OPTIONAL_FEATURES: PrivacyBlock[] = [
+  {
+    id: "sponsorblock",
+    title: m.privacy_sponsorblock_title,
+    facts: [
+      { label: m.privacy_fact_turned_on_by, items: [m.privacy_sponsorblock_on] },
+      { label: m.privacy_fact_stored, items: [m.privacy_sponsorblock_stored] },
+      { label: m.privacy_fact_sent, items: [m.privacy_sponsorblock_sent] },
+    ],
+    code: [
+      {
+        text: m.privacy_code_sponsorblock_id,
+        href: newServerCode("internal/api/sponsorblock_account.go#L135-L147"),
+      },
+      {
+        text: m.privacy_code_sponsorblock_direct,
+        href: newWebCode("apps/web/src/lib/sponsorblock-direct.ts"),
+      },
+    ],
+  },
   {
     id: "twitch",
     title: m.privacy_twitch_title,

@@ -1832,5 +1832,12 @@
   "sponsorblock_identity_title": "ID pribadi SponsorBlock",
   "sponsorblock_identity_description": "Menandai segmen dan suara yang Anda kirim. Tempel ID dari ekstensi resmi untuk mempertahankan riwayat Anda. Jangan pernah membagikannya.",
   "sponsorblock_identity_invalid": "Gunakan 30 karakter atau lebih: huruf, angka, - dan _.",
-  "privacy_video_sent_sponsorblock_direct": "Jika Anda mengirim atau menilai segmen SponsorBlock, browser Anda menghubungi SponsorBlock secara langsung, sehingga layanan itu melihat alamat IP Anda dan videonya."
+  "privacy_video_stored_last": "Video terakhir yang diputar di instance ini: satu untuk semua orang, tanpa mencatat siapa pemutarnya. Dipakai untuk memeriksa apakah YouTube masih merespons.",
+  "privacy_sponsorblock_title": "Segmen dan suara SponsorBlock",
+  "privacy_sponsorblock_on": "Anda, saat mengirim atau menilai segmen.",
+  "privacy_sponsorblock_stored": "Satu ID pribadi untuk akun Anda, dibuat saat Anda pertama kali membuka pengaturan SponsorBlock, mengirim segmen, atau memberi suara. Anda dapat menggantinya di Pengaturan. ID ini dihapus bersama akun Anda.",
+  "privacy_sponsorblock_sent": "Browser Anda menghubungi SponsorBlock secara langsung, tidak melalui instance ini. SponsorBlock melihat alamat IP Anda, alamat situs ini, videonya, segmen atau suara Anda, dan ID tersebut.",
+  "privacy_code_last_video": "Video terakhir yang disimpan",
+  "privacy_code_sponsorblock_id": "ID pribadi",
+  "privacy_code_sponsorblock_direct": "Yang dikirim browser Anda"
 }
