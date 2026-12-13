@@ -518,6 +518,7 @@
   "login_title": "",
   "login_subtitle": "",
   "login_signed_in": "",
+  "login_account_suspended": "Этот аккаунт заблокирован. Обратитесь к администратору этого сервера.",
   "login_invalid_credentials": "",
   "login_or": "",
   "login_identifier_placeholder": "",

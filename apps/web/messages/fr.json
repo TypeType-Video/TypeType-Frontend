@@ -562,6 +562,7 @@
   "login_title": "Se connecter",
   "login_subtitle": "Utilisez les identifiants de votre compte pour continuer.",
   "login_signed_in": "Connecté",
+  "login_account_suspended": "Ce compte est suspendu. Contactez l'administrateur de cette instance.",
   "login_invalid_credentials": "Identifiants incorrects.",
   "login_or": "ou",
   "login_identifier_placeholder": "E-mail ou nom d'utilisateur",

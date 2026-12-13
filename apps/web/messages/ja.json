@@ -456,6 +456,7 @@
   "login_title": "",
   "login_subtitle": "",
   "login_signed_in": "",
+  "login_account_suspended": "このアカウントは停止されています。このインスタンスの管理者に連絡してください。",
   "login_invalid_credentials": "",
   "login_or": "",
   "login_identifier_placeholder": "",

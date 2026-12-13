@@ -177,6 +177,7 @@
   "language_german": "德语",
   "login_create_account": "创建账户",
   "login_identifier_placeholder": "邮箱或用户名",
+  "login_account_suspended": "此账号已停用，请联系此实例的管理员。",
   "login_invalid_credentials": "凭证无效",
   "login_no_method": "当前无可用的登录方式",
   "login_oidc_continue": "使用",

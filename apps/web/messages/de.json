@@ -556,6 +556,7 @@
   "login_title": "Einloggen",
   "login_subtitle": "Gebe deine Anmeldedaten ein, um fortzufahren.",
   "login_signed_in": "Angemeldet",
+  "login_account_suspended": "Dieses Konto ist gesperrt. Wende dich an den Administrator dieser Instanz.",
   "login_invalid_credentials": "Ungültige Anmeldedaten.",
   "login_or": "oder",
   "login_identifier_placeholder": "Email oder Benutzername",

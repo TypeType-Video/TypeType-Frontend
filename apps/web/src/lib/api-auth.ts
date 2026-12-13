@@ -19,10 +19,14 @@ type RegisterPayload = {
   name: string;
 };
 
+export function isAccountSuspended(error: unknown): boolean {
+  return error instanceof ApiError && error.message === "Account suspended";
+}
+
 async function parseAuthResponse(res: Response): Promise<AuthResponse> {
   const body = normalizeApiPayload(
     await res.json().catch(() => ({ accessToken: "" })),
-  ) as Partial<AuthResponse>;
+  ) as Partial<AuthResponse> & { error?: string };
   if (!res.ok || typeof body.accessToken !== "string" || body.accessToken.length === 0) {
     recordApiError({
       endpoint: "/auth",
@@ -36,7 +40,7 @@ async function parseAuthResponse(res: Response): Promise<AuthResponse> {
       requestId: extractRequestId(res.headers),
       message: "Authentication failed",
     });
-    throw new ApiError("Authentication failed", res.status);
+    throw new ApiError(body.error ?? "Authentication failed", res.status);
   }
   return { accessToken: body.accessToken };
 }
