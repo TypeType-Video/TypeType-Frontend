@@ -2659,5 +2659,19 @@
   "privacy_sponsorblock_sent": "Votre navigateur contacte SponsorBlock directement, sans passer par cette instance. SponsorBlock voit votre adresse IP, l'adresse de ce site, la vidéo, le segment ou le vote, et cet identifiant.",
   "privacy_code_last_video": "Dernière vidéo gardée",
   "privacy_code_sponsorblock_id": "Identifiant privé",
-  "privacy_code_sponsorblock_direct": "Ce que votre navigateur envoie"
+  "privacy_code_sponsorblock_direct": "Ce que votre navigateur envoie",
+  "xmas_button": "X-Mas",
+  "xmas_button_title": "Ouvrir la surprise X-Mas",
+  "xmas_overlay_label": "Surprise X-Mas",
+  "xmas_hint": "Tire sur le Père Noël",
+  "xmas_close": "Fermer",
+  "xmas_loading": "Chargement du jeu...",
+  "xmas_frame_title": "Jeu X-Mas",
+  "xmas_graphics_title": "Activez l'accélération graphique",
+  "xmas_graphics_body": "La surprise cache un jeu en 3D. Sans l'accélération graphique, il sera très lent. Vérifiez qu'elle est activée, puis redémarrez le navigateur si vous venez de la changer.",
+  "xmas_graphics_off": "Votre navigateur semble tourner sans elle.",
+  "xmas_graphics_safari": "Rien à activer : Safari l'utilise toujours",
+  "xmas_graphics_help": "Aide",
+  "xmas_graphics_continue": "C'est bon, continuer",
+  "xmas_error": "Le jeu n'a pas pu être chargé. Réessayez plus tard."
 }

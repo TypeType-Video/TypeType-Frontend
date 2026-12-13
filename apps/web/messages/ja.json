@@ -1361,5 +1361,19 @@
   "release_notice_discord_lead": "Discord：",
   "release_notice_discord": "公式 Discord に参加して、会話やバグ報告ができます。",
   "release_notice_discord_action": "参加",
-  "release_notice_confirm": "OK"
+  "release_notice_confirm": "OK",
+  "xmas_button": "クリスマス",
+  "xmas_button_title": "クリスマスのサプライズを開く",
+  "xmas_overlay_label": "クリスマスのサプライズ",
+  "xmas_hint": "サンタを撃て",
+  "xmas_close": "閉じる",
+  "xmas_loading": "ゲームを読み込み中...",
+  "xmas_frame_title": "クリスマスゲーム",
+  "xmas_graphics_title": "",
+  "xmas_graphics_body": "",
+  "xmas_graphics_off": "",
+  "xmas_graphics_safari": "",
+  "xmas_graphics_help": "",
+  "xmas_graphics_continue": "",
+  "xmas_error": "ゲームを読み込めませんでした。しばらくしてからもう一度お試しください。"
 }

@@ -2659,5 +2659,19 @@
   "privacy_sponsorblock_sent": "你的浏览器会直接联系 SponsorBlock，不经过此实例。SponsorBlock 会看到你的 IP 地址、本站地址、视频、片段或投票，以及该 ID。",
   "privacy_code_last_video": "保留的最近视频",
   "privacy_code_sponsorblock_id": "私有 ID",
-  "privacy_code_sponsorblock_direct": "浏览器发送的内容"
+  "privacy_code_sponsorblock_direct": "浏览器发送的内容",
+  "xmas_button": "圣诞节",
+  "xmas_button_title": "打开圣诞惊喜",
+  "xmas_overlay_label": "圣诞惊喜",
+  "xmas_hint": "射击圣诞老人",
+  "xmas_close": "关闭",
+  "xmas_loading": "正在加载游戏...",
+  "xmas_frame_title": "圣诞游戏",
+  "xmas_graphics_title": "请开启图形加速",
+  "xmas_graphics_body": "惊喜里藏着一个 3D 游戏。没有图形加速，游戏会非常慢。请确认已开启；如果刚刚更改了设置，请重新启动浏览器。",
+  "xmas_graphics_off": "你的浏览器似乎没有启用图形加速。",
+  "xmas_graphics_safari": "无需设置：Safari 始终开启",
+  "xmas_graphics_help": "帮助",
+  "xmas_graphics_continue": "已开启，继续",
+  "xmas_error": "游戏无法加载，请稍后再试。"
 }

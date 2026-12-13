@@ -1884,5 +1884,19 @@
   "release_notice_discord_lead": "Discord:",
   "release_notice_discord": "присоединяйтесь к официальному Discord, чтобы общаться и сообщать об ошибках.",
   "release_notice_discord_action": "Присоединиться",
-  "release_notice_confirm": "Понятно"
+  "release_notice_confirm": "Понятно",
+  "xmas_button": "Новый год",
+  "xmas_button_title": "Открыть новогодний сюрприз",
+  "xmas_overlay_label": "Новогодний сюрприз",
+  "xmas_hint": "Стреляй в Деда Мороза",
+  "xmas_close": "Закрыть",
+  "xmas_loading": "Загрузка игры...",
+  "xmas_frame_title": "Новогодняя игра",
+  "xmas_graphics_title": "",
+  "xmas_graphics_body": "",
+  "xmas_graphics_off": "",
+  "xmas_graphics_safari": "",
+  "xmas_graphics_help": "",
+  "xmas_graphics_continue": "",
+  "xmas_error": "Не удалось загрузить игру. Повторите попытку позже."
 }

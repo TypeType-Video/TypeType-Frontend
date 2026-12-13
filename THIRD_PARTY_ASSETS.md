@@ -21,6 +21,18 @@ and PipePipe project assets already present in the web application.
 | Asset | Source | Author | License |
 |---|---|---|---|
 | `audio/ambient-relaxing-loop.m4a` | [Ambient Relaxing Loop](https://opengameart.org/content/ambient-relaxing-loop), re-encoded to AAC from the original WAV | isaiah658 | CC0 1.0 |
+| `xmas/hohoho.m4a`, `xmas/hohoho.webm` | [santa - ho ho ho #2.wav](https://freesound.org/s/110642/), trimmed and re-encoded to AAC and Opus | canucklovingbrit | CC0 1.0 |
+| `xmas/bells.m4a`, `xmas/bells.webm` | [Sleigh_Bells_fast.wav](https://freesound.org/s/235465/), trimmed and re-encoded to AAC and Opus | jcdecha | CC0 1.0 |
+| `xmas/shot.m4a`, `xmas/shot.webm` | [Pistol Shot](https://freesound.org/s/163456/), trimmed and re-encoded to AAC and Opus | LeMudCrab | CC0 1.0 |
+| `xmas/miss.m4a`, `xmas/miss.webm` | [bullet ricochet.wav](https://freesound.org/s/30932/), trimmed and re-encoded to AAC and Opus | aust_paul | CC0 1.0 |
+| `xmas/laugh.m4a`, `xmas/laugh.webm` | [Laugh_old_man_6.wav](https://freesound.org/s/166150/), trimmed and re-encoded to AAC and Opus | deleted_user_2104797 (account removed) | CC0 1.0 |
+| `xmas/fall.m4a`, `xmas/fall.webm` | [Cartoon Fall](https://freesound.org/s/395443/), trimmed and re-encoded to AAC and Opus | plasterbrain | CC0 1.0 |
+| `xmas/clink.m4a`, `xmas/clink.webm` | [Mein bottle pling](https://freesound.org/s/521332/), trimmed and re-encoded to AAC and Opus | skylarjulian | CC0 1.0 |
+| `xmas/gun-ready.m4a`, `xmas/gun-ready.webm` | [revolvercock1.wav](https://freesound.org/s/111676/), trimmed and re-encoded to AAC and Opus | Dredile | CC0 1.0 |
+
+## X-Mas sprites
+
+The X-Mas sprites in `xmas/*.png` were drawn for TypeType with the help of FLUX.2 klein 4B (Apache-2.0).
 
 # Third-party code
 

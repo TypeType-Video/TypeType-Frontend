@@ -1859,5 +1859,19 @@
   "release_notice_discord_lead": "Discord:",
   "release_notice_discord": "bergabunglah dengan Discord resmi untuk mengobrol dan melaporkan bug.",
   "release_notice_discord_action": "Gabung",
-  "release_notice_confirm": "Mengerti"
+  "release_notice_confirm": "Mengerti",
+  "xmas_button": "X-Mas",
+  "xmas_button_title": "Buka kejutan X-Mas",
+  "xmas_overlay_label": "Kejutan X-Mas",
+  "xmas_hint": "Tembak Sinterklas",
+  "xmas_close": "Tutup",
+  "xmas_loading": "Memuat game...",
+  "xmas_frame_title": "Game X-Mas",
+  "xmas_graphics_title": "",
+  "xmas_graphics_body": "",
+  "xmas_graphics_off": "",
+  "xmas_graphics_safari": "",
+  "xmas_graphics_help": "",
+  "xmas_graphics_continue": "",
+  "xmas_error": "Game tidak dapat dimuat. Silakan coba lagi nanti."
 }

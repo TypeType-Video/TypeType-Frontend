@@ -14,6 +14,7 @@ import { DISCORD_INVITE_URL } from "../lib/discord";
 import { LEMMY_COMMUNITY_URL } from "../lib/lemmy";
 import { m } from "../paraglide/messages.js";
 import { useUiStore } from "../stores/ui-store";
+import { XmasButton } from "../xmas/xmas-button";
 import { InterfaceLanguagePicker } from "./interface-language-picker";
 import { NavbarAccountControls } from "./navbar-account-controls";
 import { NavbarLeadingControl } from "./navbar-leading-control";
@@ -146,6 +147,7 @@ export function Navbar() {
         {canOpenSearch && !isMobile && <NavbarSearch />}
 
         <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
+          {canOpenSearch && !isMobile && <XmasButton />}
           {canOpenSearch && <NavbarServicePicker compact={isMobile} />}
           {!isAuthed && <InterfaceLanguagePicker />}
           <NavbarNotifications />
