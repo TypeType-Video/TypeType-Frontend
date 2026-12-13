@@ -16,6 +16,7 @@ import { DownloadSheet } from "./download-sheet";
 import { PlaylistAddDropdown } from "./playlist-add-dropdown";
 import { ReportBugModal } from "./report-bug-modal";
 import { ShareSheet } from "./share-sheet";
+import { SponsorBlockAction } from "./sponsorblock-action";
 import { Toast } from "./toast";
 import { WatchActionButton } from "./watch-action-button";
 import { BugIcon, DownloadIcon, HeadphonesIcon, ListPlusIcon, ShareIcon } from "./watch-icons";
@@ -129,6 +130,7 @@ export function WatchActions({ stream, audioOnly }: Props) {
         onSaved={handleSaved}
         className="typetype-adaptive-control inline-flex min-h-8 min-w-0 max-w-full flex-wrap items-center justify-center gap-2 rounded-lg px-3 py-1.5 text-center text-sm leading-tight text-fg-muted transition-colors hover:bg-surface-strong hover:text-fg"
       />
+      {!isLive && <SponsorBlockAction videoUrl={stream.id} />}
       {showDanmaku && <DanmakuControls />}
       {showReport && isAuthed && (
         <WatchActionButton onClick={() => setReportOpen(true)}>
