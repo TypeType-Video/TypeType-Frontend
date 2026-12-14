@@ -10,10 +10,14 @@ import {
   reorderPlaylist,
   updatePlaylist,
 } from "../lib/api-playlists";
+import {
+  PLAYLISTS_KEY as KEY,
+  pendingVideo,
+  reorderByUrl,
+  updateDetail,
+} from "../lib/playlist-cache";
 import type { PlaylistItem, PlaylistVideoItem } from "../types/user";
 import { useAuth } from "./use-auth";
-
-const KEY = ["playlists"];
 
 type RenamePayload = { id: string; name: string; description?: string };
 
@@ -36,47 +40,6 @@ type RemoveVideoPayload = {
   playlistId: string;
   videoUrl: string;
 };
-
-function reorderByUrl(videos: PlaylistVideoItem[], order: string[]): PlaylistVideoItem[] {
-  const byUrl = new Map(videos.map((video) => [video.url, video]));
-  return order
-    .map((url) => byUrl.get(url))
-    .filter((video): video is PlaylistVideoItem => video !== undefined)
-    .map((video, index) => ({ ...video, position: index }));
-}
-
-// Shown until the server's copy arrives.
-function pendingVideo(video: AddVideoPayload["video"], position: number): PlaylistVideoItem {
-  return {
-    id: video.url,
-    position,
-    channelName: "",
-    channelUrl: "",
-    channelAvatar: "",
-    viewCount: 0,
-    watchPosition: 0,
-    watched: false,
-    progressUpdatedAt: 0,
-    ...video,
-  };
-}
-
-// The list endpoint carries only each playlist's first video, so membership has to come from the
-// detail cache ([...KEY, id], shared with usePlaylist). Mutations update both so a check flips at once.
-function updateDetail(
-  qc: ReturnType<typeof useQueryClient>,
-  playlistId: string,
-  change: (videos: PlaylistVideoItem[]) => PlaylistVideoItem[],
-) {
-  const detailKey = [...KEY, playlistId];
-  const snapshot = qc.getQueryData<PlaylistItem>(detailKey);
-  if (snapshot)
-    qc.setQueryData<PlaylistItem>(detailKey, {
-      ...snapshot,
-      videos: change(snapshot.videos ?? []),
-    });
-  return { detailKey, detailSnapshot: snapshot };
-}
 
 /**
  * Whether a video is in each playlist, from the playlists' full video lists. `undefined` while a
