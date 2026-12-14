@@ -2676,10 +2676,12 @@
   "xmas_error": "游戏无法加载，请稍后再试。",
   "admin_youtube_dislikes_label": "显示 YouTube 的点踩数",
   "admin_youtube_dislikes_description": "YouTube 隐藏了这个数字，因此服务器会向 Return YouTube Dislike 查询估算值。该服务能看到在此打开的每个视频的 ID，但看不到是谁打开的。",
+  "admin_youtube_dislikes_url_label": "点踩数服务器地址",
+  "admin_youtube_dislikes_url_description": "留空则直接使用 Return YouTube Dislike。如需自行托管，请填写其地址，例如 RYD-Proxy 的地址。",
   "watch_dislike_estimate": "踩（由 Return YouTube Dislike 估算）",
   "privacy_youtube_dislikes_title": "YouTube 点踩数",
   "privacy_youtube_dislikes_on": "管理员。默认关闭。",
   "privacy_youtube_dislikes_stored": "每个视频的估算值，保存一天，与你没有任何关联。",
-  "privacy_youtube_dislikes_sent": "Return YouTube Dislike 从本实例收到你打开的视频的 ID。它看到的是本实例，而不是你。",
+  "privacy_youtube_dislikes_sent": "Return YouTube Dislike（或管理员选择的替代服务器）从本实例收到你打开的视频的 ID。它看到的是本实例，而不是你。",
   "privacy_code_youtube_dislikes": "点踩数查询"
 }

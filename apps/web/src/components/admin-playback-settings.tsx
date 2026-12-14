@@ -2,7 +2,12 @@ import { ExternalLink } from "lucide-react";
 import { RETURN_YOUTUBE_DISLIKE } from "../lib/return-youtube-dislike";
 import { m } from "../paraglide/messages.js";
 import type { AdminSettings } from "../types/admin";
-import { ADMIN_SECTION, AdminToggleRow, SectionTitle } from "./admin-setting-controls";
+import {
+  ADMIN_SECTION,
+  AdminTextField,
+  AdminToggleRow,
+  SectionTitle,
+} from "./admin-setting-controls";
 
 type Props = {
   settings: AdminSettings;
@@ -37,6 +42,15 @@ export function AdminPlaybackSettings({ settings, patch }: Props) {
             <ExternalLink className="size-3" aria-hidden="true" />
           </a>
         </AdminToggleRow>
+        {settings.returnYoutubeDislikeEnabled && (
+          <AdminTextField
+            label={m.admin_youtube_dislikes_url_label()}
+            description={m.admin_youtube_dislikes_url_description()}
+            value={settings.returnYoutubeDislikeUrl ?? ""}
+            placeholder={RETURN_YOUTUBE_DISLIKE.api}
+            onChange={(value) => patch("returnYoutubeDislikeUrl", value || null)}
+          />
+        )}
       </div>
     </section>
   );

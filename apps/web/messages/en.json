@@ -2676,10 +2676,12 @@
   "xmas_error": "The game could not be loaded. Please try again later.",
   "admin_youtube_dislikes_label": "Show YouTube dislikes",
   "admin_youtube_dislikes_description": "YouTube hides this count, so the server asks Return YouTube Dislike for an estimate. That service sees the ID of each video opened here, not who opens it.",
+  "admin_youtube_dislikes_url_label": "Address of the dislike server",
+  "admin_youtube_dislikes_url_description": "Leave empty to use Return YouTube Dislike directly. To host your own, enter its address, for example an RYD-Proxy.",
   "watch_dislike_estimate": "Dislike (estimate by Return YouTube Dislike)",
   "privacy_youtube_dislikes_title": "YouTube dislike counts",
   "privacy_youtube_dislikes_on": "The administrator. Off by default.",
   "privacy_youtube_dislikes_stored": "The estimate for each video, for one day, without any link to you.",
-  "privacy_youtube_dislikes_sent": "Return YouTube Dislike gets the ID of the video you open, from this instance. It sees this instance, not you.",
+  "privacy_youtube_dislikes_sent": "Return YouTube Dislike, or the server the administrator chose in its place, gets the ID of the video you open, from this instance. It sees this instance, not you.",
   "privacy_code_youtube_dislikes": "Dislike request"
 }

@@ -5,6 +5,7 @@ import { detectProvider } from "./provider";
 export const RETURN_YOUTUBE_DISLIKE = {
   name: "Return YouTube Dislike",
   url: "https://returnyoutubedislike.com",
+  api: "https://returnyoutubedislikeapi.com",
   logo: "/brand/return-youtube-dislike.svg",
 } as const;
 

@@ -29,6 +29,7 @@ export type AdminSettings = {
   deviceLoginEnabled?: boolean;
   bilibiliMirrorProbingEnabled?: boolean;
   returnYoutubeDislikeEnabled?: boolean;
+  returnYoutubeDislikeUrl?: string | null;
 };
 
 type AdminSessionNowPlaying = {

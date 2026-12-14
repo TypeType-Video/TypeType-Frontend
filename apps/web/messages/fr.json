@@ -2676,10 +2676,12 @@
   "xmas_error": "Le jeu n'a pas pu être chargé. Réessayez plus tard.",
   "admin_youtube_dislikes_label": "Afficher les « je n'aime pas » de YouTube",
   "admin_youtube_dislikes_description": "YouTube cache ce nombre, alors le serveur demande une estimation à Return YouTube Dislike. Ce service voit l'identifiant de chaque vidéo ouverte ici, pas qui l'ouvre.",
+  "admin_youtube_dislikes_url_label": "Adresse du serveur de « je n'aime pas »",
+  "admin_youtube_dislikes_url_description": "Laissez vide pour utiliser directement Return YouTube Dislike. Pour héberger le vôtre, entrez son adresse, par exemple celle d'un RYD-Proxy.",
   "watch_dislike_estimate": "Je n'aime pas (estimation de Return YouTube Dislike)",
   "privacy_youtube_dislikes_title": "Nombre de « je n'aime pas » sur YouTube",
   "privacy_youtube_dislikes_on": "L'administrateur. Désactivé par défaut.",
   "privacy_youtube_dislikes_stored": "L'estimation de chaque vidéo, pendant un jour, sans aucun lien avec vous.",
-  "privacy_youtube_dislikes_sent": "Return YouTube Dislike reçoit l'identifiant de la vidéo que vous ouvrez, de la part de cette instance. Il voit cette instance, pas vous.",
+  "privacy_youtube_dislikes_sent": "Return YouTube Dislike, ou le serveur choisi à sa place par l'administrateur, reçoit l'identifiant de la vidéo que vous ouvrez, de la part de cette instance. Il voit cette instance, pas vous.",
   "privacy_code_youtube_dislikes": "Demande du nombre"
 }

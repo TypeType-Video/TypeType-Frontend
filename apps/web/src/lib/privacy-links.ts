@@ -5,7 +5,7 @@ const WEB_REF = "964ad4147c2452f2ca8b7ccff415262a10add02a";
 // What came later is pinned on its own, so the older links keep the lines they were checked against.
 const SERVER_NEW_REF = "897b5d46d9bf1bf194a5753704c0020328afa11b";
 const WEB_NEW_REF = "8c2a7893f622e765d83dfad585aed35b4dfcb29e";
-const SERVER_DISLIKES_REF = "d7274480fc9feb48ca25e259a6a079ee4d4f083d";
+const SERVER_DISLIKES_REF = "79445f72d7316acb856197f4e79b04ac5c543702";
 const LIVE_REF = "09204c166941524bd4a361f32bb70fde936e3935";
 const DOWNLOADER_REF = "3f17dbadf0b36519fcec538ecd4c1ad480b01601";
 

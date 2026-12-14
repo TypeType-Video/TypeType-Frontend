@@ -2676,10 +2676,12 @@
   "xmas_error": "Das Spiel konnte nicht geladen werden. Bitte versuche es später erneut.",
   "admin_youtube_dislikes_label": "„Mag ich nicht“-Zahlen von YouTube anzeigen",
   "admin_youtube_dislikes_description": "YouTube verbirgt diese Zahl, daher fragt der Server Return YouTube Dislike nach einer Schätzung. Der Dienst sieht die ID jedes hier geöffneten Videos, nicht wer es öffnet.",
+  "admin_youtube_dislikes_url_label": "Adresse des Servers für „Mag ich nicht“-Zahlen",
+  "admin_youtube_dislikes_url_description": "Leer lassen, um Return YouTube Dislike direkt zu nutzen. Für einen eigenen Server dessen Adresse eingeben, zum Beispiel die eines RYD-Proxy.",
   "watch_dislike_estimate": "Mag ich nicht (Schätzung von Return YouTube Dislike)",
   "privacy_youtube_dislikes_title": "„Mag ich nicht“-Zahlen von YouTube",
   "privacy_youtube_dislikes_on": "Der Administrator. Standardmäßig aus.",
   "privacy_youtube_dislikes_stored": "Die Schätzung für jedes Video, einen Tag lang, ohne Bezug zu dir.",
-  "privacy_youtube_dislikes_sent": "Return YouTube Dislike erhält die ID des Videos, das du öffnest, von dieser Instanz. Der Dienst sieht die Instanz, nicht dich.",
+  "privacy_youtube_dislikes_sent": "Return YouTube Dislike oder der Server, den der Administrator stattdessen gewählt hat, erhält die ID des Videos, das du öffnest, von dieser Instanz. Er sieht die Instanz, nicht dich.",
   "privacy_code_youtube_dislikes": "Abfrage der Zahl"
 }

@@ -48,7 +48,7 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
     code: [
       {
         text: m.privacy_code_youtube_dislikes,
-        href: dislikesServerCode("internal/api/return_youtube_dislike.go#L108-L109"),
+        href: dislikesServerCode("internal/api/return_youtube_dislike.go#L112-L113"),
       },
       { text: () => RETURN_YOUTUBE_DISLIKE.name, href: RETURN_YOUTUBE_DISLIKE.url },
     ],
