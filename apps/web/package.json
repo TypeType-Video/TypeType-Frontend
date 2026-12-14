@@ -14,7 +14,7 @@
   "dependencies": {
     "@tanstack/react-query": "^5.108.7",
     "@tanstack/react-router": "^1.171.0",
-    "@typetype/mse": "0.1.86",
+    "@typetype/mse": "0.1.87",
     "@videojs/dash-video": "10.9.0",
     "@videojs/hlsjs-video": "10.9.0",
     "@videojs/media": "10.9.0",
