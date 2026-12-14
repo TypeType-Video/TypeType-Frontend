@@ -4,7 +4,7 @@ import { WatchPlaylistPanel } from "../components/watch-playlist-panel";
 import { isBilibiliCollectionUrl } from "../lib/api-bilibili-channel-collections";
 import { playlistShuffleSeed } from "../lib/continuous-playlist";
 import { applyCustomOrder } from "../lib/playlist-shuffle";
-import { isManagedPlaylistId } from "../lib/playlist-url";
+import { isManagedPlaylistId, niconicoPlaylistUrl } from "../lib/playlist-url";
 import {
   activeStreamCollection,
   streamCollectionPlaylistItems,
@@ -53,7 +53,7 @@ export function useWatchPlaylist(
     list && !isManagedPlaylistId(list)
       ? list.startsWith("http") || isBilibiliCollectionUrl(list)
         ? list
-        : `https://www.youtube.com/playlist?list=${list}`
+        : (niconicoPlaylistUrl(list) ?? `https://www.youtube.com/playlist?list=${list}`)
       : "";
   const managedPlaylist = usePlaylist(managedList);
   const publicPlaylist = usePublicPlaylist(publicListUrl);
