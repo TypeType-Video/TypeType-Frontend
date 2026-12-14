@@ -13,7 +13,12 @@ if (!("localStorage" in globalThis)) {
 const { normalizeInstanceCapabilities } = await import("../src/lib/api-instance");
 
 const recommender = { installed: false, enabled: false };
-const privacy = { activeSessions: { enabled: false }, oidcEnabled: false, privacyNotice: null };
+const privacy = {
+  activeSessions: { enabled: false },
+  returnYoutubeDislike: { enabled: false },
+  oidcEnabled: false,
+  privacyNotice: null,
+};
 const version = null;
 
 describe("RSS instance capability", () => {

@@ -1,6 +1,7 @@
 import { m } from "../paraglide/messages.js";
 import type { PrivacyBlock, PrivacyFact } from "./privacy-blocks";
 import {
+  dislikesServerCode,
   downloaderCode,
   liveCode,
   newServerCode,
@@ -8,6 +9,7 @@ import {
   schema,
   serverCode,
 } from "./privacy-links";
+import { RETURN_YOUTUBE_DISLIKE } from "./return-youtube-dislike";
 
 const nothing: PrivacyFact = {
   label: m.privacy_fact_sent,
@@ -34,6 +36,23 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
         href: newWebCode("apps/web/src/lib/sponsorblock-direct.ts"),
       },
     ],
+  },
+  {
+    id: "youtube-dislikes",
+    title: m.privacy_youtube_dislikes_title,
+    facts: [
+      { label: m.privacy_fact_turned_on_by, items: [m.privacy_youtube_dislikes_on] },
+      { label: m.privacy_fact_stored, items: [m.privacy_youtube_dislikes_stored] },
+      { label: m.privacy_fact_sent, items: [m.privacy_youtube_dislikes_sent] },
+    ],
+    code: [
+      {
+        text: m.privacy_code_youtube_dislikes,
+        href: dislikesServerCode("internal/api/return_youtube_dislike.go#L108-L109"),
+      },
+      { text: () => RETURN_YOUTUBE_DISLIKE.name, href: RETURN_YOUTUBE_DISLIKE.url },
+    ],
+    activeOn: (instance) => instance.returnYoutubeDislike.enabled,
   },
   {
     id: "twitch",

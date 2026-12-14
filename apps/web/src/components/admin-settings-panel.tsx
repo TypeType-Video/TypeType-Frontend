@@ -2,7 +2,14 @@ import { Save } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { m } from "../paraglide/messages.js";
 import type { AdminSettings } from "../types/admin";
-import { AdminAccessMode, AdminTextField, AdminToggleRow } from "./admin-setting-controls";
+import { AdminPlaybackSettings } from "./admin-playback-settings";
+import {
+  AdminAccessMode,
+  AdminTextField,
+  AdminToggleRow,
+  ADMIN_SECTION as SECTION,
+  SectionTitle,
+} from "./admin-setting-controls";
 
 type Props = {
   settings: AdminSettings;
@@ -10,7 +17,6 @@ type Props = {
   onSave: (settings: AdminSettings) => void;
 };
 
-const SECTION = "divide-y divide-border border-t border-border";
 const PRIVACY_NOTICE_MAX = 4000;
 
 export function AdminSettingsPanel({ settings, pending, onSave }: Props) {
@@ -140,20 +146,7 @@ export function AdminSettingsPanel({ settings, pending, onSave }: Props) {
         </div>
       </section>
 
-      <section>
-        <SectionTitle
-          title={m.admin_playback_label()}
-          description={m.admin_playback_description()}
-        />
-        <div className={SECTION}>
-          <AdminToggleRow
-            label={m.admin_bilibili_mirror_probing_label()}
-            description={m.admin_bilibili_mirror_probing_description()}
-            checked={draft.bilibiliMirrorProbingEnabled ?? false}
-            onChange={(value) => patch("bilibiliMirrorProbingEnabled", value)}
-          />
-        </div>
-      </section>
+      <AdminPlaybackSettings settings={draft} patch={patch} />
 
       <div className="sticky bottom-3 z-10 ml-auto flex w-fit items-center gap-3 rounded-md border border-border-strong bg-surface-strong/95 p-2 shadow-xl backdrop-blur">
         {dirty && <span className="text-xs text-fg-soft">{m.admin_unsaved_changes()}</span>}
@@ -167,15 +160,6 @@ export function AdminSettingsPanel({ settings, pending, onSave }: Props) {
         </button>
       </div>
     </form>
-  );
-}
-
-function SectionTitle({ title, description }: { title: string; description: string }) {
-  return (
-    <header className="mb-3">
-      <h3 className="text-sm font-semibold text-fg">{title}</h3>
-      <p className="mt-0.5 text-xs text-fg-soft">{description}</p>
-    </header>
   );
 }
 

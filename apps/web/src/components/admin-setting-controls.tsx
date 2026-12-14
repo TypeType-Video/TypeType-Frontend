@@ -1,9 +1,20 @@
-import { type ChangeEvent, useId } from "react";
+import { type ChangeEvent, type ReactNode, useId } from "react";
 import { m } from "../paraglide/messages.js";
 import type { AccessMode } from "../types/user";
 import { ToggleSwitch } from "./toggle-switch";
 
+export const ADMIN_SECTION = "divide-y divide-border border-t border-border";
+
 const ROW = "flex min-h-14 items-center justify-between gap-4 py-3";
+
+export function SectionTitle({ title, description }: { title: string; description: string }) {
+  return (
+    <header className="mb-3">
+      <h3 className="text-sm font-semibold text-fg">{title}</h3>
+      <p className="mt-0.5 text-xs text-fg-soft">{description}</p>
+    </header>
+  );
+}
 
 type FieldProps = {
   label: string;
@@ -56,14 +67,16 @@ type ToggleProps = {
   description: string;
   checked: boolean;
   onChange: (value: boolean) => void;
+  children?: ReactNode;
 };
 
-export function AdminToggleRow({ label, description, checked, onChange }: ToggleProps) {
+export function AdminToggleRow({ label, description, checked, onChange, children }: ToggleProps) {
   return (
     <div className={ROW}>
       <div className="min-w-0">
         <p className="text-sm font-medium text-fg">{label}</p>
         <p className="mt-0.5 text-xs text-fg-soft">{description}</p>
+        {children}
       </div>
       <ToggleSwitch checked={checked} ariaLabel={label} onClick={() => onChange(!checked)} />
     </div>
