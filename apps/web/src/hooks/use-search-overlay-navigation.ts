@@ -1,9 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
-import { channelAliasLink } from "../lib/channel-alias-url";
-import { channelLegacySearch, toCanonicalChannelRoute } from "../lib/channel-route-url";
-import { toDirectWatchUrl } from "../lib/direct-watch-url";
-import { twitchUrlTarget } from "../lib/twitch-url";
 import { useUiStore } from "../stores/ui-store";
+import { usePastedLink } from "./use-pasted-link";
 import { useSearchHistory } from "./use-search-history";
 import { useSettings } from "./use-settings";
 import { useTwitchEnabled } from "./use-twitch";
@@ -17,62 +14,30 @@ export function useSearchOverlayNavigation({ onClose }: Params) {
   const { settings } = useSettings();
   const service = settings.defaultService;
   const { add } = useSearchHistory();
+  const openPastedLink = usePastedLink();
   const twitchEnabled = useTwitchEnabled();
   const twitchSelected = useUiStore((state) => state.searchTwitch);
   const searchTwitch = twitchSelected && twitchEnabled;
 
-  function navigateAndClose(term: string, selectedService = service) {
+  function search(term: string, selectedService: number) {
+    add.mutate(term);
+    if (searchTwitch) navigate({ to: "/twitch/search", search: { q: term } });
+    else navigate({ to: "/search", search: { q: term, service: selectedService } });
+  }
+
+  function navigateAndClose(term: string, selectedService: number = service) {
     const trimmed = term.trim();
     if (!trimmed) return;
-    const twitchTarget = twitchUrlTarget(trimmed);
-    if (twitchTarget) {
-      navigate({ to: "/twitch/watch", search: twitchTarget });
-      onClose();
-      return;
-    }
-    if (searchTwitch) {
-      add.mutate(trimmed);
-      navigate({ to: "/twitch/search", search: { q: trimmed } });
-      onClose();
-      return;
-    }
-    const channelAlias = channelAliasLink(trimmed);
-    if (channelAlias) {
-      navigate({
-        to: "/channel",
-        search: channelLegacySearch(channelAlias.url, "latest", "", channelAlias.tab),
-      });
-      onClose();
-      return;
-    }
-    const directWatchUrl = toDirectWatchUrl(trimmed);
-    if (directWatchUrl) {
-      navigate({ to: "/watch", search: { v: directWatchUrl } });
-      onClose();
-      return;
-    }
-    const canonicalChannel = toCanonicalChannelRoute(trimmed);
-    if (canonicalChannel) {
+    const uid = trimmed.match(/^uid[:：\s]+(\d{1,20})$/i)?.[1];
+    if (uid && selectedService === 5 && !searchTwitch) {
       navigate({
         to: "/channel/$provider/$channelId",
-        params: { provider: canonicalChannel.provider, channelId: canonicalChannel.id },
+        params: { provider: "bilibili", channelId: uid },
         search: {},
       });
-      onClose();
-      return;
+    } else if (!openPastedLink(trimmed, () => search(trimmed, selectedService))) {
+      search(trimmed, selectedService);
     }
-    const uidMatch = trimmed.match(/^uid[:：\s]+(\d{1,20})$/i);
-    if (uidMatch && selectedService === 5) {
-      navigate({
-        to: "/channel/$provider/$channelId",
-        params: { provider: "bilibili", channelId: uidMatch[1] },
-        search: {},
-      });
-      onClose();
-      return;
-    }
-    add.mutate(trimmed);
-    navigate({ to: "/search", search: { q: trimmed, service: selectedService } });
     onClose();
   }
 
