@@ -11,8 +11,10 @@ import {
   updatePlaylist,
 } from "../lib/api-playlists";
 import {
+  holdPlaylist,
   PLAYLISTS_KEY as KEY,
   pendingVideo,
+  refreshPlaylist,
   reorderByUrl,
   updateDetail,
 } from "../lib/playlist-cache";
@@ -77,7 +79,7 @@ export function usePlaylists() {
       isAuthed
         ? createPlaylist(name)
         : Promise.reject(new ApiError("Authentication required", 401)),
-    onSuccess: () => qc.invalidateQueries({ queryKey: KEY }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: KEY, exact: true }),
   });
 
   const remove = useMutation({
@@ -97,7 +99,7 @@ export function usePlaylists() {
         ? addVideoToPlaylist(playlistId, video)
         : Promise.reject(new ApiError("Authentication required", 401)),
     onMutate: async ({ playlistId, video }) => {
-      await qc.cancelQueries({ queryKey: KEY });
+      await holdPlaylist(qc, playlistId);
       const snapshot = qc.getQueryData<PlaylistItem[]>(KEY);
       qc.setQueryData<PlaylistItem[]>(KEY, (old) =>
         (old ?? []).map((p) => {
@@ -120,14 +122,14 @@ export function usePlaylists() {
       if (ctx?.snapshot !== undefined) qc.setQueryData(KEY, ctx.snapshot);
       if (ctx?.detailSnapshot) qc.setQueryData(ctx.detailKey, ctx.detailSnapshot);
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: KEY }),
+    onSuccess: (_d, { playlistId }) => refreshPlaylist(qc, playlistId),
   });
 
   const removeVideo = useMutation({
     mutationFn: ({ playlistId, videoUrl }: RemoveVideoPayload) =>
       isAuthed ? removeVideoFromPlaylist(playlistId, videoUrl) : Promise.resolve(),
     onMutate: async ({ playlistId, videoUrl }) => {
-      await qc.cancelQueries({ queryKey: KEY });
+      await holdPlaylist(qc, playlistId);
       const snapshot = qc.getQueryData<PlaylistItem[]>(KEY);
       qc.setQueryData<PlaylistItem[]>(KEY, (old) =>
         (old ?? []).map((p) => {
@@ -149,7 +151,7 @@ export function usePlaylists() {
       if (ctx?.snapshot !== undefined) qc.setQueryData(KEY, ctx.snapshot);
       if (ctx?.detailSnapshot) qc.setQueryData(ctx.detailKey, ctx.detailSnapshot);
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: KEY }),
+    onSuccess: (_d, { playlistId }) => refreshPlaylist(qc, playlistId),
   });
 
   const reorder = useMutation({

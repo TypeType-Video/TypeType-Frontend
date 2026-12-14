@@ -46,3 +46,19 @@ export function updateDetail(
     });
   return { detailKey, detailSnapshot: snapshot };
 }
+
+// The Save menu keeps the videos of every playlist loaded: only the list and the playlist that changed are touched,
+// or one click would load them all again, and cut short those still loading.
+export async function holdPlaylist(qc: QueryClient, playlistId: string): Promise<void> {
+  await Promise.all([
+    qc.cancelQueries({ queryKey: PLAYLISTS_KEY, exact: true }),
+    qc.cancelQueries({ queryKey: [...PLAYLISTS_KEY, playlistId] }),
+  ]);
+}
+
+export async function refreshPlaylist(qc: QueryClient, playlistId: string): Promise<void> {
+  await Promise.all([
+    qc.invalidateQueries({ queryKey: PLAYLISTS_KEY, exact: true }),
+    qc.invalidateQueries({ queryKey: [...PLAYLISTS_KEY, playlistId] }),
+  ]);
+}
