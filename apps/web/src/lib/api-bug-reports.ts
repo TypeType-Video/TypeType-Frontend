@@ -76,8 +76,19 @@ export async function fetchBugReports(
   return authedJson<BugReportListResponse>(`${BASE}/admin/bug-reports?${search}`);
 }
 
+// Reports stored by the Kotlin server left out empty lists.
+export function withDiagnostics(report: BugReportDetail): BugReportDetail {
+  const { crashLogs, apiErrors } = report.context as Partial<BugReportDetail["context"]>;
+  return {
+    ...report,
+    context: { ...report.context, crashLogs: crashLogs ?? [], apiErrors: apiErrors ?? [] },
+  };
+}
+
 export async function fetchBugReportDetail(id: string): Promise<BugReportDetail> {
-  return authedJson<BugReportDetail>(`${BASE}/admin/bug-reports/${encodeURIComponent(id)}`);
+  return withDiagnostics(
+    await authedJson<BugReportDetail>(`${BASE}/admin/bug-reports/${encodeURIComponent(id)}`),
+  );
 }
 
 export async function updateBugReportStatus(
