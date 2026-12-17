@@ -49,11 +49,11 @@ export function moveSidebarEntry<T>(entries: readonly T[], from: number, to: num
 }
 
 export function fetchSidebarLayout(): Promise<SidebarLayout> {
-  return authedJson(`${BASE}/settings/sidebar`);
+  return authedJson(`${BASE}/settings/layouts/sidebar`);
 }
 
 export function saveSidebarLayout(layout: SidebarLayout): Promise<SidebarLayout> {
-  return authedJson(`${BASE}/settings/sidebar`, {
+  return authedJson(`${BASE}/settings/layouts/sidebar`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(layout),
