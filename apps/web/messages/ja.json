@@ -1382,5 +1382,17 @@
   "xmas_graphics_safari": "",
   "xmas_graphics_help": "",
   "xmas_graphics_continue": "",
-  "xmas_error": "ゲームを読み込めませんでした。しばらくしてからもう一度お試しください。"
+  "xmas_error": "ゲームを読み込めませんでした。しばらくしてからもう一度お試しください。",
+  "settings_hide_ai_labeled_title": "AI ラベル付きの動画",
+  "settings_hide_ai_labeled_description": "作成者が「改変または合成されたコンテンツ」とラベル付けした YouTube 動画を非表示にします。このインスタンスで誰かが開いたことのある動画だけが対象です。",
+  "admin_ai_labels_label": "YouTube の AI ラベルを記録する",
+  "admin_ai_labels_description": "YouTube は AI ラベル（改変または合成されたコンテンツ）を動画ページにしか表示しません。オンにすると、ここで開かれたラベル付き動画の ID をサーバーが保持し、ユーザーがリストから非表示にできます。オフにすると削除されます。",
+  "admin_ai_labels_confirm_title": "YouTube の AI ラベルを記録しますか？",
+  "admin_ai_labels_confirm_description": "ここで開かれ、YouTube が AI とラベル付けした動画の ID をサーバーが保持します。誰が開いたかとは結び付けません。ユーザーはこれらの動画をホーム、検索、登録チャンネル、チャンネル、おすすめから非表示にできます。動画は誰かが開いて初めて分かるため、ラベル付きの動画が表示されることもあります。YouTube への追加のリクエストはありません。",
+  "admin_ai_labels_confirm": "オンにする",
+  "privacy_ai_labels_title": "YouTube の AI ラベル",
+  "privacy_ai_labels_on": "管理者。初期設定はオフ。その後、各ユーザーがこれらの動画を非表示にするか選びます。",
+  "privacy_ai_labels_stored": "ここで開かれ、YouTube が AI とラベル付けした各動画の ID。誰が開いたかとは結び付けません。管理者がオフにすると削除されます。",
+  "privacy_code_ai_labels_kept": "ラベルの保持",
+  "privacy_code_ai_labels_deleted": "ラベルの削除"
 }

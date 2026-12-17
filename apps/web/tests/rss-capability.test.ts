@@ -16,6 +16,7 @@ const recommender = { installed: false, enabled: false };
 const privacy = {
   activeSessions: { enabled: false },
   returnYoutubeDislike: { enabled: false },
+  aiLabels: { enabled: false },
   oidcEnabled: false,
   privacyNotice: null,
 };

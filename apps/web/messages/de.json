@@ -2690,5 +2690,17 @@
   "privacy_youtube_dislikes_on": "Der Administrator. Standardmäßig aus.",
   "privacy_youtube_dislikes_stored": "Die Schätzung für jedes Video, einen Tag lang, ohne Bezug zu dir.",
   "privacy_youtube_dislikes_sent": "Return YouTube Dislike oder der Server, den der Administrator stattdessen gewählt hat, erhält die ID des Videos, das du öffnest, von dieser Instanz. Er sieht die Instanz, nicht dich.",
-  "privacy_code_youtube_dislikes": "Abfrage der Zahl"
+  "privacy_code_youtube_dislikes": "Abfrage der Zahl",
+  "settings_hide_ai_labeled_title": "Als KI gekennzeichnete Videos",
+  "settings_hide_ai_labeled_description": "Blendet YouTube-Videos aus, die ihr Ersteller als veränderte oder synthetische Inhalte gekennzeichnet hat. Bekannt sind nur Videos, die schon jemand auf dieser Instanz geöffnet hat.",
+  "admin_ai_labels_label": "KI-Kennzeichnungen von YouTube merken",
+  "admin_ai_labels_description": "YouTube zeigt seine KI-Kennzeichnung (veränderte oder synthetische Inhalte) nur auf der Videoseite. Wenn aktiviert, behält der Server die ID jedes hier geöffneten gekennzeichneten Videos, damit Nutzer diese Videos in Listen ausblenden können. Beim Ausschalten werden sie gelöscht.",
+  "admin_ai_labels_confirm_title": "KI-Kennzeichnungen von YouTube merken?",
+  "admin_ai_labels_confirm_description": "Der Server behält die ID jedes hier geöffneten Videos, das YouTube als KI kennzeichnet, ohne Verbindung zu der Person, die es geöffnet hat. Nutzer können diese Videos dann auf der Startseite, in der Suche, in Abos, auf Kanälen und in Vorschlägen ausblenden. Ein Video ist erst bekannt, wenn es jemand geöffnet hat, daher erscheinen manche gekennzeichneten Videos weiterhin. YouTube wird nichts zusätzlich gefragt.",
+  "admin_ai_labels_confirm": "Einschalten",
+  "privacy_ai_labels_title": "KI-Kennzeichnungen von YouTube",
+  "privacy_ai_labels_on": "Der Administrator. Standardmäßig aus. Danach entscheidet jeder Nutzer, ob er diese Videos ausblendet.",
+  "privacy_ai_labels_stored": "Die ID jedes hier geöffneten Videos, das YouTube als KI kennzeichnet, ohne Verbindung zu der Person, die es geöffnet hat. Wird gelöscht, wenn der Administrator es ausschaltet.",
+  "privacy_code_ai_labels_kept": "Kennzeichnung gespeichert",
+  "privacy_code_ai_labels_deleted": "Kennzeichnungen gelöscht"
 }

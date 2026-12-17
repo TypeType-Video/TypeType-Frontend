@@ -2690,5 +2690,17 @@
   "privacy_youtube_dislikes_on": "The administrator. Off by default.",
   "privacy_youtube_dislikes_stored": "The estimate for each video, for one day, without any link to you.",
   "privacy_youtube_dislikes_sent": "Return YouTube Dislike, or the server the administrator chose in its place, gets the ID of the video you open, from this instance. It sees this instance, not you.",
-  "privacy_code_youtube_dislikes": "Dislike request"
+  "privacy_code_youtube_dislikes": "Dislike request",
+  "settings_hide_ai_labeled_title": "Videos labeled as AI",
+  "settings_hide_ai_labeled_description": "Hide YouTube videos that their creator labeled as altered or synthetic content. Only videos someone already opened on this instance are known.",
+  "admin_ai_labels_label": "Remember YouTube AI labels",
+  "admin_ai_labels_description": "YouTube shows its AI label (altered or synthetic content) only on the video page. When on, the server keeps the ID of each labeled video opened here, so users can hide these videos from lists. Turning it off deletes them.",
+  "admin_ai_labels_confirm_title": "Remember YouTube AI labels?",
+  "admin_ai_labels_confirm_description": "The server will keep the ID of each video opened here that YouTube labels as AI, without any link to who opened it. Users can then hide these videos from home, search, subscriptions, channels and suggestions. A video is known only once someone has opened it, so some labeled videos will still show. Nothing more is asked from YouTube.",
+  "admin_ai_labels_confirm": "Turn on",
+  "privacy_ai_labels_title": "YouTube AI labels",
+  "privacy_ai_labels_on": "The administrator. Off by default. Then each user chooses to hide these videos.",
+  "privacy_ai_labels_stored": "The ID of each video opened here that YouTube labels as AI, without any link to who opened it. Deleted when the administrator turns it off.",
+  "privacy_code_ai_labels_kept": "Label kept",
+  "privacy_code_ai_labels_deleted": "Labels deleted"
 }

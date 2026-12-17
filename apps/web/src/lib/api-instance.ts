@@ -12,6 +12,7 @@ export type InstanceCapabilities = {
   twitch: { enabled: boolean };
   activeSessions: { enabled: boolean };
   returnYoutubeDislike: { enabled: boolean };
+  aiLabels: { enabled: boolean };
   oidcEnabled: boolean;
   privacyNotice: string | null;
 };
@@ -60,6 +61,7 @@ function isInstanceCapabilities(value: unknown): value is {
   twitch?: unknown;
   activeSessions?: unknown;
   returnYoutubeDislike?: unknown;
+  aiLabels?: unknown;
   oidcEnabled?: unknown;
   privacyNotice?: unknown;
 } {
@@ -87,6 +89,7 @@ export function normalizeInstanceCapabilities(value: unknown): InstanceCapabilit
     twitch: { enabled: isEnabledCapability(value.twitch) },
     activeSessions: { enabled: isEnabledCapability(value.activeSessions) },
     returnYoutubeDislike: { enabled: isEnabledCapability(value.returnYoutubeDislike) },
+    aiLabels: { enabled: isEnabledCapability(value.aiLabels) },
     oidcEnabled: value.oidcEnabled === true,
     privacyNotice: typeof value.privacyNotice === "string" ? value.privacyNotice : null,
   };

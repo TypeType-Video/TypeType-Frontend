@@ -126,6 +126,7 @@ const DEFAULTS: SettingsItem = {
   watchedThresholdPercent: 0,
   miniPlayerEnabled: true,
   hideSearchShorts: true,
+  hideAiLabeledVideos: false,
 };
 
 function readAudioOnlyPlayback(): boolean | null {

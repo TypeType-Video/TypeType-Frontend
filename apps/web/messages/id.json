@@ -1880,5 +1880,17 @@
   "xmas_graphics_safari": "",
   "xmas_graphics_help": "",
   "xmas_graphics_continue": "",
-  "xmas_error": "Game tidak dapat dimuat. Silakan coba lagi nanti."
+  "xmas_error": "Game tidak dapat dimuat. Silakan coba lagi nanti.",
+  "settings_hide_ai_labeled_title": "Video berlabel AI",
+  "settings_hide_ai_labeled_description": "Sembunyikan video YouTube yang diberi label konten yang diubah atau sintetis oleh pembuatnya. Hanya video yang sudah pernah dibuka seseorang di instans ini yang diketahui.",
+  "admin_ai_labels_label": "Ingat label AI YouTube",
+  "admin_ai_labels_description": "YouTube hanya menampilkan label AI-nya (konten yang diubah atau sintetis) di halaman video. Jika aktif, server menyimpan ID setiap video berlabel yang dibuka di sini, agar pengguna dapat menyembunyikan video tersebut dari daftar. Menonaktifkannya akan menghapusnya.",
+  "admin_ai_labels_confirm_title": "Ingat label AI YouTube?",
+  "admin_ai_labels_confirm_description": "Server akan menyimpan ID setiap video yang dibuka di sini dan diberi label AI oleh YouTube, tanpa kaitan dengan siapa yang membukanya. Pengguna kemudian dapat menyembunyikan video ini dari beranda, pencarian, langganan, kanal, dan saran. Sebuah video baru diketahui setelah seseorang membukanya, jadi beberapa video berlabel masih akan muncul. Tidak ada permintaan tambahan ke YouTube.",
+  "admin_ai_labels_confirm": "Aktifkan",
+  "privacy_ai_labels_title": "Label AI YouTube",
+  "privacy_ai_labels_on": "Administrator. Nonaktif secara default. Lalu setiap pengguna memilih untuk menyembunyikan video ini.",
+  "privacy_ai_labels_stored": "ID setiap video yang dibuka di sini dan diberi label AI oleh YouTube, tanpa kaitan dengan siapa yang membukanya. Dihapus saat administrator menonaktifkannya.",
+  "privacy_code_ai_labels_kept": "Label disimpan",
+  "privacy_code_ai_labels_deleted": "Label dihapus"
 }

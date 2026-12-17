@@ -2690,5 +2690,17 @@
   "privacy_youtube_dislikes_on": "L'administrateur. Désactivé par défaut.",
   "privacy_youtube_dislikes_stored": "L'estimation de chaque vidéo, pendant un jour, sans aucun lien avec vous.",
   "privacy_youtube_dislikes_sent": "Return YouTube Dislike, ou le serveur choisi à sa place par l'administrateur, reçoit l'identifiant de la vidéo que vous ouvrez, de la part de cette instance. Il voit cette instance, pas vous.",
-  "privacy_code_youtube_dislikes": "Demande du nombre"
+  "privacy_code_youtube_dislikes": "Demande du nombre",
+  "settings_hide_ai_labeled_title": "Vidéos marquées comme IA",
+  "settings_hide_ai_labeled_description": "Masquer les vidéos YouTube que leur créateur a marquées comme contenu modifié ou synthétique. Seules les vidéos déjà ouvertes par quelqu'un sur cette instance sont connues.",
+  "admin_ai_labels_label": "Retenir les labels IA de YouTube",
+  "admin_ai_labels_description": "YouTube n'affiche son label IA (contenu modifié ou synthétique) que sur la page de la vidéo. Activé, le serveur garde l'ID de chaque vidéo marquée ouverte ici, pour que les utilisateurs puissent la cacher des listes. Le désactiver les supprime.",
+  "admin_ai_labels_confirm_title": "Retenir les labels IA de YouTube ?",
+  "admin_ai_labels_confirm_description": "Le serveur gardera l'ID de chaque vidéo ouverte ici que YouTube marque comme IA, sans aucun lien avec qui l'a ouverte. Les utilisateurs pourront alors cacher ces vidéos de l'accueil, de la recherche, des abonnements, des chaînes et des suggestions. Une vidéo n'est connue qu'une fois que quelqu'un l'a ouverte : certaines vidéos marquées s'afficheront encore. Rien de plus n'est demandé à YouTube.",
+  "admin_ai_labels_confirm": "Activer",
+  "privacy_ai_labels_title": "Labels IA de YouTube",
+  "privacy_ai_labels_on": "L'administrateur. Désactivé par défaut. Ensuite, chaque utilisateur choisit de cacher ces vidéos.",
+  "privacy_ai_labels_stored": "L'ID de chaque vidéo ouverte ici que YouTube marque comme IA, sans aucun lien avec qui l'a ouverte. Supprimé quand l'administrateur désactive l'option.",
+  "privacy_code_ai_labels_kept": "Label gardé",
+  "privacy_code_ai_labels_deleted": "Labels supprimés"
 }

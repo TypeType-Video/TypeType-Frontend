@@ -1,6 +1,7 @@
 import { m } from "../paraglide/messages.js";
 import type { PrivacyBlock, PrivacyFact } from "./privacy-blocks";
 import {
+  aiLabelsServerCode,
   dislikesServerCode,
   downloaderCode,
   liveCode,
@@ -53,6 +54,26 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
       { text: () => RETURN_YOUTUBE_DISLIKE.name, href: RETURN_YOUTUBE_DISLIKE.url },
     ],
     activeOn: (instance) => instance.returnYoutubeDislike.enabled,
+  },
+  {
+    id: "ai-labels",
+    title: m.privacy_ai_labels_title,
+    facts: [
+      { label: m.privacy_fact_turned_on_by, items: [m.privacy_ai_labels_on] },
+      { label: m.privacy_fact_stored, items: [m.privacy_ai_labels_stored] },
+      nothing,
+    ],
+    code: [
+      {
+        text: m.privacy_code_ai_labels_kept,
+        href: aiLabelsServerCode("internal/api/ai_labels.go#L89-L114"),
+      },
+      {
+        text: m.privacy_code_ai_labels_deleted,
+        href: aiLabelsServerCode("internal/api/ai_labels.go#L116-L121"),
+      },
+    ],
+    activeOn: (instance) => instance.aiLabels.enabled,
   },
   {
     id: "twitch",

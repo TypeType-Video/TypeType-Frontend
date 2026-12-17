@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import { useState } from "react";
 import { RETURN_YOUTUBE_DISLIKE } from "../lib/return-youtube-dislike";
 import { m } from "../paraglide/messages.js";
 import type { AdminSettings } from "../types/admin";
@@ -8,6 +9,7 @@ import {
   AdminToggleRow,
   SectionTitle,
 } from "./admin-setting-controls";
+import { ConfirmModal } from "./confirm-modal";
 
 type Props = {
   settings: AdminSettings;
@@ -15,6 +17,7 @@ type Props = {
 };
 
 export function AdminPlaybackSettings({ settings, patch }: Props) {
+  const [confirmAiLabels, setConfirmAiLabels] = useState(false);
   return (
     <section>
       <SectionTitle title={m.admin_playback_label()} description={m.admin_playback_description()} />
@@ -51,7 +54,26 @@ export function AdminPlaybackSettings({ settings, patch }: Props) {
             onChange={(value) => patch("returnYoutubeDislikeUrl", value || null)}
           />
         )}
+        <AdminToggleRow
+          label={m.admin_ai_labels_label()}
+          description={m.admin_ai_labels_description()}
+          checked={settings.aiLabelsEnabled ?? false}
+          onChange={(value) => (value ? setConfirmAiLabels(true) : patch("aiLabelsEnabled", false))}
+        />
       </div>
+      {confirmAiLabels && (
+        <ConfirmModal
+          title={m.admin_ai_labels_confirm_title()}
+          description={m.admin_ai_labels_confirm_description()}
+          confirmLabel={m.admin_ai_labels_confirm()}
+          tone="accent"
+          onCancel={() => setConfirmAiLabels(false)}
+          onConfirm={() => {
+            setConfirmAiLabels(false);
+            patch("aiLabelsEnabled", true);
+          }}
+        />
+      )}
     </section>
   );
 }

@@ -2690,5 +2690,17 @@
   "privacy_youtube_dislikes_on": "管理员。默认关闭。",
   "privacy_youtube_dislikes_stored": "每个视频的估算值，保存一天，与你没有任何关联。",
   "privacy_youtube_dislikes_sent": "Return YouTube Dislike（或管理员选择的替代服务器）从本实例收到你打开的视频的 ID。它看到的是本实例，而不是你。",
-  "privacy_code_youtube_dislikes": "点踩数查询"
+  "privacy_code_youtube_dislikes": "点踩数查询",
+  "settings_hide_ai_labeled_title": "标记为 AI 的视频",
+  "settings_hide_ai_labeled_description": "隐藏创作者标记为“经过修改或合成的内容”的 YouTube 视频。只有在此实例上已被人打开过的视频才会被识别。",
+  "admin_ai_labels_label": "记住 YouTube 的 AI 标签",
+  "admin_ai_labels_description": "YouTube 只在视频页面显示其 AI 标签（经过修改或合成的内容）。开启后，服务器会保存在此打开过的每个带标签视频的 ID，用户即可在列表中隐藏这些视频。关闭后会将其删除。",
+  "admin_ai_labels_confirm_title": "记住 YouTube 的 AI 标签？",
+  "admin_ai_labels_confirm_description": "服务器将保存在此打开、被 YouTube 标记为 AI 的每个视频的 ID，不与打开者关联。之后用户可以在首页、搜索、订阅、频道和推荐中隐藏这些视频。视频只有在有人打开后才会被识别，因此部分带标签的视频仍会显示。不会向 YouTube 发出额外请求。",
+  "admin_ai_labels_confirm": "开启",
+  "privacy_ai_labels_title": "YouTube 的 AI 标签",
+  "privacy_ai_labels_on": "管理员。默认关闭。之后由每位用户选择是否隐藏这些视频。",
+  "privacy_ai_labels_stored": "在此打开、被 YouTube 标记为 AI 的每个视频的 ID，不与打开者关联。管理员关闭后即删除。",
+  "privacy_code_ai_labels_kept": "保存标签",
+  "privacy_code_ai_labels_deleted": "删除标签"
 }
