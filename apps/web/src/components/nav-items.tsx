@@ -1,6 +1,7 @@
 import { m } from "../paraglide/messages.js";
 
-type NavItem = {
+export type NavItem = {
+  id: string;
   label: () => string;
   to: string;
   activePaths?: string[];
@@ -13,11 +14,13 @@ type NavItem = {
 export const NAV_ITEMS: NavItem[] = [
   {
     label: m.nav_home,
+    id: "home",
     to: "/",
     icon: <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />,
   },
   {
     label: m.nav_shorts,
+    id: "shorts",
     to: "/shorts",
     icon: (
       <>
@@ -31,6 +34,7 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     label: m.nav_subscriptions,
+    id: "subscriptions",
     to: "/subscriptions",
     icon: (
       <>
@@ -41,6 +45,7 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     label: m.nav_live,
+    id: "twitch",
     to: "/twitch",
     activePaths: ["/twitch/watch", "/twitch/search"],
     twitchOnly: true,
@@ -56,6 +61,7 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     label: m.nav_history,
+    id: "history",
     to: "/history",
     icon: (
       <>
@@ -66,6 +72,7 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     label: m.nav_playlists,
+    id: "playlists",
     to: "/playlists",
     icon: (
       <>
@@ -78,6 +85,7 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     label: m.nav_data_transfer,
+    id: "import",
     to: "/import",
     activePaths: ["/export"],
     icon: (
@@ -91,6 +99,7 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     label: m.nav_algorithm,
+    id: "algorithm",
     to: "/algorithm",
     recommenderOnly: true,
     icon: (
@@ -109,6 +118,7 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     label: m.nav_settings,
+    id: "settings",
     to: "/settings",
     icon: (
       <>
@@ -119,6 +129,7 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     label: m.nav_login,
+    id: "youtube-session",
     to: "/youtube-session",
     icon: (
       <>
@@ -130,6 +141,7 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     label: m.nav_admin,
+    id: "admin-console",
     to: "/admin-console",
     adminOnly: true,
     icon: (
@@ -141,6 +153,7 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     label: m.nav_privacy,
+    id: "privacy",
     to: "/privacy",
     icon: (
       <>
