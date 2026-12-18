@@ -3,8 +3,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useAuth } from "../hooks/use-auth";
 import { useSettings } from "../hooks/use-settings";
-import { markNoticeSeen, noticeSeen } from "../lib/release-notice";
+import { markNoticeSeen, noticeSeen, RELEASE_NOTES_URL } from "../lib/release-notice";
 import { m } from "../paraglide/messages.js";
+import { ReleaseNoticeCommunity } from "./release-notice-community";
 import { ReleaseNoticeRows } from "./release-notice-rows";
 
 const SHOW_DELAY_MS = 2500;
@@ -67,9 +68,19 @@ export function ReleaseNotice() {
           {m.release_notice_title()}
         </p>
         <ReleaseNoticeRows isAdmin={isAdmin} />
+        <ReleaseNoticeCommunity />
         <button ref={confirmRef} type="button" onClick={close} className={PRIMARY_ACTION}>
           {m.release_notice_confirm()}
         </button>
+        <a
+          href={RELEASE_NOTES_URL}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={m.release_notice_new_tab({ name: m.release_notice_notes() })}
+          className="-mt-2 self-center text-xs text-fg-muted underline underline-offset-4 transition-colors hover:text-fg"
+        >
+          {m.release_notice_notes()}
+        </a>
       </div>
     </div>,
     document.body,
