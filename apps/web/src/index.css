@@ -3,6 +3,7 @@
 @import "@vidstack/react/player/styles/default/layouts/audio.css";
 @import "@vidstack/react/player/styles/default/layouts/video.css";
 @import "./styles/theme.css";
+@import "./styles/waiting-tv.css";
 @import "./styles/interface-layout.css";
 @import "./styles/watch-layout.css";
 @import "./styles/ambient-light.css";
