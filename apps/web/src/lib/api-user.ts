@@ -1,4 +1,8 @@
-import type { SubscriptionFeedOrder, SubscriptionFeedPage } from "../types/api";
+import type {
+  SubscriptionFeedOrder,
+  SubscriptionFeedPage,
+  SubscriptionFeedProgress,
+} from "../types/api";
 import type { HistoryItem, SearchHistoryItem, SettingsItem, SubscriptionItem } from "../types/user";
 import { ApiError, apiErrorFromResponse } from "./api";
 import { authed, authedJson } from "./authed";
@@ -143,6 +147,7 @@ export async function fetchSubscriptionFeed(
   signal?: AbortSignal,
   filter = "all",
   order: SubscriptionFeedOrder = "newest",
+  onProgress?: (progress: SubscriptionFeedProgress | null) => void,
 ): Promise<SubscriptionFeedPage> {
   const search = subscriptionFilterParams(filter);
   search.set("limit", "30");
@@ -153,6 +158,7 @@ export async function fetchSubscriptionFeed(
     const res = await authed(url, { signal });
     const body = normalizeApiPayload(await res.json());
     if (res.status === 202 && isSubscriptionFeedPreparing(body)) {
+      onProgress?.(body.progress ?? null);
       await waitForSubscriptionFeed(body.retryAfterMs, signal);
       continue;
     }
@@ -165,7 +171,7 @@ export async function fetchSubscriptionFeed(
 
 function isSubscriptionFeedPreparing(
   body: unknown,
-): body is { code: string; retryAfterMs: number } {
+): body is { code: string; retryAfterMs: number; progress?: SubscriptionFeedProgress } {
   if (typeof body !== "object" || body === null) return false;
   const preparing = body as { code?: unknown; retryAfterMs?: unknown };
   return (

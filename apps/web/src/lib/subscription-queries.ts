@@ -7,6 +7,7 @@ import {
 import type { SubscriptionFeedOrder, SubscriptionFeedPage } from "../types/api";
 import type { SubscriptionItem } from "../types/user";
 import { fetchSubscriptionFeed, fetchSubscriptions } from "./api-user";
+import { subscriptionFeedProgressQueryOptions } from "./subscription-feed-wait";
 
 const SUBSCRIPTIONS_KEY = ["subscriptions"];
 export const SUBSCRIPTION_FEED_KEY = ["subscription-feed"];
@@ -43,7 +44,13 @@ export function subscriptionFeedQueryOptions(
 > {
   return infiniteQueryOptions({
     queryKey: subscriptionFeedKey(filter, order),
-    queryFn: ({ pageParam, signal }) => fetchSubscriptionFeed(pageParam, signal, filter, order),
+    queryFn: ({ pageParam, signal, client }) => {
+      const { queryKey } = subscriptionFeedProgressQueryOptions();
+      if (pageParam === null) client.setQueryData(queryKey, null);
+      return fetchSubscriptionFeed(pageParam, signal, filter, order, (progress) =>
+        client.setQueryData(queryKey, progress),
+      );
+    },
     initialPageParam: null as string | null,
     getNextPageParam: (last) => last.nextpage ?? undefined,
     staleTime: SUBSCRIPTION_STALE_MS,
