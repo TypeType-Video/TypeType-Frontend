@@ -42,3 +42,8 @@ test("asks YouTube, and nobody else, for the live qualities HLS leaves out", () 
   expect(sabrBootstrapEndpoint(VIDEO_URL)).toContain("&liveSabr=true");
   expect(streamEndpoint("https://www.bilibili.com/video/test")).not.toContain("liveSabr");
 });
+
+test("tells the bootstrap the quality the player will start at", () => {
+  expect(sabrBootstrapEndpoint(VIDEO_URL, 720)).toEndWith("&liveSabr=true&quality=720");
+  expect(sabrBootstrapEndpoint(VIDEO_URL)).not.toContain("quality=");
+});

@@ -26,6 +26,10 @@ F-Droid icon
 https://gitlab.com/fdroid/fdroid-website/-/blob/master/assets/fdroid-logo.svg
 The F-Droid logo is available under CC BY-SA 3.0 or GPLv3+.
 
+Return YouTube Dislike logo
+https://github.com/Anarios/return-youtube-dislike
+GPL-3.0. Shown unmodified next to a link to the project.
+
 zip.js
 https://github.com/gildas-lormeau/zip.js
 BSD 3-Clause License

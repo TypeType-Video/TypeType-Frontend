@@ -16,7 +16,7 @@
       "dependencies": {
         "@tanstack/react-query": "^5.108.7",
         "@tanstack/react-router": "^1.171.0",
-        "@typetype/mse": "0.1.86",
+        "@typetype/mse": "0.1.87",
         "@videojs/dash-video": "10.9.0",
         "@videojs/hlsjs-video": "10.9.0",
         "@videojs/media": "10.9.0",
@@ -457,7 +457,7 @@
 
     "@typescript/typescript-win32-x64": ["@typescript/typescript-win32-x64@7.0.2", "", { "os": "win32", "cpu": "x64" }, "sha512-0BQ3HkAHHlKLSp1qRvf3SUhGpGsDuhB/jgFw75guyqbxJqEaS0Cw/VFO8i2nHglJUzQCRtMMR/IBAKE3ETMC4g=="],
 
-    "@typetype/mse": ["@typetype/mse@0.1.86", "", {}, "sha512-HyJ5FsviJbJgEUtTX312ZzaiDAnohtBKOFVuCgl1y9HuztQGFqrFoyAa5IJUwA4FiuW6D7W9KjTLtYizywDnhQ=="],
+    "@typetype/mse": ["@typetype/mse@0.1.87", "", {}, "sha512-h4Sh9m2JFHf0Bj/QFl4yudDIAyc1dsk4Sc9b61MDE1pcc5U1uXOsiM02O5l07qkVUaOxBcHSvaaMEkYaVfQENg=="],
 
     "@typetype/web": ["@typetype/web@workspace:apps/web"],
 

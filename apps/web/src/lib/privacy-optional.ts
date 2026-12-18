@@ -1,6 +1,8 @@
 import { m } from "../paraglide/messages.js";
 import type { PrivacyBlock, PrivacyFact } from "./privacy-blocks";
 import {
+  aiLabelsServerCode,
+  dislikesServerCode,
   downloaderCode,
   liveCode,
   newServerCode,
@@ -8,6 +10,7 @@ import {
   schema,
   serverCode,
 } from "./privacy-links";
+import { RETURN_YOUTUBE_DISLIKE } from "./return-youtube-dislike";
 
 const nothing: PrivacyFact = {
   label: m.privacy_fact_sent,
@@ -34,6 +37,43 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
         href: newWebCode("apps/web/src/lib/sponsorblock-direct.ts"),
       },
     ],
+  },
+  {
+    id: "youtube-dislikes",
+    title: m.privacy_youtube_dislikes_title,
+    facts: [
+      { label: m.privacy_fact_turned_on_by, items: [m.privacy_youtube_dislikes_on] },
+      { label: m.privacy_fact_stored, items: [m.privacy_youtube_dislikes_stored] },
+      { label: m.privacy_fact_sent, items: [m.privacy_youtube_dislikes_sent] },
+    ],
+    code: [
+      {
+        text: m.privacy_code_youtube_dislikes,
+        href: dislikesServerCode("internal/api/return_youtube_dislike.go#L112-L113"),
+      },
+      { text: () => RETURN_YOUTUBE_DISLIKE.name, href: RETURN_YOUTUBE_DISLIKE.url },
+    ],
+    activeOn: (instance) => instance.returnYoutubeDislike.enabled,
+  },
+  {
+    id: "ai-labels",
+    title: m.privacy_ai_labels_title,
+    facts: [
+      { label: m.privacy_fact_turned_on_by, items: [m.privacy_ai_labels_on] },
+      { label: m.privacy_fact_stored, items: [m.privacy_ai_labels_stored] },
+      nothing,
+    ],
+    code: [
+      {
+        text: m.privacy_code_ai_labels_kept,
+        href: aiLabelsServerCode("internal/api/ai_labels.go#L89-L114"),
+      },
+      {
+        text: m.privacy_code_ai_labels_deleted,
+        href: aiLabelsServerCode("internal/api/ai_labels.go#L116-L121"),
+      },
+    ],
+    activeOn: (instance) => instance.aiLabels.enabled,
   },
   {
     id: "twitch",

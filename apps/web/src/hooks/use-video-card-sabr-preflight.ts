@@ -12,8 +12,8 @@ import { sabrBootstrapQueryOptions, streamQueryOptions } from "./use-stream";
 const PREFLIGHT_DELAY_MS = 600;
 const PROVIDER_PREFLIGHT_DELAY_MS = 250;
 // The bootstrap starts the playback session on the server, so a hover this long has the video ready before the
-// click; a pointer only passing over the card asks for nothing.
-const SESSION_WARM_DELAY_MS = 40;
+// click; a pointer only passing over the card asks for nothing. At 40 ms, seven bootstraps in ten led to no playback.
+const SESSION_WARM_DELAY_MS = 200;
 
 export function useVideoCardPreflight(stream: VideoStream, progressMs: number) {
   const queryClient = useQueryClient();

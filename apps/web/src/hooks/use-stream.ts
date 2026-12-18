@@ -7,6 +7,8 @@ import {
   isMemberOnlyApiError as isMemberOnlyApiResponse,
   MEMBER_ONLY_MESSAGE,
 } from "../lib/member-only";
+import { bootstrapQuality } from "../lib/sabr-preferred-quality";
+import { readSettingsCache } from "../lib/settings-cache";
 import {
   sabrBootstrapEndpoint,
   sabrBootstrapQueryKey,
@@ -105,6 +107,7 @@ export function sabrBootstrapQueryOptions(
         url,
         useAuthenticatedStream ? "authenticated_first" : "anonymous_first",
         signal,
+        bootstrapQuality(readSettingsCache(ownerId)?.defaultQuality),
       ).then((response) => mapStreamResponse(response, url));
     },
     enabled: enabled && url.startsWith("http") && !!sabrBootstrapEndpoint(url),

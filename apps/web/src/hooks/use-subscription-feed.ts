@@ -31,6 +31,7 @@ type Result = {
 export function useSubscriptionFeed(
   filter = "all",
   order: SubscriptionFeedOrder = "newest",
+  keepsPlace = false,
 ): Result {
   const { authReady, isAuthed } = useAuth();
   const { query: subsQuery } = useSubscriptions(filter);
@@ -43,6 +44,8 @@ export function useSubscriptionFeed(
 
   const query = useInfiniteQuery({
     ...subscriptionFeedQueryOptions(filter, order),
+    // Fetched again on its own, the feed would change under the reader: the page offers the newer videos instead.
+    ...(keepsPlace ? { staleTime: Number.POSITIVE_INFINITY } : {}),
     enabled: authReady && isAuthed && subsQuery.isSuccess && !empty,
     refetchInterval: (state) =>
       filter === "all" &&

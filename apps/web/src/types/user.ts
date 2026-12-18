@@ -166,6 +166,7 @@ export type SettingsItem = {
   watchedThresholdPercent: number;
   miniPlayerEnabled: boolean;
   hideSearchShorts: boolean;
+  hideAiLabeledVideos: boolean;
 };
 
 export type SeekbarIcon = "typetype" | "custom" | "none";

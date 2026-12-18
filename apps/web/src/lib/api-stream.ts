@@ -29,8 +29,9 @@ export async function fetchSabrBootstrap(
   url: string,
   mode: StreamFetchMode = "anonymous_first",
   signal?: AbortSignal,
+  quality?: number,
 ): Promise<StreamResponse> {
-  const endpoint = sabrBootstrapEndpoint(url);
+  const endpoint = sabrBootstrapEndpoint(url, quality);
   if (!endpoint) throw new Error("SABR bootstrap is only available for YouTube");
   return fetchStreamEndpoint(url, endpoint, mode, signal);
 }

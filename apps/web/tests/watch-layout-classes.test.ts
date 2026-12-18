@@ -56,11 +56,11 @@ test("produces full-viewport classes for web fullscreen mode", () => {
 
 test("expands secondary meta container to full width when side content is absent", () => {
   const withSide = getWatchSecondaryMetaContainerClass(true);
-  expect(withSide).toContain("flex-[2]");
+  expect(withSide).toContain("flex-[99]");
   expect(withSide).toContain("max-w-[1200px]");
 
   const withoutSide = getWatchSecondaryMetaContainerClass(false);
   expect(withoutSide).toContain("w-full");
   expect(withoutSide).toContain("max-w-full");
-  expect(withoutSide).not.toContain("flex-[2]");
+  expect(withoutSide).not.toContain("flex-[99]");
 });

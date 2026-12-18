@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { useCallback } from "react";
 import { FamilyListEmptyState } from "../components/family-list-empty-state";
 import { ScrollSentinel } from "../components/scroll-sentinel";
@@ -9,6 +9,7 @@ import { useBlockedFilter } from "../hooks/use-blocked-filter";
 import { useSearch } from "../hooks/use-search";
 import { useSearchFilters } from "../hooks/use-search-filters";
 import { useSettings } from "../hooks/use-settings";
+import { resolvePastedLink } from "../lib/pasted-link";
 import { resolvePluginErrorMessage } from "../lib/plugin-error-message";
 import { searchHasNoResults, updateLiveSearchCategory } from "../lib/search-filter-selection";
 import { filterShortFormContent } from "../lib/video-visibility";
@@ -204,6 +205,10 @@ export const Route = createFileRoute("/search")({
       ...(filters.length > 0 ? { filters } : {}),
       ...(typeof search.sortFilter === "string" ? { sortFilter: search.sortFilter } : {}),
     };
+  },
+  beforeLoad: ({ search }) => {
+    const link = resolvePastedLink(search.q, { twitch: true, origin: window.location.origin });
+    if (link && "path" in link) throw redirect({ href: link.path, replace: true });
   },
   component: SearchPage,
 });

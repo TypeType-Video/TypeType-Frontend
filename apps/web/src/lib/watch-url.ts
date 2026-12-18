@@ -77,11 +77,12 @@ function isValidWatchQueryParam(host: string, v: string): boolean {
   return false;
 }
 
-function youtubeIdFromPath(pathname: string): string | null {
+function youtubeIdFromPath(pathname: string, short: boolean): string | null {
   const segments = pathname.split("/").filter(Boolean);
   const nestedVideoPath =
     segments[0] === "shorts" || segments[0] === "embed" || segments[0] === "live";
-  const candidate = nestedVideoPath ? segments[1] : segments[0];
+  // Only youtu.be puts the id first: youtube.com/name is a channel, even with a name of 11 characters.
+  const candidate = nestedVideoPath ? segments[1] : short ? segments[0] : undefined;
   return candidate && YOUTUBE_VIDEO_ID_PATTERN.test(candidate) ? candidate : null;
 }
 
@@ -89,11 +90,11 @@ function youtubeVideoIdFromUrl(value: string): string | null {
   const parsed = parseUrl(value);
   if (!parsed) return null;
   const host = parsed.hostname.toLowerCase();
-  if (host === "youtu.be") return youtubeIdFromPath(parsed.pathname);
+  if (host === "youtu.be") return youtubeIdFromPath(parsed.pathname, true);
   if (!hostMatches(host, "youtube.com")) return null;
   const watchId = parsed.searchParams.get("v");
   if (watchId && YOUTUBE_VIDEO_ID_PATTERN.test(watchId)) return watchId;
-  return youtubeIdFromPath(parsed.pathname);
+  return youtubeIdFromPath(parsed.pathname, false);
 }
 
 function niconicoVideoIdFromUrl(value: string): string | null {
@@ -117,7 +118,9 @@ function bilibiliWatchParamFromUrl(value: string): string | null {
 export function isYoutubeShortShareUrl(value: string): boolean {
   const parsed = parseUrl(value);
   return Boolean(
-    parsed && parsed.hostname.toLowerCase() === "youtu.be" && youtubeIdFromPath(parsed.pathname),
+    parsed &&
+      parsed.hostname.toLowerCase() === "youtu.be" &&
+      youtubeIdFromPath(parsed.pathname, true),
   );
 }
 

@@ -7,6 +7,7 @@ type Props = {
   title: string;
   description?: string;
   confirmLabel?: string;
+  tone?: "danger" | "accent";
   onConfirm: () => void;
   onCancel: () => void;
 };
@@ -15,6 +16,7 @@ export function ConfirmModal({
   title,
   description,
   confirmLabel = m.ui_delete(),
+  tone = "danger",
   onConfirm,
   onCancel,
 }: Props) {
@@ -61,7 +63,11 @@ export function ConfirmModal({
           <button
             type="button"
             onClick={onConfirm}
-            className="px-3.5 py-1.5 text-sm text-white bg-danger hover:bg-danger-strong rounded-lg transition-colors"
+            className={`px-3.5 py-1.5 text-sm text-white rounded-lg transition-colors ${
+              tone === "accent"
+                ? "bg-accent hover:bg-accent-strong"
+                : "bg-danger hover:bg-danger-strong"
+            }`}
           >
             {confirmLabel}
           </button>

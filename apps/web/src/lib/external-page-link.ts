@@ -1,6 +1,5 @@
 // Pages of the supported sites that TypeType has its own page for, besides videos, playlists and channels. Every
 // value that reaches an internal route passed a strict pattern or is only a search term.
-const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
 const TWITCH_LOGIN = /^[a-z0-9_]{1,25}$/i;
 const TWITCH_SLUG = /^[a-z0-9-]{1,100}$/;
 const TWITCH_TAG = /^[\p{L}\p{Nd}]{1,25}$/u;
@@ -24,17 +23,6 @@ function segments(url: URL): string[] {
 function searchPath(term: string | null | undefined, service: number): string | null {
   const q = term?.trim().slice(0, MAX_TERM);
   return q ? `/search?${new URLSearchParams({ q, service: String(service) }).toString()}` : null;
-}
-
-// Embed forms that the watch page does not read: youtube-nocookie.com/embed/ID and youtube.com/v/ID.
-export function canonicalYoutubeEmbed(url: URL): URL {
-  const [kind, id] = segments(url);
-  const embed = hostIs(url, "youtube-nocookie.com") && kind === "embed";
-  const legacy = hostIs(url, "youtube.com") && kind === "v";
-  if ((embed || legacy) && id && YOUTUBE_ID.test(id)) {
-    return new URL(`https://www.youtube.com/watch?v=${id}`);
-  }
-  return url;
 }
 
 function sitePagePath(url: URL): string | null {

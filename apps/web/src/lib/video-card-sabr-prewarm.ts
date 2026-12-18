@@ -1,10 +1,10 @@
-import { resolvePreferredSabrQuality } from "../hooks/use-sabr-playback-config";
 import { useSabrAudioStore } from "../stores/sabr-audio-store";
 import { useSabrQualityStore } from "../stores/sabr-quality-store";
 import type { VideoStream } from "../types/stream";
 import type { SettingsItem } from "../types/user";
 import { prewarmSabrPlayback } from "./api-sabr-prewarm";
 import { defaultSabrAudioTrackId, sabrAudioOptions } from "./sabr-audio";
+import { resolvePreferredSabrQuality } from "./sabr-preferred-quality";
 import {
   defaultSabrItag,
   resolveSabrPlaybackConfig,

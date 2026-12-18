@@ -1,16 +1,20 @@
 import { Link, useRouterState } from "@tanstack/react-router";
+import { useState } from "react";
 import { useAuth } from "../hooks/use-auth";
 import { useInterfaceLocale } from "../hooks/use-interface-locale";
 import { useMobile } from "../hooks/use-mobile";
 import { useRecommenderAvailable } from "../hooks/use-recommender";
 import { useSettings } from "../hooks/use-settings";
+import { useSidebarLayout } from "../hooks/use-sidebar-layout";
 import { useTwitchEnabled } from "../hooks/use-twitch";
 import { getStoredAdminSection } from "../lib/admin-console-section";
 import { logoutSession } from "../lib/auth-session";
 import { shouldHideHomeNavigation } from "../lib/default-landing";
+import { arrangeSidebar, sidebarLayoutFrom } from "../lib/sidebar-layout";
 import { m } from "../paraglide/messages.js";
 import { useUiStore } from "../stores/ui-store";
 import { NAV_ITEMS } from "./nav-items";
+import { SidebarEditButton, SidebarEditor } from "./sidebar-editor";
 
 const BTN_BASE = "flex h-10 w-full items-center border-l-2 transition-colors";
 const BTN_ACTIVE = "border-accent text-fg";
@@ -53,6 +57,8 @@ export function Sidebar({ overlay = false }: Props) {
   const recommenderAvailable = useRecommenderAvailable();
   const twitchEnabled = useTwitchEnabled();
   const loc = useRouterState({ select: (s) => s.location });
+  const { layout, canEdit, save } = useSidebarLayout();
+  const [editing, setEditing] = useState(false);
 
   const adminSearch = { section: getStoredAdminSection() };
   const hideHome = shouldHideHomeNavigation(
@@ -60,7 +66,7 @@ export function Sidebar({ overlay = false }: Props) {
     settings.hideHomeRecommendations,
     me?.id,
   );
-  const navItems = NAV_ITEMS.filter((item) => {
+  const available = NAV_ITEMS.filter((item) => {
     if (item.adminOnly && !isAdmin) return false;
     if (item.recommenderOnly && !recommenderAvailable) return false;
     if (item.twitchOnly && !twitchEnabled) return false;
@@ -68,6 +74,8 @@ export function Sidebar({ overlay = false }: Props) {
     if (item.to === "/" && hideHome) return false;
     return true;
   });
+  const entries = arrangeSidebar(available, layout);
+  const navItems = entries.filter((entry) => entry.visible).map((entry) => entry.item);
 
   const desktopShell = overlay
     ? "z-50 border-border border-r bg-app/95 shadow-2xl backdrop-blur"
@@ -98,6 +106,9 @@ export function Sidebar({ overlay = false }: Props) {
       ? "justify-center px-0"
       : "gap-3 px-2";
 
+  const showLabels = !visualCollapsed || isMobile;
+  const isEditing = editing && canEdit && showLabels;
+
   if (isMobile && !mobileOpen) return null;
 
   return (
@@ -112,31 +123,45 @@ export function Sidebar({ overlay = false }: Props) {
         />
       )}
       <aside className={baseClasses} style={mobileSidebarStyle}>
-        <div className={`flex flex-col gap-1 ${sectionPadding}`}>
-          {navItems.map((item) => {
-            const aliasActive = item.activePaths?.includes(loc.pathname) ?? false;
-            const label = item.label();
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                search={item.to === "/admin-console" ? adminSearch : undefined}
-                activeOptions={item.to === "/" ? { exact: true } : undefined}
-                className={`${BTN_BASE} ${itemLayout} ${aliasActive ? BTN_ACTIVE : ""}`}
-                onClick={isMobile ? closeMobileSidebar : undefined}
-                activeProps={{ className: BTN_ACTIVE }}
-                inactiveProps={{ className: aliasActive ? "" : BTN_INACTIVE }}
-              >
-                <NavIcon label={label}>{item.icon}</NavIcon>
-                {(!visualCollapsed || isMobile) && (
-                  <span className="typetype-adaptive-label flex-1 text-sm font-medium leading-tight">
-                    {label}
-                  </span>
-                )}
-              </Link>
-            );
-          })}
-        </div>
+        {isEditing ? (
+          <div className={`flex min-h-0 flex-1 flex-col ${sectionPadding}`}>
+            <SidebarEditor
+              entries={entries}
+              onCancel={() => setEditing(false)}
+              onDone={(next) => {
+                save(sidebarLayoutFrom(next, layout));
+                setEditing(false);
+              }}
+            />
+          </div>
+        ) : (
+          <div className={`flex flex-col gap-1 ${sectionPadding}`}>
+            {navItems.map((item) => {
+              const aliasActive = item.activePaths?.includes(loc.pathname) ?? false;
+              const label = item.label();
+              return (
+                <Link
+                  key={item.id}
+                  to={item.to}
+                  search={item.to === "/admin-console" ? adminSearch : undefined}
+                  activeOptions={item.to === "/" ? { exact: true } : undefined}
+                  className={`${BTN_BASE} ${itemLayout} ${aliasActive ? BTN_ACTIVE : ""}`}
+                  onClick={isMobile ? closeMobileSidebar : undefined}
+                  activeProps={{ className: BTN_ACTIVE }}
+                  inactiveProps={{ className: aliasActive ? "" : BTN_INACTIVE }}
+                >
+                  <NavIcon label={label}>{item.icon}</NavIcon>
+                  {showLabels && (
+                    <span className="typetype-adaptive-label flex-1 text-sm font-medium leading-tight">
+                      {label}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
+            {canEdit && showLabels && <SidebarEditButton onClick={() => setEditing(true)} />}
+          </div>
+        )}
 
         {isMobile && isAuthed && (
           <div className="mt-auto px-3 pt-4">

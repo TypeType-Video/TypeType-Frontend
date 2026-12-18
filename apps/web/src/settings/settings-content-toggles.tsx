@@ -1,5 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
+import { useInstance } from "../hooks/use-instance";
 import { useSettings } from "../hooks/use-settings";
 import { allowHideEverything } from "../lib/hide-everything";
 import { m } from "../paraglide/messages.js";
@@ -51,6 +52,7 @@ type ToggleKey = Extract<
   | "hideSubscriptionUpcomingStreams"
   | "hideWatchedSubscriptionVideos"
   | "hideMembersOnlyContent"
+  | "hideAiLabeledVideos"
 >;
 
 type ToggleOption = {
@@ -80,7 +82,7 @@ export function watchOptions(): ToggleOption[] {
   ];
 }
 
-export function discoveryOptions(): ToggleOption[] {
+export function discoveryOptions(aiLabels = false): ToggleOption[] {
   return [
     {
       key: "deArrowEnabled",
@@ -154,6 +156,16 @@ export function discoveryOptions(): ToggleOption[] {
       description: m.ui_hide_videos_that_require_a_paid_youtube_channel_membership(),
       area: m.ui_discovery_surfaces(),
     },
+    ...(aiLabels
+      ? [
+          {
+            key: "hideAiLabeledVideos" as const,
+            label: m.settings_hide_ai_labeled_title(),
+            description: m.settings_hide_ai_labeled_description(),
+            area: m.ui_discovery_surfaces(),
+          },
+        ]
+      : []),
   ];
 }
 
@@ -190,12 +202,13 @@ export function SettingsWatchToggles() {
 
 export function SettingsDiscoveryToggles() {
   useHideEverythingTrigger();
+  const aiLabels = useInstance().data?.aiLabels.enabled ?? false;
   return (
     <>
       <div className="py-2 font-medium text-[11px] text-fg-soft uppercase tracking-wider">
         {m.ui_discovery_surfaces()}
       </div>
-      <ToggleRows options={discoveryOptions()} />
+      <ToggleRows options={discoveryOptions(aiLabels)} />
       <SettingsDeArrowOptions />
       <HideEverythingToggle />
     </>

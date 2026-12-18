@@ -28,6 +28,9 @@ export type AdminSettings = {
   recommenderStreamRequestsPerMinute?: number;
   deviceLoginEnabled?: boolean;
   bilibiliMirrorProbingEnabled?: boolean;
+  returnYoutubeDislikeEnabled?: boolean;
+  returnYoutubeDislikeUrl?: string | null;
+  aiLabelsEnabled?: boolean;
 };
 
 type AdminSessionNowPlaying = {

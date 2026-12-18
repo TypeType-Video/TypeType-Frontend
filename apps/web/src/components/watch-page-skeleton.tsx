@@ -12,7 +12,7 @@ import { RelatedVideos } from "./related-videos";
 import { WatchCommentSkeleton } from "./watch-comment-skeleton";
 import { WatchComments } from "./watch-comments";
 import { WatchInfo } from "./watch-info";
-import { getWatchLayoutClasses } from "./watch-layout-classes";
+import { getWatchLayoutClasses, getWatchSecondaryMetaContainerClass } from "./watch-layout-classes";
 import { WatchPlayerPlaceholder, type WatchPlayerWait } from "./watch-player-placeholder";
 import { WatchPlaylistSkeleton } from "./watch-playlist-skeleton";
 
@@ -133,7 +133,7 @@ export function WatchPageSkeleton({
           </div>
         </div>
         <div className="watch-cinema-content mx-auto flex w-full max-w-[1700px] flex-col gap-6 px-4 lg:flex-row lg:items-start">
-          <div className="min-w-0 flex-[2] max-w-[1200px] flex flex-col gap-4">{meta}</div>
+          <div className={getWatchSecondaryMetaContainerClass(true)}>{meta}</div>
           {hasCinemaSecondaryContent && (
             <aside className={panelClassName}>{secondaryContent}</aside>
           )}

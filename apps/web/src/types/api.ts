@@ -153,6 +153,14 @@ export type HomeRecommendationsResponse = {
   preparing?: boolean | null;
 };
 
+export type SubscriptionFeedProgress = {
+  channels: number;
+  left: number;
+  elapsedMs: number;
+  remainingMs: number;
+  held: boolean;
+};
+
 export type SubscriptionFeedPage = {
   videos: VideoItem[];
   nextpage: string | null;

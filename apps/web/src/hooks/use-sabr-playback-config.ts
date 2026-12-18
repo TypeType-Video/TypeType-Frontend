@@ -1,8 +1,7 @@
 import { useEffect, useMemo } from "react";
-import { connectionSpeed } from "../lib/connection-speed";
 import { defaultSabrAudioTrackId, sabrAudioOptions } from "../lib/sabr-audio";
+import { resolvePreferredSabrQuality } from "../lib/sabr-preferred-quality";
 import {
-  automaticSabrQuality,
   defaultSabrItag,
   resolveSabrPlaybackConfig,
   type SabrPlaybackConfig,
@@ -56,25 +55,4 @@ export function useSabrPlaybackConfig(
     return config ? { ...config, key: `${config.key}:${authScope}` } : null;
   }, [audioOnly, authScope, effectiveItag, effectiveTrackId, stream]);
   return enabled ? config : null;
-}
-
-type NetworkInformation = {
-  effectiveType?: string;
-  saveData?: boolean;
-};
-
-export function resolvePreferredSabrQuality(
-  defaultQuality: string | undefined,
-): string | undefined {
-  if (defaultQuality?.toLowerCase() !== "auto" || typeof window === "undefined") {
-    return defaultQuality;
-  }
-  const connection = (navigator as Navigator & { connection?: NetworkInformation }).connection;
-  return automaticSabrQuality(
-    Math.min(window.screen.width, window.screen.height),
-    window.devicePixelRatio,
-    connection?.saveData,
-    connection?.effectiveType,
-    connectionSpeed(),
-  );
 }

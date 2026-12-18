@@ -4,6 +4,7 @@ import type { AudioStreamItem, VideoStreamItem } from "../types/api";
 import type { VideoStream } from "../types/stream";
 import { type CodecFamily, codecFamily } from "./quality-utils";
 import { pickSabrAudio } from "./sabr-audio";
+import { qualityLimit, speedQuality } from "./sabr-preferred-quality";
 import { sabrQualityTier } from "./sabr-quality-tier";
 
 type SabrCandidate = VideoStreamItem | AudioStreamItem;
@@ -89,8 +90,7 @@ export function defaultSabrItag(
   defaultQuality: string | undefined,
 ): number | null {
   if (options.length === 0) return null;
-  const defaultHeight = defaultQuality ? Number.parseInt(defaultQuality, 10) : 720;
-  const limit = Number.isFinite(defaultHeight) ? defaultHeight : 720;
+  const limit = qualityLimit(defaultQuality);
   const targetHeight = Math.max(
     0,
     ...options.map(sabrQualityTier).filter((height) => height <= limit),
@@ -99,37 +99,6 @@ export function defaultSabrItag(
     options.filter((option) => sabrQualityTier(option) === targetHeight && option.codec === codec),
   )[0];
   return preferred?.itag ?? options.at(-1)?.itag ?? null;
-}
-
-// The speed each size needs to start and keep playing: about one and a half times what YouTube sends for it.
-const SPEED_NEEDED: ReadonlyArray<[number, number]> = [
-  [2160, 25_000_000],
-  [1440, 13_000_000],
-  [1080, 6_500_000],
-  [720, 3_500_000],
-  [480, 1_800_000],
-];
-
-function speedQuality(bytesPerSecond: number): number {
-  const bits = bytesPerSecond * 8;
-  return SPEED_NEEDED.find(([, needed]) => bits >= needed)?.[0] ?? 360;
-}
-
-export function automaticSabrQuality(
-  screenShortSide: number,
-  devicePixelRatio: number,
-  saveData = false,
-  effectiveType = "",
-  bytesPerSecond: number | null = null,
-): string {
-  const constrained = saveData || effectiveType === "slow-2g" || effectiveType === "2g";
-  if (constrained) return "360p";
-  if (effectiveType === "3g") return "720p";
-  const physicalHeight = Math.max(360, screenShortSide * Math.max(1, devicePixelRatio));
-  const screenHeight =
-    [2160, 1440, 1080, 720, 480, 360].find((candidate) => candidate <= physicalHeight) ?? 360;
-  if (bytesPerSecond === null || bytesPerSecond <= 0) return `${screenHeight}p`;
-  return `${Math.min(screenHeight, speedQuality(bytesPerSecond))}p`;
 }
 
 function searchParam(source: string | null | undefined, name: string): string | null {

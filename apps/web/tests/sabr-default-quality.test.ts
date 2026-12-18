@@ -1,6 +1,10 @@
 import { expect, test } from "bun:test";
-import { resolvePreferredSabrQuality } from "../src/hooks/use-sabr-playback-config";
-import { automaticSabrQuality, defaultSabrItag } from "../src/lib/sabr-source";
+import {
+  automaticSabrQuality,
+  bootstrapQuality,
+  resolvePreferredSabrQuality,
+} from "../src/lib/sabr-preferred-quality";
+import { defaultSabrItag } from "../src/lib/sabr-source";
 import { type SabrQualityOption, useSabrQualityStore } from "../src/stores/sabr-quality-store";
 
 function option(itag: number, height: number): SabrQualityOption {
@@ -95,4 +99,13 @@ test("does not turn an automatic quality rollback into a manual preference", () 
   store.restoreQuality("manual-video", 136);
   store.setOptions("manual-video", options, 137);
   expect(useSabrQualityStore.getState().selectedItag).toBe(137);
+});
+
+test("the bootstrap asks for the height the default selection starts at", () => {
+  expect(bootstrapQuality("1080p60")).toBe(1080);
+  expect(bootstrapQuality("480p")).toBe(480);
+  expect(bootstrapQuality("best")).toBe(720);
+  expect(bootstrapQuality("auto")).toBe(
+    Number.parseInt(resolvePreferredSabrQuality("auto") ?? "720", 10),
+  );
 });

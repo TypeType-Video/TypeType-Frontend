@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useAuth } from "../hooks/use-auth";
+import { useInstance } from "../hooks/use-instance";
 import { reactionMessage, useVideoReaction, type VideoReaction } from "../hooks/use-video-reaction";
 import { formatLikes } from "../lib/format";
+import { dislikesAreEstimated } from "../lib/return-youtube-dislike";
 import { m } from "../paraglide/messages.js";
 import type { VideoStream } from "../types/stream";
 import { Toast } from "./toast";
@@ -17,6 +19,8 @@ type Props = {
 /** Likes and dislikes of the provider next to the thumbs, which stay on this server. */
 export function WatchLikeDislike({ stream }: Props) {
   const { isAuthed } = useAuth();
+  const instance = useInstance();
+  const estimated = dislikesAreEstimated(stream, instance.data);
   const { reaction, press, isPending } = useVideoReaction(stream.id);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -51,7 +55,12 @@ export function WatchLikeDislike({ stream }: Props) {
     <div className="inline-flex shrink-0 items-center rounded-lg bg-surface-strong">
       {thumb("like", m.watch_like(), stream.likes, "rounded-l-lg")}
       <span aria-hidden="true" className="h-5 w-px bg-border-strong" />
-      {thumb("dislike", m.watch_dislike(), stream.dislikes, "rounded-r-lg")}
+      {thumb(
+        "dislike",
+        estimated ? m.watch_dislike_estimate() : m.watch_dislike(),
+        stream.dislikes,
+        "rounded-r-lg",
+      )}
       <Toast message={toast} />
     </div>
   );

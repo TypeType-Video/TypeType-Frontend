@@ -24,7 +24,7 @@ export function youtubePlaylistId(url: string): string | null {
 }
 
 export function playlistSearch(url: string): { list: string | undefined; url: string | undefined } {
-  const list = youtubePlaylistId(url);
+  const list = youtubePlaylistId(url) ?? niconicoPlaylistParam(url);
   return list ? { list, url: undefined } : { list: undefined, url };
 }
 

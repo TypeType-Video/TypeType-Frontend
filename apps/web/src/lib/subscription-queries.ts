@@ -7,6 +7,7 @@ import {
 import type { SubscriptionFeedOrder, SubscriptionFeedPage } from "../types/api";
 import type { SubscriptionItem } from "../types/user";
 import { fetchSubscriptionFeed, fetchSubscriptions } from "./api-user";
+import { subscriptionFeedProgressQueryOptions } from "./subscription-feed-wait";
 
 const SUBSCRIPTIONS_KEY = ["subscriptions"];
 export const SUBSCRIPTION_FEED_KEY = ["subscription-feed"];
@@ -43,11 +44,49 @@ export function subscriptionFeedQueryOptions(
 > {
   return infiniteQueryOptions({
     queryKey: subscriptionFeedKey(filter, order),
-    queryFn: ({ pageParam, signal }) => fetchSubscriptionFeed(pageParam, signal, filter, order),
+    queryFn: ({ pageParam, signal, client }) => {
+      const { queryKey } = subscriptionFeedProgressQueryOptions();
+      if (pageParam === null) client.setQueryData(queryKey, null);
+      return fetchSubscriptionFeed(pageParam, signal, filter, order, (progress) =>
+        client.setQueryData(queryKey, progress),
+      );
+    },
     initialPageParam: null as string | null,
     getNextPageParam: (last) => last.nextpage ?? undefined,
     staleTime: SUBSCRIPTION_STALE_MS,
   });
+}
+
+export const FEED_NEWS_POLL_MS = 3_000;
+export const FEED_NEWS_CHECK_MS = 12 * 60 * 1000;
+
+/**
+ * The newest page of a feed, kept beside the feed a reader is in. It has the shape of the feed and its key starts
+ * alike, so hiding a video or changing a subscription updates both, and it can take the feed's place as it is.
+ */
+export function newestFeedPageQueryOptions(filter = "all") {
+  return infiniteQueryOptions({
+    ...subscriptionFeedQueryOptions(filter),
+    queryKey: [...SUBSCRIPTION_FEED_KEY, "newest-page", filter],
+    staleTime: 60 * 1000,
+    gcTime: 0,
+    refetchInterval: (query) =>
+      query.state.data?.pages[0]?.refreshing ? FEED_NEWS_POLL_MS : FEED_NEWS_CHECK_MS,
+  });
+}
+
+export type FeedNews = { urls: string[]; more: boolean };
+
+export function feedNews(
+  shown: InfiniteData<SubscriptionFeedPage> | undefined,
+  newest: InfiniteData<SubscriptionFeedPage> | undefined,
+): FeedNews | null {
+  const page = newest?.pages[0];
+  if (!shown || !page) return null;
+  const known = new Set(shown.pages.flatMap((each) => each.videos.map((video) => video.url)));
+  const urls = page.videos.map((video) => video.url).filter((url) => !known.has(url));
+  if (urls.length === 0) return null;
+  return { urls, more: urls.length === page.videos.length && page.nextpage !== null };
 }
 
 export async function invalidateSubscriptionQueries(

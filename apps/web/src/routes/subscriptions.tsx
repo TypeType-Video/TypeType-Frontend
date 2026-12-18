@@ -1,9 +1,11 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { FeedNewsPill } from "../components/feed-news-pill";
 import { ScrollSentinel } from "../components/scroll-sentinel";
 import { SubscriptionFeedOrderSelect } from "../components/subscription-feed-order";
 import { SubscriptionFeedSelection } from "../components/subscription-feed-selection";
+import { SubscriptionFeedWaiting } from "../components/subscription-feed-waiting";
 import { SubscriptionGroupFilter } from "../components/subscription-group-filter";
 import { SubscriptionWatchedToggle } from "../components/subscription-watched-toggle";
 import { SubscriptionsHeader } from "../components/subscriptions-header";
@@ -45,7 +47,7 @@ function SubscriptionsPage() {
     fetchNextPage,
     refetch,
     error: feedError,
-  } = useSubscriptionFeed(group, order);
+  } = useSubscriptionFeed(group, order, order === "newest");
   const { filter } = useBlockedFilter();
   const unblocked = useMemo(() => filter(streams), [filter, streams]);
   const { streams: visible, progressByUrl, settled } = useUnwatchedStreams(unblocked);
@@ -157,6 +159,15 @@ function SubscriptionsPage() {
           />
         )}
       </div>
+      {order === "newest" &&
+        subscriptions.length > 0 &&
+        !isPreparing &&
+        !isLoading &&
+        !isLoadingError && <FeedNewsPill key={group} filter={group} />}
+      <SubscriptionFeedWaiting
+        waiting={!isPreparing && (query.isLoading || isLoading)}
+        subscriptions={subscriptions}
+      />
       {isPreparing ? (
         <>
           <p role="status" className="text-sm text-fg-muted">
@@ -164,9 +175,7 @@ function SubscriptionsPage() {
           </p>
           <VideoGridSkeleton idPrefix="subscriptions-preparing" />
         </>
-      ) : query.isLoading || isLoading ? (
-        <VideoGridSkeleton idPrefix="subscriptions" />
-      ) : query.isLoadingError || isLoadingError ? (
+      ) : query.isLoading || isLoading ? null : query.isLoadingError || isLoadingError ? (
         <div role="alert" className="flex flex-col items-center gap-3 py-10 text-sm text-fg-muted">
           <p>{m.subscriptions_feed_load_error()}</p>
           <button

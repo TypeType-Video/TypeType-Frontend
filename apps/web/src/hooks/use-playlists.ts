@@ -1,18 +1,25 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError } from "../lib/api";
 import {
   addVideoToPlaylist,
   createPlaylist,
   deletePlaylist,
+  fetchPlaylist,
   fetchPlaylists,
   removeVideoFromPlaylist,
   reorderPlaylist,
   updatePlaylist,
 } from "../lib/api-playlists";
+import {
+  holdPlaylist,
+  PLAYLISTS_KEY as KEY,
+  pendingVideo,
+  refreshPlaylist,
+  reorderByUrl,
+  updateDetail,
+} from "../lib/playlist-cache";
 import type { PlaylistItem, PlaylistVideoItem } from "../types/user";
 import { useAuth } from "./use-auth";
-
-const KEY = ["playlists"];
 
 type RenamePayload = { id: string; name: string; description?: string };
 
@@ -36,12 +43,25 @@ type RemoveVideoPayload = {
   videoUrl: string;
 };
 
-function reorderByUrl(videos: PlaylistVideoItem[], order: string[]): PlaylistVideoItem[] {
-  const byUrl = new Map(videos.map((video) => [video.url, video]));
-  return order
-    .map((url) => byUrl.get(url))
-    .filter((video): video is PlaylistVideoItem => video !== undefined)
-    .map((video, index) => ({ ...video, position: index }));
+/**
+ * Whether a video is in each playlist, from the playlists' full video lists. `undefined` while a
+ * list is still loading: callers should not let the user toggle until it is known.
+ */
+export function usePlaylistMembership(playlistIds: string[], enabled: boolean) {
+  const results = useQueries({
+    queries: playlistIds.map((id) => ({
+      queryKey: [...KEY, id],
+      queryFn: () => fetchPlaylist(id),
+      enabled,
+      staleTime: 30_000,
+    })),
+  });
+
+  return (playlistId: string, videoUrl: string): boolean | undefined => {
+    const i = playlistIds.indexOf(playlistId);
+    const data = i >= 0 ? results[i]?.data : undefined;
+    return data ? (data.videos ?? []).some((v) => v.url === videoUrl) : undefined;
+  };
 }
 
 export function usePlaylists() {
@@ -59,7 +79,7 @@ export function usePlaylists() {
       isAuthed
         ? createPlaylist(name)
         : Promise.reject(new ApiError("Authentication required", 401)),
-    onSuccess: () => qc.invalidateQueries({ queryKey: KEY }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: KEY, exact: true }),
   });
 
   const remove = useMutation({
@@ -79,7 +99,7 @@ export function usePlaylists() {
         ? addVideoToPlaylist(playlistId, video)
         : Promise.reject(new ApiError("Authentication required", 401)),
     onMutate: async ({ playlistId, video }) => {
-      await qc.cancelQueries({ queryKey: KEY });
+      await holdPlaylist(qc, playlistId);
       const snapshot = qc.getQueryData<PlaylistItem[]>(KEY);
       qc.setQueryData<PlaylistItem[]>(KEY, (old) =>
         (old ?? []).map((p) => {
@@ -88,39 +108,28 @@ export function usePlaylists() {
           return {
             ...p,
             videoCount: (p.videoCount ?? videos.length) + 1,
-            videos: p.videos
-              ? [
-                  ...videos,
-                  {
-                    id: video.url,
-                    position: videos.length,
-                    channelName: "",
-                    channelUrl: "",
-                    channelAvatar: "",
-                    viewCount: 0,
-                    watchPosition: 0,
-                    watched: false,
-                    progressUpdatedAt: 0,
-                    ...video,
-                  },
-                ]
-              : undefined,
+            videos: p.videos ? [...videos, pendingVideo(video, videos.length)] : undefined,
           };
         }),
       );
-      return { snapshot };
+      const detail = updateDetail(qc, playlistId, (videos) => [
+        ...videos,
+        pendingVideo(video, videos.length),
+      ]);
+      return { snapshot, ...detail };
     },
     onError: (_e, _v, ctx) => {
       if (ctx?.snapshot !== undefined) qc.setQueryData(KEY, ctx.snapshot);
+      if (ctx?.detailSnapshot) qc.setQueryData(ctx.detailKey, ctx.detailSnapshot);
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: KEY }),
+    onSuccess: (_d, { playlistId }) => refreshPlaylist(qc, playlistId),
   });
 
   const removeVideo = useMutation({
     mutationFn: ({ playlistId, videoUrl }: RemoveVideoPayload) =>
       isAuthed ? removeVideoFromPlaylist(playlistId, videoUrl) : Promise.resolve(),
     onMutate: async ({ playlistId, videoUrl }) => {
-      await qc.cancelQueries({ queryKey: KEY });
+      await holdPlaylist(qc, playlistId);
       const snapshot = qc.getQueryData<PlaylistItem[]>(KEY);
       qc.setQueryData<PlaylistItem[]>(KEY, (old) =>
         (old ?? []).map((p) => {
@@ -133,12 +142,16 @@ export function usePlaylists() {
           };
         }),
       );
-      return { snapshot };
+      const detail = updateDetail(qc, playlistId, (videos) =>
+        videos.filter((v) => v.url !== videoUrl),
+      );
+      return { snapshot, ...detail };
     },
     onError: (_e, _v, ctx) => {
       if (ctx?.snapshot !== undefined) qc.setQueryData(KEY, ctx.snapshot);
+      if (ctx?.detailSnapshot) qc.setQueryData(ctx.detailKey, ctx.detailSnapshot);
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: KEY }),
+    onSuccess: (_d, { playlistId }) => refreshPlaylist(qc, playlistId),
   });
 
   const reorder = useMutation({
@@ -159,11 +172,5 @@ export function usePlaylists() {
     onSuccess: (_d, { id }) => qc.invalidateQueries({ queryKey: [...KEY, id] }),
   });
 
-  function isInPlaylist(playlistId: string, videoUrl: string): boolean {
-    if (!isAuthed) return false;
-    const pl = (query.data ?? []).find((p) => p.id === playlistId);
-    return pl?.videos?.some((v) => v.url === videoUrl) ?? false;
-  }
-
-  return { query, create, remove, rename, addVideo, removeVideo, reorder, isInPlaylist };
+  return { query, create, remove, rename, addVideo, removeVideo, reorder };
 }
