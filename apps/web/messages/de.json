@@ -1830,6 +1830,8 @@
   "algo_last_home_none": "Noch keine Startseite von einem Algorithmus aufgebaut. Öffnen Sie zuerst die Startseite.",
   "home_algo_preparing": "Ihre Startseite köchelt 🍳 Sie erscheint von selbst.",
   "subscriptions_feed_preparing": "Ihre Abos werden vorbereitet. Die Videos erscheinen hier von selbst.",
+  "subscriptions_new_video": "1 neues Video",
+  "subscriptions_new_videos": "{count} neue Videos",
   "subscriptions_feed_order": "Reihenfolge",
   "subscriptions_feed_newest_first": "Neueste zuerst",
   "subscriptions_feed_oldest_first": "Älteste zuerst",

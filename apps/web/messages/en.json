@@ -1830,6 +1830,8 @@
   "algo_last_home_none": "No home page built by an algorithm yet. Open the home page first.",
   "home_algo_preparing": "Your home page is cooking 🍳 It will show up by itself.",
   "subscriptions_feed_preparing": "Your subscriptions are being prepared. Their videos will appear here by themselves.",
+  "subscriptions_new_video": "1 new video",
+  "subscriptions_new_videos": "{count} new videos",
   "subscriptions_feed_order": "Feed order",
   "subscriptions_feed_newest_first": "Newest first",
   "subscriptions_feed_oldest_first": "Oldest first",

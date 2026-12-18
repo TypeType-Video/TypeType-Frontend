@@ -1477,6 +1477,8 @@
   "sg_delete_one_confirmation": "",
   "sg_partial_one_failure": "",
   "subscriptions_feed_load_error": "",
+  "subscriptions_new_video": "1 новое видео",
+  "subscriptions_new_videos": "Новые видео: {count}",
   "subscriptions_feed_next_page_error": "",
   "sg_page_range": "",
   "sg_previous_page": "",

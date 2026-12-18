@@ -655,6 +655,8 @@
   "sponsorblock_tangents_or_jokes": "跑题闲聊与插科打诨",
   "sponsorblock_tangents_or_jokes_description": "较为激进的跳过与视频主旨无关的闲聊或笑话段子",
   "subscriptions_feed_load_error": "Your subscriptions could not be loaded. Check your connection and try again.",
+  "subscriptions_new_video": "1 个新视频",
+  "subscriptions_new_videos": "{count} 个新视频",
   "subscriptions_feed_next_page_error": "More videos could not be loaded. Your loaded videos are still available.",
   "ui_a_parent_can_add_this_channel_if_it_belongs_in_your_trusted_family_sp": "如需观看，可由家长将此频道加入白名单",
   "ui_accepted_entries": "Accepted entries",

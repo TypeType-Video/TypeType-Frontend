@@ -1,6 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { FeedNewsPill } from "../components/feed-news-pill";
 import { ScrollSentinel } from "../components/scroll-sentinel";
 import { SubscriptionFeedOrderSelect } from "../components/subscription-feed-order";
 import { SubscriptionFeedSelection } from "../components/subscription-feed-selection";
@@ -45,7 +46,7 @@ function SubscriptionsPage() {
     fetchNextPage,
     refetch,
     error: feedError,
-  } = useSubscriptionFeed(group, order);
+  } = useSubscriptionFeed(group, order, order === "newest");
   const { filter } = useBlockedFilter();
   const unblocked = useMemo(() => filter(streams), [filter, streams]);
   const { streams: visible, progressByUrl, settled } = useUnwatchedStreams(unblocked);
@@ -157,6 +158,11 @@ function SubscriptionsPage() {
           />
         )}
       </div>
+      {order === "newest" &&
+        subscriptions.length > 0 &&
+        !isPreparing &&
+        !isLoading &&
+        !isLoadingError && <FeedNewsPill key={group} filter={group} />}
       {isPreparing ? (
         <>
           <p role="status" className="text-sm text-fg-muted">

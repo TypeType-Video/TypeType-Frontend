@@ -50,6 +50,38 @@ export function subscriptionFeedQueryOptions(
   });
 }
 
+export const FEED_NEWS_POLL_MS = 3_000;
+export const FEED_NEWS_CHECK_MS = 12 * 60 * 1000;
+
+/**
+ * The newest page of a feed, kept beside the feed a reader is in. It has the shape of the feed and its key starts
+ * alike, so hiding a video or changing a subscription updates both, and it can take the feed's place as it is.
+ */
+export function newestFeedPageQueryOptions(filter = "all") {
+  return infiniteQueryOptions({
+    ...subscriptionFeedQueryOptions(filter),
+    queryKey: [...SUBSCRIPTION_FEED_KEY, "newest-page", filter],
+    staleTime: 60 * 1000,
+    gcTime: 0,
+    refetchInterval: (query) =>
+      query.state.data?.pages[0]?.refreshing ? FEED_NEWS_POLL_MS : FEED_NEWS_CHECK_MS,
+  });
+}
+
+export type FeedNews = { urls: string[]; more: boolean };
+
+export function feedNews(
+  shown: InfiniteData<SubscriptionFeedPage> | undefined,
+  newest: InfiniteData<SubscriptionFeedPage> | undefined,
+): FeedNews | null {
+  const page = newest?.pages[0];
+  if (!shown || !page) return null;
+  const known = new Set(shown.pages.flatMap((each) => each.videos.map((video) => video.url)));
+  const urls = page.videos.map((video) => video.url).filter((url) => !known.has(url));
+  if (urls.length === 0) return null;
+  return { urls, more: urls.length === page.videos.length && page.nextpage !== null };
+}
+
 export async function invalidateSubscriptionQueries(
   client: QueryClient,
   change: "subscriptions" | "groups" | "memberships" = "subscriptions",

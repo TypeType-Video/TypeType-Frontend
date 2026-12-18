@@ -484,6 +484,8 @@
   "nav_loading": "",
   "nav_signed_out": "",
   "ui_ranked_by_youtube": "",
+  "subscriptions_new_video": "新しい動画 1 件",
+  "subscriptions_new_videos": "新しい動画 {count} 件",
   "ui_click_the_browser_area_before_typing": "",
   "ui_api_errors": "",
   "ui_accepted_entries": "",
