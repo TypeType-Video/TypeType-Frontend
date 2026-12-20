@@ -1,7 +1,13 @@
 import type { InfiniteData } from "@tanstack/react-query";
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateProgress } from "../lib/api-collections";
-import { addHistory, clearHistory, fetchHistory, removeHistory } from "../lib/api-user";
+import {
+  addHistory,
+  clearHistory,
+  fetchHistory,
+  removeHistory,
+  removeHistoryViewing,
+} from "../lib/api-user";
 import { progressCacheScope } from "../lib/local-progress";
 import type { HistoryItem, ProgressItem } from "../types/user";
 import { useAuth } from "./use-auth";
@@ -65,7 +71,7 @@ export function useHistory(searchQuery = "") {
       if (!isAuthed) return;
       const cached = qc.getQueryData<{ pages: { items: HistoryItem[] }[] }>(historyKey(""));
       const existing = cached?.pages.flatMap((p) => p.items).find((h) => h.url === item.url);
-      if (existing) await removeHistory(existing.id);
+      if (existing) await removeHistoryViewing(existing.id);
       await addHistory(item);
     },
     onSuccess: () =>
