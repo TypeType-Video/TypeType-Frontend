@@ -59,6 +59,13 @@ export async function removeHistory(id: string): Promise<void> {
   if (!res.ok) throw new ApiError("Failed to remove history item", res.status);
 }
 
+export async function removeHistoryViewing(id: string): Promise<void> {
+  const res = await authed(`${BASE}/history/${encodeURIComponent(id)}?viewing=single`, {
+    method: "DELETE",
+  });
+  if (!res.ok) throw new ApiError("Failed to replace history item", res.status);
+}
+
 export async function clearHistory(): Promise<void> {
   const res = await authed(`${BASE}/history`, { method: "DELETE" });
   if (!res.ok) throw new ApiError("Failed to clear history", res.status);
