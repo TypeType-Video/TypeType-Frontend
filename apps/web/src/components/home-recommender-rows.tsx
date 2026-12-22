@@ -1,7 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useAuth } from "../hooks/use-auth";
 import { useCurrentSettings } from "../hooks/use-current-settings";
-import { useDrawnCards } from "../hooks/use-growing-count";
 import { useLatestValue } from "../hooks/use-latest-value";
 import { useVideoProgressMap } from "../hooks/use-progress";
 import { useRecommenderFeedback } from "../hooks/use-recommender-feedback";
@@ -16,7 +15,6 @@ import type { VideoStream } from "../types/stream";
 import { reasonLabel } from "./algorithm/algorithm-labels";
 import { HomeRecommenderCard } from "./home-recommender-card";
 import { HomeRefusedCard } from "./home-refused-card";
-import { VideoCardSkeleton } from "./video-card-skeleton";
 
 const ROW_VISIBLE = 12;
 const ROW_SLACK = 4;
@@ -37,7 +35,6 @@ export function HomeRecommenderRows({ rows: allRows, streams, flat = false }: Pr
   const profileId = me?.id ?? null;
   const { mutate: sendFeedback } = useRecommenderFeedback(false).send;
   const byUrl = useMemo(() => new Map(streams.map((stream) => [stream.id, stream])), [streams]);
-  const drawn = useDrawnCards(streams.length);
   const progressByUrl = useVideoProgressMap(streams);
   const refused = useRefusedVideosStore((state) =>
     profileId ? (state.refused[profileId] ?? EMPTY_REFUSED_VIDEOS) : EMPTY_REFUSED_VIDEOS,
@@ -139,8 +136,7 @@ export function HomeRecommenderRows({ rows: allRows, streams, flat = false }: Pr
             )}
             <div className={videoGridClassName(settings.videoGridColumns)}>
               {videos.map((stream) => {
-                placed += 1;
-                if (placed > drawn) return <VideoCardSkeleton key={stream.id} still />;
+                const index = placed++;
                 const refusal = refused[stream.id];
                 if (refusal)
                   return (
@@ -155,6 +151,7 @@ export function HomeRecommenderRows({ rows: allRows, streams, flat = false }: Pr
                 return (
                   <HomeRecommenderCard
                     key={stream.id}
+                    index={index}
                     stream={stream}
                     rowId={row.id}
                     relatedIn={relatedIn}

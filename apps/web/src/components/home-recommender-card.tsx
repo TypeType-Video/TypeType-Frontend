@@ -1,11 +1,14 @@
 import { ThumbsDown } from "lucide-react";
 import { memo, useCallback } from "react";
+import { useCardTurn } from "../hooks/use-card-turn";
 import { HiddenVideoPlaceContext } from "../lib/hidden-video-place";
 import { m } from "../paraglide/messages.js";
 import type { VideoStream } from "../types/stream";
 import { VideoCard } from "./video-card";
+import { VideoCardSkeleton } from "./video-card-skeleton";
 
 type Props = {
+  index: number;
   stream: VideoStream;
   rowId: string;
   relatedIn: (rowId: string) => VideoStream[];
@@ -16,6 +19,7 @@ type Props = {
 };
 
 export const HomeRecommenderCard = memo(function HomeRecommenderCard({
+  index,
   stream,
   rowId,
   relatedIn,
@@ -25,6 +29,8 @@ export const HomeRecommenderCard = memo(function HomeRecommenderCard({
   onNotForMe,
 }: Props) {
   const related = useCallback(() => relatedIn(rowId), [relatedIn, rowId]);
+  const { drawn } = useCardTurn(index);
+  if (!drawn) return <VideoCardSkeleton still />;
   return (
     <div className="group/card flex flex-col gap-1.5">
       <HiddenVideoPlaceContext value={inProgress ? "continue" : null}>

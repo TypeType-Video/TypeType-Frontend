@@ -2,7 +2,6 @@ import { useMemo } from "react";
 import { useBlockedFilter } from "../hooks/use-blocked-filter";
 import { useChannel } from "../hooks/use-channel";
 import { useDocumentTitle } from "../hooks/use-document-title";
-import { useDrawnCards } from "../hooks/use-growing-count";
 import { useVideoProgressMap } from "../hooks/use-progress";
 import { useSubscriptions } from "../hooks/use-subscriptions";
 import { isChannelNotAllowedError } from "../lib/allow-list-error";
@@ -12,6 +11,7 @@ import { parseFocusBlockError } from "../lib/focus-block-error";
 import { detectProvider } from "../lib/provider";
 import { videoProgressUrl } from "../lib/video-progress";
 import { m } from "../paraglide/messages.js";
+import { CardSlot } from "./card-slot";
 import { ChannelFilterBar } from "./channel-filter-bar";
 import { ChannelLoadError } from "./channel-load-error";
 import { ChannelPageHeader } from "./channel-page-header";
@@ -23,7 +23,6 @@ import { FocusBlockedCard } from "./focus-blocked-card";
 import { PageSpinner } from "./page-spinner";
 import { ScrollSentinel } from "./scroll-sentinel";
 import { VideoCard } from "./video-card";
-import { VideoCardSkeleton } from "./video-card-skeleton";
 import { VideoGridSkeleton } from "./video-grid-skeleton";
 
 type Props = {
@@ -66,7 +65,6 @@ export function ChannelPageContent({ sourceUrl, sort, searchQuery, tab, onNaviga
     return list;
   }, [filter, videos, isBilibili, sort]);
   const progressByUrl = useVideoProgressMap(visibleVideos);
-  const drawn = useDrawnCards(visibleVideos.length);
   const isInitialLoading = isLoading && !meta;
   const isReplacingVideos = isFetching && !isFetchingNextPage && visibleVideos.length === 0;
 
@@ -184,20 +182,13 @@ export function ChannelPageContent({ sourceUrl, sort, searchQuery, tab, onNaviga
                 <VideoGridSkeleton idPrefix="channel-replace" />
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8">
-                  {visibleVideos.slice(0, drawn).map((v, index) => (
-                    <div
-                      key={v.id}
-                      className="animate-card-pop-in"
-                      style={{ animationDelay: `${Math.min(index * 45, 270)}ms` }}
-                    >
+                  {visibleVideos.map((v, index) => (
+                    <CardSlot key={v.id} index={index}>
                       <VideoCard
                         stream={v}
                         progressMs={progressByUrl.get(videoProgressUrl(v))?.position}
                       />
-                    </div>
-                  ))}
-                  {visibleVideos.slice(drawn).map((v) => (
-                    <VideoCardSkeleton key={v.id} still />
+                    </CardSlot>
                   ))}
                 </div>
               )}

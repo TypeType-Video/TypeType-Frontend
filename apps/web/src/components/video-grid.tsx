@@ -1,15 +1,14 @@
 import { useMemo } from "react";
 import { useCurrentSettings } from "../hooks/use-current-settings";
-import { useDrawnCards } from "../hooks/use-growing-count";
 import { useLatestValue } from "../hooks/use-latest-value";
 import { useVideoProgressMap } from "../hooks/use-progress";
 import { videoGridClassName } from "../lib/layout-preferences";
 import { videoProgressUrl } from "../lib/video-progress";
 import type { VideoStream } from "../types/stream";
 import type { ProgressItem } from "../types/user";
+import { CardSlot } from "./card-slot";
 import { SelectableCardOverlay } from "./selectable-card-overlay";
 import { VideoCard } from "./video-card";
-import { VideoCardSkeleton } from "./video-card-skeleton";
 
 type VideoGridSelection = {
   selected: ReadonlySet<string>;
@@ -44,17 +43,12 @@ export function VideoGrid({
     return result;
   }, [streams]);
   const related = useLatestValue(unique);
-  const drawn = useDrawnCards(unique.length);
   const fetchedProgress = useVideoProgressMap(knownProgress ? NO_STREAMS : unique);
   const progressByUrl = knownProgress ?? fetchedProgress;
   return (
     <div className={videoGridClassName(settings.videoGridColumns)}>
-      {unique.slice(0, drawn).map((stream, index) => (
-        <div
-          key={stream.id}
-          className="relative animate-card-pop-in"
-          style={{ animationDelay: `${Math.min(index * 45, 270)}ms` }}
-        >
+      {unique.map((stream, index) => (
+        <CardSlot key={stream.id} index={index}>
           <VideoCard
             stream={stream}
             listId={listId}
@@ -69,10 +63,7 @@ export function VideoGrid({
               onToggle={() => selection.onToggle(stream)}
             />
           )}
-        </div>
-      ))}
-      {unique.slice(drawn).map((stream) => (
-        <VideoCardSkeleton key={stream.id} still />
+        </CardSlot>
       ))}
     </div>
   );
