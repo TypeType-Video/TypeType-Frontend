@@ -106,7 +106,7 @@ export function WatchPageSkeleton({
   ) : null;
   const relatedSkeleton = showRelated ? (
     relatedStreams.length > 0 ? (
-      <RelatedVideos streams={relatedStreams} />
+      <RelatedVideos streams={relatedStreams} videoUrl={videoUrl} />
     ) : (
       <div className="watch-related-list flex flex-col gap-3">
         {RELATED_KEYS.map((key) => (

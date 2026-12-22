@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useAfterFirstFrame } from "../hooks/use-after-first-frame";
 import { useBlockedFilter } from "../hooks/use-blocked-filter";
+import { useGrowingCount } from "../hooks/use-growing-count";
 import { useVideoProgressMap } from "../hooks/use-progress";
 import { useSettings } from "../hooks/use-settings";
 import { videoProgressUrl } from "../lib/video-progress";
@@ -37,6 +38,7 @@ export function RelatedVideos({ streams, isLoading = false, videoUrl = "" }: Pro
     [afterFirstFrame, filter, streams],
   );
   const progressByUrl = useVideoProgressMap(visible);
+  const drawn = useGrowingCount(visible.length);
   return (
     <div className="watch-related-list flex flex-col gap-3">
       <div className="watch-related-header">
@@ -44,7 +46,7 @@ export function RelatedVideos({ streams, isLoading = false, videoUrl = "" }: Pro
       </div>
       {isLoading || !afterFirstFrame
         ? SKELETON_KEYS.map((k) => <RelatedCardSkeleton key={k} size={settings.relatedVideoSize} />)
-        : visible.map((stream, index) => (
+        : visible.slice(0, drawn).map((stream, index) => (
             <div
               key={stream.id}
               className="animate-card-pop-in"
