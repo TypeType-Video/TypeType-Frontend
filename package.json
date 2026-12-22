@@ -20,6 +20,7 @@
     "dev:groups-fixture": "bun scripts/fixtures/subscription-groups.ts",
     "build": "bun run --cwd apps/web build",
     "check": "bun run localize && node scripts/check-localization.mjs && biome check .",
+    "check:first-load": "node scripts/check-first-load.mjs",
     "format": "biome format --write .",
     "knip": "knip",
     "sherif": "sherif",
