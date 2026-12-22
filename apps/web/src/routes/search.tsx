@@ -2,7 +2,7 @@ import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { useCallback } from "react";
 import { FamilyListEmptyState } from "../components/family-list-empty-state";
 import { ScrollSentinel } from "../components/scroll-sentinel";
-import { SearchFilterBar } from "../components/search-filter-bar";
+import { SearchFilterBar, SearchFilterBarSkeleton } from "../components/search-filter-bar";
 import { type SearchResultItem, SearchResultsGrid } from "../components/search-results-grid";
 import { VideoGridSkeleton } from "../components/video-grid-skeleton";
 import { useBlockedFilter } from "../hooks/use-blocked-filter";
@@ -112,6 +112,8 @@ function SearchPage() {
       onFiltersChange={setSearchFilters}
       onLiveChange={setLiveCategory}
     />
+  ) : filters.isPending ? (
+    <SearchFilterBarSkeleton />
   ) : null;
 
   if (isLoading)

@@ -1,18 +1,21 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useAuth } from "../hooks/use-auth";
 import { useBlockedFilter } from "../hooks/use-blocked-filter";
 import { useHistory } from "../hooks/use-history";
 import { useWatchedThreshold } from "../hooks/use-watched-threshold";
 import { HiddenVideoPlaceContext } from "../lib/hidden-video-place";
+import { hasLocalProgress } from "../lib/local-progress";
 import { isVideoInProgress } from "../lib/watch-progress";
 import { m } from "../paraglide/messages.js";
 import { ContinueCard } from "./continue-card";
+import { ContinueWatchingSkeleton } from "./continue-watching-skeleton";
 
 const MAX_ITEMS = 12;
 
 export function ContinueWatching() {
-  const { items } = useHistory();
-  const { isAuthed } = useAuth();
+  const { items, query } = useHistory();
+  const { isAuthed, me } = useAuth();
+  const [startedVideos] = useState(() => hasLocalProgress(me?.id));
   const { filter, settled } = useBlockedFilter();
   const watchedThreshold = useWatchedThreshold();
   const displayed = useMemo(
@@ -26,7 +29,10 @@ export function ContinueWatching() {
         .slice(0, MAX_ITEMS),
     [filter, items, watchedThreshold],
   );
-  if (!isAuthed || !settled || displayed.length === 0) return null;
+  if (!isAuthed) return null;
+  // The row keeps its place while it loads, so what is under it does not jump when it arrives.
+  if (query.isLoading || !settled) return startedVideos ? <ContinueWatchingSkeleton /> : null;
+  if (displayed.length === 0) return null;
 
   return (
     <section className="mt-2 flex flex-col gap-3 sm:mt-3">
