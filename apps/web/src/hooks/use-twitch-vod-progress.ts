@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { twitchVodProgressUrl } from "../lib/twitch-vod-progress-url";
 import { isVideoWatched } from "../lib/watch-progress";
-import { useProgress, useSaveProgress } from "./use-progress";
+import { isProgressCurrent, useProgress, useSaveProgress } from "./use-progress";
 import { useWatchProgressPersistence } from "./use-watch-progress-persistence";
 import { useWatchedThreshold } from "./use-watched-threshold";
 
@@ -39,7 +39,7 @@ export function useTwitchVodProgress(id: string, durationSec: number, recording 
   });
   const [resumeAt, setResumeAt] = useState<number | null>(null);
   const ready = vodResumeAt(
-    progress.isFetchedAfterMount,
+    isProgressCurrent(progress),
     progress.data?.position ?? 0,
     durationSec,
     recording,

@@ -43,7 +43,7 @@ type ProgressViewer = {
 // A position asked for at the click is still the right one when the watch page mounts a moment later.
 const FRESH_PROGRESS_MS = 5_000;
 
-function progressQueryOptions(videoUrl: string, viewer: ProgressViewer) {
+export function progressQueryOptions(videoUrl: string, viewer: ProgressViewer) {
   const { authReady, isAuthed, userId } = viewer;
   const queryScope = progressCacheScope(userId);
   const localCacheAvailable = authReady && (!isAuthed || Boolean(userId));
@@ -97,6 +97,11 @@ function progressQueryOptions(videoUrl: string, viewer: ProgressViewer) {
     refetchOnWindowFocus: false,
     enabled: localCacheAvailable && videoUrl.length > 0,
   });
+}
+
+/** Whether the saved position is the one of this visit: fetched, by this reader or by another a moment ago. */
+export function isProgressCurrent(query: Pick<UseQueryResult, "isFetched" | "isFetching">) {
+  return query.isFetched && !query.isFetching;
 }
 
 /** Asks for the saved position before the watch page does: the player waits for it to start. */
