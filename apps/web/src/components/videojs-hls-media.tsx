@@ -1,5 +1,6 @@
 import { type HlsJsAdapter, HlsJsVideo } from "@videojs/react/media/hlsjs-video";
 import { type ReactNode, useCallback, useMemo, useRef } from "react";
+import { useHlsFailure } from "../hooks/use-hls-failure";
 import { useLiveBreakNotice } from "../hooks/use-live-break-notice";
 import { useLowLatencySettle } from "../hooks/use-low-latency-settle";
 import { usePassingDecodeError } from "../hooks/use-passing-decode-error";
@@ -26,6 +27,7 @@ export default function VideoJsHlsMedia({
   startTime,
   mediaRef,
   mediaProps,
+  onFailure,
   children,
 }: Props) {
   const startRef = useRef(startTime);
@@ -43,6 +45,7 @@ export default function VideoJsHlsMedia({
   const onAdapter = useCallback((adapter: HlsJsAdapter | null) => {
     hlsAdapter.current = adapter;
   }, []);
+  useHlsFailure(hlsAdapter, onFailure);
   usePassingDecodeError(true, videoElement, hlsAdapter);
   useLiveBreakNotice(live && liveLatency, videoElement, hlsAdapter);
   useLowLatencySettle(live && liveLatency && lowLatency, src, videoElement, hlsAdapter);

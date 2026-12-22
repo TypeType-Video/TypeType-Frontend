@@ -22,6 +22,7 @@ type Props = {
   chaptersVtt?: string;
   mediaRef: (element: HTMLVideoElement | null) => void;
   mediaProps: VideoJsMediaProps;
+  onFailure: () => void;
 };
 
 function Tracks({
@@ -60,6 +61,7 @@ export function VideoJsMedia({
   chaptersVtt,
   mediaRef,
   mediaProps,
+  onFailure,
 }: Props) {
   const tracks = (
     <Tracks subtitles={subtitles} thumbnailVtt={thumbnailVtt} chaptersVtt={chaptersVtt} />
@@ -82,6 +84,7 @@ export function VideoJsMedia({
           startTime={startTime}
           mediaRef={mediaRef}
           mediaProps={mediaProps}
+          onFailure={onFailure}
         >
           {tracks}
         </HlsMedia>
@@ -90,7 +93,13 @@ export function VideoJsMedia({
     case "dash": {
       const DashMedia = PreloadableDashMedia.current();
       return (
-        <DashMedia src={source.src} provider={provider} mediaRef={mediaRef} mediaProps={mediaProps}>
+        <DashMedia
+          src={source.src}
+          provider={provider}
+          mediaRef={mediaRef}
+          mediaProps={mediaProps}
+          onFailure={onFailure}
+        >
           {tracks}
         </DashMedia>
       );

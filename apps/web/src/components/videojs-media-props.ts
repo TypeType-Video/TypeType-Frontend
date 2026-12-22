@@ -7,4 +7,5 @@ export type VideoJsMediaProps = Omit<VideoHTMLAttributes<HTMLVideoElement>, "pre
 export type VideoJsMediaElementProps = {
   mediaRef: (element: HTMLVideoElement | null) => void;
   mediaProps: VideoJsMediaProps;
+  onFailure: () => void;
 };

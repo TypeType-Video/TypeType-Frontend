@@ -148,6 +148,7 @@ export default function VideoJsVideoPlayer(props: VideoJsVideoPlayerProps) {
                   chaptersVtt={props.chaptersVtt}
                   mediaRef={mediaRef}
                   mediaProps={mediaProps}
+                  onFailure={() => props.onError?.(positionMs())}
                 />
                 <VideoJsAutoplay
                   enabled={autoplay && !sabr}
