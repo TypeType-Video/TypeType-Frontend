@@ -1,5 +1,6 @@
 import { m } from "../paraglide/messages.js";
 import { normalizeClientLocale } from "./client-locale";
+import { relativeTimeFormatter, shortDateFormatter } from "./intl-formatters";
 
 export function formatViews(views: number): string {
   if (views < 0) return "";
@@ -33,9 +34,7 @@ export function formatLikes(n: number): string {
 }
 
 function relativeLabel(unit: Intl.RelativeTimeFormatUnit, value: number, locale?: string): string {
-  const effective = normalizeClientLocale(locale) ?? "en";
-  const formatter = new Intl.RelativeTimeFormat(effective, { numeric: "auto" });
-  return formatter.format(value, unit);
+  return relativeTimeFormatter(normalizeClientLocale(locale) ?? "en").format(value, unit);
 }
 
 export function formatPublishedDate(
@@ -57,11 +56,7 @@ export function formatPublishedDate(
   if (uploadDate) {
     const parsed = new Date(uploadDate);
     if (Number.isNaN(parsed.getTime())) return uploadDate;
-    return parsed.toLocaleDateString(normalizeClientLocale(locale), {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
+    return shortDateFormatter(normalizeClientLocale(locale)).format(parsed);
   }
 
   return "";
@@ -71,10 +66,5 @@ export function formatExactDate(publishedAt: number | undefined, locale?: string
   if (!publishedAt || publishedAt <= 0) return "";
   const parsed = new Date(publishedAt);
   if (Number.isNaN(parsed.getTime())) return "";
-  const effective = normalizeClientLocale(locale);
-  return parsed.toLocaleDateString(effective, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
+  return shortDateFormatter(normalizeClientLocale(locale)).format(parsed);
 }
