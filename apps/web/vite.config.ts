@@ -3,10 +3,12 @@ import tailwindcss from "@tailwindcss/vite";
 import { TanStackRouterVite } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
+import { brandIcons, firstLoad, sharedFile } from "./first-load";
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   const apiTarget = env.VITE_DEV_PROXY_TARGET ?? "http://localhost:8080";
+  const first = firstLoad(`${import.meta.dirname}/src`);
   const liveTarget = env.VITE_DEV_LIVE_PROXY_TARGET ?? "http://localhost:8090";
 
   return {
@@ -18,6 +20,7 @@ export default defineConfig(({ mode }) => {
         strategy: ["localStorage", "preferredLanguage", "baseLocale"],
         emitTsDeclarations: true,
       }),
+      brandIcons(),
       react(),
       tailwindcss(),
     ],
@@ -25,16 +28,10 @@ export default defineConfig(({ mode }) => {
       rolldownOptions: {
         output: {
           // Paraglide compiles one module per message and lucide one per icon: each one shared by two pages became a
-          // file of a few hundred bytes, and a watch page start fetched and preloaded dozens of them.
+          // file of a few hundred bytes, and a watch page start fetched and preloaded dozens of them. What the first
+          // page needs is kept apart from the rest.
           codeSplitting: {
-            groups: [
-              {
-                name: "messages",
-                test: /paraglide[\\/]([^\\/]+[\\/])?messages[\\/]/,
-                minShareCount: 2,
-              },
-              { name: "icons", test: /lucide-react[\\/]/, minShareCount: 2 },
-            ],
+            groups: [{ name: (id) => sharedFile(id, first), minShareCount: 2 }],
           },
           // Content blockers drop files whose name starts like an advertisement's.
           chunkFileNames: (chunk) => `assets/${chunk.name.replace(/^ad-/, "interlude-")}-[hash].js`,

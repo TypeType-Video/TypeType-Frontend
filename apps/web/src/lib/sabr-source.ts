@@ -1,7 +1,7 @@
-import { isMseTypeSupported } from "@typetype/mse";
 import type { SabrQualityOption } from "../stores/sabr-quality-store";
 import type { AudioStreamItem, VideoStreamItem } from "../types/api";
 import type { VideoStream } from "../types/stream";
+import { isMediaTypeSupported } from "./media-type-support";
 import { type CodecFamily, codecFamily } from "./quality-utils";
 import { pickSabrAudio } from "./sabr-audio";
 import { qualityLimit, speedQuality } from "./sabr-preferred-quality";
@@ -35,7 +35,7 @@ function playableVideos(stream: VideoStream): VideoStreamItem[] {
 
 export function isSabrVideoSupported(
   video: VideoStreamItem,
-  supportsType = isMseTypeSupported,
+  supportsType = isMediaTypeSupported,
 ): boolean {
   if (!video.codec || !codecFamily(video.codec)) return false;
   return supportsType(`${video.mimeType}; codecs="${video.codec}"`);
@@ -47,7 +47,7 @@ const USUAL_CODECS = {
 };
 
 /** H.264 and AAC come first; the few browsers built without them start on the next codec. */
-export function missingUsualCodecs(supportsType = isMseTypeSupported): string[] {
+export function missingUsualCodecs(supportsType = isMediaTypeSupported): string[] {
   return Object.entries(USUAL_CODECS).flatMap(([name, type]) => (supportsType(type) ? [] : [name]));
 }
 

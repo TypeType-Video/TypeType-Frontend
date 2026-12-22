@@ -1,7 +1,7 @@
-import { isMseTypeSupported } from "@typetype/mse";
 import type { SabrAudioOption } from "../stores/sabr-audio-store";
 import type { AudioStreamItem } from "../types/api";
 import type { VideoStream } from "../types/stream";
+import { isMediaTypeSupported } from "./media-type-support";
 
 function normalizeLanguage(value: string | null | undefined): string {
   return value?.trim().toLowerCase().replace(/_/g, "-") ?? "";
@@ -19,7 +19,7 @@ function audioCandidates(stream: VideoStream): AudioStreamItem[] {
 
 function isMseAudioSupported(item: AudioStreamItem): boolean {
   if (!item.mimeType || !item.codec) return false;
-  return isMseTypeSupported(`${item.mimeType}; codecs="${item.codec}"`);
+  return isMediaTypeSupported(`${item.mimeType}; codecs="${item.codec}"`);
 }
 
 export function sabrAudioOptions(stream: VideoStream): SabrAudioOption[] {
