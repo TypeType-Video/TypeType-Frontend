@@ -9,8 +9,8 @@ import { ShortsProgress } from "./shorts-progress";
 const BUTTON =
   "flex size-10 shrink-0 touch-manipulation items-center justify-center rounded-full text-white transition-[background-color,scale] duration-150 hover:bg-white/15 active:scale-95";
 
-// The same light controls over both players: the pointer, a pause or the keyboard brings the top row, and only the
-// thin progress line stays while the Short plays.
+// The pointer, a pause or the keyboard brings the top row, and only the thin progress line stays while the
+// Short plays.
 export function ShortsControls({ children }: { children?: ReactNode }) {
   const engine = usePlayerEngine();
   const { paused, root } = usePlayerMedia();

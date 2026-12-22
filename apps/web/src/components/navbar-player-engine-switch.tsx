@@ -5,10 +5,18 @@ import { m } from "../paraglide/messages.js";
 
 export function NavbarPlayerEngineSwitch() {
   const { settings, update } = useSettings();
-  // Twitch plays in Video.js only, so on its pages the switch shows Video.js, locked.
-  const locked = useRouterState({
-    select: (state) => state.location.pathname.startsWith("/twitch"),
+  // Twitch and Shorts play in Video.js only, so on their pages the switch shows Video.js, locked.
+  const only = useRouterState({
+    select: ({ location }) =>
+      location.pathname.startsWith("/twitch")
+        ? "twitch"
+        : location.pathname.startsWith("/shorts")
+          ? "shorts"
+          : null,
   });
+  const locked = only !== null;
+  const reason =
+    only === "shorts" ? m.shell_videojs_locked_shorts() : m.shell_videojs_locked_twitch();
   const on = locked || settings.playerEngine === "videojs";
   return (
     <button
@@ -16,8 +24,8 @@ export function NavbarPlayerEngineSwitch() {
       role="switch"
       aria-checked={on}
       aria-disabled={locked}
-      aria-label={locked ? m.shell_videojs_locked_twitch() : m.shell_try_videojs()}
-      title={locked ? m.shell_videojs_locked_twitch() : m.settings_player_engine_description()}
+      aria-label={locked ? reason : m.shell_try_videojs()}
+      title={locked ? reason : m.settings_player_engine_description()}
       onClick={() => {
         if (!locked) update.mutate({ playerEngine: on ? "vidstack" : "videojs" });
       }}

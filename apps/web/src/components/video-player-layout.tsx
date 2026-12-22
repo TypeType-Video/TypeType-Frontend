@@ -23,7 +23,6 @@ import { PlayerTrackButton } from "./player-track-button";
 import { PlayerVolumeControl, PlayerVolumeSlider } from "./player-volume-control";
 import { QualitySelector } from "./quality-selector";
 import { SabrCurrentTime } from "./sabr-current-time";
-import { ShortsPlayerLayout } from "./shorts-player-layout";
 import { UnifiedTimeSlider } from "./unified-time-slider";
 import { WebFullscreenControl } from "./web-fullscreen-control";
 
@@ -32,7 +31,6 @@ const SMALL_LAYOUT_HEIGHT = 380;
 type Props = {
   audioOnly?: boolean;
   hideCinemaMode?: boolean;
-  layoutMode?: "default" | "shorts";
   audioUsesVideoProvider?: boolean;
   sabr?: boolean;
   sabrVideo?: HTMLVideoElement | null;
@@ -46,7 +44,6 @@ type Props = {
 export function VideoPlayerLayout({
   audioOnly = false,
   hideCinemaMode = false,
-  layoutMode = "default",
   audioUsesVideoProvider = false,
   sabr = false,
   sabrVideo = null,
@@ -62,10 +59,6 @@ export function VideoPlayerLayout({
   const translations = playerLayoutTranslations(locale);
 
   if (compact && !fullscreen) return <CompactPlayerControls video={sabrVideo} seeking={seeking} />;
-
-  if (layoutMode === "shorts") {
-    return <ShortsPlayerLayout sabr={sabr} originalAudioLocale={originalAudioLocale} />;
-  }
 
   if (audioOnly) {
     const timePair = (

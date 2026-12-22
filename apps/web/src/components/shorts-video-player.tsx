@@ -1,21 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import { useSettings } from "../hooks/use-settings";
 import { SabrPlaybackRatePreference } from "../lib/sabr-playback-rate-preference";
 import type { SabrPlaybackConfig } from "../lib/sabr-source";
-import { sabrMediaSrc } from "../lib/sabr-vidstack-loader";
-import { videoJsSourceFor } from "../lib/video-js-source";
-import type { MediaSrc } from "../lib/vidstack";
+import type { VideoJsSource } from "../lib/video-js-source";
 import { m } from "../paraglide/messages.js";
 import type { SubtitleItem } from "../types/api";
-import { PlayerDefaults, PlayerPlaybackSpeedDefault } from "./player-defaults";
-import { ShortsControls } from "./shorts-controls";
+import { LazyVideoJsVideoPlayer } from "./lazy-videojs-video-player";
 import { Toast } from "./toast";
-import { VideoPlayer } from "./video-player";
-import { VideoJsShortsPlayer } from "./videojs-shorts-player";
+import { VideoJsShortsControls } from "./videojs-shorts-skin";
+import { VideoJsTrackDefaults } from "./videojs-watch-defaults";
 
-type PlaybackProps = { config: SabrPlaybackConfig; src?: never } | { config?: null; src: MediaSrc };
-
-export type ShortsVideoPlayerProps = PlaybackProps & {
+type Props = {
+  source: VideoJsSource;
+  config: SabrPlaybackConfig | null;
   title?: string;
   poster?: string;
   subtitles?: SubtitleItem[];
@@ -25,7 +21,6 @@ export type ShortsVideoPlayerProps = PlaybackProps & {
   autoplay?: boolean;
   defaultAudioLanguage?: string;
   defaultPlaybackSpeed?: number;
-  preferOriginalLanguage?: boolean;
   originalAudioTrackId?: string | null;
   preferredDefaultAudioTrackId?: string | null;
   originalAudioLocale?: string | null;
@@ -36,9 +31,10 @@ export type ShortsVideoPlayerProps = PlaybackProps & {
   onEnded?: () => void;
 };
 
+// Shorts always play in Video.js, whichever player the viewer chose for the videos.
 export function ShortsVideoPlayer({
+  source,
   config,
-  src,
   title,
   poster,
   subtitles,
@@ -48,24 +44,16 @@ export function ShortsVideoPlayer({
   autoplay = true,
   defaultAudioLanguage,
   defaultPlaybackSpeed = 1,
-  preferOriginalLanguage,
   originalAudioTrackId,
   preferredDefaultAudioTrackId,
   originalAudioLocale,
   defaultSubtitleLanguage,
-  subtitlesEnabled,
+  subtitlesEnabled = false,
   onVolumeChange,
   onError,
   onEnded,
-}: ShortsVideoPlayerProps) {
+}: Props) {
   const [toast, setToast] = useState<string | null>(null);
-  const { settings } = useSettings();
-  const videoJs = videoJsSourceFor({
-    engine: settings.playerEngine,
-    source: src,
-    sabr: Boolean(config),
-    audioOnly: false,
-  });
   const playbackRate = useRef(new SabrPlaybackRatePreference(defaultPlaybackSpeed));
 
   useEffect(() => {
@@ -78,45 +66,13 @@ export function ShortsVideoPlayer({
     return () => clearTimeout(timer);
   }, [toast]);
 
-  if (videoJs) {
-    return (
-      <div className="absolute inset-0 bg-black">
-        <VideoJsShortsPlayer
-          {...(config ? { config } : { src: src as MediaSrc })}
-          source={videoJs}
-          playbackRate={playbackRate.current}
-          title={title}
-          poster={poster}
-          subtitles={subtitles}
-          initialVolume={initialVolume}
-          initialMuted={initialMuted}
-          settingsReady={settingsReady}
-          autoplay={autoplay}
-          defaultAudioLanguage={defaultAudioLanguage}
-          defaultPlaybackSpeed={defaultPlaybackSpeed}
-          originalAudioTrackId={originalAudioTrackId}
-          preferredDefaultAudioTrackId={preferredDefaultAudioTrackId}
-          originalAudioLocale={originalAudioLocale}
-          defaultSubtitleLanguage={defaultSubtitleLanguage}
-          subtitlesEnabled={subtitlesEnabled}
-          onVolumeChange={onVolumeChange}
-          onError={onError}
-          onEnded={onEnded}
-          onOriginalLanguageUnavailable={() => setToast(m.ui_original_audio_unavailable())}
-        />
-        <Toast message={toast} />
-      </div>
-    );
-  }
-
   return (
     <div className="absolute inset-0 bg-black">
-      <VideoPlayer
-        src={config ? sabrMediaSrc(config.videoId) : src}
+      <LazyVideoJsVideoPlayer
+        source={source}
+        src={source.src}
         sabrConfig={config}
         sabrPlaybackRatePreference={playbackRate.current}
-        layoutMode="shorts"
-        hideCinemaMode
         title={title}
         poster={poster}
         subtitles={subtitles}
@@ -124,26 +80,24 @@ export function ShortsVideoPlayer({
         initialMuted={initialMuted}
         settingsReady={settingsReady}
         autoplay={autoplay}
-        originalAudioLocale={originalAudioLocale}
+        defaultPlaybackSpeed={defaultPlaybackSpeed}
+        shorts
         className="shorts-video-player"
         mediaClassName="shorts-video-media"
         overlay={
           <>
-            <ShortsControls />
-            <PlayerDefaults
-              defaultAudioLanguage={defaultAudioLanguage}
-              preferOriginalLanguage={preferOriginalLanguage}
-              requireOriginalLanguage
-              onOriginalLanguageUnavailable={() => setToast(m.ui_original_audio_unavailable())}
-              originalAudioTrackId={originalAudioTrackId}
-              preferredDefaultAudioTrackId={preferredDefaultAudioTrackId}
-              originalAudioLocale={originalAudioLocale}
-              defaultSubtitleLanguage={defaultSubtitleLanguage}
+            <VideoJsShortsControls />
+            <VideoJsTrackDefaults
+              audio={{
+                forceOriginal: true,
+                originalId: originalAudioTrackId,
+                preferredId: preferredDefaultAudioTrackId,
+                originalLocale: originalAudioLocale,
+                preferredLanguage: defaultAudioLanguage,
+              }}
               subtitlesEnabled={subtitlesEnabled}
-            />
-            <PlayerPlaybackSpeedDefault
-              defaultPlaybackSpeed={defaultPlaybackSpeed}
-              preference={playbackRate.current}
+              subtitleLanguage={defaultSubtitleLanguage}
+              onOriginalLanguageUnavailable={() => setToast(m.ui_original_audio_unavailable())}
             />
           </>
         }

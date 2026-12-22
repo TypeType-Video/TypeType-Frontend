@@ -9,6 +9,7 @@ import {
 import { detectProvider } from "../lib/provider";
 import { shortsPlaybackSourceKind, shortsPlaybackState } from "../lib/shorts-playback-state";
 import { resolveManifestSrc } from "../lib/stream-src";
+import { type VideoJsSource, videoJsSource } from "../lib/video-js-source";
 import { toPublicWatchParam } from "../lib/watch-url";
 import { youtubeSessionReturnToForShorts } from "../lib/youtube-session-route";
 import { m } from "../paraglide/messages.js";
@@ -17,6 +18,8 @@ import type { SettingsItem } from "../types/user";
 import { ShortsError } from "./shorts-error";
 import { ShortsVideoPlayer } from "./shorts-video-player";
 import { YoutubeOpeningWait } from "./youtube-opening-wait";
+
+const SABR_SOURCE: VideoJsSource = { kind: "sabr", src: "" };
 
 type Props = {
   short: ReturnType<typeof useShortsStream>;
@@ -41,22 +44,23 @@ export function ShortsPlayback({ short, settings, settingsReady, onNext, onVolum
     audioLanguage,
     settings.preferOriginalLanguage,
   );
-  const manifestSrc =
+  const manifestSource =
     stream && !youtube
-      ? resolveManifestSrc(stream, false, false, {
-          compactAudioTracks: true,
-          preferredAudioLanguage: settings.preferOriginalLanguage ? undefined : audioLanguage,
-          preferOriginalLanguage: settings.preferOriginalLanguage,
-          maxCompactAudioTracks: 3,
-        })
+      ? videoJsSource(
+          resolveManifestSrc(stream, false, false, {
+            compactAudioTracks: true,
+            preferredAudioLanguage: settings.preferOriginalLanguage ? undefined : audioLanguage,
+            preferOriginalLanguage: settings.preferOriginalLanguage,
+            maxCompactAudioTracks: 3,
+          }),
+        )
       : null;
-  const sourceKind = shortsPlaybackSourceKind(provider, Boolean(sabrConfig), Boolean(manifestSrc));
-  const source =
-    sourceKind === "sabr" && sabrConfig
-      ? { config: sabrConfig }
-      : sourceKind === "manifest" && manifestSrc
-        ? { src: manifestSrc }
-        : null;
+  const sourceKind = shortsPlaybackSourceKind(
+    provider,
+    Boolean(sabrConfig),
+    Boolean(manifestSource),
+  );
+  const source = sourceKind === "sabr" ? SABR_SOURCE : manifestSource;
   const state = shortsPlaybackState({
     loading: short.loading,
     queryError: short.failed,
@@ -105,7 +109,8 @@ export function ShortsPlayback({ short, settings, settingsReady, onNext, onVolum
   return (
     <ShortsVideoPlayer
       key={`${sabrConfig?.key ?? stream.id}:${attempt}`}
-      {...source}
+      source={source}
+      config={sabrConfig}
       title={stream.title}
       poster={stream.thumbnail}
       subtitles={stream.subtitles}
@@ -115,7 +120,6 @@ export function ShortsPlayback({ short, settings, settingsReady, onNext, onVolum
       settingsReady={settingsReady}
       autoplay={settings.autoplay}
       defaultAudioLanguage={audioLanguage}
-      preferOriginalLanguage={settings.preferOriginalLanguage}
       originalAudioTrackId={getOriginalAudioTrackId(stream)}
       preferredDefaultAudioTrackId={getPreferredDefaultAudioTrackId(stream)}
       originalAudioLocale={getOriginalAudioLocale(stream)}

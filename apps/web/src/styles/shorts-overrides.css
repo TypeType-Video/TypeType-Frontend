@@ -86,9 +86,8 @@
   transition: opacity 120ms linear;
 }
 
-/* The player: one picture filling the frame, whichever engine draws it. */
+/* The player: one picture filling the frame. */
 .shorts-frame [data-player-root],
-.shorts-frame [data-media-provider],
 .shorts-frame .shorts-video-media,
 .shorts-frame video {
   width: 100%;
