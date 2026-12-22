@@ -1,9 +1,10 @@
-import { Clock3, MessageCircle, Share2, ThumbsDown, ThumbsUp } from "lucide-react";
+import { Bookmark, Forward, MessageSquareText, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useRef, useState } from "react";
 import { useAuth } from "../hooks/use-auth";
 import { useShareUrl } from "../hooks/use-share-url";
 import { useVideoReaction, type VideoReaction } from "../hooks/use-video-reaction";
 import { useWatchLaterPlaylist } from "../hooks/use-watch-later-playlist";
+import { formatLikes } from "../lib/format";
 import { shortsRouteKey, toPublicShortsUrl } from "../lib/shorts-route";
 import { toWatchLaterPayload } from "../lib/watch-later-mappers";
 import { m } from "../paraglide/messages.js";
@@ -13,19 +14,11 @@ import { ShortsActionButton } from "./shorts-action-button";
 
 type Props = {
   stream: VideoStream;
-  onOpenComments: () => void;
-  className?: string;
-  compact?: boolean;
-  showComments?: boolean;
+  commentsOpen: boolean;
+  onToggleComments?: () => void;
 };
 
-export function ShortsActions({
-  stream,
-  onOpenComments,
-  className,
-  compact,
-  showComments = true,
-}: Props) {
+export function ShortsActions({ stream, commentsOpen, onToggleComments }: Props) {
   const { isAuthed } = useAuth();
   const { copied, share } = useShareUrl();
   const [shareOpen, setShareOpen] = useState(false);
@@ -52,13 +45,13 @@ export function ShortsActions({
   }
 
   return (
-    <div className={`pointer-events-auto flex flex-col items-center gap-3 ${className ?? ""}`}>
+    <div className="shorts-actions">
       <ShortsActionButton
         icon={ThumbsUp}
         label={m.watch_like()}
+        caption={stream.likes && stream.likes > 0 ? formatLikes(stream.likes) : undefined}
         active={reaction === "like"}
         disabled={reactionPending}
-        compact={compact}
         onClick={() => pressThumb("like")}
       />
       <ShortsActionButton
@@ -66,32 +59,29 @@ export function ShortsActions({
         label={m.watch_dislike()}
         active={reaction === "dislike"}
         disabled={reactionPending}
-        compact={compact}
         onClick={() => pressThumb("dislike")}
       />
-      <ShortsActionButton
-        icon={Clock3}
-        label={m.portability_category_watch_later()}
-        stateLabel={savedForLater ? m.watch_saved_later() : m.watch_save()}
-        active={savedForLater}
-        disabled={watchLater.isPending}
-        compact={compact}
-        onClick={() => void toggleWatchLater()}
-      />
-      {showComments && (
+      {onToggleComments && (
         <ShortsActionButton
-          icon={MessageCircle}
+          icon={MessageSquareText}
           label={m.watch_comments()}
-          compact={compact}
-          onClick={onOpenComments}
+          expanded={commentsOpen}
+          onClick={onToggleComments}
         />
       )}
       <ShortsActionButton
+        icon={Bookmark}
+        label={m.portability_category_watch_later()}
+        caption={savedForLater ? m.watch_saved_later() : m.watch_save()}
+        active={savedForLater}
+        disabled={watchLater.isPending}
+        onClick={() => void toggleWatchLater()}
+      />
+      <ShortsActionButton
         buttonRef={shareAnchorRef}
-        icon={Share2}
+        icon={Forward}
         label={m.watch_share()}
-        stateLabel={copied ? m.ui_copied() : m.ui_link()}
-        compact={compact}
+        caption={copied ? m.ui_copied() : undefined}
         onClick={() => setShareOpen(true)}
       />
       {shareOpen && (

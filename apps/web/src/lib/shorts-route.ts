@@ -44,6 +44,20 @@ export function createShortsRouteEntry(value: string | undefined): VideoStream |
   };
 }
 
+// The address follows the Short on screen, so one that is already listed keeps its place: only a Short opened from
+// elsewhere is put ahead of the feed.
+export function addShortsRouteEntry(
+  entries: VideoStream[],
+  feed: VideoStream[],
+  targetUrl: string | undefined,
+): VideoStream[] {
+  const entry = createShortsRouteEntry(targetUrl);
+  if (!entry) return entries;
+  const key = shortsRouteKey(entry.id);
+  const listed = (item: VideoStream) => shortsRouteKey(item.id) === key;
+  return entries.some(listed) || feed.some(listed) ? entries : [...entries, entry];
+}
+
 export function mergeShortsRouteEntries(
   entries: VideoStream[],
   feed: VideoStream[],

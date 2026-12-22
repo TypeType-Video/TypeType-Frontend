@@ -3,6 +3,7 @@ import type {
   HomeRecommendationsResponse,
   SearchPageResponse,
   SubscriptionFeedPage,
+  VideoItem,
 } from "../types/api";
 import type { VideoStream } from "../types/stream";
 
@@ -20,27 +21,23 @@ export function parseNextPage(nextpage: string | null): number | undefined {
   return Number.isFinite(parsed) ? parsed : undefined;
 }
 
+// Channels take turns inside each page only: mixing the pages together would move the Shorts already on screen when
+// the next page arrives.
+const shortsOfPage = (items: VideoItem[]): VideoStream[] =>
+  interleaveByChannel(items.map(mapVideoItem).filter(isLikelyShort));
+
 export function fromRecommendations(
   pages: HomeRecommendationsResponse[] | undefined,
 ): VideoStream[] {
-  return (pages ?? [])
-    .flatMap((page) => page.items)
-    .map(mapVideoItem)
-    .filter(isLikelyShort);
+  return (pages ?? []).flatMap((page) => shortsOfPage(page.items));
 }
 
 export function fromSubscriptions(pages: SubscriptionFeedPage[] | undefined): VideoStream[] {
-  return (pages ?? [])
-    .flatMap((page) => page.videos)
-    .map(mapVideoItem)
-    .filter(isLikelyShort);
+  return (pages ?? []).flatMap((page) => shortsOfPage(page.videos));
 }
 
 export function fromDiscovery(pages: SearchPageResponse[] | undefined): VideoStream[] {
-  return (pages ?? [])
-    .flatMap((page) => page.items)
-    .map(mapVideoItem)
-    .filter(isLikelyShort);
+  return (pages ?? []).flatMap((page) => shortsOfPage(page.items));
 }
 
 export function dedupeShorts(streams: VideoStream[]): VideoStream[] {
@@ -52,7 +49,7 @@ export function dedupeShorts(streams: VideoStream[]): VideoStream[] {
   });
 }
 
-export function interleaveByChannel(streams: VideoStream[]): VideoStream[] {
+function interleaveByChannel(streams: VideoStream[]): VideoStream[] {
   const groups = new Map<string, VideoStream[]>();
   const order: string[] = [];
   for (const stream of streams) {
@@ -82,24 +79,21 @@ export function interleaveByChannel(streams: VideoStream[]): VideoStream[] {
   return out;
 }
 
+const SUBSCRIPTION_PLACES = [3, 7];
+
+// Two Shorts of followed channels join the first recommendations, at places that the next pages do not change.
 export function blendRecommendationsWithSubscriptions(
   recommendations: VideoStream[],
   subscriptions: VideoStream[],
 ): VideoStream[] {
   if (recommendations.length === 0) return subscriptions;
-
-  const recommendationIds = new Set(recommendations.map((stream) => stream.id));
-  const subscriptionCandidates = subscriptions.filter(
-    (stream) => !recommendationIds.has(stream.id),
-  );
-  if (subscriptionCandidates.length === 0) return recommendations;
-
-  const insertCount = Math.min(2, subscriptionCandidates.length);
+  const near = new Set(recommendations.slice(0, 8).map((stream) => stream.id));
   const blended = [...recommendations];
-  for (let i = 0; i < insertCount; i++) {
-    const segment = Math.floor(recommendations.length / (insertCount + 1));
-    const position = Math.min(blended.length, segment * (i + 1) + i);
-    blended.splice(position, 0, subscriptionCandidates[i]);
-  }
+  subscriptions
+    .filter((stream) => !near.has(stream.id))
+    .slice(0, SUBSCRIPTION_PLACES.length)
+    .forEach((stream, index) => {
+      blended.splice(SUBSCRIPTION_PLACES[index], 0, stream);
+    });
   return blended;
 }

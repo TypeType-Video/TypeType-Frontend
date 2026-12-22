@@ -10,7 +10,6 @@ import {
   fromDiscovery,
   fromRecommendations,
   fromSubscriptions,
-  interleaveByChannel,
   parseNextPage,
 } from "./shorts-feed-utils";
 import { useAuth } from "./use-auth";
@@ -85,7 +84,7 @@ export function useShortsFeed(): ShortsFeed {
         ? blendRecommendationsWithSubscriptions(recommendationShorts, fallbackShorts)
         : fallbackShorts
       : fromDiscovery(discovery.data?.pages);
-    return filter(interleaveByChannel(dedupeShorts(merged)));
+    return filter(dedupeShorts(merged));
   }, [
     isAuthed,
     hasRecommendationShorts,

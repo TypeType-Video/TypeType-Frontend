@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import {
+  addShortsRouteEntry,
   createShortsRouteEntry,
   mergeShortsRouteEntries,
   resolveShortsRouteTarget,
@@ -58,4 +59,15 @@ test("loads the direct route thumbnail through the instance proxy", () => {
 test("rejects unsupported direct route values", () => {
   expect(resolveShortsRouteTarget("not a video")).toBeNull();
   expect(createShortsRouteEntry("https://example.com/video/2-J9d2VbA6o")).toBeNull();
+});
+
+test("moving to a Short of the feed keeps the list in order", () => {
+  const url = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+  const feed = ["k5Z7sFwFF7Q", "myZ9kn9MIWQ", "QP5Fs3AYuWE"].map((id) => stream(url(id), id));
+  const opened = addShortsRouteEntry([], feed, "5sI0GF9YvW4");
+  const before = mergeShortsRouteEntries(opened, feed).map((item) => item.id);
+  const moved = addShortsRouteEntry(opened, feed, "QP5Fs3AYuWE");
+  expect(moved).toBe(opened);
+  expect(mergeShortsRouteEntries(moved, feed).map((item) => item.id)).toEqual(before);
+  expect(before[0]).toBe(url("5sI0GF9YvW4"));
 });
