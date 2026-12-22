@@ -53,7 +53,8 @@ export function ShortsCommentsList({ videoUrl }: { videoUrl: string }) {
           videoUrl={videoUrl}
         />
       ))}
-      <ScrollSentinel onIntersect={revealMore} enabled={hidden} root={root} />
+      {/* A new one after each step: still in view, the same one would never call again. */}
+      <ScrollSentinel key={renderCount} onIntersect={revealMore} enabled={hidden} root={root} />
       {isFetchingNextPage && <WatchCommentSkeleton />}
       <ScrollSentinel
         onIntersect={() => void fetchNextPage()}

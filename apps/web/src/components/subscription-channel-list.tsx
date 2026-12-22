@@ -59,7 +59,8 @@ export function SubscriptionChannelList({ subscriptions }: Props) {
           {m.ui_showing()} {visible.length} {m.admin_users_of()} {sorted.length} {m.ui_channels()}
         </div>
       )}
-      <ScrollSentinel enabled={hasMore} onIntersect={loadMore} />
+      {/* A new one after each step: still in view, the same one would never call again. */}
+      <ScrollSentinel key={visible.length} enabled={hasMore} onIntersect={loadMore} />
     </>
   );
 }
