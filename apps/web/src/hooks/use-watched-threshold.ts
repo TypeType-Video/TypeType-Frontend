@@ -1,5 +1,5 @@
-import { useSettings } from "./use-settings";
+import { useCurrentSettings } from "./use-current-settings";
 
 export function useWatchedThreshold(): number {
-  return useSettings().settings.watchedThresholdPercent;
+  return useCurrentSettings().settings.watchedThresholdPercent;
 }

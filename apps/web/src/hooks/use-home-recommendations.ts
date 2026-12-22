@@ -7,7 +7,7 @@ import type { HomeRecommendationsResponse } from "../types/api";
 import type { HomeRecommendationRow } from "../types/recommender";
 import type { VideoStream } from "../types/stream";
 import { useAuth } from "./use-auth";
-import { useSettings } from "./use-settings";
+import { useCurrentSettings } from "./use-current-settings";
 
 const WAIT_MS = 10_000;
 
@@ -41,7 +41,7 @@ function mergeRows(pages: HomeRecommendationsResponse[]): HomeRecommendationRow[
 export function useHomeRecommendations(): Result {
   const { authReady, isAuthed, me } = useAuth();
   const profileId = me?.id ?? null;
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const query = useInfiniteQuery({
     ...homeRecommendationsQueryOptions(settings.defaultService, profileId),
     enabled: authReady && isAuthed && profileId !== null && !settings.hideHomeRecommendations,

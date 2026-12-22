@@ -14,7 +14,7 @@ import {
 } from "./shorts-feed-utils";
 import { useAuth } from "./use-auth";
 import { useBlockedFilter } from "./use-blocked-filter";
-import { useSettings } from "./use-settings";
+import { useCurrentSettings } from "./use-current-settings";
 
 type ShortsFeed = {
   shorts: VideoStream[];
@@ -27,7 +27,7 @@ const SHORTS_QUERY = "shorts";
 
 export function useShortsFeed(): ShortsFeed {
   const { authReady, isAuthed } = useAuth();
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const { filter } = useBlockedFilter();
   const intent: RecommendationIntent = "auto";
 

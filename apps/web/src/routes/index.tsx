@@ -5,7 +5,11 @@ import { HomeFallbackSection } from "../components/home-fallback-section";
 import { HomeRecommendationsSection } from "../components/home-recommendations-section";
 import { HomeRecommenderWelcome } from "../components/home-recommender-welcome";
 import { useAuth } from "../hooks/use-auth";
-import { readCachedSettings, settingsQueryOptions, useSettings } from "../hooks/use-settings";
+import {
+  readCachedSettings,
+  settingsQueryOptions,
+  useCurrentSettings,
+} from "../hooks/use-current-settings";
 import {
   defaultLandingPath,
   isDefaultLandingRedirectPending,
@@ -20,7 +24,7 @@ import { useAuthStore } from "../stores/auth-store";
 
 function HomePage() {
   const { authReady, isAuthed, me } = useAuth();
-  const { settings, settingsReady } = useSettings();
+  const { settings, settingsReady } = useCurrentSettings();
   const [remembered] = useState(() => readSettingsCache(me?.id) !== null);
   const navigate = useNavigate();
   const target = defaultLandingPath(settings.defaultLandingPage);

@@ -1,6 +1,6 @@
 import { selectTextTrack, usePlayer } from "@videojs/react";
 import { useEffect, useRef } from "react";
-import { useSettings } from "../hooks/use-settings";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { pickSubtitleTrack } from "../lib/video-js-tracks";
 import { isEditableTarget } from "./player-hotkeys-utils";
 
@@ -10,7 +10,7 @@ const baseLanguage = (language: string) => language.toLowerCase().split("-")[0];
 // the first track written by hand. The Video.js toggle action did nothing while no track had been picked yet.
 export function VideoJsCaptionsHotkey() {
   const slice = usePlayer(selectTextTrack);
-  const preferred = useSettings().settings.defaultSubtitleLanguage;
+  const preferred = useCurrentSettings().settings.defaultSubtitleLanguage;
   const latest = useRef({ slice, preferred });
   latest.current = { slice, preferred };
 

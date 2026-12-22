@@ -1,5 +1,5 @@
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { useMobile } from "../hooks/use-mobile";
-import { useSettings } from "../hooks/use-settings";
 import { watchSecondaryPanelClassName } from "../lib/layout-preferences";
 import { activeStreamCollection, streamCollectionPlaylistItems } from "../lib/stream-collections";
 import { streamPartPlaylistItems } from "../lib/stream-parts";
@@ -42,7 +42,7 @@ export function WatchPageSkeleton({
 }: Props) {
   const isMobile = useMobile();
   const cinemaMode = useWatchLayoutStore((state) => state.cinemaMode);
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
 
   const currentWatchParam = currentParam ?? (stream ? toPublicWatchParam(stream.id) : "");
   const collection = stream?.collections

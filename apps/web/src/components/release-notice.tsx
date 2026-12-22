@@ -2,7 +2,7 @@ import { Sparkles } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useAuth } from "../hooks/use-auth";
-import { useSettings } from "../hooks/use-settings";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { markNoticeSeen, noticeSeen, RELEASE_NOTES_URL } from "../lib/release-notice";
 import { m } from "../paraglide/messages.js";
 import { ReleaseNoticeCommunity } from "./release-notice-community";
@@ -14,7 +14,7 @@ const PRIMARY_ACTION =
 
 // What the release brings, shown once per release after the page had a moment to settle.
 export function ReleaseNotice() {
-  const { settingsReady } = useSettings();
+  const { settingsReady } = useCurrentSettings();
   const { isAdmin } = useAuth();
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);

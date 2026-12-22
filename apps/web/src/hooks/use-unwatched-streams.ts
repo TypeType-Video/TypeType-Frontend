@@ -3,8 +3,8 @@ import { videoProgressUrl } from "../lib/video-progress";
 import { isVideoWatched } from "../lib/watch-progress";
 import type { VideoStream } from "../types/stream";
 import type { ProgressItem } from "../types/user";
+import { useCurrentSettings } from "./use-current-settings";
 import { useVideoProgress, type VideoProgress } from "./use-progress";
-import { useSettings } from "./use-settings";
 
 export type UnwatchedStreams = {
   streams: VideoStream[];
@@ -29,7 +29,7 @@ export function unwatchedStreams(
 }
 
 export function useUnwatchedStreams(streams: VideoStream[]): UnwatchedStreams {
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const enabled = settings.hideWatchedSubscriptionVideos;
   const threshold = settings.watchedThresholdPercent;
   const progress = useVideoProgress(streams);

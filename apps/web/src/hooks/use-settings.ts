@@ -1,30 +1,27 @@
 import {
   type MutateOptions,
   type QueryClient,
-  queryOptions,
   type UseMutationResult,
   useMutation,
-  useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import { useEffect, useRef } from "react";
 import { retryApiCall } from "../lib/api-retry";
-import { fetchSettings, updateSettings } from "../lib/api-user";
-import { EMPTY_CAPTION_STYLES } from "../lib/caption-styles";
-import { readStoredLandingSettings, syncStoredLandingSettings } from "../lib/default-landing";
-import { type ContentSnapshot, keepSameContent } from "../lib/same-content";
-import { readSettingsCache, writeSettingsCache } from "../lib/settings-cache";
+import { updateSettings } from "../lib/api-user";
+import { syncStoredLandingSettings } from "../lib/default-landing";
 import { SettingsWriteQueue } from "../lib/settings-write-queue";
-import { DEFAULT_SPONSORBLOCK_CATEGORY_ACTIONS } from "../lib/sponsorblock-settings";
 import type { SettingsItem } from "../types/user";
 import { useAuth } from "./use-auth";
+import {
+  type CurrentSettingsOptions,
+  DEFAULT_SETTINGS,
+  readCachedSettings,
+  settingsQueryOptions,
+  useCurrentSettings,
+  writeAudioOnlyPlayback,
+  writeCachedSettings,
+} from "./use-current-settings";
 
-const AUDIO_ONLY_STORAGE_KEY = "typetype-audio-only-playback";
 const writeQueues = new WeakMap<QueryClient, SettingsWriteQueue>();
-
-type UseSettingsOptions = {
-  forceAnonymous?: boolean;
-};
 
 type QueuedSettingsPatch = {
   id: number;
@@ -69,136 +66,15 @@ function getWriteQueue(client: QueryClient): SettingsWriteQueue {
   return queue;
 }
 
-const DEFAULTS: SettingsItem = {
-  defaultService: 0,
-  defaultLandingPage: "home",
-  defaultQuality: "auto",
-  defaultPlaybackSpeed: 1,
-  holdPlaybackSpeed: 2,
-  autoplay: true,
-  autoplayOnOpen: true,
-  autoplayCountdownSeconds: 10,
-  skipPlaylistAutoplayScreen: false,
-  hideUpcomingPlaylistVideos: false,
-  ambientLight: false,
-  ambientLightSpread: 100,
-  ambientLightBlur: 50,
-  ambientLightBrightness: 100,
-  audioOnlyPlayback: false,
-  videoGridColumns: 0,
-  relatedVideoSize: "default",
-  volume: 1,
-  muted: false,
-  notificationPopupsEnabled: true,
-  subtitlesEnabled: false,
-  defaultSubtitleLanguage: "",
-  defaultAudioLanguage: "",
-  preferOriginalLanguage: true,
-  enableHighQualityPlayback: true,
-  sponsorBlockMode: "auto_skip",
-  sponsorBlockCategoryActions: DEFAULT_SPONSORBLOCK_CATEGORY_ACTIONS,
-  sponsorBlockMinimumDuration: 0,
-  sponsorBlockShowCurrentSegment: true,
-  sponsorBlockShowChapters: false,
-  sponsorBlockShowFullVideoLabels: true,
-  sponsorBlockManualSkipOnFullVideo: true,
-  sponsorBlockSkipNonMusicOnlyOnMusicVideos: false,
-  sponsorBlockMuteInsteadOfSkip: false,
-  disableWatchHistory: false,
-  deArrowEnabled: false,
-  deArrowTitleMode: "dearrow",
-  deArrowThumbnailMode: "dearrow_or_random",
-  deArrowTrustMode: "accepted",
-  hideContinueWatching: false,
-  hideHomeRecommendations: false,
-  hideRelatedVideos: false,
-  hideEndScreens: false,
-  hideComments: false,
-  hideShorts: false,
-  hideSubscriptionLiveStreams: false,
-  hideSubscriptionUpcomingStreams: false,
-  hideMembersOnlyContent: false,
-  accessMode: "unrestricted",
-  captionStyles: EMPTY_CAPTION_STYLES,
-  seekbarIcon: "typetype",
-  seekbarIconUrl: "",
-  playerEngine: "videojs",
-  hideWatchedSubscriptionVideos: false,
-  watchedThresholdPercent: 0,
-  miniPlayerEnabled: true,
-  hideSearchShorts: true,
-  hideAiLabeledVideos: false,
-};
-
-function readAudioOnlyPlayback(): boolean | null {
-  const stored = localStorage.getItem(AUDIO_ONLY_STORAGE_KEY);
-  if (stored === "true") return true;
-  if (stored === "false") return false;
-  return null;
-}
-
-function writeAudioOnlyPlayback(value: boolean): void {
-  localStorage.setItem(AUDIO_ONLY_STORAGE_KEY, String(value));
-}
-
-export function readCachedSettings(userId?: string | null): SettingsItem {
-  return { ...DEFAULTS, ...readSettingsCache(userId) };
-}
-
-function writeCachedSettings(settings: SettingsItem, userId?: string | null): void {
-  writeSettingsCache(settings, userId);
-  syncStoredLandingSettings(settings.defaultLandingPage, settings.hideHomeRecommendations, userId);
-}
-
-function withLocalSettings(settings: SettingsItem, userId?: string | null): SettingsItem {
-  const audioOnlyPlayback = readAudioOnlyPlayback();
-  const storedLanding = readStoredLandingSettings(userId);
-  return {
-    ...settings,
-    ...(audioOnlyPlayback !== null ? { audioOnlyPlayback } : {}),
-    ...storedLanding,
-  };
-}
-
-export function settingsQueryOptions(userId: string | null) {
-  return queryOptions({
-    queryKey: ["settings", userId] as const,
-    queryFn: async () => {
-      const data = await fetchSettings();
-      writeCachedSettings(data, userId);
-      return data;
-    },
-    staleTime: 5 * 60 * 1000,
-  });
-}
-
-export function useSettings({ forceAnonymous = false }: UseSettingsOptions = {}) {
+/** The settings and the way to change them; what only reads them uses useCurrentSettings, which costs much less. */
+export function useSettings({ forceAnonymous = false }: CurrentSettingsOptions = {}) {
   const qc = useQueryClient();
   const writeQueue = getWriteQueue(qc);
-  const { authReady, isAuthed, me } = useAuth();
+  const { isAuthed, me } = useAuth();
+  const { query, settings, settingsReady } = useCurrentSettings({ forceAnonymous });
   const userId = me?.id ?? null;
   const useAccountSettings = isAuthed && !forceAnonymous;
   const { queryKey } = settingsQueryOptions(userId);
-  const settingsRef = useRef<ContentSnapshot<SettingsItem> | null>(null);
-
-  const query = useQuery({
-    ...settingsQueryOptions(userId),
-    enabled: authReady && useAccountSettings,
-    placeholderData: () => readCachedSettings(userId),
-  });
-
-  useEffect(() => {
-    if (query.data && !query.isPlaceholderData) {
-      writeCachedSettings(query.data, userId);
-    }
-  }, [query.data, query.isPlaceholderData, userId]);
-
-  const settingsReady =
-    forceAnonymous ||
-    (authReady && !isAuthed) ||
-    (query.isSuccess && !query.isPlaceholderData) ||
-    query.isError;
-
   const mutation = useMutation<SettingsItem, Error, QueuedSettingsPatch, SettingsMutationContext>({
     mutationFn: ({ id, base }) =>
       writeQueue.execute(
@@ -221,14 +97,14 @@ export function useSettings({ forceAnonymous = false }: UseSettingsOptions = {})
         syncStoredLandingSettings(patch.defaultLandingPage, patch.hideHomeRecommendations, userId);
       }
       const previous = qc.getQueryData<SettingsItem>(queryKey) ?? readCachedSettings(userId);
-      const next = { ...DEFAULTS, ...previous, ...patch };
+      const next = { ...DEFAULT_SETTINGS, ...previous, ...patch };
       writeCachedSettings(next, userId);
       qc.setQueryData<SettingsItem>(queryKey, next);
       return { patch };
     },
     onSuccess: (data, _variables, context) => {
       const current = qc.getQueryData<SettingsItem>(queryKey);
-      const next = { ...DEFAULTS, ...data, ...context?.patch, ...current };
+      const next = { ...DEFAULT_SETTINGS, ...data, ...context?.patch, ...current };
       writeCachedSettings(next, userId);
       qc.setQueryData<SettingsItem>(queryKey, next);
       if (
@@ -249,7 +125,7 @@ export function useSettings({ forceAnonymous = false }: UseSettingsOptions = {})
     // Without an account the settings query never runs, so its cache is empty: the stored copy is the base, or a
     // change would rewrite every other setting with its default.
     const base = {
-      ...DEFAULTS,
+      ...DEFAULT_SETTINGS,
       ...(qc.getQueryData<SettingsItem>(queryKey) ?? readCachedSettings(userId)),
     };
     const id = writeQueue.stage(normalizedPatch, base);
@@ -273,15 +149,6 @@ export function useSettings({ forceAnonymous = false }: UseSettingsOptions = {})
     mutate: (patch, options) => mutation.mutate(queuePatch(patch), mapOptions(options)),
     mutateAsync: (patch, options) => mutation.mutateAsync(queuePatch(patch), mapOptions(options)),
   };
-
-  const baseSettings = query.data ?? readCachedSettings(userId);
-  // The player reacts to a new settings object: a fresh copy on every render made the watch page
-  // and the persistent player re-render each other until React gave up.
-  settingsRef.current = keepSameContent(
-    settingsRef.current,
-    withLocalSettings(baseSettings ? { ...DEFAULTS, ...baseSettings } : DEFAULTS, userId),
-  );
-  const settings = settingsRef.current.value;
 
   return { query, update, settings, settingsReady };
 }

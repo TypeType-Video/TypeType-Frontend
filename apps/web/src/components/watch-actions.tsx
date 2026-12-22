@@ -1,8 +1,8 @@
 import { MessageCircle } from "lucide-react";
 import { useRef, useState } from "react";
 import { useAuth } from "../hooks/use-auth";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { useInterfaceLocale } from "../hooks/use-interface-locale";
-import { useSettings } from "../hooks/use-settings";
 import { useShareUrl } from "../hooks/use-share-url";
 import type { WatchAudioOnlyControls } from "../hooks/use-watch-audio-only-playback";
 import { prepareAudioSpectrum } from "../lib/audio-spectrum";
@@ -27,7 +27,7 @@ type Props = {
   audioOnly: WatchAudioOnlyControls;
 };
 export function WatchActions({ stream, audioOnly }: Props) {
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const { locale } = useInterfaceLocale();
   const { copied, share } = useShareUrl();
   const [playlistOpen, setPlaylistOpen] = useState(false);

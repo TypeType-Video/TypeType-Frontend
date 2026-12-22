@@ -6,8 +6,8 @@ import { detectProvider } from "../lib/provider";
 import { isUpcomingStream } from "../lib/upcoming-stream";
 import { useAuthStore } from "../stores/auth-store";
 import type { VideoStream } from "../types/stream";
+import { readCachedSettings } from "./use-current-settings";
 import { prefetchProgress } from "./use-progress";
-import { readCachedSettings } from "./use-settings";
 import { sabrBootstrapQueryOptions, streamQueryOptions } from "./use-stream";
 
 const PREFLIGHT_DELAY_MS = 600;

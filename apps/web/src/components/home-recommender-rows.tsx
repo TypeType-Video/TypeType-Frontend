@@ -1,9 +1,9 @@
 import { ThumbsDown } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { useAuth } from "../hooks/use-auth";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { useVideoProgressMap } from "../hooks/use-progress";
 import { useRecommenderFeedback } from "../hooks/use-recommender-feedback";
-import { useSettings } from "../hooks/use-settings";
 import { HiddenVideoPlaceContext } from "../lib/hidden-video-place";
 import { seenVideoLabels, visibleHomeRows } from "../lib/home-recommendation-rows";
 import { videoGridClassName } from "../lib/layout-preferences";
@@ -27,7 +27,7 @@ type Props = {
 };
 
 export function HomeRecommenderRows({ rows: allRows, streams, flat = false }: Props) {
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const rows = useMemo(
     () => visibleHomeRows(allRows, settings.hideContinueWatching),
     [allRows, settings.hideContinueWatching],

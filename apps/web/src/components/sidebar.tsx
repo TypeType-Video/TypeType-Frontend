@@ -1,10 +1,10 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
 import { useAuth } from "../hooks/use-auth";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { useInterfaceLocale } from "../hooks/use-interface-locale";
 import { useMobile } from "../hooks/use-mobile";
 import { useRecommenderAvailable } from "../hooks/use-recommender";
-import { useSettings } from "../hooks/use-settings";
 import { useSidebarLayout } from "../hooks/use-sidebar-layout";
 import { useTwitchEnabled } from "../hooks/use-twitch";
 import { getStoredAdminSection } from "../lib/admin-console-section";
@@ -53,7 +53,7 @@ export function Sidebar({ overlay = false }: Props) {
   const closeMobileSidebar = useUiStore((s) => s.closeMobileSidebar);
   const visualCollapsed = overlay ? false : collapsed;
   const { isAdmin, isAuthed, me, signOut } = useAuth();
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const recommenderAvailable = useRecommenderAvailable();
   const twitchEnabled = useTwitchEnabled();
   const loc = useRouterState({ select: (s) => s.location });

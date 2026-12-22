@@ -7,12 +7,12 @@ import { StreamError } from "../components/stream-error";
 import { WatchPageSkeleton } from "../components/watch-page-skeleton";
 import { WatchStreamError } from "../components/watch-stream-error";
 import { useAuth } from "../hooks/use-auth";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { useDocumentTitle } from "../hooks/use-document-title";
 import { useHistory } from "../hooks/use-history";
 import { useInstance } from "../hooks/use-instance";
 import { useLoadedComponent } from "../hooks/use-loaded-component";
 import { useProgress } from "../hooks/use-progress";
-import { useSettings } from "../hooks/use-settings";
 import { useSabrBootstrap, useStream } from "../hooks/use-stream";
 import { bilibiliSessionReturnToForWatch } from "../lib/bilibili-session-route";
 import { parseStartTime } from "../lib/parse-start-time";
@@ -51,7 +51,7 @@ function WatchPage() {
   const shortShareUrl = isYoutubeShortShareUrl(v);
   const { authReady, isAuthed } = useAuth();
   const { isPending: instancePending } = useInstance();
-  const { settings, settingsReady } = useSettings();
+  const { settings, settingsReady } = useCurrentSettings();
   const WatchLayout = useLoadedComponent(LazyWatchLayout);
   const navigationSnapshot = useWatchNavigationStore((state) => state.snapshot);
   const previewMatches =

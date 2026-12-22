@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { useAfterFirstFrame } from "../hooks/use-after-first-frame";
 import { useBlockedFilter } from "../hooks/use-blocked-filter";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { useGrowingCount } from "../hooks/use-growing-count";
 import { useVideoProgressMap } from "../hooks/use-progress";
-import { useSettings } from "../hooks/use-settings";
 import { videoProgressUrl } from "../lib/video-progress";
 import type { VideoStream } from "../types/stream";
 import { AutoplayToggle } from "./autoplay-toggle";
@@ -30,7 +30,7 @@ function uniqueStreams(streams: VideoStream[]): VideoStream[] {
 }
 
 export function RelatedVideos({ streams, isLoading = false, videoUrl = "" }: Props) {
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const { filter } = useBlockedFilter();
   const afterFirstFrame = useAfterFirstFrame(videoUrl);
   const visible = useMemo(

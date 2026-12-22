@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { useSettings } from "../hooks/use-settings";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { videoGridClassName } from "../lib/layout-preferences";
 import { m } from "../paraglide/messages.js";
 import { ScrollSentinel } from "./scroll-sentinel";
@@ -19,7 +19,7 @@ type Props<T> = {
 };
 
 export function TwitchGrid<T>(props: Props<T>) {
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   if (props.isLoading) return <VideoGridSkeleton idPrefix={props.idPrefix} />;
   if (props.isError && props.items.length === 0) {
     return <p className="py-16 text-center text-fg-muted text-sm">{m.twitch_load_error()}</p>;

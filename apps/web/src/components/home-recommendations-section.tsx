@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { useBlockedFilter } from "../hooks/use-blocked-filter";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { useHomeRecommendations } from "../hooks/use-home-recommendations";
-import { useSettings } from "../hooks/use-settings";
 import { shouldAutoLoadEmptyHomePage } from "../lib/home-recommendations-pagination";
 import { m } from "../paraglide/messages.js";
 import { type HomeLayout, useHomeLayoutStore } from "../stores/home-layout-store";
@@ -27,7 +27,7 @@ export function HomeRecommendationsSection() {
     fetchNextPage,
     pageCount,
   } = useHomeRecommendations();
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const layout = useHomeLayoutStore((state) => state.layout);
   const setLayout = useHomeLayoutStore((state) => state.setLayout);
   const { filter } = useBlockedFilter();

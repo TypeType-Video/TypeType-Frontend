@@ -1,5 +1,5 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { readCachedSettings, settingsQueryOptions } from "../hooks/use-settings";
+import { readCachedSettings, settingsQueryOptions } from "../hooks/use-current-settings";
 import { useAuthStore } from "../stores/auth-store";
 import { blockedQueries } from "./blocked-queries";
 import { historyQueryOptions, homeRecommendationsQueryOptions } from "./home-queries";

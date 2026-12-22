@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { useMobile } from "../hooks/use-mobile";
-import { useSettings } from "../hooks/use-settings";
 import type { WatchAudioOnlyControls } from "../hooks/use-watch-audio-only-playback";
 import { watchSecondaryPanelClassName } from "../lib/layout-preferences";
 import { useLiveChatStore } from "../lib/live-chat-store";
@@ -30,7 +30,7 @@ export function WatchSecondaryContent({
   onSeekTimestamp,
   audioOnly,
 }: Props) {
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const isMobile = useMobile();
   const liveChatOpen = useLiveChatStore((state) => state.open && state.videoId === stream.id);
   const chatEnded = useLiveChatStore((state) => state.endedVideoId === stream.id);

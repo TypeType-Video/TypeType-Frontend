@@ -14,12 +14,12 @@ import type { ChannelResultItem } from "../types/api";
 import type { PublicPlaylistInfo } from "../types/playlist";
 import { useAuth } from "./use-auth";
 import { useBlocked } from "./use-blocked";
-import { useSettings } from "./use-settings";
+import { useCurrentSettings } from "./use-current-settings";
 
 export function useBlockedFilter() {
   const { isAuthed } = useAuth();
   const { channels, videos, keywords } = useBlocked();
-  const { settings, settingsReady } = useSettings();
+  const { settings, settingsReady } = useCurrentSettings();
 
   const matcher = useMemo(
     () =>

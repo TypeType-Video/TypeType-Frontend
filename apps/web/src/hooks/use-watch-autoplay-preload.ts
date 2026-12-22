@@ -5,8 +5,8 @@ import { canRetryAutoplayPreload, shouldPreloadAutoplayTarget } from "../lib/aut
 import { resolveVideoCardSabrConfig } from "../lib/video-card-sabr-prewarm";
 import { toWatchSourceUrl } from "../lib/watch-url";
 import { useAuth } from "./use-auth";
+import { useCurrentSettings } from "./use-current-settings";
 import { useInstance } from "./use-instance";
-import { useSettings } from "./use-settings";
 import { streamQueryOptions } from "./use-stream";
 import type { AutoplayTarget } from "./use-watch-ended-navigation";
 
@@ -20,7 +20,7 @@ export function useWatchAutoplayPreload({ durationMs, enabled, target }: Args) {
   const queryClient = useQueryClient();
   const { authReady, isAuthed } = useAuth();
   const { isPending: instancePending } = useInstance();
-  const { settings, settingsReady } = useSettings();
+  const { settings, settingsReady } = useCurrentSettings();
   const preloadedRef = useRef(new Set<string>());
   const failedAtRef = useRef(new Map<string, number>());
   const activeRef = useRef<AbortController | null>(null);

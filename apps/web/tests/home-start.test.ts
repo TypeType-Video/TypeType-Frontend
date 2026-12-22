@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
 import { QueryClient } from "@tanstack/react-query";
-import { readCachedSettings } from "../src/hooks/use-settings";
+import { readCachedSettings } from "../src/hooks/use-current-settings";
 import { startHome } from "../src/lib/home-start";
 import { writeSettingsCache } from "../src/lib/settings-cache";
 import { useAuthStore } from "../src/stores/auth-store";

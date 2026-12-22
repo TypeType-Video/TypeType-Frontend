@@ -2,7 +2,7 @@ import { useCallback, useRef, useState } from "react";
 import { normalizeHoldPlaybackSpeed } from "../lib/playback-speed";
 import { usePlayerEngine } from "../lib/player-engine";
 import { HOLD_FAST_FORWARD_ATTRIBUTE } from "../lib/sabr-playback-rate-preference";
-import { useSettings } from "./use-settings";
+import { useCurrentSettings } from "./use-current-settings";
 
 const HOLD_DELAY_MS = 180;
 
@@ -17,7 +17,7 @@ type HoldFastForward = {
 
 export function useHoldFastForward(): HoldFastForward {
   const engine = usePlayerEngine();
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const [holding, setHolding] = useState(false);
   const [rate, setRateState] = useState(2);
   const timerRef = useRef<number | null>(null);

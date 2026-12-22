@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { useSettings } from "../hooks/use-settings";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import {
   type AmbientTuning,
   ambientBlurPx,
@@ -195,7 +195,7 @@ function AmbientLight({ tuning }: { tuning: AmbientTuning }) {
 
 // Lives at the app root so the light follows the player on every page, mini player included.
 export function AmbientLightHost({ disabled }: { disabled: boolean }) {
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   if (!settings.ambientLight || disabled) return null;
   return (
     <AmbientLight

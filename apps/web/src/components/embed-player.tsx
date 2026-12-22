@@ -1,4 +1,4 @@
-import { useSettings } from "../hooks/use-settings";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { videoJsSourceFor } from "../lib/video-js-source";
 import { LazyVideoJsVideoPlayer } from "./lazy-videojs-video-player";
 import { VideoPlayer } from "./video-player";
@@ -10,7 +10,7 @@ type Props = VideoPlayerProps & {
 };
 
 export function EmbedVideoPlayer({ playerKey, watchUrl, ...props }: Props) {
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const videoJs = videoJsSourceFor({
     engine: settings.playerEngine,
     source: props.src,

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { useVideoProgressMap } from "../hooks/use-progress";
-import { useSettings } from "../hooks/use-settings";
 import { videoGridClassName } from "../lib/layout-preferences";
 import { videoProgressUrl } from "../lib/video-progress";
 import type { VideoStream } from "../types/stream";
@@ -33,7 +33,7 @@ export function VideoGrid({
   selection,
   progressByUrl: knownProgress,
 }: VideoGridProps) {
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const unique = useMemo(() => {
     const seen = new Set<string>();
     const result: VideoStream[] = [];

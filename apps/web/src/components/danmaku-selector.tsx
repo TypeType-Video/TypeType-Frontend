@@ -1,6 +1,6 @@
 import { useRef } from "react";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { useInterfaceLocale } from "../hooks/use-interface-locale";
-import { useSettings } from "../hooks/use-settings";
 import { supportsBulletComments } from "../lib/provider";
 import type { DefaultLayoutIcon, MenuInstance } from "../lib/vidstack";
 import { DefaultMenuButton, DefaultMenuRadioGroup, Menu } from "../lib/vidstack";
@@ -19,7 +19,7 @@ type Props = {
 };
 
 export function DanmakuSelector({ supported }: Props) {
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const { locale } = useInterfaceLocale();
   const menuRef = useRef<MenuInstance>(null);
   const { on, speed, size, setSpeed, setSize } = useDanmakuStore();

@@ -20,14 +20,21 @@ function settingsCacheKey(userId?: string | null): string {
   return `${SETTINGS_CACHE_PREFIX}:${userScope(userId)}`;
 }
 
+let lastParsed: { key: string; raw: string; settings: Partial<SettingsItem> | null } | null = null;
+
 export function readSettingsCache(userId?: string | null): Partial<SettingsItem> | null {
   const target = storage();
   if (!target) return null;
   try {
-    const raw = target.getItem(settingsCacheKey(userId));
+    const key = settingsCacheKey(userId);
+    const raw = target.getItem(key);
     if (!raw) return null;
+    if (lastParsed?.key === key && lastParsed.raw === raw) return lastParsed.settings;
     const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === "object" ? (parsed as Partial<SettingsItem>) : null;
+    const settings =
+      parsed && typeof parsed === "object" ? (parsed as Partial<SettingsItem>) : null;
+    lastParsed = { key, raw, settings };
+    return settings;
   } catch {
     return null;
   }
