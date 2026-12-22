@@ -4,8 +4,6 @@ import { useCurrentSettings } from "../hooks/use-current-settings";
 import { pickSubtitleTrack } from "../lib/video-js-tracks";
 import { isEditableTarget } from "./player-hotkeys-utils";
 
-const baseLanguage = (language: string) => language.toLowerCase().split("-")[0];
-
 // C turns subtitles off when some show, and otherwise on in the preferred language, then the browser language, then
 // the first track written by hand. The Video.js toggle action did nothing while no track had been picked yet.
 export function VideoJsCaptionsHotkey() {
@@ -28,13 +26,10 @@ export function VideoJsCaptionsHotkey() {
         current.selectSubtitlesTrack(null);
         return;
       }
-      const wanted = language || navigator.language;
       const target =
         pickSubtitleTrack(tracks, true, language || undefined) ??
-        tracks.find((track) => baseLanguage(track.language) === baseLanguage(wanted)) ??
-        tracks.find((track) => !/auto/i.test(track.label)) ??
-        tracks[0];
-      current.selectSubtitlesTrack(target.id);
+        pickSubtitleTrack(tracks, true, undefined);
+      if (target) current.selectSubtitlesTrack(target.id);
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
