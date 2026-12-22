@@ -7,6 +7,9 @@ type ChatStatus = "connecting" | "live" | "reconnecting";
 export type ChatSnapshot = { chat: ChatState; status: ChatStatus };
 
 const MAX_BACKOFF_MS = 30_000;
+// A busy channel sends dozens of messages a second: drawing the list for each of them kept the page at work more than
+// half of the time.
+const SHOW_EVERY_MS = 200;
 
 type Stream = { snapshot: ChatSnapshot; listeners: Set<() => void>; controller: AbortController };
 
@@ -36,13 +39,25 @@ function open(login: string): Stream {
     controller: new AbortController(),
   };
   const { signal } = stream.controller;
+  let chat = EMPTY_CHAT;
+  let shownAt = Number.NEGATIVE_INFINITY;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const show = () => {
+    timer = undefined;
+    shownAt = performance.now();
+    update(stream, { chat });
+  };
+  signal.addEventListener("abort", () => clearTimeout(timer));
   const onData = (data: string) => {
     try {
-      const event = JSON.parse(data) as TwitchChatEvent;
-      update(stream, { status: "live", chat: applyChatEvent(stream.snapshot.chat, event) });
+      chat = applyChatEvent(chat, JSON.parse(data) as TwitchChatEvent);
     } catch {
       return;
     }
+    if (timer !== undefined) return;
+    const left = shownAt + SHOW_EVERY_MS - performance.now();
+    if (left <= 0) show();
+    else timer = setTimeout(show, left);
   };
   // A quiet channel can go minutes without an event: the stream being open again is what ends "reconnecting".
   const onOpen = () => {
