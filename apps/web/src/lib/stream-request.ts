@@ -11,10 +11,23 @@ export function streamEndpoint(url: string, knownLive = false, preview = false):
   return `${BASE}${path}?url=${encodeURIComponent(url)}${live}${preview ? "&intent=preview" : ""}`;
 }
 
-export function sabrBootstrapEndpoint(url: string, quality?: number): string | null {
+/** Where the player will start, and the usual codecs this browser lacks: the server prepares that very playback. */
+export type BootstrapStart = { linkSeconds?: number; savedMs?: number; without?: string[] };
+
+export function sabrBootstrapEndpoint(
+  url: string,
+  quality?: number,
+  start: BootstrapStart = {},
+): string | null {
   if (detectProvider(url) !== "youtube") return null;
   const asked = quality ? `&quality=${quality}` : "";
-  return `${BASE}/streams/youtube/sabr/bootstrap?url=${encodeURIComponent(url)}${LIVE_SABR}${asked}`;
+  const from = start.linkSeconds
+    ? `&t=${Math.floor(start.linkSeconds)}`
+    : start.savedMs
+      ? `&savedMs=${Math.round(start.savedMs)}`
+      : "";
+  const without = start.without?.length ? `&without=${start.without.join(",")}` : "";
+  return `${BASE}/streams/youtube/sabr/bootstrap?url=${encodeURIComponent(url)}${LIVE_SABR}${asked}${from}${without}`;
 }
 
 function providerStreamPath(provider: ReturnType<typeof detectProvider>, knownLive: boolean) {

@@ -58,7 +58,34 @@ export function qualityLimit(quality: string | undefined): number {
   return Number.isFinite(height) ? height : 720;
 }
 
+// The server prepares the playback at the quality sent with the bootstrap. The measured speed moves in between: a player
+// starting at another quality would open the video a second time.
+const PREPARED_QUALITY_MS = 60_000;
+const MAX_PREPARED_QUALITIES = 20;
+const prepared = new Map<string, { quality: string | undefined; at: number }>();
+
 /** The height the player starts at: sent with the bootstrap, so the server prepares that very playback. */
-export function bootstrapQuality(defaultQuality: string | undefined): number {
-  return qualityLimit(resolvePreferredSabrQuality(defaultQuality ?? "auto"));
+export function bootstrapQuality(
+  videoUrl: string,
+  defaultQuality: string | undefined,
+  now = Date.now(),
+): number {
+  const quality = resolvePreferredSabrQuality(defaultQuality ?? "auto");
+  prepared.delete(videoUrl);
+  prepared.set(videoUrl, { quality, at: now });
+  const oldest = prepared.size > MAX_PREPARED_QUALITIES ? prepared.keys().next().value : undefined;
+  if (oldest !== undefined) prepared.delete(oldest);
+  return qualityLimit(quality);
+}
+
+/** The quality a video starts at: the one the server prepared a moment ago when the setting is automatic. */
+export function startingSabrQuality(
+  videoUrl: string,
+  defaultQuality: string | undefined,
+  now = Date.now(),
+): string | undefined {
+  const kept = prepared.get(videoUrl);
+  if (defaultQuality?.toLowerCase() === "auto" && kept && now - kept.at < PREPARED_QUALITY_MS)
+    return kept.quality;
+  return resolvePreferredSabrQuality(defaultQuality);
 }

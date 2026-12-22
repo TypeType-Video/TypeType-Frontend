@@ -6,7 +6,7 @@ import { sanitizeVideoContext } from "./debug-sanitize";
 import { takeEarlyStreamResponse } from "./early-stream-response";
 import { beginPlaybackTrace } from "./playback-trace";
 import { requestWithSession } from "./session-request";
-import { sabrBootstrapEndpoint, streamEndpoint } from "./stream-request";
+import { type BootstrapStart, sabrBootstrapEndpoint, streamEndpoint } from "./stream-request";
 
 type StreamFetchMode = "anonymous_first" | "authenticated_first";
 
@@ -30,8 +30,9 @@ export async function fetchSabrBootstrap(
   mode: StreamFetchMode = "anonymous_first",
   signal?: AbortSignal,
   quality?: number,
+  start?: BootstrapStart,
 ): Promise<StreamResponse> {
-  const endpoint = sabrBootstrapEndpoint(url, quality);
+  const endpoint = sabrBootstrapEndpoint(url, quality, start);
   if (!endpoint) throw new Error("SABR bootstrap is only available for YouTube");
   return fetchStreamEndpoint(url, endpoint, mode, signal);
 }

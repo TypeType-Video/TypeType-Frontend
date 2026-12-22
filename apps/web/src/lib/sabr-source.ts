@@ -41,6 +41,16 @@ export function isSabrVideoSupported(
   return supportsType(`${video.mimeType}; codecs="${video.codec}"`);
 }
 
+const USUAL_CODECS = {
+  avc: 'video/mp4; codecs="avc1.4d401f"',
+  aac: 'audio/mp4; codecs="mp4a.40.2"',
+};
+
+/** H.264 and AAC come first; the few browsers built without them start on the next codec. */
+export function missingUsualCodecs(supportsType = isMseTypeSupported): string[] {
+  return Object.entries(USUAL_CODECS).flatMap(([name, type]) => (supportsType(type) ? [] : [name]));
+}
+
 function qualityLabel(video: VideoStreamItem): string {
   return video.resolution || (video.height > 0 ? `${video.height}p` : `itag ${video.itag}`);
 }

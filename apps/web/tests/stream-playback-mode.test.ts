@@ -46,4 +46,14 @@ test("asks YouTube, and nobody else, for the live qualities HLS leaves out", () 
 test("tells the bootstrap the quality the player will start at", () => {
   expect(sabrBootstrapEndpoint(VIDEO_URL, 720)).toEndWith("&liveSabr=true&quality=720");
   expect(sabrBootstrapEndpoint(VIDEO_URL)).not.toContain("quality=");
+  expect(sabrBootstrapEndpoint(VIDEO_URL, 720, { linkSeconds: 65, savedMs: 9_000 })).toEndWith(
+    "&quality=720&t=65",
+  );
+  expect(sabrBootstrapEndpoint(VIDEO_URL, 720, { savedMs: 9_000.4 })).toEndWith(
+    "&quality=720&savedMs=9000",
+  );
+  expect(sabrBootstrapEndpoint(VIDEO_URL, 720, { without: ["avc", "aac"] })).toEndWith(
+    "&quality=720&without=avc,aac",
+  );
+  expect(sabrBootstrapEndpoint(VIDEO_URL, 720, { without: [] })).toEndWith("&quality=720");
 });
