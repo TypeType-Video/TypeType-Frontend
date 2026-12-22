@@ -1,6 +1,7 @@
 import {
   type MutateOptions,
   type QueryClient,
+  queryOptions,
   type UseMutationResult,
   useMutation,
   useQuery,
@@ -144,7 +145,7 @@ export function readCachedSettings(userId?: string | null): SettingsItem {
   return { ...DEFAULTS, ...readSettingsCache(userId) };
 }
 
-export function writeCachedSettings(settings: SettingsItem, userId?: string | null): void {
+function writeCachedSettings(settings: SettingsItem, userId?: string | null): void {
   writeSettingsCache(settings, userId);
   syncStoredLandingSettings(settings.defaultLandingPage, settings.hideHomeRecommendations, userId);
 }
@@ -159,25 +160,31 @@ function withLocalSettings(settings: SettingsItem, userId?: string | null): Sett
   };
 }
 
+export function settingsQueryOptions(userId: string | null) {
+  return queryOptions({
+    queryKey: ["settings", userId] as const,
+    queryFn: async () => {
+      const data = await fetchSettings();
+      writeCachedSettings(data, userId);
+      return data;
+    },
+    staleTime: 5 * 60 * 1000,
+  });
+}
+
 export function useSettings({ forceAnonymous = false }: UseSettingsOptions = {}) {
   const qc = useQueryClient();
   const writeQueue = getWriteQueue(qc);
   const { authReady, isAuthed, me } = useAuth();
   const userId = me?.id ?? null;
   const useAccountSettings = isAuthed && !forceAnonymous;
-  const queryKey = ["settings", userId] as const;
+  const { queryKey } = settingsQueryOptions(userId);
   const settingsRef = useRef<ContentSnapshot<SettingsItem> | null>(null);
 
   const query = useQuery({
-    queryKey,
-    queryFn: async () => {
-      const data = await fetchSettings();
-      writeCachedSettings(data, userId);
-      return data;
-    },
+    ...settingsQueryOptions(userId),
     enabled: authReady && useAccountSettings,
     placeholderData: () => readCachedSettings(userId),
-    staleTime: 5 * 60 * 1000,
   });
 
   useEffect(() => {

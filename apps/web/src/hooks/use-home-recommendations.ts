@@ -1,15 +1,14 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { fetchHomeRecommendations, type RecommendationIntent } from "../lib/api-recommendations";
+import type { RecommendationIntent } from "../lib/api-recommendations";
+import { HOME_INTENT, homeRecommendationsQueryOptions } from "../lib/home-queries";
 import { mapVideoItem } from "../lib/mappers";
-import { profileScopedQueryKey } from "../lib/profile-scoped-query-key";
 import type { HomeRecommendationsResponse } from "../types/api";
 import type { HomeRecommendationRow } from "../types/recommender";
 import type { VideoStream } from "../types/stream";
 import { useAuth } from "./use-auth";
 import { useSettings } from "./use-settings";
 
-const PAGE_SIZE = 30;
 const WAIT_MS = 10_000;
 
 type Result = {
@@ -43,23 +42,9 @@ export function useHomeRecommendations(): Result {
   const { authReady, isAuthed, me } = useAuth();
   const profileId = me?.id ?? null;
   const { settings } = useSettings();
-  const intent: RecommendationIntent = "auto";
   const query = useInfiniteQuery({
-    queryKey: profileScopedQueryKey(
-      ["home-recommendations", "v2", settings.defaultService, intent],
-      profileId,
-    ),
-    queryFn: ({ pageParam }) =>
-      fetchHomeRecommendations(
-        settings.defaultService,
-        PAGE_SIZE,
-        pageParam as string | undefined,
-        intent,
-      ),
-    initialPageParam: undefined as string | undefined,
-    getNextPageParam: (last) => (last.hasMore ? (last.nextCursor ?? undefined) : undefined),
+    ...homeRecommendationsQueryOptions(settings.defaultService, profileId),
     enabled: authReady && isAuthed && profileId !== null && !settings.hideHomeRecommendations,
-    staleTime: 90 * 1000,
     // Server serves the standard page while the algorithm builds its own, and says so: the
     // home page is asked again until the algorithm's page is there.
     refetchInterval: (state) => (state.state.data?.pages[0]?.preparing === true ? WAIT_MS : false),
@@ -79,7 +64,7 @@ export function useHomeRecommendations(): Result {
     algorithm: query.data?.pages[0]?.algorithm ?? null,
     isPreparing,
     serviceId: settings.defaultService,
-    intent,
+    intent: HOME_INTENT,
     isLoading: query.isLoading,
     isError: query.isError,
     isFetchingNextPage: query.isFetchingNextPage,

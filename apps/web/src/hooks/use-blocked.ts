@@ -3,13 +3,11 @@ import {
   blockChannel,
   blockKeyword,
   blockVideo,
-  fetchBlockedChannels,
-  fetchBlockedKeywords,
-  fetchBlockedVideos,
   unblockChannel,
   unblockKeyword,
   unblockVideo,
 } from "../lib/api-collections";
+import { blockedQueries } from "../lib/blocked-queries";
 import { useAuth } from "./use-auth";
 
 type BlockChannelArgs = {
@@ -28,28 +26,15 @@ export function useBlocked() {
   const qc = useQueryClient();
   const { authReady, isAuthed, me } = useAuth();
   const owner = isAuthed ? (me?.id ?? "authenticated") : "signed-out";
-  const channelsKey = ["blocked-channels", owner] as const;
-  const keywordsKey = ["blocked-keywords", owner] as const;
-  const videosKey = ["blocked-videos", owner] as const;
+  const queries = blockedQueries(owner);
+  const channelsKey = queries.channels.queryKey;
+  const keywordsKey = queries.keywords.queryKey;
+  const videosKey = queries.videos.queryKey;
+  const enabled = authReady && isAuthed;
 
-  const channels = useQuery({
-    queryKey: channelsKey,
-    queryFn: fetchBlockedChannels,
-    enabled: authReady && isAuthed,
-    staleTime: 5 * 60 * 1000,
-  });
-  const videos = useQuery({
-    queryKey: videosKey,
-    queryFn: fetchBlockedVideos,
-    enabled: authReady && isAuthed,
-    staleTime: 5 * 60 * 1000,
-  });
-  const keywords = useQuery({
-    queryKey: keywordsKey,
-    queryFn: fetchBlockedKeywords,
-    enabled: authReady && isAuthed,
-    staleTime: 5 * 60 * 1000,
-  });
+  const channels = useQuery({ ...queries.channels, enabled });
+  const videos = useQuery({ ...queries.videos, enabled });
+  const keywords = useQuery({ ...queries.keywords, enabled });
 
   const addChannel = useMutation({
     mutationFn: ({ url, name, thumbnailUrl, global }: BlockChannelArgs) =>

@@ -13,7 +13,7 @@ const MAX_ITEMS = 12;
 export function ContinueWatching() {
   const { items } = useHistory();
   const { isAuthed } = useAuth();
-  const { filter } = useBlockedFilter();
+  const { filter, settled } = useBlockedFilter();
   const watchedThreshold = useWatchedThreshold();
   const displayed = useMemo(
     () =>
@@ -26,7 +26,7 @@ export function ContinueWatching() {
         .slice(0, MAX_ITEMS),
     [filter, items, watchedThreshold],
   );
-  if (!isAuthed || displayed.length === 0) return null;
+  if (!isAuthed || !settled || displayed.length === 0) return null;
 
   return (
     <section className="mt-2 flex flex-col gap-3 sm:mt-3">

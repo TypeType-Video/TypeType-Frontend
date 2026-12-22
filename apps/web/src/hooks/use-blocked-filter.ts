@@ -98,6 +98,7 @@ export function useBlockedFilter() {
     blockedChannelUrls: matcher.channelUrls,
     blockedKeywords: matcher.normalizedKeywords,
     blockedVideoUrls: matcher.videoUrls,
+    settled: !channels.isLoading && !videos.isLoading && !keywords.isLoading,
     ready: settingsReady && channels.isSuccess && videos.isSuccess && keywords.isSuccess,
   };
 }
