@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Play } from "lucide-react";
-import type { DragEvent } from "react";
+import { type DragEvent, memo } from "react";
+import { shallow } from "zustand/shallow";
 import { useDeArrowBranding } from "../hooks/use-dearrow";
 import { useFocusVisualFilter } from "../hooks/use-focus-visual-filter";
 import { proxyImage } from "../lib/proxy";
@@ -19,11 +20,19 @@ type Props = {
   isMobile: boolean;
   listId?: string;
   shuffle: string | undefined;
-  onDragStart: (event: DragEvent) => void;
-  onMove: (direction: number) => void;
+  onDragStart: (event: DragEvent, index: number) => void;
+  onMove: (index: number, direction: number) => void;
 };
 
-export function WatchPlaylistRow({
+// The list is rebuilt each time the watch page renders, with new objects for the same videos.
+export function sameRow(
+  { video, ...row }: Props,
+  { video: nextVideo, ...nextRow }: Props,
+): boolean {
+  return shallow(row, nextRow) && shallow(video, nextVideo);
+}
+
+export const WatchPlaylistRow = memo(function WatchPlaylistRow({
   video,
   index,
   total,
@@ -46,8 +55,8 @@ export function WatchPlaylistRow({
         isMobile={isMobile}
         index={index}
         total={total}
-        onDragStart={onDragStart}
-        onMove={onMove}
+        onDragStart={(event) => onDragStart(event, index)}
+        onMove={(direction) => onMove(index, direction)}
       />
       <Link
         to="/watch"
@@ -89,4 +98,4 @@ export function WatchPlaylistRow({
       </Link>
     </>
   );
-}
+}, sameRow);
