@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from "react";
+import { usePlayerStartVolume } from "../hooks/use-player-start-volume";
 import { useSabrPlayerState } from "../hooks/use-sabr-player-state";
 import { BILIBILI_FLV_VIDEO_PROVIDER_LOADERS } from "../lib/bilibili-flv-loader";
 import { isIosDevice } from "../lib/ios-device";
@@ -96,6 +97,7 @@ export function VideoPlayer({
     startTime,
   });
 
+  const startVolume = usePlayerStartVolume(activeSrc, settingsReady, initialVolume, initialMuted);
   const sabrState = useSabrPlayerState(Boolean(sabrConfig), handleProviderChange);
   const audioPosterVisible = audioOnly || sabrState.modeSwitching;
   useEffect(
@@ -117,6 +119,8 @@ export function VideoPlayer({
       {...(ios ? { "webkit-playsinline": "true" } : {})}
       autoPlay={sabrConfig ? false : autoplay}
       storage={null}
+      volume={startVolume.volume}
+      muted={startVolume.muted}
       title={title}
       poster={poster}
       onProviderChange={sabrState.handleProviderChange}
