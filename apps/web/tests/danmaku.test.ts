@@ -1,10 +1,11 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it, test } from "bun:test";
 import {
   argbToColor,
   displayDuration,
   isDanmakuPlaybackPaused,
   N_LANES,
   REGULAR_DISPLAY_MS,
+  thinBusySeconds,
 } from "../src/lib/danmaku";
 
 describe("danmaku utilities", () => {
@@ -85,4 +86,23 @@ describe("danmaku utilities", () => {
       isDanmakuPlaybackPaused({ pausedProp: false, videoWaiting: false, isStalled: false }),
     ).toBe(false);
   });
+});
+
+test("a second with too many comments keeps an even share of them", () => {
+  const at = (durationMs: number, position = "REGULAR") => ({ durationMs, position });
+  const busy = Array.from({ length: 300 }, (_, index) => at(5000 + index * 3));
+  const kept = thinBusySeconds([at(1000), ...busy, at(5500, "TOP"), at(9000)]);
+  const inBusySecond = kept.filter((c) => c.position === "REGULAR" && c.durationMs < 6000);
+  expect(inBusySecond.length).toBe(31);
+  expect(inBusySecond.filter((c) => c.durationMs >= 5450).length).toBe(15);
+  expect(kept.filter((c) => c.position === "TOP").length).toBe(1);
+  expect(kept.at(-1)?.durationMs).toBe(9000);
+});
+
+test("ordinary videos keep every comment", () => {
+  const comments = Array.from({ length: 300 }, (_, index) => ({
+    durationMs: index * 40,
+    position: "REGULAR",
+  }));
+  expect(thinBusySeconds(comments)).toEqual(comments);
 });
