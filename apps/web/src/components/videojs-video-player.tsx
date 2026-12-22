@@ -1,5 +1,4 @@
 import { I18nProvider } from "@videojs/react/i18n";
-import { VideoPlayer } from "@videojs/react/video";
 import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
 import { useInterfaceLocale } from "../hooks/use-interface-locale";
 import { usePolicyMutedSave } from "../hooks/use-policy-muted-save";
@@ -14,7 +13,6 @@ import type { VideoPlayerProps } from "./video-player-types";
 import { VideoJsAutoplay } from "./videojs-autoplay";
 import { VideoJsCaptionsHotkey } from "./videojs-captions-hotkey";
 import { VideoJsKeyboardFeedback } from "./videojs-keyboard-feedback";
-import { VideoJsLivePlayer } from "./videojs-live-player";
 import { VideoJsLiveSkin } from "./videojs-live-skin";
 import { VideoJsLiveStallWatchdog } from "./videojs-live-stall-watchdog";
 import { VideoJsMedia } from "./videojs-media";
@@ -23,6 +21,7 @@ import { VideoJsPlaybackTools } from "./videojs-playback-tools";
 import { VideoJsPlayerBridge } from "./videojs-player-bridge";
 import { VideoJsPlayerEngine } from "./videojs-player-engine";
 import { VideoJsPlayerMedia } from "./videojs-player-media";
+import { VideoJsLivePlayer, VideoJsOnDemandPlayer } from "./videojs-players";
 import { VideoJsRecoveryCover } from "./videojs-recovery-cover";
 import { VideoJsSabrEngine } from "./videojs-sabr-engine";
 import { VideoJsShortsSkin } from "./videojs-shorts-skin";
@@ -69,7 +68,7 @@ export default function VideoJsVideoPlayer(props: VideoJsVideoPlayerProps) {
   const { policyMuted, saveVolume } = usePolicyMutedSave(props.onVolumeChange);
   const live = streamType === "live";
   const followsLiveEdge = live && !props.liveRecording;
-  const Player = live ? VideoJsLivePlayer : VideoPlayer;
+  const Player = live ? VideoJsLivePlayer : VideoJsOnDemandPlayer;
   const captionStyles = props.captionStyles;
   useEffect(() => {
     if (root && captionStyles) applyCaptionStyles(root, captionStyles);
