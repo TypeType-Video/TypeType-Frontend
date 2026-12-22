@@ -15,6 +15,7 @@ type Props = {
   cinemaMode: boolean;
   stream: VideoStream;
   relatedStreams: VideoStream[];
+  relatedPending: boolean;
   showComments: boolean;
   playlistPanel?: ReactNode;
   onSeekTimestamp: (seconds: number) => void;
@@ -25,6 +26,7 @@ export function WatchSecondaryContent({
   cinemaMode,
   stream,
   relatedStreams,
+  relatedPending,
   showComments,
   playlistPanel,
   onSeekTimestamp,
@@ -57,28 +59,35 @@ export function WatchSecondaryContent({
       </div>
     ) : null;
   const hasPlaylistPanel = Boolean(playlistPanel);
-  const hasRelatedStreams = relatedStreams.length > 0;
+  const related =
+    relatedPending || relatedStreams.length > 0 ? (
+      <RelatedVideos
+        streams={relatedStreams}
+        isLoading={relatedStreams.length === 0}
+        videoUrl={stream.id}
+      />
+    ) : null;
   const panelClassName = watchSecondaryPanelClassName(
     settings.relatedVideoSize,
     showLiveChat && !isMobile,
   );
 
   if (!cinemaMode) {
-    if (!(hasPlaylistPanel || hasRelatedStreams || (liveChat && !isMobile))) return liveChatOverlay;
+    if (!(hasPlaylistPanel || related || (liveChat && !isMobile))) return liveChatOverlay;
 
     return (
       <>
         <div className={panelClassName}>
           {!isMobile && liveChat}
           {playlistPanel}
-          {hasRelatedStreams && <RelatedVideos streams={relatedStreams} videoUrl={stream.id} />}
+          {related}
         </div>
         {liveChatOverlay}
       </>
     );
   }
 
-  const hasSideContent = hasPlaylistPanel || hasRelatedStreams || Boolean(liveChat && !isMobile);
+  const hasSideContent = hasPlaylistPanel || related !== null || Boolean(liveChat && !isMobile);
   const metaContainerClassName = getWatchSecondaryMetaContainerClass(hasSideContent);
 
   return (
@@ -96,7 +105,7 @@ export function WatchSecondaryContent({
           <div className={panelClassName}>
             {!isMobile && liveChat}
             {playlistPanel}
-            {hasRelatedStreams && <RelatedVideos streams={relatedStreams} videoUrl={stream.id} />}
+            {related}
           </div>
         )}
       </div>

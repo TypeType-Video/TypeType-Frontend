@@ -7,6 +7,8 @@ export type WatchLayoutProps = {
   navigating: boolean;
   list?: string;
   shuffle?: string;
+  /** The related videos are on their way: their column keeps its place. */
+  relatedPending: boolean;
   streamLoadedAt: number;
   onStreamExpired: () => void;
 };

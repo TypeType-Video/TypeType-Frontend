@@ -41,6 +41,7 @@ export function WatchLayout({
   navigating,
   list,
   shuffle,
+  relatedPending,
   streamLoadedAt,
   onStreamExpired,
 }: WatchLayoutProps) {
@@ -65,6 +66,7 @@ export function WatchLayout({
     stream,
     settings.defaultService,
     settings.hideRelatedVideos,
+    relatedPending,
     filter,
   );
   const playlist = useWatchPlaylist(
@@ -149,9 +151,10 @@ export function WatchLayout({
     navigating,
     playbackIntent: playerEvents.playbackIntent,
   });
+  const hasRelated = relatedStreams.length > 0 || relatedPending;
   const classes = getWatchLayoutClasses(
     cinemaMode,
-    Boolean(!isMobile && (sidePanel || relatedStreams.length > 0 || liveChat.open)),
+    Boolean(!isMobile && (sidePanel || hasRelated || liveChat.open)),
     webFullscreen,
   );
   const secondaryContent = (
@@ -159,6 +162,7 @@ export function WatchLayout({
       cinemaMode={cinemaMode}
       stream={displayStream}
       relatedStreams={relatedStreams}
+      relatedPending={relatedPending}
       showComments={!settings.hideComments}
       playlistPanel={isMobile ? null : sidePanel}
       onSeekTimestamp={(seconds) => seekRef.current?.(seconds)}
@@ -208,7 +212,7 @@ export function WatchLayout({
         hideComments={settings.hideComments}
         mobilePanel={isMobile ? sidePanel : null}
         mobileSecondaryContent={
-          isMobile && !cinemaMode && !webFullscreen && (relatedStreams.length > 0 || liveChat.open)
+          isMobile && !cinemaMode && !webFullscreen && (hasRelated || liveChat.open)
             ? secondaryContent
             : null
         }

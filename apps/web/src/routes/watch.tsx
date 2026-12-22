@@ -94,6 +94,9 @@ function WatchPage() {
     publicParam,
     previewRelated,
   );
+  // After a first refusal the wait may be long: the recommendations of the account take the place.
+  const relatedPending =
+    showRelated && !fullStream && streamQuery.isFetching && streamQuery.failureCount === 0;
   const shortContentHidden =
     activeStream !== undefined && isShortFormContentHidden(activeStream, settings.hideShorts);
   useDocumentTitle(activeStream?.title ?? previewStream?.title);
@@ -264,6 +267,7 @@ function WatchPage() {
             navigating={navigating}
             list={list}
             shuffle={shuffle}
+            relatedPending={relatedPending}
             streamLoadedAt={streamQuery.isPlaceholderData ? 0 : streamQuery.dataUpdatedAt}
             onStreamExpired={() => void streamQuery.refetch()}
           />
