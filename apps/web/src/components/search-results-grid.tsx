@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useLatestValue } from "../hooks/use-latest-value";
 import { useVideoProgressMap } from "../hooks/use-progress";
 import { videoProgressUrl } from "../lib/video-progress";
 import type { ChannelResultItem } from "../types/api";
@@ -21,17 +22,15 @@ function itemKey(item: SearchResultItem): string {
 
 function ItemCard({
   item,
-  relatedStreams,
+  related,
   progressMs,
 }: {
   item: SearchResultItem;
-  relatedStreams: VideoStream[];
+  related: () => VideoStream[];
   progressMs?: number;
 }) {
   if (item.kind === "video")
-    return (
-      <VideoCard stream={item.stream} relatedStreams={relatedStreams} progressMs={progressMs} />
-    );
+    return <VideoCard stream={item.stream} related={related} progressMs={progressMs} />;
   if (item.kind === "channel") return <SearchChannelCard channel={item.channel} />;
   return <PublicPlaylistCard playlist={item.playlist} />;
 }
@@ -45,6 +44,7 @@ export function SearchResultsGrid({ items }: Props) {
     () => items.flatMap((item) => (item.kind === "video" ? [item.stream] : [])),
     [items],
   );
+  const related = useLatestValue(relatedStreams);
   const progressByUrl = useVideoProgressMap(relatedStreams);
 
   const hasTopChannelBanner =
@@ -74,7 +74,7 @@ export function SearchResultsGrid({ items }: Props) {
                 className="animate-card-pop-in"
                 style={{ animationDelay: `${Math.min(index * 45, 270)}ms` }}
               >
-                <ItemCard item={item} relatedStreams={relatedStreams} />
+                <ItemCard item={item} related={related} />
               </div>
             ))}
           </div>
@@ -88,7 +88,7 @@ export function SearchResultsGrid({ items }: Props) {
               >
                 <ItemCard
                   item={item}
-                  relatedStreams={relatedStreams}
+                  related={related}
                   progressMs={
                     item.kind === "video"
                       ? progressByUrl.get(videoProgressUrl(item.stream))?.position

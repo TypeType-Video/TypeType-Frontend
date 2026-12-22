@@ -22,12 +22,12 @@ import { WatchedBadge } from "./watched-badge";
 
 type Props = {
   stream: VideoStream;
-  relatedStreams?: VideoStream[];
+  related?: () => VideoStream[];
   size?: "default" | "large";
   progressMs?: number;
 };
 
-function RelatedCardComponent({ stream, relatedStreams, size = "default", progressMs = 0 }: Props) {
+function RelatedCardComponent({ stream, related, size = "default", progressMs = 0 }: Props) {
   const locale = useClientLocale();
   const watchedThreshold = useWatchedThreshold();
   const thumbnailClassName = relatedVideoThumbnailClassName(size);
@@ -53,7 +53,7 @@ function RelatedCardComponent({ stream, relatedStreams, size = "default", progre
         search={watchRouteSearch(stream.id)}
         preload="intent"
         className={`relative ${thumbnailClassName} aspect-video rounded-md overflow-hidden bg-surface-strong flex-shrink-0`}
-        onClick={() => setNavigation(stream, relatedStreams)}
+        onClick={() => setNavigation(stream, related?.())}
       >
         <img
           src={thumbnail}
@@ -94,7 +94,7 @@ function RelatedCardComponent({ stream, relatedStreams, size = "default", progre
           search={watchRouteSearch(stream.id)}
           preload="intent"
           className="watch-related-title text-sm font-medium text-fg line-clamp-2 leading-snug [overflow-wrap:anywhere] hover:text-fg-strong"
-          onClick={() => setNavigation(stream, relatedStreams)}
+          onClick={() => setNavigation(stream, related?.())}
         >
           {title}
         </Link>

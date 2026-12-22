@@ -3,6 +3,7 @@ import { useAfterFirstFrame } from "../hooks/use-after-first-frame";
 import { useBlockedFilter } from "../hooks/use-blocked-filter";
 import { useCurrentSettings } from "../hooks/use-current-settings";
 import { useGrowingCount } from "../hooks/use-growing-count";
+import { useLatestValue } from "../hooks/use-latest-value";
 import { useVideoProgressMap } from "../hooks/use-progress";
 import { videoProgressUrl } from "../lib/video-progress";
 import type { VideoStream } from "../types/stream";
@@ -38,6 +39,7 @@ export function RelatedVideos({ streams, isLoading = false, videoUrl = "" }: Pro
     [afterFirstFrame, filter, streams],
   );
   const progressByUrl = useVideoProgressMap(visible);
+  const related = useLatestValue(visible);
   const drawn = useGrowingCount(visible.length);
   return (
     <div className="watch-related-list flex flex-col gap-3">
@@ -54,7 +56,7 @@ export function RelatedVideos({ streams, isLoading = false, videoUrl = "" }: Pro
             >
               <RelatedCard
                 stream={stream}
-                relatedStreams={visible}
+                related={related}
                 size={settings.relatedVideoSize}
                 progressMs={progressByUrl.get(videoProgressUrl(stream))?.position}
               />

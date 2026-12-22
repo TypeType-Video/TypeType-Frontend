@@ -75,19 +75,23 @@ export function useSubscriptionFeed(
     }
   }, [query.error, queryClient, filter, order]);
 
+  const withAvatar = useMemo(() => {
+    const completed = new WeakMap<VideoStream, VideoStream>();
+    return (video: VideoStream): VideoStream => {
+      const avatar = video.channelAvatar || avatarMap.get(video.channelUrl ?? "");
+      if (!avatar || avatar === video.channelAvatar) return video;
+      const known = completed.get(video) ?? { ...video, channelAvatar: avatar };
+      completed.set(video, known);
+      return known;
+    };
+  }, [avatarMap]);
+
   const streams = useMemo(
     () =>
       (query.data?.pages ?? [])
         .flatMap((page) => page.videos)
-        .map((video) => {
-          const mapped = mapVideoItem(video);
-          if (!mapped.channelAvatar && mapped.channelUrl) {
-            const avatar = avatarMap.get(mapped.channelUrl);
-            if (avatar) return { ...mapped, channelAvatar: avatar };
-          }
-          return mapped;
-        }),
-    [query.data, avatarMap],
+        .map((video) => withAvatar(mapVideoItem(video))),
+    [query.data, withAvatar],
   );
 
   return {

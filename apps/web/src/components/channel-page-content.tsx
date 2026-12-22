@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useBlockedFilter } from "../hooks/use-blocked-filter";
 import { useChannel } from "../hooks/use-channel";
 import { useDocumentTitle } from "../hooks/use-document-title";
+import { useDrawnCards } from "../hooks/use-growing-count";
 import { useVideoProgressMap } from "../hooks/use-progress";
 import { useSubscriptions } from "../hooks/use-subscriptions";
 import { isChannelNotAllowedError } from "../lib/allow-list-error";
@@ -22,6 +23,7 @@ import { FocusBlockedCard } from "./focus-blocked-card";
 import { PageSpinner } from "./page-spinner";
 import { ScrollSentinel } from "./scroll-sentinel";
 import { VideoCard } from "./video-card";
+import { VideoCardSkeleton } from "./video-card-skeleton";
 import { VideoGridSkeleton } from "./video-grid-skeleton";
 
 type Props = {
@@ -64,6 +66,7 @@ export function ChannelPageContent({ sourceUrl, sort, searchQuery, tab, onNaviga
     return list;
   }, [filter, videos, isBilibili, sort]);
   const progressByUrl = useVideoProgressMap(visibleVideos);
+  const drawn = useDrawnCards(visibleVideos.length);
   const isInitialLoading = isLoading && !meta;
   const isReplacingVideos = isFetching && !isFetchingNextPage && visibleVideos.length === 0;
 
@@ -181,7 +184,7 @@ export function ChannelPageContent({ sourceUrl, sort, searchQuery, tab, onNaviga
                 <VideoGridSkeleton idPrefix="channel-replace" />
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8">
-                  {visibleVideos.map((v, index) => (
+                  {visibleVideos.slice(0, drawn).map((v, index) => (
                     <div
                       key={v.id}
                       className="animate-card-pop-in"
@@ -192,6 +195,9 @@ export function ChannelPageContent({ sourceUrl, sort, searchQuery, tab, onNaviga
                         progressMs={progressByUrl.get(videoProgressUrl(v))?.position}
                       />
                     </div>
+                  ))}
+                  {visibleVideos.slice(drawn).map((v) => (
+                    <VideoCardSkeleton key={v.id} still />
                   ))}
                 </div>
               )}

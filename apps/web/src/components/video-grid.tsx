@@ -1,5 +1,7 @@
 import { useMemo } from "react";
 import { useCurrentSettings } from "../hooks/use-current-settings";
+import { useDrawnCards } from "../hooks/use-growing-count";
+import { useLatestValue } from "../hooks/use-latest-value";
 import { useVideoProgressMap } from "../hooks/use-progress";
 import { videoGridClassName } from "../lib/layout-preferences";
 import { videoProgressUrl } from "../lib/video-progress";
@@ -7,6 +9,7 @@ import type { VideoStream } from "../types/stream";
 import type { ProgressItem } from "../types/user";
 import { SelectableCardOverlay } from "./selectable-card-overlay";
 import { VideoCard } from "./video-card";
+import { VideoCardSkeleton } from "./video-card-skeleton";
 
 type VideoGridSelection = {
   selected: ReadonlySet<string>;
@@ -16,8 +19,6 @@ type VideoGridSelection = {
 
 type VideoGridProps = {
   streams: VideoStream[];
-  onCardOpen?: (stream: VideoStream) => void;
-  onCardImpression?: (stream: VideoStream) => void;
   listId?: string;
   selection?: VideoGridSelection;
   progressByUrl?: Map<string, ProgressItem>;
@@ -27,8 +28,6 @@ const NO_STREAMS: VideoStream[] = [];
 
 export function VideoGrid({
   streams,
-  onCardOpen,
-  onCardImpression,
   listId,
   selection,
   progressByUrl: knownProgress,
@@ -44,11 +43,13 @@ export function VideoGrid({
     }
     return result;
   }, [streams]);
+  const related = useLatestValue(unique);
+  const drawn = useDrawnCards(unique.length);
   const fetchedProgress = useVideoProgressMap(knownProgress ? NO_STREAMS : unique);
   const progressByUrl = knownProgress ?? fetchedProgress;
   return (
     <div className={videoGridClassName(settings.videoGridColumns)}>
-      {unique.map((stream, index) => (
+      {unique.slice(0, drawn).map((stream, index) => (
         <div
           key={stream.id}
           className="relative animate-card-pop-in"
@@ -56,10 +57,8 @@ export function VideoGrid({
         >
           <VideoCard
             stream={stream}
-            onOpen={onCardOpen ? () => onCardOpen(stream) : undefined}
-            onImpression={onCardImpression ? () => onCardImpression(stream) : undefined}
             listId={listId}
-            relatedStreams={unique}
+            related={related}
             progressMs={progressByUrl.get(videoProgressUrl(stream))?.position}
           />
           {selection && (
@@ -71,6 +70,9 @@ export function VideoGrid({
             />
           )}
         </div>
+      ))}
+      {unique.slice(drawn).map((stream) => (
+        <VideoCardSkeleton key={stream.id} still />
       ))}
     </div>
   );
