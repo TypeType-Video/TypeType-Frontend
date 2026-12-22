@@ -6,7 +6,8 @@ import { detectProvider } from "../lib/provider";
 import { isUpcomingStream } from "../lib/upcoming-stream";
 import { useAuthStore } from "../stores/auth-store";
 import type { VideoStream } from "../types/stream";
-import type { SettingsItem } from "../types/user";
+import { prefetchProgress } from "./use-progress";
+import { readCachedSettings } from "./use-settings";
 import { sabrBootstrapQueryOptions, streamQueryOptions } from "./use-stream";
 
 const PREFLIGHT_DELAY_MS = 600;
@@ -45,6 +46,7 @@ export function useVideoCardPreflight(stream: VideoStream, progressMs: number) {
     (preview: boolean) => {
       if (!providerPrewarm || (preview && prewarmedRef.current)) return;
       if (preview && !takeHoverPreflight()) return;
+      prefetchProgress(queryClient, stream.id);
       void preloadPlaybackRuntime(stream.id).catch(() => undefined);
       const authenticated = Boolean(useAuthStore.getState().token);
       void queryClient
@@ -78,7 +80,7 @@ export function useVideoCardPreflight(stream: VideoStream, progressMs: number) {
       .then(([fullStream, { prewarmVideoCardSabr }]) => {
         if (controller.signal.aborted) return;
         return prewarmVideoCardSabr(fullStream, {
-          settings: queryClient.getQueryData<SettingsItem>(["settings"]),
+          settings: readCachedSettings(useAuthStore.getState().me?.id),
           token: useAuthStore.getState().token,
           progressMs,
           signal: controller.signal,
@@ -100,6 +102,7 @@ export function useVideoCardPreflight(stream: VideoStream, progressMs: number) {
   const warmSession = useCallback(() => {
     if (!sabrEnabled || warmedRef.current || committedRef.current) return;
     warmedRef.current = true;
+    prefetchProgress(queryClient, stream.id);
     void preloadPlaybackRuntime(stream.id).catch(() => undefined);
     void queryClient
       .prefetchQuery(sabrBootstrapQueryOptions(stream.id, Boolean(useAuthStore.getState().token)))

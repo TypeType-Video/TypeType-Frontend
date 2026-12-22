@@ -4,7 +4,7 @@ import type { VideoStream } from "../types/stream";
 import type { SettingsItem } from "../types/user";
 import { prewarmSabrPlayback } from "./api-sabr-prewarm";
 import { defaultSabrAudioTrackId, sabrAudioOptions } from "./sabr-audio";
-import { resolvePreferredSabrQuality } from "./sabr-preferred-quality";
+import { startingSabrQuality } from "./sabr-preferred-quality";
 import {
   defaultSabrItag,
   resolveSabrPlaybackConfig,
@@ -16,7 +16,7 @@ import { resolveWatchStartTime } from "./watch-resume";
 const AUDIO_ONLY_STORAGE_KEY = "typetype-audio-only-playback";
 
 export type VideoCardSabrPrewarm = {
-  settings: SettingsItem | undefined;
+  settings: SettingsItem;
   token: string | null;
   progressMs: number;
   signal: AbortSignal;
@@ -30,7 +30,7 @@ export function resolveVideoCardSabrConfig(
   const qualityOptions = sabrQualityOptions(stream);
   const defaultItag = defaultSabrItag(
     qualityOptions,
-    resolvePreferredSabrQuality(settings?.defaultQuality ?? "auto"),
+    startingSabrQuality(stream.id, settings?.defaultQuality ?? "auto"),
   );
   const qualityState = useSabrQualityStore.getState();
   const selectedItag =

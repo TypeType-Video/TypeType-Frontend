@@ -1,4 +1,6 @@
 import {
+  type QueryClient,
+  queryOptions,
   type UseQueryResult,
   useMutation,
   useQueries,
@@ -32,12 +34,20 @@ import type { VideoStream } from "../types/stream";
 import type { ProgressItem } from "../types/user";
 import { useAuth } from "./use-auth";
 
-export function useProgress(videoUrl: string) {
-  const { authReady, isAuthed, me } = useAuth();
-  const userId = isAuthed ? me?.id : null;
+type ProgressViewer = {
+  authReady: boolean;
+  isAuthed: boolean;
+  userId: string | null | undefined;
+};
+
+// A position asked for at the click is still the right one when the watch page mounts a moment later.
+const FRESH_PROGRESS_MS = 5_000;
+
+function progressQueryOptions(videoUrl: string, viewer: ProgressViewer) {
+  const { authReady, isAuthed, userId } = viewer;
   const queryScope = progressCacheScope(userId);
   const localCacheAvailable = authReady && (!isAuthed || Boolean(userId));
-  return useQuery({
+  return queryOptions({
     queryKey: ["progress", videoUrl, queryScope],
     initialData: () => {
       if (!localCacheAvailable) return undefined;
@@ -79,11 +89,30 @@ export function useProgress(videoUrl: string) {
     },
     retry: false,
     staleTime: 0,
-    refetchOnMount: "always",
+    refetchOnMount: (query) =>
+      query.state.dataUpdateCount > 0 && Date.now() - query.state.dataUpdatedAt < FRESH_PROGRESS_MS
+        ? false
+        : "always",
     refetchOnReconnect: false,
     refetchOnWindowFocus: false,
-    enabled: authReady && (!isAuthed || Boolean(userId)) && videoUrl.length > 0,
+    enabled: localCacheAvailable && videoUrl.length > 0,
   });
+}
+
+/** Asks for the saved position before the watch page does: the player waits for it to start. */
+export function prefetchProgress(queryClient: QueryClient, videoUrl: string): void {
+  const { token, me } = useAuthStore.getState();
+  if (!token || !me?.id) return;
+  void queryClient.prefetchQuery(
+    progressQueryOptions(videoUrl, { authReady: true, isAuthed: true, userId: me.id }),
+  );
+}
+
+export function useProgress(videoUrl: string) {
+  const { authReady, isAuthed, me } = useAuth();
+  return useQuery(
+    progressQueryOptions(videoUrl, { authReady, isAuthed, userId: isAuthed ? me?.id : null }),
+  );
 }
 
 export type VideoProgress = {

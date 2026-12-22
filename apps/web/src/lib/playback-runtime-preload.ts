@@ -1,6 +1,9 @@
 import { LazyPersistentWatchPlayerHost } from "../components/lazy-persistent-watch-player-host";
+import { PreloadableVideoJsVideoPlayer } from "../components/lazy-videojs-video-player";
 import { LazyWatchLayout } from "../components/lazy-watch-layout";
+import { useAuthStore } from "../stores/auth-store";
 import { detectProvider } from "./provider";
+import { readSettingsCache } from "./settings-cache";
 import { loadDashMedia, loadHlsMedia } from "./videojs-media-loaders";
 
 const runtimes = new Map<string, Promise<unknown>>();
@@ -14,6 +17,8 @@ export function preloadPlaybackRuntime(sourceUrl: string): Promise<unknown> {
     LazyWatchLayout.preload(),
     LazyPersistentWatchPlayerHost.preload(),
   ];
+  if (readSettingsCache(useAuthStore.getState().me?.id)?.playerEngine !== "vidstack")
+    tasks.push(PreloadableVideoJsVideoPlayer.preload());
   if (cacheKey === "nicovideo") tasks.push(loadHlsMedia());
   if (cacheKey === "bilibili") tasks.push(loadDashMedia());
 
