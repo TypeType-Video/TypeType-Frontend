@@ -51,6 +51,7 @@
     },
   },
   "patchedDependencies": {
+    "@videojs/core@10.9.0": "patches/@videojs%2Fcore@10.9.0.patch",
     "@vidstack/react@1.15.7": "patches/@vidstack%2Freact@1.15.7.patch",
   },
   "overrides": {
