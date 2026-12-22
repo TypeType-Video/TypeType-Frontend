@@ -29,6 +29,7 @@ export function VideoJsPlayerMedia({ root, children }: Props) {
       pause: () => actions.current.playback?.pause(),
       seek: (seconds: number) => void actions.current.time?.seek(seconds),
       setVolume: (value: number) => void actions.current.volume?.setVolume(value),
+      setMuted: (value: boolean) => void actions.current.volume?.setMuted(value),
       setPlaybackRate: (value: number) => actions.current.rate?.setPlaybackRate(value),
     }),
     [],

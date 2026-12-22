@@ -18,6 +18,7 @@ export function VidstackPlayerMedia({ children }: { children: ReactNode }) {
       pause: () => remote.pause(),
       seek: (seconds: number) => remote.seek(seconds),
       setVolume: (level: number) => remote.changeVolume(level),
+      setMuted: (value: boolean) => (value ? remote.mute() : remote.unmute()),
       setPlaybackRate: (rate: number) => remote.changePlaybackRate(rate),
     }),
     [remote],

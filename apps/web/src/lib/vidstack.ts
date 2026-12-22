@@ -14,6 +14,7 @@ export type {
 } from "@vidstack/react";
 export {
   FullscreenButton,
+  Gesture,
   isAudioProvider,
   isDASHProvider,
   isHLSProvider,

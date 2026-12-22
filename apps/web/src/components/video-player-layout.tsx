@@ -64,14 +64,7 @@ export function VideoPlayerLayout({
   if (compact && !fullscreen) return <CompactPlayerControls video={sabrVideo} seeking={seeking} />;
 
   if (layoutMode === "shorts") {
-    return (
-      <ShortsPlayerLayout
-        sabr={sabr}
-        video={sabrVideo}
-        seeking={seeking}
-        originalAudioLocale={originalAudioLocale}
-      />
-    );
+    return <ShortsPlayerLayout sabr={sabr} originalAudioLocale={originalAudioLocale} />;
   }
 
   if (audioOnly) {

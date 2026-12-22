@@ -25,6 +25,7 @@ import { VideoJsPlayerEngine } from "./videojs-player-engine";
 import { VideoJsPlayerMedia } from "./videojs-player-media";
 import { VideoJsRecoveryCover } from "./videojs-recovery-cover";
 import { VideoJsSabrEngine } from "./videojs-sabr-engine";
+import { VideoJsShortsSkin } from "./videojs-shorts-skin";
 import { VideoJsSingleSubtitle } from "./videojs-single-subtitle";
 import { VideoJsWatchSkin, WatchSkinOptionsContext } from "./videojs-watch-skin";
 import { YoutubeRepairCover } from "./youtube-repair-cover";
@@ -34,6 +35,7 @@ export type VideoJsVideoPlayerProps = VideoPlayerProps & {
   defaultPlaybackSpeed?: number;
   ownSkin?: boolean;
   liveRecording?: boolean;
+  shorts?: boolean;
 };
 
 const SKIN_STYLE = {
@@ -72,7 +74,7 @@ export default function VideoJsVideoPlayer(props: VideoJsVideoPlayerProps) {
   useEffect(() => {
     if (root && captionStyles) applyCaptionStyles(root, captionStyles);
   }, [root, captionStyles]);
-  const Skin = live ? VideoJsLiveSkin : VideoJsWatchSkin;
+  const Skin = live ? VideoJsLiveSkin : props.shorts ? VideoJsShortsSkin : VideoJsWatchSkin;
   const watchOptions = {
     segments: props.sponsorBlockSegments,
     danmaku: props.provider === "bilibili" || props.provider === "nicovideo",

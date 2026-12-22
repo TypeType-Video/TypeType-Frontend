@@ -138,13 +138,15 @@ type Props = {
   danmaku: boolean;
   captionStyles?: CaptionStyles;
   onCaptionStylesChange?: (styles: CaptionStyles) => void;
+  // The top bar of a Short: the popup opens downwards and is only built on demand.
+  shorts?: boolean;
 };
 
 // The rows follow the player store, which changes on every frame while playing; keeping them in their own component
 // stops the popup from re-rendering, because each popup render re-measures its anchor and forces a page layout.
-export function VideoJsWatchSettings(props: Props) {
+export function VideoJsWatchSettings({ shorts = false, ...props }: Props) {
   return (
-    <Menu.Root side="top" align="end">
+    <Menu.Root side={shorts ? "bottom" : "top"} align="end">
       <Menu.Trigger
         aria-label={m.player_settings()}
         title={m.player_settings()}
@@ -153,7 +155,7 @@ export function VideoJsWatchSettings(props: Props) {
       >
         <Settings className="size-5" aria-hidden="true" />
       </Menu.Trigger>
-      <Menu.Popup keepMounted className={`typetype-settings-menu ${BAR_MENU_POPUP}`}>
+      <Menu.Popup keepMounted={!shorts} className={`typetype-settings-menu ${BAR_MENU_POPUP}`}>
         <Menu.Content className="typetype-menu-content">
           <WatchSettingsRows {...props} />
         </Menu.Content>
@@ -162,7 +164,11 @@ export function VideoJsWatchSettings(props: Props) {
   );
 }
 
-function WatchSettingsRows({ danmaku, captionStyles, onCaptionStylesChange }: Props) {
+function WatchSettingsRows({
+  danmaku,
+  captionStyles,
+  onCaptionStylesChange,
+}: Omit<Props, "shorts">) {
   const quality = useQualityOptions({
     formatRendition: (rendition) =>
       isSourceRendition(rendition)

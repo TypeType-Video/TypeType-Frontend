@@ -8,6 +8,7 @@ import type { MediaSrc } from "../lib/vidstack";
 import { m } from "../paraglide/messages.js";
 import type { SubtitleItem } from "../types/api";
 import { PlayerDefaults, PlayerPlaybackSpeedDefault } from "./player-defaults";
+import { ShortsControls } from "./shorts-controls";
 import { Toast } from "./toast";
 import { VideoPlayer } from "./video-player";
 import { VideoJsShortsPlayer } from "./videojs-shorts-player";
@@ -128,6 +129,7 @@ export function ShortsVideoPlayer({
         mediaClassName="shorts-video-media"
         overlay={
           <>
+            <ShortsControls />
             <PlayerDefaults
               defaultAudioLanguage={defaultAudioLanguage}
               preferOriginalLanguage={preferOriginalLanguage}

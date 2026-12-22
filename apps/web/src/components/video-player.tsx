@@ -171,7 +171,6 @@ export function VideoPlayer({
           onEnded={handleEnded}
           onPositionReaderChange={onPositionReaderChange}
         />
-        {overlay}
         <VideoPlayerLayout
           audioOnly={audioOnly}
           hideCinemaMode={hideCinemaMode}
@@ -210,6 +209,7 @@ export function VideoPlayer({
           onNextTrack={onNextVideo}
         />
         <VidstackPlayerEngine sabrVideo={sabrConfig ? sabrState.video : null}>
+          {overlay}
           <VideoPlayerPlaybackTools
             canSeek={canSeek}
             audioOnly={audioOnly}
