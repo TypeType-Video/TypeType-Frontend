@@ -89,6 +89,7 @@
   "watch_channel_unblocked": "",
   "watch_comments": "",
   "watch_comments_disabled": "",
+  "watch_comments_error": "コメントを読み込めませんでした。",
   "watch_could_not_update_later": "",
   "watch_download": "",
   "watch_hide_replies": "",

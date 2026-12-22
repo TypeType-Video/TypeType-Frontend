@@ -94,6 +94,7 @@
   "watch_comment_translating": "Translating...",
   "watch_comments": "Comments",
   "watch_comments_disabled": "Comments are disabled for this video.",
+  "watch_comments_error": "Comments could not be loaded.",
   "watch_comments_search_label": "Search the comments",
   "watch_comments_search_placeholder": "Search comments",
   "watch_comments_search_clear": "Clear the comment search",

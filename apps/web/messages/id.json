@@ -87,6 +87,7 @@
   "watch_channel_unblocked": "",
   "watch_comments": "Komentar",
   "watch_comments_disabled": "",
+  "watch_comments_error": "Komentar tidak dapat dimuat.",
   "watch_could_not_update_later": "",
   "watch_download": "",
   "watch_hide_replies": "",

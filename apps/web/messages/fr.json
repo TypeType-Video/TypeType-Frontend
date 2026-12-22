@@ -94,6 +94,7 @@
   "watch_comment_translating": "Traduction...",
   "watch_comments": "Commentaires",
   "watch_comments_disabled": "Les commentaires sont désactivés pour cette vidéo.",
+  "watch_comments_error": "Les commentaires n'ont pas pu être chargés.",
   "watch_comments_search_label": "Rechercher dans les commentaires",
   "watch_comments_search_placeholder": "Rechercher des commentaires",
   "watch_comments_search_clear": "Effacer la recherche de commentaires",
