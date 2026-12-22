@@ -6,7 +6,7 @@ import { useLowLatencySettle } from "../hooks/use-low-latency-settle";
 import { usePassingDecodeError } from "../hooks/use-passing-decode-error";
 import { HLS_BUFFER_LIMITS } from "../lib/hls-buffer-limits";
 import { HLS_LIVE_START, HLS_REPLAY_START } from "../lib/hls-start";
-import { liveLatencyConfig } from "../lib/live-latency";
+import { liveLatencyConfig, WHOLE_SEGMENTS } from "../lib/live-latency";
 import { HLS_OUTAGE_LOAD_POLICIES } from "../lib/playback-outage-policy";
 import { useLiveLatencyStore } from "../stores/live-latency-store";
 import type { VideoJsMediaElementProps } from "./videojs-media-props";
@@ -58,7 +58,7 @@ export default function VideoJsHlsMedia({
         hlsJs: {
           ...HLS_BUFFER_LIMITS,
           ...HLS_OUTAGE_LOAD_POLICIES,
-          ...(live && liveLatency ? liveLatencyConfig(lowLatency) : {}),
+          ...(live && liveLatency ? liveLatencyConfig(lowLatency) : WHOLE_SEGMENTS),
           ...(live && liveLatency ? HLS_LIVE_START : HLS_REPLAY_START),
           startPosition: live ? -1 : startRef.current / 1000,
           startLevel: 0,
