@@ -1,4 +1,5 @@
-const AUTOPLAY_PRELOAD_WINDOW_MS = 45_000;
+// The server drops a prepared session after a minute: asked too early, it is gone or the viewer left before the end.
+const AUTOPLAY_PRELOAD_WINDOW_MS = 15_000;
 
 export function shouldPreloadAutoplayTarget(
   positionMs: number,
