@@ -19,6 +19,7 @@ function sectionRows(): Record<SettingsSection, Row[]> {
       { title: m.ui_hide_upcoming_playlist_videos() },
       { title: m.ui_audio_only_playback() },
       { title: m.ui_ambient_light(), detail: m.ui_ambient_light_description() },
+      { title: m.ui_ambient_light_subtle(), detail: m.ui_ambient_light_subtle_description() },
       { title: m.ui_default_playback_speed() },
       { title: m.ui_hold_playback_speed(), detail: m.ui_hold_playback_speed_description() },
       { title: m.ui_default_quality() },

@@ -6,6 +6,7 @@ import {
   ambientBlurPx,
   ambientFadeGradientStops,
   ambientScales,
+  ambientTuning,
 } from "../lib/ambient-light";
 
 const RESOLUTION = 1 / 3;
@@ -133,33 +134,37 @@ function AmbientLight({ tuning }: { tuning: AmbientTuning }) {
         delete root.dataset.ambientLight;
         return;
       }
-      root.dataset.ambientLight = "";
-      const { spread, blur, brightness } = tuningRef.current;
+      const { spread, blur, brightness, opacity, wash: washed } = tuningRef.current;
+      root.dataset.ambientLight = washed ? "page" : "player";
       const target: Target | null = player.rect && {
         x: player.rect.left * RESOLUTION,
         y: player.rect.top * RESOLUTION,
         width: player.rect.width * RESOLUTION,
         height: player.rect.height * RESOLUTION,
       };
-      const key = `${player.video.currentTime}:${target?.x}:${target?.y}:${target?.width}:${spread}:${blur}:${brightness}`;
+      const key = `${player.video.currentTime}:${target?.x}:${target?.y}:${target?.width}:${spread}:${blur}:${brightness}:${washed}`;
       if (key === lastKey) return;
       lastKey = key;
       lastDraw = now;
 
-      wash.drawImage(player.video, 0, 0, WASH_WIDTH, WASH_HEIGHT);
       context.clearRect(0, 0, canvas.width, canvas.height);
-      context.imageSmoothingQuality = "high";
-      context.globalAlpha = Math.min(1, (WASH_ALPHA * brightness) / 100);
-      context.drawImage(washCanvas, 0, 0, canvas.width, canvas.height);
-      context.globalAlpha = 1;
+      if (washed) {
+        wash.drawImage(player.video, 0, 0, WASH_WIDTH, WASH_HEIGHT);
+        context.imageSmoothingQuality = "high";
+        context.globalAlpha = Math.min(1, (WASH_ALPHA * brightness) / 100);
+        context.drawImage(washCanvas, 0, 0, canvas.width, canvas.height);
+        context.globalAlpha = 1;
+      }
       if (!target) return;
 
       drawLight(layers, player.video, target, spread);
       const blurPx = ambientBlurPx(blur, target.height);
       if (filterSupported) {
         context.filter = `blur(${blurPx}px) brightness(${brightness}%)`;
+        context.globalAlpha = opacity;
         context.drawImage(layersCanvas, 0, 0);
         context.filter = "none";
+        context.globalAlpha = 1;
         return;
       }
       const shrink = Math.max(1, blurPx / 2);
@@ -168,7 +173,7 @@ function AmbientLight({ tuning }: { tuning: AmbientTuning }) {
       small.imageSmoothingQuality = "high";
       small.drawImage(layersCanvas, 0, 0, smallCanvas.width, smallCanvas.height);
       context.imageSmoothingQuality = "high";
-      context.globalAlpha = Math.min(1, brightness / 100);
+      context.globalAlpha = Math.min(1, brightness / 100) * opacity;
       context.drawImage(smallCanvas, 0, 0, canvas.width, canvas.height);
       context.globalAlpha = 1;
     };
@@ -197,13 +202,5 @@ function AmbientLight({ tuning }: { tuning: AmbientTuning }) {
 export function AmbientLightHost({ disabled }: { disabled: boolean }) {
   const { settings } = useCurrentSettings();
   if (!settings.ambientLight || disabled) return null;
-  return (
-    <AmbientLight
-      tuning={{
-        spread: settings.ambientLightSpread,
-        blur: settings.ambientLightBlur,
-        brightness: settings.ambientLightBrightness,
-      }}
-    />
-  );
+  return <AmbientLight tuning={ambientTuning(settings)} />;
 }

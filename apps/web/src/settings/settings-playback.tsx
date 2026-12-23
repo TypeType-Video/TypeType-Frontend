@@ -171,21 +171,31 @@ export function SettingsPlayback() {
         <AmbientLightNotes enabled={settings.ambientLight} />
         {settings.ambientLight && (
           <>
-            <PlaybackRangeRow
-              title={m.ui_ambient_light_spread()}
-              value={settings.ambientLightSpread}
-              min={0}
-              max={200}
-              unit="%"
-              onCommit={(value) => update.mutate({ ambientLightSpread: value })}
+            <PlaybackToggleRow
+              title={m.ui_ambient_light_subtle()}
+              description={m.ui_ambient_light_subtle_description()}
+              checked={settings.ambientLightSubtle}
+              onClick={() => update.mutate({ ambientLightSubtle: !settings.ambientLightSubtle })}
             />
-            <PlaybackRangeRow
-              title={m.ui_ambient_light_blur()}
-              value={settings.ambientLightBlur}
-              min={0}
-              max={100}
-              onCommit={(value) => update.mutate({ ambientLightBlur: value })}
-            />
+            {!settings.ambientLightSubtle && (
+              <>
+                <PlaybackRangeRow
+                  title={m.ui_ambient_light_spread()}
+                  value={settings.ambientLightSpread}
+                  min={0}
+                  max={200}
+                  unit="%"
+                  onCommit={(value) => update.mutate({ ambientLightSpread: value })}
+                />
+                <PlaybackRangeRow
+                  title={m.ui_ambient_light_blur()}
+                  value={settings.ambientLightBlur}
+                  min={0}
+                  max={100}
+                  onCommit={(value) => update.mutate({ ambientLightBlur: value })}
+                />
+              </>
+            )}
             <PlaybackRangeRow
               title={m.ui_ambient_light_brightness()}
               value={settings.ambientLightBrightness}

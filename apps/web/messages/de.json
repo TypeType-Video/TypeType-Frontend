@@ -605,6 +605,8 @@
   "ui_ambient_light_credit": "Angepasst von Ambient light for YouTube von Wessel Kroos (MIT-Lizenz).",
   "ui_ambient_light_spread": "Ausdehnung",
   "ui_ambient_light_blur": "Unschärfe",
+  "ui_ambient_light_subtle": "Dezentes Leuchten",
+  "ui_ambient_light_subtle_description": "Hält das Licht nah am Player und lässt den Rest der Seite unverändert.",
   "ui_ambient_light_brightness": "Intensität",
   "ui_autoplay_countdown": "Countdown für automatische Wiedergabe",
   "ui_back": "Zurück",

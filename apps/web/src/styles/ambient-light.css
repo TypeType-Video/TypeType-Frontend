@@ -9,17 +9,17 @@ html[data-ambient-light] .typetype-shell {
   background-color: transparent;
 }
 
-html[data-ambient-light] .typetype-shell .typetype-desktop-sidebar {
+html[data-ambient-light="page"] .typetype-shell .typetype-desktop-sidebar {
   background-color: transparent;
   border-color: transparent;
 }
 
-html[data-ambient-light] .typetype-navbar {
+html[data-ambient-light="page"] .typetype-navbar {
   background-color: color-mix(in srgb, var(--color-zinc-950) 35%, transparent);
   border-color: transparent;
 }
 
-html[data-ambient-light] .watch-page-chrome {
+html[data-ambient-light="page"] .watch-page-chrome {
   text-shadow:
     0 0 0.35rem color-mix(in srgb, var(--color-zinc-950) 85%, transparent),
     0 0 0.12rem color-mix(in srgb, var(--color-zinc-950) 90%, transparent);
@@ -27,14 +27,14 @@ html[data-ambient-light] .watch-page-chrome {
 
 /* Cards and fields turn to tinted glass so the light reaches the whole page. The shell keeps the
    theme's shades, and the page content mixes them with transparency. */
-html[data-ambient-light] .typetype-shell {
+html[data-ambient-light="page"] .typetype-shell {
   --ambient-app: var(--color-zinc-950);
   --ambient-surface: var(--color-zinc-900);
   --ambient-surface-strong: var(--color-zinc-800);
   --ambient-surface-soft: var(--color-zinc-700);
 }
 
-html[data-ambient-light] .typetype-shell > main {
+html[data-ambient-light="page"] .typetype-shell > main {
   --color-zinc-950: color-mix(in srgb, var(--ambient-app) 45%, transparent);
   --color-zinc-900: color-mix(in srgb, var(--ambient-surface) 45%, transparent);
   --color-zinc-800: color-mix(in srgb, var(--ambient-surface-strong) 55%, transparent);
@@ -45,7 +45,7 @@ html[data-ambient-light] .typetype-shell > main {
 }
 
 /* A panel that floats over other content keeps solid shades: glass there would let the text below show through. */
-html[data-ambient-light] .typetype-shell [data-floating-panel] {
+html[data-ambient-light="page"] .typetype-shell [data-floating-panel] {
   --color-zinc-950: var(--ambient-app);
   --color-zinc-900: var(--ambient-surface);
   --color-zinc-800: var(--ambient-surface-strong);

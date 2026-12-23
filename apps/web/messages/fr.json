@@ -611,6 +611,8 @@
   "ui_ambient_light_credit": "Adapté d'Ambient light for YouTube de Wessel Kroos (licence MIT).",
   "ui_ambient_light_spread": "Étendue",
   "ui_ambient_light_blur": "Flou",
+  "ui_ambient_light_subtle": "Lueur discrète",
+  "ui_ambient_light_subtle_description": "Garde la lumière près du lecteur et laisse le reste de la page tel quel.",
   "ui_ambient_light_brightness": "Intensité",
   "ui_autoplay_countdown": "Autoplay countdown",
   "ui_back": "Back",
