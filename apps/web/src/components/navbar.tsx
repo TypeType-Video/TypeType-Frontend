@@ -42,7 +42,6 @@ export function Navbar() {
   const toast = useAuthToasts();
   const isMobile = useMobile();
   const toggleSidebar = useUiStore((s) => s.toggleSidebar);
-  const toggleMobileSidebar = useUiStore((s) => s.toggleMobileSidebar);
   const { status, isAuthed, isGuest, isAdmin, me, signOut } = useAuth();
   const { settings } = useCurrentSettings();
   const logoTarget = defaultLandingPath(settings.defaultLandingPage) ?? "/";
@@ -79,8 +78,9 @@ export function Navbar() {
           <NavbarLeadingControl
             authPage={authPage}
             showBackButton={showBackButton}
+            hasTabBar={isMobile}
             onBack={handleBack}
-            onToggleSidebar={isMobile ? toggleMobileSidebar : toggleSidebar}
+            onToggleSidebar={toggleSidebar}
           />
           <Link to={logoTarget} className="flex shrink-0 items-center gap-2">
             <img src="/logo.svg" alt="TypeType" width={28} height={28} />
