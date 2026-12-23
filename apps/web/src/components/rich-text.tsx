@@ -75,7 +75,7 @@ export function RichText({ text, videoUrl, onSeekTimestamp }: RichTextProps) {
             key={segment.id}
             type="button"
             onClick={() => onSeekTimestamp(segment.seconds)}
-            className="text-accent hover:text-accent-strong underline underline-offset-2 transition-colors"
+            className="cursor-pointer text-accent hover:text-accent-strong underline underline-offset-2 transition-colors"
           >
             {segment.value}
           </button>
@@ -94,7 +94,7 @@ export function RichText({ text, videoUrl, onSeekTimestamp }: RichTextProps) {
             key={key}
             type="button"
             onClick={() => onSeekTimestamp(seconds)}
-            className="text-accent hover:text-accent-strong underline underline-offset-2 transition-colors"
+            className="cursor-pointer text-accent hover:text-accent-strong underline underline-offset-2 transition-colors"
           >
             {renderNodes(node.children, key, true)}
           </button>,
