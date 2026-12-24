@@ -2715,5 +2715,11 @@
   "privacy_ai_labels_on": "Der Administrator. Standardmäßig aus. Danach entscheidet jeder Nutzer, ob er diese Videos ausblendet.",
   "privacy_ai_labels_stored": "Die ID jedes hier geöffneten Videos, das YouTube als KI kennzeichnet, ohne Verbindung zu der Person, die es geöffnet hat. Wird gelöscht, wenn der Administrator es ausschaltet.",
   "privacy_code_ai_labels_kept": "Kennzeichnung gespeichert",
-  "privacy_code_ai_labels_deleted": "Kennzeichnungen gelöscht"
+  "privacy_code_ai_labels_deleted": "Kennzeichnungen gelöscht",
+  "admin_subscriptions_label": "Abos",
+  "admin_subscriptions_description": "Was die Abo-Seite allen zeigt.",
+  "admin_videos_per_channel_label": "Behaltene Videos pro Kanal",
+  "admin_videos_per_channel_description": "Wie weit die Seite für jeden YouTube-Kanal zurückreicht. Mehr Videos brauchen mehr Speicher. Beim ersten Mal kosten je 30 weitere eine YouTube-Anfrage pro Kanal, langsam im Hintergrund gesendet.",
+  "admin_videos_per_channel_default": "{count} (Standard)",
+  "admin_videos_per_channel_count": "{count}"
 }

@@ -2715,5 +2715,11 @@
   "privacy_ai_labels_on": "L'administrateur. Désactivé par défaut. Ensuite, chaque utilisateur choisit de cacher ces vidéos.",
   "privacy_ai_labels_stored": "L'ID de chaque vidéo ouverte ici que YouTube marque comme IA, sans aucun lien avec qui l'a ouverte. Supprimé quand l'administrateur désactive l'option.",
   "privacy_code_ai_labels_kept": "Label gardé",
-  "privacy_code_ai_labels_deleted": "Labels supprimés"
+  "privacy_code_ai_labels_deleted": "Labels supprimés",
+  "admin_subscriptions_label": "Abonnements",
+  "admin_subscriptions_description": "Ce que la page Abonnements montre à tout le monde.",
+  "admin_videos_per_channel_label": "Vidéos gardées par chaîne",
+  "admin_videos_per_channel_description": "Jusqu'où la page remonte pour chaque chaîne YouTube. Plus de vidéos prennent plus de mémoire. La première fois, chaque tranche de 30 coûte une requête YouTube par chaîne, envoyée lentement en arrière-plan.",
+  "admin_videos_per_channel_default": "{count} (par défaut)",
+  "admin_videos_per_channel_count": "{count}"
 }

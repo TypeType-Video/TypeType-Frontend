@@ -2715,5 +2715,11 @@
   "privacy_ai_labels_on": "管理员。默认关闭。之后由每位用户选择是否隐藏这些视频。",
   "privacy_ai_labels_stored": "在此打开、被 YouTube 标记为 AI 的每个视频的 ID，不与打开者关联。管理员关闭后即删除。",
   "privacy_code_ai_labels_kept": "保存标签",
-  "privacy_code_ai_labels_deleted": "删除标签"
+  "privacy_code_ai_labels_deleted": "删除标签",
+  "admin_subscriptions_label": "订阅",
+  "admin_subscriptions_description": "订阅页面向所有人显示的内容。",
+  "admin_videos_per_channel_label": "每个频道保留的视频数",
+  "admin_videos_per_channel_description": "订阅页面对每个 YouTube 频道能往前追溯多远。视频越多，占用内存越多。首次读取时，每多 30 个视频，每个频道会多向 YouTube 发送一次请求，并在后台缓慢发送。",
+  "admin_videos_per_channel_default": "{count}（默认）",
+  "admin_videos_per_channel_count": "{count}"
 }
