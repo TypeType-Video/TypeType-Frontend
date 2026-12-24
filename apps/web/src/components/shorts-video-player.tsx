@@ -18,7 +18,6 @@ type Props = {
   initialVolume?: number;
   initialMuted?: boolean;
   settingsReady?: boolean;
-  autoplay?: boolean;
   defaultAudioLanguage?: string;
   defaultPlaybackSpeed?: number;
   originalAudioTrackId?: string | null;
@@ -41,7 +40,6 @@ export function ShortsVideoPlayer({
   initialVolume = 1,
   initialMuted = false,
   settingsReady = false,
-  autoplay = true,
   defaultAudioLanguage,
   defaultPlaybackSpeed = 1,
   originalAudioTrackId,
@@ -79,7 +77,7 @@ export function ShortsVideoPlayer({
         initialVolume={initialVolume}
         initialMuted={initialMuted}
         settingsReady={settingsReady}
-        autoplay={autoplay}
+        autoplay
         defaultPlaybackSpeed={defaultPlaybackSpeed}
         shorts
         className="shorts-video-player"

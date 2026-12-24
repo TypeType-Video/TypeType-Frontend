@@ -45,7 +45,7 @@ export function ShortsSlide({
   });
   const heldRef = useRef(false);
   const { ratio, playing } = useShortPicture(slide, mounted);
-  const waiting = active && !short.failed && !playing && settings.autoplay;
+  const waiting = active && !short.failed && !playing;
 
   useEffect(() => {
     const video = mounted ? slide?.querySelector("video") : null;

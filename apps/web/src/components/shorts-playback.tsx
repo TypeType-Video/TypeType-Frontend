@@ -118,7 +118,6 @@ export function ShortsPlayback({ short, settings, settingsReady, onNext, onVolum
       initialMuted={settings.muted}
       defaultPlaybackSpeed={settings.defaultPlaybackSpeed}
       settingsReady={settingsReady}
-      autoplay={settings.autoplay}
       defaultAudioLanguage={audioLanguage}
       originalAudioTrackId={getOriginalAudioTrackId(stream)}
       preferredDefaultAudioTrackId={getPreferredDefaultAudioTrackId(stream)}
