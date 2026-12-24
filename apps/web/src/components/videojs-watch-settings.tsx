@@ -23,6 +23,7 @@ import {
 import { useEffect, useState } from "react";
 import { useVideoJsTextTrackVersion } from "../hooks/use-videojs-text-track-version";
 import { canBoost } from "../lib/audio-boost";
+import { renditionLabel } from "../lib/video-js-quality-label";
 import { isSourceRendition, qualityOptionsBestFirst } from "../lib/video-js-quality-order";
 import { BAR_BUTTON, BAR_MENU_ITEM, BAR_MENU_POPUP } from "../lib/videojs-menu-classes";
 import { m } from "../paraglide/messages.js";
@@ -171,9 +172,7 @@ function WatchSettingsRows({
 }: Omit<Props, "shorts">) {
   const quality = useQualityOptions({
     formatRendition: (rendition) =>
-      isSourceRendition(rendition)
-        ? m.player_quality_source()
-        : `${rendition.height ?? rendition.width}p`,
+      isSourceRendition(rendition) ? m.player_quality_source() : renditionLabel(rendition),
   });
   const renditions = usePlayer(selectQuality)?.videoRenditionList;
   const format = useFormatSection();
