@@ -63,6 +63,8 @@ function sectionRows(): Record<SettingsSection, Row[]> {
     api: [{ title: m.presence_title() }],
     plugins: [],
     privacy: [
+      { title: m.shorts_learning(), detail: m.shorts_learning_description() },
+      { title: m.shorts_taste(), detail: m.shorts_taste_description() },
       { title: m.ui_watch_history_tracking() },
       { title: m.portability_category_history() },
       { title: m.portability_category_search_history() },

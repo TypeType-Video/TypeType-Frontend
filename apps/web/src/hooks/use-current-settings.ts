@@ -28,6 +28,7 @@ export const DEFAULT_SETTINGS: SettingsItem = {
   ambientLightBrightness: 100,
   ambientLightSubtle: false,
   shortsAutoAdvance: true,
+  shortsLearning: true,
   audioOnlyPlayback: false,
   videoGridColumns: 0,
   relatedVideoSize: "default",

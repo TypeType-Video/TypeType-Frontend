@@ -117,6 +117,7 @@ export const VISIT_STEPS: PrivacyBlock[] = [
         items: [
           m.privacy_watch_stored_history,
           m.privacy_watch_stored_signals,
+          m.privacy_watch_stored_shorts,
           m.privacy_watch_stored_off,
         ],
       },
@@ -175,6 +176,7 @@ export const VISIT_STEPS: PrivacyBlock[] = [
         items: [
           m.privacy_gone_history_off,
           m.privacy_gone_clear,
+          m.privacy_gone_shorts,
           m.privacy_gone_unsubscribe,
           m.privacy_gone_export,
           m.privacy_gone_delete,
