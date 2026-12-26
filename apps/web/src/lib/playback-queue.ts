@@ -51,10 +51,20 @@ function moveAfterCurrent(queue: PlaybackQueue, from: number): PlaybackQueue {
   return { entries, currentIndex };
 }
 
-export function syncPlaybackQueue(queue: PlaybackQueue, param: string): PlaybackQueue {
+// A video opened from elsewhere takes the place of the one that was playing, and what was waiting still follows it. A
+// playlist brings its own order, so it replaces the queue.
+export function syncPlaybackQueue(
+  queue: PlaybackQueue,
+  opened: PlaybackQueueEntry,
+  inPlaylist: boolean,
+): PlaybackQueue {
   if (!isPlaybackQueueActive(queue)) return queue;
-  const index = queue.entries.findIndex((item) => item.param === param);
-  if (index < 0) return EMPTY_PLAYBACK_QUEUE;
+  const index = queue.entries.findIndex((item) => item.param === opened.param);
+  if (index < 0) {
+    if (inPlaylist || queue.currentIndex === queue.entries.length - 1) return EMPTY_PLAYBACK_QUEUE;
+    const entries = queue.entries.map((item, at) => (at === queue.currentIndex ? opened : item));
+    return { ...queue, entries };
+  }
   return index === queue.currentIndex ? queue : { ...queue, currentIndex: index };
 }
 

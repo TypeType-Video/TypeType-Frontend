@@ -19,7 +19,7 @@ type PlaybackQueueStore = {
     playNext: boolean,
     playing: PlaybackQueueEntry | null,
   ) => PlaybackQueueResult;
-  sync: (param: string) => void;
+  sync: (opened: PlaybackQueueEntry, inPlaylist: boolean) => void;
   remove: (param: string) => void;
   clear: () => void;
 };
@@ -41,7 +41,8 @@ export const usePlaybackQueueStore = create<PlaybackQueueStore>()(
         set({ queue: mutation.queue });
         return mutation.result;
       },
-      sync: (param) => set((state) => ({ queue: syncPlaybackQueue(state.queue, param) })),
+      sync: (opened, inPlaylist) =>
+        set((state) => ({ queue: syncPlaybackQueue(state.queue, opened, inPlaylist) })),
       remove: (param) => set((state) => ({ queue: removePlaybackEntry(state.queue, param) })),
       clear: () => set({ queue: EMPTY_PLAYBACK_QUEUE }),
     }),

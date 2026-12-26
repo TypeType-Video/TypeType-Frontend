@@ -71,11 +71,26 @@ test("a video already queued is not added twice", () => {
   expect(enqueuePlaybackEntry(queue, entry("b"), true, null).result).toBe("alreadyQueued");
 });
 
-test("opening a queued video moves the position and another video ends the queue", () => {
+test("opening a queued video moves the position", () => {
   const queue = { entries: [entry("a"), entry("b"), entry("c")], currentIndex: 0 };
-  expect(syncPlaybackQueue(queue, "a")).toBe(queue);
-  expect(syncPlaybackQueue(queue, "c").currentIndex).toBe(2);
-  expect(syncPlaybackQueue(queue, "z")).toEqual(EMPTY_PLAYBACK_QUEUE);
+  expect(syncPlaybackQueue(queue, entry("a"), false)).toBe(queue);
+  expect(syncPlaybackQueue(queue, entry("c"), false).currentIndex).toBe(2);
+});
+
+test("a video opened from elsewhere keeps what was waiting", () => {
+  let queue: PlaybackQueue = { entries: [entry("a"), entry("b"), entry("c")], currentIndex: 0 };
+  for (const opened of ["x", "y", "z"]) {
+    queue = syncPlaybackQueue(queue, entry(opened), false);
+    expect(params(queue)).toEqual([opened, "b", "c"]);
+    expect(nextPlaybackEntry(queue)?.param).toBe("b");
+  }
+});
+
+test("another video ends a queue with nothing left, and a playlist replaces it", () => {
+  const finished = { entries: [entry("a"), entry("b")], currentIndex: 1 };
+  expect(syncPlaybackQueue(finished, entry("z"), false)).toEqual(EMPTY_PLAYBACK_QUEUE);
+  const waiting = { entries: [entry("a"), entry("b")], currentIndex: 0 };
+  expect(syncPlaybackQueue(waiting, entry("z"), true)).toEqual(EMPTY_PLAYBACK_QUEUE);
 });
 
 test("removes upcoming and past videos but never the current one", () => {

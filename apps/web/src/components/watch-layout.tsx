@@ -78,7 +78,7 @@ export function WatchLayout({
     settings.audioOnlyPlayback,
     stream.channelUrl,
   );
-  const queue = useWatchQueue(stream, currentParam);
+  const queue = useWatchQueue(stream, currentParam, list);
   const sidePanel = queue.panel ?? playlist.panel;
   const cinemaMode = useWatchLayoutStore((state) => state.cinemaMode);
   const webFullscreen = useWatchLayoutStore((state) => state.webFullscreen);

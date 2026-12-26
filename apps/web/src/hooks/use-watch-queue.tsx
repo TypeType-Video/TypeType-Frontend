@@ -12,7 +12,7 @@ import { usePlaybackQueueStore } from "../stores/playback-queue-store";
 import type { VideoStream } from "../types/stream";
 import { toPlaybackQueueEntry } from "./use-playback-queue-actions";
 
-export function useWatchQueue(stream: VideoStream, currentParam: string) {
+export function useWatchQueue(stream: VideoStream, currentParam: string, list?: string) {
   const navigate = useNavigate();
   const queue = usePlaybackQueueStore((state) => state.queue);
   const setNowPlaying = usePlaybackQueueStore((state) => state.setNowPlaying);
@@ -21,9 +21,10 @@ export function useWatchQueue(stream: VideoStream, currentParam: string) {
   const clear = usePlaybackQueueStore((state) => state.clear);
 
   useEffect(() => {
-    setNowPlaying({ ...toPlaybackQueueEntry(stream), param: currentParam });
-    sync(currentParam);
-  }, [stream, currentParam, setNowPlaying, sync]);
+    const playing = { ...toPlaybackQueueEntry(stream), param: currentParam };
+    setNowPlaying(playing);
+    sync(playing, Boolean(list));
+  }, [stream, currentParam, list, setNowPlaying, sync]);
 
   const active =
     isPlaybackQueueActive(queue) && queue.entries[queue.currentIndex]?.param === currentParam;
