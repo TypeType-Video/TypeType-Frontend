@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { useBlockedFilter } from "../hooks/use-blocked-filter";
 import { useDeArrowBranding } from "../hooks/use-dearrow";
 import { useMobile } from "../hooks/use-mobile";
+import { usePagePlayer } from "../hooks/use-page-player";
 import { usePlayerError } from "../hooks/use-player-error";
 import {
   resolvePlayerRetryStartTime,
@@ -10,7 +11,6 @@ import {
 import { useSaveProgress } from "../hooks/use-progress";
 import { useSabrPlaybackConfig } from "../hooks/use-sabr-playback-config";
 import { useSettings } from "../hooks/use-settings";
-import { useSponsorBlockPlayer } from "../hooks/use-sponsorblock-player";
 import { useVolumeSync } from "../hooks/use-volume-sync";
 import { useWatchAudioOnlyPlayback } from "../hooks/use-watch-audio-only-playback";
 import { useWatchBulletComments } from "../hooks/use-watch-bullet-comments";
@@ -86,7 +86,7 @@ export function WatchLayout({
   useWatchLayoutFullscreenCleanup();
   const seekRef = useRef<((seconds: number) => void) | null>(null);
   const positionReaderRef = useRef<(() => number | null) | null>(null);
-  useSponsorBlockPlayer(stream.id, seekRef, positionReaderRef);
+  usePagePlayer(stream.id, seekRef, positionReaderRef);
   const handleVolumeChange = useVolumeSync(update.mutate, settings);
   const { thumbnailVtt, chaptersVtt } = useWatchVttAssets(
     stream,

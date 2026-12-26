@@ -1,13 +1,13 @@
 import { useId } from "react";
 import { formatSegmentTime } from "../lib/sponsorblock-time";
 import { m } from "../paraglide/messages.js";
-import { useSponsorBlockEditorStore } from "../stores/sponsorblock-editor-store";
+import { usePagePlayerStore } from "../stores/page-player-store";
 
 type Props = { label: string; value: string; onChange: (value: string) => void };
 
 export function SponsorBlockTimeField({ label, value, onChange }: Props) {
   const id = useId();
-  const player = useSponsorBlockEditorStore((state) => state.player);
+  const player = usePagePlayerStore((state) => state.player);
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-xs text-fg-muted">
