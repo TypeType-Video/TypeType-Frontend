@@ -1,6 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { siBilibili, siNiconico, siYoutube } from "simple-icons";
+import { useAnchoredPanel } from "../hooks/use-anchored-panel";
 import { useInterfaceLocale } from "../hooks/use-interface-locale";
 import { getSourceShareTarget, type ShareProvider } from "../lib/share-link";
 import { m } from "../paraglide/messages.js";
@@ -14,8 +14,6 @@ type Props = {
   onShare: (url: string, title: string) => void;
   onClose: () => void;
 };
-
-const MARGIN = 8;
 
 const PROVIDER_ICONS: Record<ShareProvider, { path: string; color: string }> = {
   youtube: { path: siYoutube.path, color: "#FF0000" },
@@ -54,54 +52,7 @@ function ShareOption({
 export function ShareSheet({ anchorEl, sourceUrl, typetypeUrl, title, onShare, onClose }: Props) {
   const { locale } = useInterfaceLocale();
   const source = getSourceShareTarget(sourceUrl);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const [panelStyle, setPanelStyle] = useState<React.CSSProperties>({ visibility: "hidden" });
-  const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
-  const anchorElRef = useRef(anchorEl);
-  anchorElRef.current = anchorEl;
-
-  useLayoutEffect(() => {
-    if (!anchorEl || !panelRef.current) return;
-    const anchor = anchorEl.getBoundingClientRect();
-    const panel = panelRef.current.getBoundingClientRect();
-    const vw = document.documentElement.clientWidth;
-    const vh = document.documentElement.clientHeight;
-    let left = anchor.left;
-    if (left + panel.width > vw - MARGIN) left = anchor.right - panel.width;
-    left = Math.max(MARGIN, Math.min(left, vw - panel.width - MARGIN));
-    const spaceBelow = vh - anchor.bottom - MARGIN;
-    const spaceAbove = anchor.top - MARGIN;
-    let top =
-      spaceBelow >= panel.height || spaceBelow >= spaceAbove
-        ? anchor.bottom + MARGIN
-        : anchor.top - panel.height - MARGIN;
-    top = Math.max(MARGIN, Math.min(top, vh - panel.height - MARGIN));
-    setPanelStyle({ position: "fixed", top, left, visibility: "visible" });
-  }, [anchorEl]);
-
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") onCloseRef.current();
-    }
-    function onMouseDown(event: MouseEvent) {
-      const target = event.target as Node;
-      const outsidePanel = panelRef.current && !panelRef.current.contains(target);
-      const outsideAnchor = !anchorElRef.current?.contains(target);
-      if (outsidePanel && outsideAnchor) onCloseRef.current();
-    }
-    function onScroll() {
-      onCloseRef.current();
-    }
-    document.addEventListener("keydown", onKeyDown);
-    window.addEventListener("mousedown", onMouseDown);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("mousedown", onMouseDown);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
+  const { panelRef, panelStyle } = useAnchoredPanel(anchorEl, onClose);
 
   return createPortal(
     <div

@@ -13,6 +13,7 @@ import { m } from "../paraglide/messages.js";
 import type { VideoStream } from "../types/stream";
 import { DanmakuControls } from "./danmaku-controls";
 import { DownloadSheet } from "./download-sheet";
+import { PlayOnTvAction } from "./play-on-tv-action";
 import { PlaylistAddDropdown } from "./playlist-add-dropdown";
 import { ReportBugModal } from "./report-bug-modal";
 import { ShareSheet } from "./share-sheet";
@@ -93,6 +94,7 @@ export function WatchActions({ stream, audioOnly }: Props) {
           <span className="typetype-adaptive-label">{m.watch_live_chat({}, { locale })}</span>
         </WatchActionButton>
       )}
+      <PlayOnTvAction stream={stream} isLive={isLive} onResult={handleSaved} />
       <WatchActionButton buttonRef={shareAnchorRef} onClick={() => setShareOpen(true)}>
         <ShareIcon />
         <span className="typetype-adaptive-label">{m.watch_share({}, { locale })}</span>

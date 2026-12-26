@@ -2721,5 +2721,11 @@
   "admin_videos_per_channel_label": "Behaltene Videos pro Kanal",
   "admin_videos_per_channel_description": "Wie weit die Seite für jeden YouTube-Kanal zurückreicht. Mehr Videos brauchen mehr Speicher. Beim ersten Mal kosten je 30 weitere eine YouTube-Anfrage pro Kanal, langsam im Hintergrund gesendet.",
   "admin_videos_per_channel_default": "{count} (Standard)",
-  "admin_videos_per_channel_count": "{count}"
+  "admin_videos_per_channel_count": "{count}",
+  "tv_play": "Auf dem TV abspielen",
+  "tv_choose": "TV auswählen",
+  "tv_unnamed": "TV",
+  "tv_playing_on": "Wiedergabe auf {name}",
+  "tv_gone": "{name} ist nicht mehr verbunden",
+  "tv_failed": "{name} ist nicht erreichbar"
 }

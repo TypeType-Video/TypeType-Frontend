@@ -2721,5 +2721,11 @@
   "admin_videos_per_channel_label": "Vidéos gardées par chaîne",
   "admin_videos_per_channel_description": "Jusqu'où la page remonte pour chaque chaîne YouTube. Plus de vidéos prennent plus de mémoire. La première fois, chaque tranche de 30 coûte une requête YouTube par chaîne, envoyée lentement en arrière-plan.",
   "admin_videos_per_channel_default": "{count} (par défaut)",
-  "admin_videos_per_channel_count": "{count}"
+  "admin_videos_per_channel_count": "{count}",
+  "tv_play": "Lire sur la télé",
+  "tv_choose": "Choisir une télé",
+  "tv_unnamed": "Télé",
+  "tv_playing_on": "Lecture sur {name}",
+  "tv_gone": "{name} n'est plus connectée",
+  "tv_failed": "Impossible de joindre {name}"
 }

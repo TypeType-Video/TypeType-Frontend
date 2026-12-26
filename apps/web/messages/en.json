@@ -2721,5 +2721,11 @@
   "admin_videos_per_channel_label": "Videos kept per channel",
   "admin_videos_per_channel_description": "How far back the page goes for each YouTube channel. More videos use more memory. The first time, every 30 more cost one YouTube request per channel, sent slowly in the background.",
   "admin_videos_per_channel_default": "{count} (default)",
-  "admin_videos_per_channel_count": "{count}"
+  "admin_videos_per_channel_count": "{count}",
+  "tv_play": "Play on TV",
+  "tv_choose": "Choose a TV",
+  "tv_unnamed": "TV",
+  "tv_playing_on": "Playing on {name}",
+  "tv_gone": "{name} is no longer connected",
+  "tv_failed": "Couldn't reach {name}"
 }
