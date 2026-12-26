@@ -44,42 +44,6 @@ export function createShortsRouteEntry(value: string | undefined): VideoStream |
   };
 }
 
-// The address follows the Short on screen, so one that is already listed keeps its place: only a Short opened from
-// elsewhere is put ahead of the feed.
-export function addShortsRouteEntry(
-  entries: VideoStream[],
-  feed: VideoStream[],
-  targetUrl: string | undefined,
-): VideoStream[] {
-  const entry = createShortsRouteEntry(targetUrl);
-  if (!entry) return entries;
-  const key = shortsRouteKey(entry.id);
-  const listed = (item: VideoStream) => shortsRouteKey(item.id) === key;
-  return entries.some(listed) || feed.some(listed) ? entries : [...entries, entry];
-}
-
-export function mergeShortsRouteEntries(
-  entries: VideoStream[],
-  feed: VideoStream[],
-): VideoStream[] {
-  const feedByKey = new Map(feed.map((stream) => [shortsRouteKey(stream.id), stream]));
-  const seen = new Set<string>();
-  const merged: VideoStream[] = [];
-  for (const entry of entries) {
-    const key = shortsRouteKey(entry.id);
-    if (seen.has(key)) continue;
-    seen.add(key);
-    merged.push(feedByKey.get(key) ?? entry);
-  }
-  for (const stream of feed) {
-    const key = shortsRouteKey(stream.id);
-    if (seen.has(key)) continue;
-    seen.add(key);
-    merged.push(stream);
-  }
-  return merged;
-}
-
 export function toPublicShortsUrl(sourceUrl: string, origin: string): string {
   const url = new URL("/shorts", origin);
   url.searchParams.set("v", shortsRouteKey(sourceUrl));

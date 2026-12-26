@@ -19,7 +19,6 @@ const KEY_STEPS: Record<string, number> = { ArrowDown: 1, PageDown: 1, ArrowUp: 
 type Params = {
   scroller: RefObject<HTMLDivElement | null>;
   count: number;
-  loadMore: () => void;
 };
 
 const within = (target: EventTarget | null, selector: string) =>
@@ -30,7 +29,7 @@ const smooth = (): ScrollBehavior =>
 
 // The Shorts are a real scrolling list that snaps on each one, so a finger drags it and the keys, the buttons and the
 // wheel slide it. A Short becomes the active one half way; the one that leaves stays until the list is still.
-export function useShortsScroll({ scroller, count, loadMore }: Params) {
+export function useShortsScroll({ scroller, count }: Params) {
   const [index, setIndex] = useState(0);
   const [leaving, setLeaving] = useState<number | null>(null);
   const indexRef = useRef(0);
@@ -38,9 +37,7 @@ export function useShortsScroll({ scroller, count, loadMore }: Params) {
   // Measured only when the list is resized: reading it on every scroll event forced a page layout each time.
   const heightRef = useRef(0);
   const countRef = useRef(count);
-  const loadMoreRef = useRef(loadMore);
   countRef.current = count;
-  loadMoreRef.current = loadMore;
 
   const activate = useCallback((next: number) => {
     if (next === indexRef.current) return;
@@ -51,7 +48,6 @@ export function useShortsScroll({ scroller, count, loadMore }: Params) {
       setLeaving(previous);
       setIndex(next);
     });
-    if (next >= countRef.current - 2) loadMoreRef.current();
   }, []);
 
   const moveTo = useCallback(

@@ -1,7 +1,9 @@
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { useShortPicture } from "../hooks/use-short-picture";
 import { useShortsStream } from "../hooks/use-shorts-stream";
+import { useShortsWatch } from "../hooks/use-shorts-watch";
 import { PORTRAIT_RATIO } from "../lib/shorts-ratio";
+import type { ShortPlayed } from "../types/shorts";
 import type { VideoStream } from "../types/stream";
 import type { SettingsItem } from "../types/user";
 import { ShortsActions } from "./shorts-actions";
@@ -20,6 +22,9 @@ type Props = {
   settingsReady: boolean;
   commentsOpen: boolean;
   onToggleComments?: () => void;
+  refused: boolean;
+  onToggleRefused: () => void;
+  onLeft: (played: ShortPlayed) => void;
   onNext: () => void;
   onVolumeChange: (volume: number, muted: boolean) => void;
 };
@@ -34,6 +39,9 @@ export function ShortsSlide({
   settingsReady,
   commentsOpen,
   onToggleComments,
+  refused,
+  onToggleRefused,
+  onLeft,
   onNext,
   onVolumeChange,
 }: Props) {
@@ -45,6 +53,7 @@ export function ShortsSlide({
   });
   const heldRef = useRef(false);
   const { ratio, playing } = useShortPicture(slide, mounted);
+  useShortsWatch(slide, active, { ...short.current, id: item.id }, onLeft);
   const waiting = active && !short.failed && !playing;
 
   useEffect(() => {
@@ -85,6 +94,8 @@ export function ShortsSlide({
           stream={short.current}
           commentsOpen={commentsOpen}
           onToggleComments={onToggleComments}
+          refused={refused}
+          onToggleRefused={onToggleRefused}
         />
       )}
     </div>

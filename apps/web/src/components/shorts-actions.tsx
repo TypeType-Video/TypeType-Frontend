@@ -1,4 +1,4 @@
-import { Bookmark, Forward, MessageSquareText, ThumbsDown, ThumbsUp } from "lucide-react";
+import { Bookmark, EyeOff, Forward, MessageSquareText, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useRef, useState } from "react";
 import { useAuth } from "../hooks/use-auth";
 import { useShareUrl } from "../hooks/use-share-url";
@@ -16,9 +16,17 @@ type Props = {
   stream: VideoStream;
   commentsOpen: boolean;
   onToggleComments?: () => void;
+  refused: boolean;
+  onToggleRefused: () => void;
 };
 
-export function ShortsActions({ stream, commentsOpen, onToggleComments }: Props) {
+export function ShortsActions({
+  stream,
+  commentsOpen,
+  onToggleComments,
+  refused,
+  onToggleRefused,
+}: Props) {
   const { isAuthed } = useAuth();
   const { copied, share } = useShareUrl();
   const [shareOpen, setShareOpen] = useState(false);
@@ -83,6 +91,13 @@ export function ShortsActions({ stream, commentsOpen, onToggleComments }: Props)
         label={m.watch_share()}
         caption={copied ? m.ui_copied() : undefined}
         onClick={() => setShareOpen(true)}
+      />
+      <ShortsActionButton
+        icon={EyeOff}
+        label={m.shorts_not_interested()}
+        caption={refused ? m.shorts_not_interested_on() : m.shorts_not_interested_short()}
+        active={refused}
+        onClick={onToggleRefused}
       />
       {shareOpen && (
         <ShareSheet

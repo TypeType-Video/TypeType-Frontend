@@ -1,10 +1,9 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "../hooks/use-auth";
 import { useInstance } from "../hooks/use-instance";
 import { useSettings } from "../hooks/use-settings";
 import { useShortsFeed } from "../hooks/use-shorts-feed";
 import { useShortsPrefetch } from "../hooks/use-shorts-prefetch";
-import { useShortsRouteFeed } from "../hooks/use-shorts-route-feed";
 import { useShortsRouteSync } from "../hooks/use-shorts-route-sync";
 import { useShortsScroll } from "../hooks/use-shorts-scroll";
 import { useVolumeSync } from "../hooks/use-volume-sync";
@@ -15,13 +14,21 @@ import { ShortsNavigation } from "./shorts-navigation";
 import { ShortsSkeleton } from "./shorts-skeleton";
 import { ShortsSlide } from "./shorts-slide";
 
+// The next Shorts are asked for while this many are still ahead: late enough to follow what was just watched, early
+// enough that the list never stops.
+const AHEAD = 3;
+
 type Props = {
   targetUrl?: string;
 };
 
 export function ShortsPlayerShell({ targetUrl }: Props) {
-  const feed = useShortsFeed();
-  const shorts = useShortsRouteFeed(feed.shorts, targetUrl);
+  const feed = useShortsFeed(targetUrl);
+  return <ShortsStage key={feed.visit} feed={feed} />;
+}
+
+function ShortsStage({ feed }: { feed: ReturnType<typeof useShortsFeed> }) {
+  const { shorts, target, more, left } = feed;
   const { authReady, isAuthed } = useAuth();
   const { isPending: instancePending } = useInstance();
   const { settings, update, settingsReady } = useSettings();
@@ -34,11 +41,14 @@ export function ShortsPlayerShell({ targetUrl }: Props) {
   const { index, leaving, moveBy, moveTo } = useShortsScroll({
     scroller,
     count: shorts.length,
-    loadMore: () => {
-      if (feed.hasNextPage && !feed.isFetchingNextPage) feed.fetchNextPage();
-    },
   });
   const active = shorts[index];
+  const low = shorts.length > 0 && index >= shorts.length - AHEAD;
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: every Short passed near the end asks again
+  useEffect(() => {
+    if (low) more();
+  }, [low, index, shorts.length, more]);
 
   useShortsPrefetch(
     shorts.map((item) => item.id),
@@ -47,9 +57,9 @@ export function ShortsPlayerShell({ targetUrl }: Props) {
     streamEnabled,
   );
   const settled = leaving === null;
-  useShortsRouteSync({ targetUrl, shorts, index, settled, moveTo });
+  useShortsRouteSync({ targetUrl: target, shorts, index, settled, moveTo });
 
-  if (!active) return feed.isLoading ? <ShortsSkeleton /> : <ShortsEmpty />;
+  if (!active) return feed.ended || feed.failed ? <ShortsEmpty /> : <ShortsSkeleton />;
 
   return (
     <section className="shorts-viewport">
@@ -70,6 +80,9 @@ export function ShortsPlayerShell({ targetUrl }: Props) {
                   onToggleComments={
                     settings.hideComments ? undefined : () => setCommentsOpen((open) => !open)
                   }
+                  refused={feed.refused.has(short.id)}
+                  onToggleRefused={() => feed.toggleRefused(short.id)}
+                  onLeft={left}
                   onNext={() => moveBy(1)}
                   onVolumeChange={onVolumeChange}
                 />
@@ -81,7 +94,7 @@ export function ShortsPlayerShell({ targetUrl }: Props) {
           onPrev={() => moveBy(-1)}
           onNext={() => moveBy(1)}
           hasPrev={index > 0}
-          hasNext={index < shorts.length - 1 || feed.hasNextPage}
+          hasNext={index < shorts.length - 1}
         />
       </div>
       {!settings.hideComments && (
