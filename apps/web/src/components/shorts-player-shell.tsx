@@ -24,10 +24,12 @@ type Props = {
 
 export function ShortsPlayerShell({ targetUrl }: Props) {
   const feed = useShortsFeed(targetUrl);
-  return <ShortsStage key={feed.visit} feed={feed} />;
+  return <ShortsStage key={feed.visit} feed={feed} address={targetUrl} />;
 }
 
-function ShortsStage({ feed }: { feed: ReturnType<typeof useShortsFeed> }) {
+type StageProps = { feed: ReturnType<typeof useShortsFeed>; address?: string };
+
+function ShortsStage({ feed, address }: StageProps) {
   const { shorts, target, more, left } = feed;
   const { authReady, isAuthed } = useAuth();
   const { isPending: instancePending } = useInstance();
@@ -57,7 +59,7 @@ function ShortsStage({ feed }: { feed: ReturnType<typeof useShortsFeed> }) {
     streamEnabled,
   );
   const settled = leaving === null;
-  useShortsRouteSync({ targetUrl: target, shorts, index, settled, moveTo });
+  useShortsRouteSync({ address, targetUrl: target, shorts, index, settled, moveTo });
 
   if (!active) return feed.ended || feed.failed ? <ShortsEmpty /> : <ShortsSkeleton />;
 

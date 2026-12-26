@@ -41,7 +41,8 @@ export function useShortsScroll({ scroller, count }: Params) {
 
   const activate = useCallback((next: number) => {
     if (next === indexRef.current) return;
-    const previous = indexRef.current;
+    // Before the list is measured it opens on a Short instead of sliding to it, and no scroll would end that slide.
+    const previous = heightRef.current === 0 ? null : indexRef.current;
     indexRef.current = next;
     // The next player is built in small steps, so the list keeps sliding meanwhile.
     startTransition(() => {
@@ -54,9 +55,12 @@ export function useShortsScroll({ scroller, count }: Params) {
     (target: number, behavior: ScrollBehavior = "instant") => {
       const next = Math.min(countRef.current - 1, Math.max(0, target));
       if (next < 0 || next === (goalRef.current ?? indexRef.current)) return;
+      if (heightRef.current === 0) {
+        activate(next);
+        return;
+      }
       goalRef.current = next;
-      if (heightRef.current === 0) activate(next);
-      else scroller.current?.scrollTo({ top: next * heightRef.current, behavior });
+      scroller.current?.scrollTo({ top: next * heightRef.current, behavior });
     },
     [activate, scroller],
   );
