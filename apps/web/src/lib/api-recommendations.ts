@@ -1,5 +1,6 @@
 import { getLocale } from "../paraglide/runtime.js";
 import type { HomeRecommendationsResponse } from "../types/api";
+import type { ShortsNextRequest, ShortsNextResponse } from "../types/shorts";
 import { clientTimezone } from "./client-timezone";
 import { API_BASE as BASE } from "./env";
 import { requestWithSession } from "./session-request";
@@ -24,16 +25,26 @@ export async function fetchHomeRecommendations(
 }
 
 export async function fetchShortsRecommendations(
-  service: number,
   limit: number,
   cursor?: string,
-  intent: RecommendationIntent = "quick",
 ): Promise<HomeRecommendationsResponse> {
-  const search = new URLSearchParams({
-    service: String(service),
-    limit: String(limit),
-    intent,
-  });
+  const search = new URLSearchParams({ service: "0", limit: String(limit) });
   if (cursor) search.set("cursor", cursor);
   return requestWithSession(`${BASE}/recommendations/shorts?${search.toString()}`);
+}
+
+export async function fetchNextShorts(
+  body: ShortsNextRequest,
+  keepalive = false,
+): Promise<ShortsNextResponse> {
+  return requestWithSession(`${BASE}/recommendations/shorts/next`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    keepalive,
+  });
+}
+
+export async function forgetShortsTaste(): Promise<void> {
+  return requestWithSession(`${BASE}/recommendations/shorts/taste`, { method: "DELETE" });
 }

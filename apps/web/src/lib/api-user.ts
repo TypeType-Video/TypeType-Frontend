@@ -201,18 +201,3 @@ function waitForSubscriptionFeed(retryAfterMs: number, signal?: AbortSignal): Pr
     signal?.addEventListener("abort", onAbort, { once: true });
   });
 }
-
-export async function fetchSubscriptionShorts(
-  page: number,
-  limit = 30,
-  service?: number,
-  blended = true,
-): Promise<SubscriptionFeedPage> {
-  const search = new URLSearchParams({
-    page: String(page),
-    limit: String(limit),
-    blended: String(blended),
-  });
-  if (service !== undefined) search.set("service", String(service));
-  return authedJson(`${BASE}/subscriptions/shorts?${search.toString()}`);
-}
