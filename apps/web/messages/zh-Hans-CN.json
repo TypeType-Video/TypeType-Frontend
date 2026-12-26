@@ -1128,6 +1128,7 @@
   "ui_no_private_feeds_have_been_created": "No private feeds have been created.",
   "ui_no_results_for": "未找到相关结果：“",
   "ui_no_shorts_available_right_now": "No Shorts are available yet. Subscribe to some channels or import your YouTube subscriptions to fill this feed, then check back later if needed.",
+  "ui_shorts_not_loaded": "无法加载 Shorts。请稍后重试。",
   "ui_no_subscriptions_yet": "No subscriptions yet",
   "ui_no_subscriptions_yet_2": "No subscriptions yet.",
   "ui_no_users_found": "未找到用户",

@@ -61,7 +61,10 @@ function ShortsStage({ feed, address }: StageProps) {
   const settled = leaving === null;
   useShortsRouteSync({ address, targetUrl: target, shorts, index, settled, moveTo });
 
-  if (!active) return feed.ended || feed.failed ? <ShortsEmpty /> : <ShortsSkeleton />;
+  if (!active) {
+    if (feed.failed && !feed.loading) return <ShortsEmpty onRetry={more} />;
+    return feed.ended ? <ShortsEmpty /> : <ShortsSkeleton />;
+  }
 
   return (
     <section className="shorts-viewport">
