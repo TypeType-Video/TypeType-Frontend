@@ -2,6 +2,7 @@ import { ErrorDialog, Gesture, Hotkey } from "@videojs/react";
 import type { CSSProperties, ReactNode } from "react";
 import { BAR_PILL } from "../lib/videojs-menu-classes";
 import { ShortsControls } from "./shorts-controls";
+import { useShortsLoop } from "./videojs-shorts-advance";
 import { SkinFrame, SkinFullscreenButton, SkinPipButton } from "./videojs-skin-controls";
 import { SkinCaptionsButton } from "./videojs-watch-buttons";
 import { VideoJsWatchSettings } from "./videojs-watch-settings";
@@ -31,6 +32,7 @@ export function VideoJsShortsSkin({ children, style }: Props) {
 }
 
 export function VideoJsShortsControls() {
+  useShortsLoop();
   return (
     <ShortsControls>
       <span className={BAR_PILL}>

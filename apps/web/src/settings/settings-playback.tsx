@@ -157,6 +157,12 @@ export function SettingsPlayback() {
           }
         />
         <PlaybackToggleRow
+          title={m.shorts_auto_advance()}
+          description={m.shorts_auto_advance_description()}
+          checked={settings.shortsAutoAdvance}
+          onClick={() => update.mutate({ shortsAutoAdvance: !settings.shortsAutoAdvance })}
+        />
+        <PlaybackToggleRow
           title={m.ui_audio_only_playback()}
           description={m.ui_load_a_backend_provided_audio_stream_when_available()}
           checked={settings.audioOnlyPlayback}

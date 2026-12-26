@@ -80,6 +80,8 @@
   "shell_videojs": "Video.js",
   "shell_try_videojs": "Essayer le nouveau lecteur Video.js",
   "shell_support_typetype": "Soutenir TypeType",
+  "shorts_auto_advance": "Enchaîner les Shorts",
+  "shorts_auto_advance_description": "Si c'est désactivé, un Short recommence quand il se termine.",
   "watch_audio_loading": "Chargement de l'audio...",
   "watch_audio_only": "Audio uniquement",
   "watch_autoplay": "Lecture automatique",

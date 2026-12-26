@@ -124,6 +124,7 @@ export type SettingsItem = {
   ambientLightBlur: number;
   ambientLightBrightness: number;
   ambientLightSubtle: boolean;
+  shortsAutoAdvance: boolean;
   audioOnlyPlayback: boolean;
   videoGridColumns: VideoGridColumns;
   relatedVideoSize: RelatedVideoSize;

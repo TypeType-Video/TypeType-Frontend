@@ -42,6 +42,7 @@ import {
   MenuSwitch,
   RowLabel,
 } from "./videojs-menu-section";
+import { VideoJsShortsAdvanceItem } from "./videojs-shorts-advance";
 import { VideoJsSpeedPanel } from "./videojs-speed-panel";
 
 const ON = "on";
@@ -158,18 +159,14 @@ export function VideoJsWatchSettings({ shorts = false, ...props }: Props) {
       </Menu.Trigger>
       <Menu.Popup keepMounted={!shorts} className={`typetype-settings-menu ${BAR_MENU_POPUP}`}>
         <Menu.Content className="typetype-menu-content">
-          <WatchSettingsRows {...props} />
+          <WatchSettingsRows {...props} shorts={shorts} />
         </Menu.Content>
       </Menu.Popup>
     </Menu.Root>
   );
 }
 
-function WatchSettingsRows({
-  danmaku,
-  captionStyles,
-  onCaptionStylesChange,
-}: Omit<Props, "shorts">) {
+function WatchSettingsRows({ danmaku, captionStyles, onCaptionStylesChange, shorts }: Props) {
   const quality = useQualityOptions({
     formatRendition: (rendition) =>
       isSourceRendition(rendition) ? m.player_quality_source() : renditionLabel(rendition),
@@ -229,14 +226,18 @@ function WatchSettingsRows({
         </MenuGroupSubmenu>
       )}
       <VideoJsAccessibilitySubmenu />
-      <Menu.CheckboxItem
-        checked={loop.value === ON}
-        onCheckedChange={(checked: boolean) => loop.onChange(checked ? ON : OFF)}
-        className={`${BAR_MENU_ITEM} min-h-12`}
-      >
-        <RowLabel icon={Repeat} label={m.player_loop()} />
-        <MenuSwitch on={loop.value === ON} />
-      </Menu.CheckboxItem>
+      {shorts ? (
+        <VideoJsShortsAdvanceItem />
+      ) : (
+        <Menu.CheckboxItem
+          checked={loop.value === ON}
+          onCheckedChange={(checked: boolean) => loop.onChange(checked ? ON : OFF)}
+          className={`${BAR_MENU_ITEM} min-h-12`}
+        >
+          <RowLabel icon={Repeat} label={m.player_loop()} />
+          <MenuSwitch on={loop.value === ON} />
+        </Menu.CheckboxItem>
+      )}
       {danmaku && (
         <MenuGroupSubmenu icon={MessageSquareText} label={m.ui_danmaku()}>
           <DanmakuSections />

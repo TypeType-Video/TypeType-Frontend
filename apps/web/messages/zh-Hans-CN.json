@@ -632,6 +632,8 @@
   "shell_videojs": "Video.js",
   "shell_try_videojs": "试用新的 Video.js 播放器",
   "shell_support_typetype": "支持 TypeType",
+  "shorts_auto_advance": "自动播放下一个 Shorts",
+  "shorts_auto_advance_description": "关闭后，Shorts 播放结束时会重新开始。",
   "sponsorblock_chapter": "章节标记",
   "sponsorblock_chapter_description": "标记视频重要部分的自定义章节",
   "sponsorblock_endcards_or_credits": "片尾画面与致谢",

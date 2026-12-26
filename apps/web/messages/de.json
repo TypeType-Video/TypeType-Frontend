@@ -80,6 +80,8 @@
   "shell_videojs": "Video.js",
   "shell_try_videojs": "Den neuen Video.js-Player testen",
   "shell_support_typetype": "Unterstütze TypeType",
+  "shorts_auto_advance": "Nächstes Short automatisch abspielen",
+  "shorts_auto_advance_description": "Wenn dies aus ist, beginnt ein Short am Ende von vorn.",
   "watch_audio_loading": "Lade Ton…",
   "watch_audio_only": "Nur Ton",
   "watch_autoplay": "Automatische Wiedergabe",
