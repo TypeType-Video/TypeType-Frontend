@@ -2398,7 +2398,7 @@
   "privacy_watch_title": "Vous regardez",
   "privacy_watch_stored_history": "La vidéo dans votre historique, et l'endroit où vous vous êtes arrêté.",
   "privacy_watch_stored_signals": "Combien de temps vous avez regardé, pour vos propres recommandations.",
-  "privacy_watch_stored_shorts": "Pour les Shorts, les mots, chaînes et sujets que vous avez regardés ou passés, et un petit nombre pour chacun des 4 000 derniers afin qu'aucun ne revienne.",
+  "privacy_watch_stored_shorts": "Pour les Shorts, les mots, chaînes et sujets que vous avez regardés ou passés, et un petit nombre pour chaque Short vu afin qu'aucun ne revienne.",
   "privacy_watch_stored_off": "Désactivez l'historique dans les réglages et rien de tout cela n'est enregistré.",
   "privacy_watch_sent": "Rien, sauf si un recommandeur externe est branché (voir Fonctions optionnelles).",
   "privacy_code_history_save": "Enregistrement de l'historique",

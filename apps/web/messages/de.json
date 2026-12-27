@@ -2398,7 +2398,7 @@
   "privacy_watch_title": "Du schaust",
   "privacy_watch_stored_history": "Das Video in deinem Wiedergabeverlauf und die Stelle, an der du aufgehört hast.",
   "privacy_watch_stored_signals": "Wie lange du geschaut hast, für deine eigenen Empfehlungen.",
-  "privacy_watch_stored_shorts": "Bei Shorts die Wörter, Kanäle und Themen, die du angesehen oder übersprungen hast, und eine kurze Zahl für jedes der letzten 4.000, damit keines wiederkommt.",
+  "privacy_watch_stored_shorts": "Bei Shorts die Wörter, Kanäle und Themen, die du angesehen oder übersprungen hast, und eine kurze Zahl für jedes gesehene Short, damit keines wiederkommt.",
   "privacy_watch_stored_off": "Schalte den Wiedergabeverlauf in den Einstellungen aus, dann wird nichts davon gespeichert.",
   "privacy_watch_sent": "Nichts, außer ein externer Empfehlungsdienst ist angebunden (siehe Optionale Funktionen).",
   "privacy_code_history_save": "Speichern des Verlaufs",
