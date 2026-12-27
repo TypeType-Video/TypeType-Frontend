@@ -1391,6 +1391,8 @@
   "xmas_error": "ゲームを読み込めませんでした。しばらくしてからもう一度お試しください。",
   "settings_hide_ai_labeled_title": "AI ラベル付きの動画",
   "settings_hide_ai_labeled_description": "作成者が「改変または合成されたコンテンツ」とラベル付けした YouTube 動画を非表示にします。このインスタンスで誰かが開いたことのある動画だけが対象です。",
+  "settings_hide_music_title": "ホームの音楽",
+  "settings_hide_music_description": "ホームで音楽をおすすめしません。音楽は引き続き再生でき、検索、登録チャンネル、履歴、プレイリストにも残ります。",
   "admin_ai_labels_label": "YouTube の AI ラベルを記録する",
   "admin_ai_labels_description": "YouTube は AI ラベル（改変または合成されたコンテンツ）を動画ページにしか表示しません。オンにすると、ここで開かれたラベル付き動画の ID をサーバーが保持し、ユーザーがリストから非表示にできます。オフにすると削除されます。",
   "admin_ai_labels_confirm_title": "YouTube の AI ラベルを記録しますか？",

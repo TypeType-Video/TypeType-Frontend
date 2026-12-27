@@ -53,6 +53,7 @@ type ToggleKey = Extract<
   | "hideWatchedSubscriptionVideos"
   | "hideMembersOnlyContent"
   | "hideAiLabeledVideos"
+  | "hideMusicOnHome"
 >;
 
 type ToggleOption = {
@@ -155,6 +156,12 @@ export function discoveryOptions(aiLabels = false): ToggleOption[] {
       label: m.ui_members_only_videos(),
       description: m.ui_hide_videos_that_require_a_paid_youtube_channel_membership(),
       area: m.ui_discovery_surfaces(),
+    },
+    {
+      key: "hideMusicOnHome",
+      label: m.settings_hide_music_title(),
+      description: m.settings_hide_music_description(),
+      area: m.nav_home(),
     },
     ...(aiLabels
       ? [

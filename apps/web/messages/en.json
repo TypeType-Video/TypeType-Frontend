@@ -2724,6 +2724,8 @@
   "privacy_code_youtube_dislikes": "Dislike request",
   "settings_hide_ai_labeled_title": "Videos labeled as AI",
   "settings_hide_ai_labeled_description": "Hide YouTube videos that their creator labeled as altered or synthetic content. Only videos someone already opened on this instance are known.",
+  "settings_hide_music_title": "Music on the home page",
+  "settings_hide_music_description": "Stop suggesting music on the home page. Music still plays, and stays in search, your subscriptions, your history and your playlists.",
   "admin_ai_labels_label": "Remember YouTube AI labels",
   "admin_ai_labels_description": "YouTube shows its AI label (altered or synthetic content) only on the video page. When on, the server keeps the ID of each labeled video opened here, so users can hide these videos from lists. Turning it off deletes them.",
   "admin_ai_labels_confirm_title": "Remember YouTube AI labels?",

@@ -57,3 +57,10 @@ test("indexes the sections it is given and their settings only", () => {
   );
   expect(entries.every((entry) => entry.title.trim().length > 0)).toBe(true);
 });
+
+test("finds the setting that keeps music off the home page", () => {
+  const entries = settingsSearchEntries(sections);
+  expect(searchSettings(entries, "music home").map((entry) => entry.title)).toContain(
+    "Music on the home page",
+  );
+});

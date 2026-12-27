@@ -2724,6 +2724,8 @@
   "privacy_code_youtube_dislikes": "Demande du nombre",
   "settings_hide_ai_labeled_title": "Vidéos marquées comme IA",
   "settings_hide_ai_labeled_description": "Masquer les vidéos YouTube que leur créateur a marquées comme contenu modifié ou synthétique. Seules les vidéos déjà ouvertes par quelqu'un sur cette instance sont connues.",
+  "settings_hide_music_title": "Musique sur l'accueil",
+  "settings_hide_music_description": "Ne plus proposer de musique sur l'accueil. La musique reste lisible et présente dans la recherche, vos abonnements, votre historique et vos playlists.",
   "admin_ai_labels_label": "Retenir les labels IA de YouTube",
   "admin_ai_labels_description": "YouTube n'affiche son label IA (contenu modifié ou synthétique) que sur la page de la vidéo. Activé, le serveur garde l'ID de chaque vidéo marquée ouverte ici, pour que les utilisateurs puissent la cacher des listes. Le désactiver les supprime.",
   "admin_ai_labels_confirm_title": "Retenir les labels IA de YouTube ?",

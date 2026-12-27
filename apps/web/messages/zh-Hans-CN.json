@@ -2724,6 +2724,8 @@
   "privacy_code_youtube_dislikes": "点踩数查询",
   "settings_hide_ai_labeled_title": "标记为 AI 的视频",
   "settings_hide_ai_labeled_description": "隐藏创作者标记为“经过修改或合成的内容”的 YouTube 视频。只有在此实例上已被人打开过的视频才会被识别。",
+  "settings_hide_music_title": "首页上的音乐",
+  "settings_hide_music_description": "不再在首页推荐音乐。音乐仍可播放，并保留在搜索、订阅、历史记录和播放列表中。",
   "admin_ai_labels_label": "记住 YouTube 的 AI 标签",
   "admin_ai_labels_description": "YouTube 只在视频页面显示其 AI 标签（经过修改或合成的内容）。开启后，服务器会保存在此打开过的每个带标签视频的 ID，用户即可在列表中隐藏这些视频。关闭后会将其删除。",
   "admin_ai_labels_confirm_title": "记住 YouTube 的 AI 标签？",

@@ -1890,6 +1890,8 @@
   "xmas_error": "Game tidak dapat dimuat. Silakan coba lagi nanti.",
   "settings_hide_ai_labeled_title": "Video berlabel AI",
   "settings_hide_ai_labeled_description": "Sembunyikan video YouTube yang diberi label konten yang diubah atau sintetis oleh pembuatnya. Hanya video yang sudah pernah dibuka seseorang di instans ini yang diketahui.",
+  "settings_hide_music_title": "Musik di beranda",
+  "settings_hide_music_description": "Berhenti menyarankan musik di beranda. Musik tetap bisa diputar dan tetap ada di pencarian, langganan, riwayat, dan playlist Anda.",
   "admin_ai_labels_label": "Ingat label AI YouTube",
   "admin_ai_labels_description": "YouTube hanya menampilkan label AI-nya (konten yang diubah atau sintetis) di halaman video. Jika aktif, server menyimpan ID setiap video berlabel yang dibuka di sini, agar pengguna dapat menyembunyikan video tersebut dari daftar. Menonaktifkannya akan menghapusnya.",
   "admin_ai_labels_confirm_title": "Ingat label AI YouTube?",

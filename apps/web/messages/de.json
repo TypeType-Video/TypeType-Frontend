@@ -2724,6 +2724,8 @@
   "privacy_code_youtube_dislikes": "Abfrage der Zahl",
   "settings_hide_ai_labeled_title": "Als KI gekennzeichnete Videos",
   "settings_hide_ai_labeled_description": "Blendet YouTube-Videos aus, die ihr Ersteller als veränderte oder synthetische Inhalte gekennzeichnet hat. Bekannt sind nur Videos, die schon jemand auf dieser Instanz geöffnet hat.",
+  "settings_hide_music_title": "Musik auf der Startseite",
+  "settings_hide_music_description": "Schlägt auf der Startseite keine Musik mehr vor. Musik lässt sich weiterhin abspielen und bleibt in der Suche, deinen Abos, deinem Verlauf und deinen Playlists.",
   "admin_ai_labels_label": "KI-Kennzeichnungen von YouTube merken",
   "admin_ai_labels_description": "YouTube zeigt seine KI-Kennzeichnung (veränderte oder synthetische Inhalte) nur auf der Videoseite. Wenn aktiviert, behält der Server die ID jedes hier geöffneten gekennzeichneten Videos, damit Nutzer diese Videos in Listen ausblenden können. Beim Ausschalten werden sie gelöscht.",
   "admin_ai_labels_confirm_title": "KI-Kennzeichnungen von YouTube merken?",
