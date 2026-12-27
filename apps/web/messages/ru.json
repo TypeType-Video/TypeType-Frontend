@@ -1789,6 +1789,7 @@
   "algo_drop_not_interested": "",
   "algo_drop_short": "",
   "algo_drop_obscure": "",
+  "algo_drop_music": "{count} музыкальных видео",
   "algo_source_search": "",
   "algo_scores_label": "",
   "algo_scores_description": "",
@@ -1923,5 +1924,10 @@
   "privacy_ai_labels_on": "Администратор. По умолчанию выключено. Затем каждый пользователь решает, скрывать ли такие видео.",
   "privacy_ai_labels_stored": "ID каждого открытого здесь видео, которое YouTube отмечает как ИИ, без связи с тем, кто его открыл. Удаляется, когда администратор выключает функцию.",
   "privacy_code_ai_labels_kept": "Сохранение метки",
-  "privacy_code_ai_labels_deleted": "Удаление меток"
+  "privacy_code_ai_labels_deleted": "Удаление меток",
+  "privacy_watch_stored_music": "Является ли музыкой открытое здесь видео YouTube, без связи с тем, кто его открыл.",
+  "privacy_recommender_sent_catalogue": "О каждом открытом здесь видео YouTube, без связи с тем, кто его открыл: название, канал, категория, ключевые слова и начало описания.",
+  "privacy_recommender_sent_music": "Скрываете ли вы музыку на главной и какие видео из вашей истории являются музыкой.",
+  "privacy_code_music_kept": "Сохранение признака музыки",
+  "privacy_code_recommender_catalogue": "Отправка данных о видео"
 }

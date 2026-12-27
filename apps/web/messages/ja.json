@@ -1400,5 +1400,11 @@
   "privacy_ai_labels_on": "管理者。初期設定はオフ。その後、各ユーザーがこれらの動画を非表示にするか選びます。",
   "privacy_ai_labels_stored": "ここで開かれ、YouTube が AI とラベル付けした各動画の ID。誰が開いたかとは結び付けません。管理者がオフにすると削除されます。",
   "privacy_code_ai_labels_kept": "ラベルの保持",
-  "privacy_code_ai_labels_deleted": "ラベルの削除"
+  "privacy_code_ai_labels_deleted": "ラベルの削除",
+  "privacy_watch_stored_music": "ここで開かれた YouTube 動画が音楽かどうか。誰が開いたかとは結び付けません。",
+  "privacy_recommender_sent_catalogue": "ここで開かれた各 YouTube 動画について、誰が開いたかとは結び付けずに、タイトル、チャンネル、カテゴリ、キーワード、説明文の冒頭。",
+  "privacy_recommender_sent_music": "ホームから音楽を外しているかどうか、および履歴のどの動画が音楽か。",
+  "privacy_code_music_kept": "音楽かどうかの保存",
+  "privacy_code_recommender_catalogue": "動画情報の送信",
+  "algo_drop_music": "{count} 件の音楽"
 }

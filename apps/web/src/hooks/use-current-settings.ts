@@ -73,6 +73,7 @@ export const DEFAULT_SETTINGS: SettingsItem = {
   miniPlayerEnabled: true,
   hideSearchShorts: true,
   hideAiLabeledVideos: false,
+  hideMusicOnHome: false,
 };
 
 function readAudioOnlyPlayback(): boolean | null {

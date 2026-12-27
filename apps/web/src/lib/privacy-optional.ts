@@ -5,6 +5,7 @@ import {
   dislikesServerCode,
   downloaderCode,
   liveCode,
+  musicServerCode,
   newServerCode,
   newWebCode,
   schema,
@@ -119,6 +120,8 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
         items: [
           m.privacy_recommender_sent,
           m.privacy_recommender_sent_shorts,
+          m.privacy_recommender_sent_music,
+          m.privacy_recommender_sent_catalogue,
           m.privacy_recommender_sent_none,
         ],
       },
@@ -131,6 +134,10 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
       {
         text: m.privacy_code_recommender_history,
         href: serverCode("internal/recommender/history.go#L173-L196"),
+      },
+      {
+        text: m.privacy_code_recommender_catalogue,
+        href: musicServerCode("internal/recommender/catalogue.go#L42-L53"),
       },
       {
         text: m.privacy_code_recommender_snapshot,

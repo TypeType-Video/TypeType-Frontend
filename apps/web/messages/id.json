@@ -1756,6 +1756,7 @@
   "algo_drop_not_interested": "",
   "algo_drop_short": "",
   "algo_drop_obscure": "",
+  "algo_drop_music": "{count} video musik",
   "algo_source_search": "",
   "algo_scores_label": "",
   "algo_scores_description": "",
@@ -1898,5 +1899,10 @@
   "privacy_ai_labels_on": "Administrator. Nonaktif secara default. Lalu setiap pengguna memilih untuk menyembunyikan video ini.",
   "privacy_ai_labels_stored": "ID setiap video yang dibuka di sini dan diberi label AI oleh YouTube, tanpa kaitan dengan siapa yang membukanya. Dihapus saat administrator menonaktifkannya.",
   "privacy_code_ai_labels_kept": "Label disimpan",
-  "privacy_code_ai_labels_deleted": "Label dihapus"
+  "privacy_code_ai_labels_deleted": "Label dihapus",
+  "privacy_watch_stored_music": "Apakah sebuah video YouTube yang dibuka di sini adalah musik, tanpa kaitan dengan siapa yang membukanya.",
+  "privacy_recommender_sent_catalogue": "Untuk setiap video YouTube yang dibuka di sini, tanpa kaitan dengan siapa yang membukanya: judul, kanal, kategori, kata kunci, dan awal deskripsinya.",
+  "privacy_recommender_sent_music": "Apakah Anda menyembunyikan musik dari beranda, dan video mana dalam riwayat Anda yang merupakan musik.",
+  "privacy_code_music_kept": "Fakta musik disimpan",
+  "privacy_code_recommender_catalogue": "Fakta video dikirim"
 }

@@ -170,6 +170,7 @@ export type SettingsItem = {
   miniPlayerEnabled: boolean;
   hideSearchShorts: boolean;
   hideAiLabeledVideos: boolean;
+  hideMusicOnHome: boolean;
 };
 
 export type SeekbarIcon = "typetype" | "custom" | "none";

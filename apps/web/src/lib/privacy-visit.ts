@@ -1,6 +1,6 @@
 import { m } from "../paraglide/messages.js";
 import type { PrivacyBlock } from "./privacy-blocks";
-import { newServerCode, schema, serverCode, webCode } from "./privacy-links";
+import { musicServerCode, newServerCode, schema, serverCode, webCode } from "./privacy-links";
 
 const nothing = { label: m.privacy_fact_sent, items: [m.privacy_nothing], quiet: true };
 
@@ -119,6 +119,7 @@ export const VISIT_STEPS: PrivacyBlock[] = [
           m.privacy_watch_stored_signals,
           m.privacy_watch_stored_shorts,
           m.privacy_watch_stored_off,
+          m.privacy_watch_stored_music,
         ],
       },
       { label: m.privacy_fact_sent, items: [m.privacy_watch_sent] },
@@ -133,6 +134,10 @@ export const VISIT_STEPS: PrivacyBlock[] = [
       {
         text: m.privacy_code_history_off,
         href: serverCode("internal/api/recommender_user_routes.go#L219-L222"),
+      },
+      {
+        text: m.privacy_code_music_kept,
+        href: musicServerCode("internal/api/music_facts.go#L15-L31"),
       },
     ],
   },
