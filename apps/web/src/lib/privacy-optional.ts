@@ -9,6 +9,7 @@ import {
   newWebCode,
   schema,
   serverCode,
+  shortsServerCode,
 } from "./privacy-links";
 import { RETURN_YOUTUBE_DISLIKE } from "./return-youtube-dislike";
 
@@ -109,10 +110,17 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
     title: m.privacy_recommender_title,
     facts: [
       { label: m.privacy_fact_turned_on_by, items: [m.privacy_recommender_on] },
-      { label: m.privacy_fact_stored, items: [m.privacy_recommender_stored] },
+      {
+        label: m.privacy_fact_stored,
+        items: [m.privacy_recommender_stored, m.privacy_recommender_stored_shorts],
+      },
       {
         label: m.privacy_fact_sent,
-        items: [m.privacy_recommender_sent, m.privacy_recommender_sent_none],
+        items: [
+          m.privacy_recommender_sent,
+          m.privacy_recommender_sent_shorts,
+          m.privacy_recommender_sent_none,
+        ],
       },
     ],
     code: [
@@ -127,6 +135,10 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
       {
         text: m.privacy_code_recommender_snapshot,
         href: serverCode("internal/recommender/snapshot.go#L79-L113"),
+      },
+      {
+        text: m.privacy_code_recommender_shorts,
+        href: shortsServerCode("internal/recommend/shorts_taste.go#L35-L49"),
       },
     ],
     activeOn: (instance) => instance.recommender.enabled,
