@@ -11,7 +11,7 @@ export function useShortsFeed(targetUrl: string | undefined) {
   const owner = me?.id ?? "";
   const shorts = useMemo(() => filter(visit.shorts), [filter, visit.shorts]);
   const target = resumedShort(visit.shorts, shorts, targetUrl);
-  const { start, flush } = visit;
+  const { start, flush, rest, wake } = visit;
 
   useEffect(() => {
     if (!authReady) return;
@@ -22,15 +22,18 @@ export function useShortsFeed(targetUrl: string | undefined) {
   }, [authReady, owner, targetUrl, start]);
 
   useEffect(() => {
-    const hidden = () => {
-      if (document.visibilityState === "hidden") flush();
-    };
-    document.addEventListener("visibilitychange", hidden);
-    return () => {
-      document.removeEventListener("visibilitychange", hidden);
+    const changed = () => {
+      if (document.visibilityState !== "hidden") return wake();
+      rest();
       flush();
     };
-  }, [flush]);
+    document.addEventListener("visibilitychange", changed);
+    return () => {
+      document.removeEventListener("visibilitychange", changed);
+      rest();
+      flush();
+    };
+  }, [flush, rest, wake]);
 
   return { ...visit, shorts, target };
 }

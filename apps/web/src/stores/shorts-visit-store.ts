@@ -12,6 +12,7 @@ const EARLIER_MOST = 300;
 const PENDING_MOST = 40;
 const PREPARING_MS = 2_000;
 const PREPARING_TRIES = 6;
+const DRY_MS = 15_000;
 
 type State = {
   // Whose visit it is: another profile starts its own.
@@ -24,6 +25,9 @@ type State = {
   refused: ReadonlySet<string>;
   start: (owner: string, target?: string) => void;
   more: () => void;
+  // The page is out of sight, then back: only a feed waiting for its next Shorts asks again.
+  rest: () => void;
+  wake: () => void;
   left: (played: ShortPlayed) => void;
   toggleRefused: (id: string) => void;
   flush: () => void;
@@ -88,10 +92,12 @@ export const useShortsVisitStore = create<State>()((set, get) => {
       settle(sent, page.kept);
       cursor = page.cursor;
       const fresh = append(page.items.map(mapVideoItem));
-      const waiting = page.preparing && fresh === 0 && tries < PREPARING_TRIES;
-      tries = waiting ? tries + 1 : 0;
-      set({ loading: false, failed: false, ended: !page.hasMore && !page.preparing });
-      if (waiting) timer = setTimeout(ask, PREPARING_MS);
+      tries = fresh === 0 ? tries + 1 : 0;
+      set({ loading: false, failed: false, ended: !page.hasMore });
+      // Someone standing at the end moves nothing that would ask again: it is done here, soon at first, then less often.
+      if (fresh === 0 && page.hasMore) {
+        timer = setTimeout(ask, tries < PREPARING_TRIES ? PREPARING_MS : DRY_MS);
+      }
     } catch {
       if (asked === visit) set({ loading: false, failed: true });
     }
@@ -115,6 +121,10 @@ export const useShortsVisitStore = create<State>()((set, get) => {
       void ask();
     },
     more: () => void ask(),
+    rest: () => clearTimeout(timer),
+    wake: () => {
+      if (tries > 0) void ask();
+    },
     left: (item) => {
       if (!get().refused.has(item.url)) {
         played = [...played, item];

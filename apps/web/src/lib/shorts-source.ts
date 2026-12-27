@@ -19,7 +19,8 @@ export async function shortsPage(
 ): Promise<ShortsPage> {
   if (cursor === undefined) {
     try {
-      return await fetchNextShorts(body);
+      // An empty page is never the end: new Shorts are found every few minutes, even for someone who saw them all.
+      return { ...(await fetchNextShorts(body)), hasMore: true };
     } catch (error) {
       if (!missing(error)) throw error;
     }
