@@ -1,5 +1,6 @@
 import { type HlsJsAdapter, HlsJsVideo } from "@videojs/react/media/hlsjs-video";
 import { type ReactNode, useCallback, useMemo, useRef } from "react";
+import { useEmbeddedCaptions } from "../hooks/use-embedded-captions";
 import { useHlsFailure } from "../hooks/use-hls-failure";
 import { useLiveBreakNotice } from "../hooks/use-live-break-notice";
 import { useLowLatencySettle } from "../hooks/use-low-latency-settle";
@@ -47,6 +48,7 @@ export default function VideoJsHlsMedia({
     hlsAdapter.current = adapter;
   }, []);
   useHlsFailure(hlsAdapter, onFailure);
+  useEmbeddedCaptions(videoElement, hlsAdapter);
   usePassingDecodeError(true, videoElement, hlsAdapter);
   useLiveBreakNotice(live && liveLatency, videoElement, hlsAdapter);
   useLowLatencySettle(live && liveLatency && lowLatency, src, videoElement, hlsAdapter);
