@@ -2366,7 +2366,7 @@
   "privacy_watch_stored_signals": "How long you watched, for your own recommendations.",
   "privacy_watch_stored_shorts": "For Shorts, the words, channels, subjects and title languages you watched or skipped, and a short number for each Short you have seen so that none comes back.",
   "privacy_watch_stored_off": "Turn off watch history in Settings and none of this is saved.",
-  "privacy_watch_sent": "Nothing, unless an external recommender is connected (see Optional features).",
+  "privacy_watch_sent": "For videos, nothing, unless an external recommender is connected (see Optional features).",
   "privacy_code_history_save": "Saving history",
   "privacy_code_progress_save": "Saving progress",
   "privacy_code_signals": "Recommendation signals",

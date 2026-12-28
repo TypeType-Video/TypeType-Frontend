@@ -2401,7 +2401,7 @@
   "privacy_watch_stored_signals": "你观看了多久，仅用于你自己的推荐。",
   "privacy_watch_stored_shorts": "对于 Shorts：你观看或跳过的词语、频道、主题和标题语言，以及你看过的每个 Short 各自的一个短数字，以免重复出现。",
   "privacy_watch_stored_off": "在设置中关闭观看记录后，以上内容都不会保存。",
-  "privacy_watch_sent": "无，除非接入了外部推荐服务（见“可选功能”）。",
+  "privacy_watch_sent": "对于视频：无，除非接入了外部推荐服务（见“可选功能”）。",
   "privacy_code_history_save": "保存观看记录",
   "privacy_code_progress_save": "保存播放进度",
   "privacy_code_signals": "推荐信号",

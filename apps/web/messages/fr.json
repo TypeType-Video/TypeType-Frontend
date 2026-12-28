@@ -2401,7 +2401,7 @@
   "privacy_watch_stored_signals": "Combien de temps vous avez regardé, pour vos propres recommandations.",
   "privacy_watch_stored_shorts": "Pour les Shorts, les mots, chaînes, sujets et langues de titres que vous avez regardés ou passés, et un petit nombre pour chaque Short vu afin qu'aucun ne revienne.",
   "privacy_watch_stored_off": "Désactivez l'historique dans les réglages et rien de tout cela n'est enregistré.",
-  "privacy_watch_sent": "Rien, sauf si un recommandeur externe est branché (voir Fonctions optionnelles).",
+  "privacy_watch_sent": "Pour les vidéos, rien, sauf si un recommandeur externe est branché (voir Fonctions optionnelles).",
   "privacy_code_history_save": "Enregistrement de l'historique",
   "privacy_code_progress_save": "Enregistrement de la progression",
   "privacy_code_signals": "Signaux de recommandation",

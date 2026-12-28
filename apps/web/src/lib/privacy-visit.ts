@@ -122,7 +122,10 @@ export const VISIT_STEPS: PrivacyBlock[] = [
           m.privacy_watch_stored_music,
         ],
       },
-      { label: m.privacy_fact_sent, items: [m.privacy_watch_sent] },
+      {
+        label: m.privacy_fact_sent,
+        items: [m.privacy_watch_sent, m.privacy_recommender_sent_search],
+      },
     ],
     code: [
       { text: m.privacy_code_history_save, href: serverCode("internal/api/history.go#L213-L254") },

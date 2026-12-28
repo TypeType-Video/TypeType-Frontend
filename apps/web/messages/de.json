@@ -2401,7 +2401,7 @@
   "privacy_watch_stored_signals": "Wie lange du geschaut hast, für deine eigenen Empfehlungen.",
   "privacy_watch_stored_shorts": "Bei Shorts die Wörter, Kanäle, Themen und Titelsprachen, die du angesehen oder übersprungen hast, und eine kurze Zahl für jedes gesehene Short, damit keines wiederkommt.",
   "privacy_watch_stored_off": "Schalte den Wiedergabeverlauf in den Einstellungen aus, dann wird nichts davon gespeichert.",
-  "privacy_watch_sent": "Nichts, außer ein externer Empfehlungsdienst ist angebunden (siehe Optionale Funktionen).",
+  "privacy_watch_sent": "Bei Videos nichts, außer ein externer Empfehlungsdienst ist angebunden (siehe Optionale Funktionen).",
   "privacy_code_history_save": "Speichern des Verlaufs",
   "privacy_code_progress_save": "Speichern des Fortschritts",
   "privacy_code_signals": "Empfehlungssignale",
