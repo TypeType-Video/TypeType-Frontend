@@ -113,13 +113,19 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
       { label: m.privacy_fact_turned_on_by, items: [m.privacy_recommender_on] },
       {
         label: m.privacy_fact_stored,
-        items: [m.privacy_recommender_stored, m.privacy_recommender_stored_shorts],
+        items: [
+          m.privacy_recommender_stored,
+          m.privacy_recommender_stored_shorts,
+          m.privacy_recommender_stored_summary,
+        ],
       },
       {
         label: m.privacy_fact_sent,
         items: [
           m.privacy_recommender_sent,
           m.privacy_recommender_sent_shorts,
+          m.privacy_recommender_sent_pictures,
+          m.privacy_recommender_sent_search,
           m.privacy_recommender_sent_music,
           m.privacy_recommender_sent_catalogue,
           m.privacy_recommender_sent_none,
@@ -145,7 +151,7 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
       },
       {
         text: m.privacy_code_recommender_shorts,
-        href: shortsServerCode("internal/recommend/shorts_taste.go#L35-L49"),
+        href: shortsServerCode("internal/recommend/shorts_taste.go#L41-L64"),
       },
     ],
     activeOn: (instance) => instance.recommender.enabled,
