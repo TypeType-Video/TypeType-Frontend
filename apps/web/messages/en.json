@@ -2445,7 +2445,7 @@
   "privacy_recommender_sent": "To that service: your watch history (video, title, channel, progress, date), liked videos, subscriptions, videos disliked or marked not interested, muted channels, time zone and language.",
   "privacy_recommender_sent_shorts": "When you open Shorts: those last 300 Shorts, that summary, up to 60 channels you liked before them, and the videos you finished as long as it knows few of them.",
   "privacy_recommender_sent_pictures": "Three small pictures of Shorts that may be shown, without any link to who they are for. It keeps numbers about what they look like, never the pictures.",
-  "privacy_recommender_sent_search": "To YouTube, from the server and without your account or address: a few words to look for Shorts like those you liked, and the channels whose new Shorts it asks for.",
+  "privacy_recommender_sent_search": "To YouTube, from the server and without your account or address: a few words to look for Shorts like those you liked, the channels whose new Shorts it asks for, and the newest Short of a channel you liked, to know what YouTube plays after it.",
   "privacy_recommender_sent_none": "Nothing at all is sent when no service is connected.",
   "privacy_code_recommender_config": "Where it is configured",
   "privacy_code_recommender_history": "History and likes sent",

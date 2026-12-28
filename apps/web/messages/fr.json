@@ -2445,7 +2445,7 @@
   "privacy_recommender_sent": "À ce service : votre historique (vidéo, titre, chaîne, progression, date), les vidéos que vous aimez, vos abonnements, les vidéos que vous n'aimez pas ou marquées « pas intéressé », les chaînes masquées, votre fuseau horaire et votre langue.",
   "privacy_recommender_sent_shorts": "Quand vous ouvrez les Shorts : ces 300 derniers Shorts, ce résumé, jusqu'à 60 chaînes que vous aimiez avant eux, et les vidéos que vous avez terminées tant qu'il en connaît peu.",
   "privacy_recommender_sent_pictures": "Trois petites images de Shorts qui pourraient être proposés, sans aucun lien avec la personne à qui ils le seraient. Il garde des nombres sur leur apparence, jamais les images.",
-  "privacy_recommender_sent_search": "À YouTube, depuis le serveur et sans votre compte ni votre adresse : quelques mots pour chercher des Shorts proches de ceux que vous avez aimés, et les chaînes dont il demande les nouveaux Shorts.",
+  "privacy_recommender_sent_search": "À YouTube, depuis le serveur et sans votre compte ni votre adresse : quelques mots pour chercher des Shorts proches de ceux que vous avez aimés, les chaînes dont il demande les nouveaux Shorts, et le dernier Short d’une chaîne que vous avez aimée, pour savoir ce que YouTube joue après.",
   "privacy_recommender_sent_none": "Rien du tout n'est envoyé quand aucun service n'est branché.",
   "privacy_code_recommender_config": "Où il est configuré",
   "privacy_code_recommender_history": "Historique et j'aime envoyés",

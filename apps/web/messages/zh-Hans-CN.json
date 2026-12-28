@@ -2445,7 +2445,7 @@
   "privacy_recommender_sent": "发送给该服务：你的观看记录（视频、标题、频道、进度、日期）、赞过的视频、订阅、踩过或标记为不感兴趣的视频、静音的频道、时区和语言。",
   "privacy_recommender_sent_shorts": "当你打开 Shorts 时：上述最近 300 个 Shorts、该摘要，以及在此之前你喜欢的最多 60 个频道；在它了解的 Shorts 还很少时，还包括你看完的视频。",
   "privacy_recommender_sent_pictures": "可能展示的 Shorts 的三张小图片，不包含任何展示对象的信息。它只保留描述图片外观的数字，从不保留图片。",
-  "privacy_recommender_sent_search": "发送给 YouTube（由服务器发出，不含你的账号或地址）：几个词，用来寻找与你喜欢的 Shorts 相似的内容，以及需要获取其新 Shorts 的频道。",
+  "privacy_recommender_sent_search": "发送给 YouTube（由服务器发出，不含你的账号或地址）：几个词，用来寻找与你喜欢的 Shorts 相似的内容，需要获取其新 Shorts 的频道，以及你喜欢的频道的最新 Short，用来了解 YouTube 在它之后播放什么。",
   "privacy_recommender_sent_none": "没有接入服务时，不会发送任何内容。",
   "privacy_code_recommender_config": "配置位置",
   "privacy_code_recommender_history": "发送的观看记录和赞过的视频",
