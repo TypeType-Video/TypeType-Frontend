@@ -6,6 +6,7 @@ import { useServerStatusStore } from "../stores/server-status-store";
 import { PageSpinner } from "./page-spinner";
 import { PlayerError } from "./player-error";
 import { FailedPlayerTvCast } from "./player-tv-cast";
+import { TvChooser } from "./tv-chooser";
 import { WatchMeta } from "./watch-meta";
 import { WatchStageOverlays } from "./watch-stage-overlays";
 import type { WatchStagePlayerProps } from "./watch-stage-player";
@@ -149,6 +150,7 @@ export function WatchStage({
       <div ref={persistent.anchorRef} className={classes.playerBoxClass}>
         {localPlayer}
       </div>
+      <TvChooser stream={stream} isLive={isLive} />
       {mobilePanel && !webFullscreen ? <div className="mt-4">{mobilePanel}</div> : null}
       {!cinemaMode && !webFullscreen && (
         <WatchMeta

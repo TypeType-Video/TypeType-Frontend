@@ -1,8 +1,10 @@
 import { Controls, Gesture, Hotkey, LiveButton } from "@videojs/react";
 import { type CSSProperties, type ReactNode, useContext, useState } from "react";
 import { PlayerBarSlotContext } from "../hooks/use-player-bar-slot";
+import { BAR_BUTTON } from "../lib/videojs-menu-classes";
 import { m } from "../paraglide/messages.js";
 import { useTwitchRewindStore } from "../stores/twitch-rewind-store";
+import { PlayerTvButton } from "./player-tv-button";
 import { useReturnToLive, VideoJsLiveRewind } from "./videojs-live-rewind";
 import { VideoJsLiveTimeline } from "./videojs-live-timeline";
 import { VideoJsMiniControls } from "./videojs-mini-controls";
@@ -81,6 +83,7 @@ export function VideoJsLiveSkin({
             <VideoJsSettingsMenu speed={false} latency={flat} />
             <SkinCinemaButton />
             <SkinWebFullscreenButton />
+            {!flat && <PlayerTvButton className={BAR_BUTTON} iconClassName="size-5" />}
             <SkinRemoteButtons />
             <SkinPipButton />
             <SkinFullscreenButton />

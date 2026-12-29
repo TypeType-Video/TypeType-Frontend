@@ -20,6 +20,7 @@ import { FormatSelector } from "./format-selector";
 import { LoopToggle } from "./loop-toggle";
 import { PlayerReactionButtons } from "./player-reaction-buttons";
 import { PlayerTrackButton } from "./player-track-button";
+import { PlayerTvButton } from "./player-tv-button";
 import { PlayerVolumeControl, PlayerVolumeSlider } from "./player-volume-control";
 import { QualitySelector } from "./quality-selector";
 import { SabrCurrentTime } from "./sabr-current-time";
@@ -166,6 +167,9 @@ export function VideoPlayerLayout({
               <PlayerReactionButtons className="vds-button" iconClassName="vds-icon p-1" />
             )}
             <PlayerVolumeControl />
+            {!hideCinemaMode && (
+              <PlayerTvButton className="vds-button" iconClassName="vds-icon p-1" />
+            )}
             {!hideCinemaMode && <CinemaModeControl />}
             {!hideCinemaMode && <WebFullscreenControl />}
           </>

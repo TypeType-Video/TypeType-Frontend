@@ -94,7 +94,7 @@ export function WatchActions({ stream, audioOnly }: Props) {
           <span className="typetype-adaptive-label">{m.watch_live_chat({}, { locale })}</span>
         </WatchActionButton>
       )}
-      <PlayOnTvAction stream={stream} isLive={isLive} onResult={handleSaved} />
+      <PlayOnTvAction videoUrl={stream.id} />
       <WatchActionButton buttonRef={shareAnchorRef} onClick={() => setShareOpen(true)}>
         <ShareIcon />
         <span className="typetype-adaptive-label">{m.watch_share({}, { locale })}</span>

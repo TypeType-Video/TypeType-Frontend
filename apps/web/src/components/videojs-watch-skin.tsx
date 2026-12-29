@@ -5,6 +5,7 @@ import { BAR_BUTTON, BAR_PILL } from "../lib/videojs-menu-classes";
 import type { SponsorBlockSegmentItem } from "../types/api";
 import type { CaptionStyles } from "../types/user";
 import { PlayerReactionButtons } from "./player-reaction-buttons";
+import { PlayerTvButton } from "./player-tv-button";
 import { VideoJsChapterMenu } from "./videojs-chapter-menu";
 import { VideoJsMiniControls } from "./videojs-mini-controls";
 import { VideoJsPageHotkeys } from "./videojs-page-hotkeys";
@@ -136,6 +137,7 @@ export function VideoJsWatchSkin({
                   <SkinWebFullscreenButton />
                 </span>
               )}
+              {!options.flat && <PlayerTvButton className={BAR_BUTTON} iconClassName="size-5" />}
               <SkinRemoteButtons />
               {!options.audioOnly && <SkinPipButton />}
               {!options.audioOnly && <SkinFullscreenButton />}
