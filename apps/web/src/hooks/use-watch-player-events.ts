@@ -1,5 +1,6 @@
 import { useCallback, useRef } from "react";
 import { useFirstFrameStore } from "../stores/first-frame-store";
+import { useTvCastStore } from "../stores/tv-cast-store";
 import type { VideoStream } from "../types/stream";
 import { firstFrameKey } from "./use-after-first-frame";
 import { useWatchProgressPersistence } from "./use-watch-progress-persistence";
@@ -39,7 +40,9 @@ export function useWatchPlayerEvents({
   } = useWatchProgressPersistence({
     durationSec: stream.duration,
     isLive,
-    mutate,
+    mutate: (positionMs, keepalive) => {
+      if (useTvCastStore.getState().elsewhere !== stream.id) mutate(positionMs, keepalive);
+    },
   });
   const handleEndedWithPersistence = useCallback(() => {
     persistEnded();
