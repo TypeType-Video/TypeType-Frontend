@@ -2247,8 +2247,8 @@
   "release_notice_ai_lead": "AI 视频：",
   "release_notice_ai": "如果管理员允许，可以隐藏标记为 AI 的视频。",
   "release_notice_notes": "阅读完整的版本说明",
-  "release_notice_discord_lead": "来 Discord 打个招呼吧！",
   "release_notice_discord": "寻求帮助、提出想法、反馈问题，并第一时间了解新版本。欢迎所有人。",
+  "release_notice_discord_lead": "来 Discord 打个招呼吧！",
   "release_notice_discord_action": "加入 Discord",
   "release_notice_support_lead": "想支持 TypeType？",
   "release_notice_support": "它免费且没有广告。你的捐助用于支付服务器费用。谢谢！",
@@ -2755,5 +2755,14 @@
   "tv_unnamed": "电视",
   "tv_playing_on": "正在 {name} 上播放",
   "tv_gone": "{name} 已断开连接",
-  "tv_failed": "无法连接 {name}"
+  "tv_failed": "无法连接 {name}",
+  "tv_opening": "正在 {name} 上打开…",
+  "tv_stopped": "{name} 上的视频已停止",
+  "tv_check": "请确认电视已开机，然后重试。",
+  "tv_play_here": "在此播放",
+  "tv_state_open": "就绪",
+  "tv_state_playing": "正在播放 {title}",
+  "tv_state_closed": "TypeType 已关闭，将自动打开",
+  "tv_none": "目前没有可用的电视。",
+  "tv_help": "当电视上用你的账号打开 TypeType 时，它会显示在这里。要让它自动打开，请在电视设置中开启“从其他屏幕打开”。"
 }

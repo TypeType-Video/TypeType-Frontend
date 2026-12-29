@@ -2247,8 +2247,8 @@
   "release_notice_ai_lead": "KI-Videos:",
   "release_notice_ai": "Blende als KI gekennzeichnete Videos aus, wenn deine Verwaltung es erlaubt.",
   "release_notice_notes": "Alle Versionshinweise lesen",
-  "release_notice_discord_lead": "Schau auf dem Discord vorbei!",
   "release_notice_discord": "Hol dir Hilfe, schlag Ideen vor, melde Fehler und erfahre zuerst von neuen Versionen. Alle sind willkommen.",
+  "release_notice_discord_lead": "Schau auf dem Discord vorbei!",
   "release_notice_discord_action": "Discord beitreten",
   "release_notice_support_lead": "Möchtest du TypeType helfen?",
   "release_notice_support": "Es ist kostenlos und ohne Werbung. Eine Spende bezahlt die Server. Danke!",
@@ -2755,5 +2755,14 @@
   "tv_unnamed": "TV",
   "tv_playing_on": "Wiedergabe auf {name}",
   "tv_gone": "{name} ist nicht mehr verbunden",
-  "tv_failed": "{name} ist nicht erreichbar"
+  "tv_failed": "{name} ist nicht erreichbar",
+  "tv_opening": "Wird auf {name} geöffnet…",
+  "tv_stopped": "Das Video wurde auf {name} beendet",
+  "tv_check": "Prüfe, ob der Fernseher eingeschaltet ist, und versuche es erneut.",
+  "tv_play_here": "Hier abspielen",
+  "tv_state_open": "Bereit",
+  "tv_state_playing": "Spielt {title}",
+  "tv_state_closed": "TypeType ist geschlossen und wird geöffnet",
+  "tv_none": "Im Moment ist kein TV verfügbar.",
+  "tv_help": "Ein TV erscheint hier, wenn TypeType dort mit deinem Konto geöffnet ist. Damit es sich von selbst öffnet, aktiviere „Von einem anderen Bildschirm öffnen“ in den Einstellungen des TVs."
 }

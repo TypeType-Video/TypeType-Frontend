@@ -2247,8 +2247,8 @@
   "release_notice_ai_lead": "Vidéos IA :",
   "release_notice_ai": "masquez celles signalées comme IA, si votre administrateur le permet.",
   "release_notice_notes": "Lire toutes les notes de version",
-  "release_notice_discord_lead": "Venez dire bonjour sur Discord !",
   "release_notice_discord": "Demandez de l'aide, proposez vos idées, signalez des bugs et découvrez les nouvelles versions en premier. Tout le monde est le bienvenu.",
+  "release_notice_discord_lead": "Venez dire bonjour sur Discord !",
   "release_notice_discord_action": "Rejoindre le Discord",
   "release_notice_support_lead": "Envie d'aider TypeType ?",
   "release_notice_support": "C'est gratuit et sans pub. Un don paie les serveurs. Merci !",
@@ -2755,5 +2755,14 @@
   "tv_unnamed": "Télé",
   "tv_playing_on": "Lecture sur {name}",
   "tv_gone": "{name} n'est plus connectée",
-  "tv_failed": "Impossible de joindre {name}"
+  "tv_failed": "Impossible de joindre {name}",
+  "tv_opening": "Ouverture sur {name}…",
+  "tv_stopped": "La vidéo s'est arrêtée sur {name}",
+  "tv_check": "Vérifiez que la télé est allumée, puis réessayez.",
+  "tv_play_here": "Lire ici",
+  "tv_state_open": "Prête",
+  "tv_state_playing": "Lit {title}",
+  "tv_state_closed": "TypeType est fermé, il s'ouvrira",
+  "tv_none": "Aucune télé disponible pour l'instant.",
+  "tv_help": "Une télé apparaît ici quand TypeType y est ouvert avec votre compte. Pour qu'il s'ouvre tout seul, activez « Ouvrir depuis un autre écran » dans les réglages de la télé."
 }

@@ -2247,8 +2247,8 @@
   "release_notice_ai_lead": "AI videos:",
   "release_notice_ai": "hide the ones labeled as AI, if your administrator allows it.",
   "release_notice_notes": "Read all the release notes",
-  "release_notice_discord_lead": "Come say hi on Discord!",
   "release_notice_discord": "Ask for help, suggest ideas, report bugs and hear about new versions first. Everyone is welcome.",
+  "release_notice_discord_lead": "Come say hi on Discord!",
   "release_notice_discord_action": "Join the Discord",
   "release_notice_support_lead": "Want to help TypeType?",
   "release_notice_support": "It is free, with no ads. A tip pays for the servers. Thank you!",
@@ -2755,5 +2755,14 @@
   "tv_unnamed": "TV",
   "tv_playing_on": "Playing on {name}",
   "tv_gone": "{name} is no longer connected",
-  "tv_failed": "Couldn't reach {name}"
+  "tv_failed": "Couldn't reach {name}",
+  "tv_opening": "Opening on {name}…",
+  "tv_stopped": "The video stopped on {name}",
+  "tv_check": "Check that the TV is on, then try again.",
+  "tv_play_here": "Play here",
+  "tv_state_open": "Ready",
+  "tv_state_playing": "Playing {title}",
+  "tv_state_closed": "TypeType is closed, it will open",
+  "tv_none": "No TV to play on right now.",
+  "tv_help": "A TV shows up here when TypeType is open on it with your account. To have it open by itself, turn on “Open from another screen” in the TV's settings."
 }
