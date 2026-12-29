@@ -141,9 +141,15 @@ export function SkinFullscreenButton() {
   );
 }
 
-type SkinFrameProps = { children: ReactNode; style?: CSSProperties; autoplay?: boolean };
+type SkinFrameProps = {
+  children: ReactNode;
+  style?: CSSProperties;
+  autoplay?: boolean;
+  // The Shorts page draws its own title and its own cover until the first frame.
+  bare?: boolean;
+};
 
-export function SkinFrame({ children, style, autoplay = false }: SkinFrameProps) {
+export function SkinFrame({ children, style, autoplay = false, bare = false }: SkinFrameProps) {
   const announcements = usePlayerAccessibilityStore((state) => state.announcements);
   return (
     <Container
@@ -151,10 +157,12 @@ export function SkinFrame({ children, style, autoplay = false }: SkinFrameProps)
       className="relative block overflow-hidden rounded-(--media-border-radius) bg-black text-white outline-none pointer-fine:[&:not([data-controls-visible])]:cursor-none [&_video]:rounded-[inherit] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-white fullscreen:rounded-none fullscreen:focus-visible:outline-none"
     >
       {children}
-      <VideoJsLoadingMascot autoplay={autoplay} />
-      <Title
-        className={`media-title pointer-events-none absolute inset-x-0 top-0 z-10 truncate bg-linear-to-b from-black/70 to-transparent px-4 pt-3 pb-8 contrast-more:from-black/95 [@media(prefers-reduced-transparency:reduce)]:bg-black/90 text-sm font-medium text-white ${SKIN_HIDDEN_WHEN_IDLE}`}
-      />
+      <VideoJsLoadingMascot autoplay={autoplay} stallsOnly={bare} />
+      {!bare && (
+        <Title
+          className={`media-title pointer-events-none absolute inset-x-0 top-0 z-10 truncate bg-linear-to-b from-black/70 to-transparent px-4 pt-3 pb-8 contrast-more:from-black/95 [@media(prefers-reduced-transparency:reduce)]:bg-black/90 text-sm font-medium text-white ${SKIN_HIDDEN_WHEN_IDLE}`}
+        />
+      )}
       {announcements && <StatusAnnouncer />}
     </Container>
   );

@@ -2,12 +2,14 @@ import { keepPreviousData, queryOptions, useQuery } from "@tanstack/react-query"
 import { ApiError } from "../lib/api";
 import { apiRetryDelay, shouldRetryApiError } from "../lib/api-retry";
 import { fetchSabrBootstrap, fetchStream } from "../lib/api-stream";
+import { getLocalProgress } from "../lib/local-progress";
 import { mapStreamResponse } from "../lib/mappers";
 import {
   isMemberOnlyApiError as isMemberOnlyApiResponse,
   MEMBER_ONLY_MESSAGE,
 } from "../lib/member-only";
 import { bootstrapQuality } from "../lib/sabr-preferred-quality";
+import { missingUsualCodecs } from "../lib/sabr-source";
 import { readSettingsCache } from "../lib/settings-cache";
 import {
   sabrBootstrapEndpoint,
@@ -97,6 +99,7 @@ export function sabrBootstrapQueryOptions(
   ownerId: string | null | undefined = useAuthenticatedStream
     ? useAuthStore.getState().me?.id
     : null,
+  linkSeconds = 0,
 ) {
   const repair = repairWaiter();
   return queryOptions({
@@ -107,7 +110,13 @@ export function sabrBootstrapQueryOptions(
         url,
         useAuthenticatedStream ? "authenticated_first" : "anonymous_first",
         signal,
-        bootstrapQuality(readSettingsCache(ownerId)?.defaultQuality),
+        bootstrapQuality(url, readSettingsCache(ownerId)?.defaultQuality),
+        {
+          linkSeconds,
+          // The server knows the position of an account; that of a visitor is only in this browser.
+          savedMs: useAuthenticatedStream ? undefined : getLocalProgress(url)?.position,
+          without: missingUsualCodecs(),
+        },
       ).then((response) => mapStreamResponse(response, url));
     },
     enabled: enabled && url.startsWith("http") && !!sabrBootstrapEndpoint(url),

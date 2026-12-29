@@ -1,5 +1,5 @@
 import { Check, ChevronDown, FolderPlus } from "lucide-react";
-import { type DragEvent, type UIEvent, useEffect, useRef, useState } from "react";
+import { type DragEvent, type UIEvent, useCallback, useEffect, useRef, useState } from "react";
 import { useAfterFirstFrame } from "../hooks/use-after-first-frame";
 import { useFlipList } from "../hooks/use-flip-list";
 import { useMobile } from "../hooks/use-mobile";
@@ -185,6 +185,17 @@ export function WatchPlaylistPanel({
     next.splice(target, 0, moved);
     onReorder(next);
   }
+  // The rows are memoized: they get handlers that never change and read the latest list when used.
+  const actions = useRef({ handleDragStart, moveItem });
+  actions.current = { handleDragStart, moveItem };
+  const startDrag = useCallback(
+    (event: DragEvent, index: number) => actions.current.handleDragStart(event, index),
+    [],
+  );
+  const moveRow = useCallback(
+    (index: number, direction: number) => actions.current.moveItem(index, direction),
+    [],
+  );
   function handleScroll(event: UIEvent<HTMLUListElement>) {
     if (!onLoadMore || isLoadingMore) return;
     const list = event.currentTarget;
@@ -329,8 +340,8 @@ export function WatchPlaylistPanel({
                   isMobile={isMobile}
                   listId={listId}
                   shuffle={shuffle}
-                  onDragStart={(event) => handleDragStart(event, index)}
-                  onMove={(direction) => moveItem(index, direction)}
+                  onDragStart={startDrag}
+                  onMove={moveRow}
                 />
               </li>
             );

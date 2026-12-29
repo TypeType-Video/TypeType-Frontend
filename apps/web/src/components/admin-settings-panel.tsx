@@ -10,6 +10,7 @@ import {
   ADMIN_SECTION as SECTION,
   SectionTitle,
 } from "./admin-setting-controls";
+import { AdminSubscriptionSettings } from "./admin-subscription-settings";
 
 type Props = {
   settings: AdminSettings;
@@ -147,6 +148,10 @@ export function AdminSettingsPanel({ settings, pending, onSave }: Props) {
       </section>
 
       <AdminPlaybackSettings settings={draft} patch={patch} />
+
+      {draft.subscriptionVideosPerChannel !== undefined && (
+        <AdminSubscriptionSettings value={draft.subscriptionVideosPerChannel} patch={patch} />
+      )}
 
       <div className="sticky bottom-3 z-10 ml-auto flex w-fit items-center gap-3 rounded-md border border-border-strong bg-surface-strong/95 p-2 shadow-xl backdrop-blur">
         {dirty && <span className="text-xs text-fg-soft">{m.admin_unsaved_changes()}</span>}

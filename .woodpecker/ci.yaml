@@ -24,3 +24,4 @@ steps:
         bun run knip
         bun run sherif
         bun run build
+        bun run check:first-load

@@ -3,8 +3,8 @@ import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../hooks/use-auth";
 import { useBlockedFilter } from "../hooks/use-blocked-filter";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { notificationsUnreadKey } from "../hooks/use-notifications";
-import { useSettings } from "../hooks/use-settings";
 import { fetchNotifications } from "../lib/api-notifications";
 import {
   advanceNotificationToastCursor,
@@ -45,7 +45,7 @@ export function NotificationToastHost() {
   const queryClient = useQueryClient();
   const { authReady, isAuthed, isGuest, me } = useAuth();
   const { isHidden, ready: visibilityFilterReady } = useBlockedFilter();
-  const { settings, settingsReady } = useSettings();
+  const { settings, settingsReady } = useCurrentSettings();
   const openNotificationCenter = useUiStore((state) => state.openNotificationCenter);
   const owner = me?.id ?? null;
   const enabled = authReady && isAuthed && !isGuest && owner !== null;

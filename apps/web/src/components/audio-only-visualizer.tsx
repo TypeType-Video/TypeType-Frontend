@@ -123,7 +123,9 @@ export function AudioOnlyVisualizer({ media }: { media: HTMLMediaElement | null 
     let animation = 0;
     let frame = 0;
     const activate = (event?: Event) => {
-      if (event?.target instanceof HTMLMediaElement) activeMedia = event.target;
+      const started = event?.target;
+      // The film of a notice opened over the page is not what plays here.
+      if (started instanceof HTMLMediaElement && !started.closest("dialog")) activeMedia = started;
       activeMedia ??=
         [...document.querySelectorAll<HTMLMediaElement>("video,audio")].find(
           (element) => element.currentSrc && !element.paused,

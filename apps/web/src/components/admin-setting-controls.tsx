@@ -83,6 +83,40 @@ export function AdminToggleRow({ label, description, checked, onChange, children
   );
 }
 
+type SelectProps = {
+  label: string;
+  description: string;
+  value: string;
+  options: { value: string; label: string }[];
+  onChange: (value: string) => void;
+};
+
+export function AdminSelectRow({ label, description, value, options, onChange }: SelectProps) {
+  const id = useId();
+  return (
+    <div className={ROW}>
+      <div className="min-w-0">
+        <label htmlFor={id} className="text-sm font-medium text-fg">
+          {label}
+        </label>
+        <p className="mt-0.5 text-xs text-fg-soft">{description}</p>
+      </div>
+      <select
+        id={id}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className="h-10 shrink-0 rounded-md border border-border-strong bg-app px-3 text-sm text-fg focus:outline-none focus:ring-2 focus:ring-border-strong"
+      >
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
 type AccessModeProps = {
   value: AccessMode;
   onChange: (value: AccessMode) => void;

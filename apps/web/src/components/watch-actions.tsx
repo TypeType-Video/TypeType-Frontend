@@ -1,8 +1,8 @@
 import { MessageCircle } from "lucide-react";
 import { useRef, useState } from "react";
 import { useAuth } from "../hooks/use-auth";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { useInterfaceLocale } from "../hooks/use-interface-locale";
-import { useSettings } from "../hooks/use-settings";
 import { useShareUrl } from "../hooks/use-share-url";
 import type { WatchAudioOnlyControls } from "../hooks/use-watch-audio-only-playback";
 import { prepareAudioSpectrum } from "../lib/audio-spectrum";
@@ -13,6 +13,7 @@ import { m } from "../paraglide/messages.js";
 import type { VideoStream } from "../types/stream";
 import { DanmakuControls } from "./danmaku-controls";
 import { DownloadSheet } from "./download-sheet";
+import { PlayOnTvAction } from "./play-on-tv-action";
 import { PlaylistAddDropdown } from "./playlist-add-dropdown";
 import { ReportBugModal } from "./report-bug-modal";
 import { ShareSheet } from "./share-sheet";
@@ -27,7 +28,7 @@ type Props = {
   audioOnly: WatchAudioOnlyControls;
 };
 export function WatchActions({ stream, audioOnly }: Props) {
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const { locale } = useInterfaceLocale();
   const { copied, share } = useShareUrl();
   const [playlistOpen, setPlaylistOpen] = useState(false);
@@ -93,6 +94,7 @@ export function WatchActions({ stream, audioOnly }: Props) {
           <span className="typetype-adaptive-label">{m.watch_live_chat({}, { locale })}</span>
         </WatchActionButton>
       )}
+      <PlayOnTvAction videoUrl={stream.id} />
       <WatchActionButton buttonRef={shareAnchorRef} onClick={() => setShareOpen(true)}>
         <ShareIcon />
         <span className="typetype-adaptive-label">{m.watch_share({}, { locale })}</span>

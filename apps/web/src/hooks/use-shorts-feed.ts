@@ -1,131 +1,39 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
-import { useMemo } from "react";
-import { fetchSearch } from "../lib/api-discovery";
-import { fetchShortsRecommendations, type RecommendationIntent } from "../lib/api-recommendations";
-import { fetchSubscriptionShorts } from "../lib/api-user";
-import type { VideoStream } from "../types/stream";
-import {
-  blendRecommendationsWithSubscriptions,
-  dedupeShorts,
-  fromDiscovery,
-  fromRecommendations,
-  fromSubscriptions,
-  interleaveByChannel,
-  parseNextPage,
-} from "./shorts-feed-utils";
+import { useEffect, useMemo } from "react";
+import { resumedShort } from "../lib/shorts-resume";
+import { useShortsVisitStore } from "../stores/shorts-visit-store";
 import { useAuth } from "./use-auth";
 import { useBlockedFilter } from "./use-blocked-filter";
-import { useSettings } from "./use-settings";
 
-type ShortsFeed = {
-  shorts: VideoStream[];
-  isLoading: boolean;
-  isFetchingNextPage: boolean;
-  hasNextPage: boolean;
-  fetchNextPage: () => void;
-};
-const SHORTS_QUERY = "shorts";
-
-export function useShortsFeed(): ShortsFeed {
-  const { authReady, isAuthed } = useAuth();
-  const { settings } = useSettings();
+export function useShortsFeed(targetUrl: string | undefined) {
+  const { authReady, me } = useAuth();
   const { filter } = useBlockedFilter();
-  const intent: RecommendationIntent = "auto";
+  const visit = useShortsVisitStore();
+  const owner = me?.id ?? "";
+  const shorts = useMemo(() => filter(visit.shorts), [filter, visit.shorts]);
+  const target = resumedShort(visit.shorts, shorts, targetUrl);
+  const { start, flush, rest, wake } = visit;
 
-  const recommendations = useInfiniteQuery({
-    queryKey: ["shorts-recommendations", settings.defaultService, intent],
-    queryFn: ({ pageParam }) =>
-      fetchShortsRecommendations(
-        settings.defaultService,
-        30,
-        pageParam as string | undefined,
-        intent,
-      ),
-    initialPageParam: undefined as string | undefined,
-    getNextPageParam: (last) => (last.hasMore ? (last.nextCursor ?? undefined) : undefined),
-    enabled: authReady && isAuthed && !settings.hideShorts,
-    staleTime: 5 * 60 * 1000,
-  });
+  useEffect(() => {
+    if (!authReady) return;
+    const state = useShortsVisitStore.getState();
+    const known = targetUrl !== undefined && resumedShort(state.shorts, state.shorts, targetUrl);
+    if (state.owner !== owner || !known) start(owner, targetUrl);
+    // The address follows the Short on screen: only one that the visit does not hold starts another visit.
+  }, [authReady, owner, targetUrl, start]);
 
-  const recommendationShorts = useMemo(
-    () => fromRecommendations(recommendations.data?.pages),
-    [recommendations.data],
-  );
-  const hasRecommendationShorts = recommendationShorts.length > 0;
+  useEffect(() => {
+    const changed = () => {
+      if (document.visibilityState !== "hidden") return wake();
+      rest();
+      flush();
+    };
+    document.addEventListener("visibilitychange", changed);
+    return () => {
+      document.removeEventListener("visibilitychange", changed);
+      rest();
+      flush();
+    };
+  }, [flush, rest, wake]);
 
-  const fallbackSubscriptions = useInfiniteQuery({
-    queryKey: ["shorts-subscriptions-fallback", settings.defaultService],
-    queryFn: ({ pageParam }) =>
-      fetchSubscriptionShorts(pageParam as number, 30, settings.defaultService, true),
-    initialPageParam: 0,
-    getNextPageParam: (last) => parseNextPage(last.nextpage),
-    enabled:
-      authReady &&
-      isAuthed &&
-      !settings.hideShorts &&
-      recommendations.isSuccess &&
-      !hasRecommendationShorts,
-    staleTime: 5 * 60 * 1000,
-  });
-
-  const discovery = useInfiniteQuery({
-    queryKey: ["shorts-discovery", settings.defaultService],
-    queryFn: ({ pageParam }) =>
-      fetchSearch(SHORTS_QUERY, settings.defaultService, pageParam as string | undefined),
-    initialPageParam: undefined as string | undefined,
-    getNextPageParam: (last) => last.nextpage ?? undefined,
-    enabled: authReady && !isAuthed && !settings.hideShorts,
-    staleTime: 90 * 1000,
-  });
-
-  const shorts = useMemo(() => {
-    const fallbackShorts = fromSubscriptions(fallbackSubscriptions.data?.pages);
-    const merged = isAuthed
-      ? hasRecommendationShorts
-        ? blendRecommendationsWithSubscriptions(recommendationShorts, fallbackShorts)
-        : fallbackShorts
-      : fromDiscovery(discovery.data?.pages);
-    return filter(interleaveByChannel(dedupeShorts(merged)));
-  }, [
-    isAuthed,
-    hasRecommendationShorts,
-    recommendationShorts,
-    fallbackSubscriptions.data,
-    discovery.data,
-    filter,
-  ]);
-
-  const useRecommendations = authReady && isAuthed && hasRecommendationShorts;
-  return {
-    shorts,
-    isLoading: settings.hideShorts
-      ? false
-      : shorts.length > 0
-        ? false
-        : isAuthed
-          ? recommendations.isLoading
-          : discovery.isLoading,
-    isFetchingNextPage: isAuthed
-      ? useRecommendations
-        ? recommendations.isFetchingNextPage
-        : fallbackSubscriptions.isFetchingNextPage
-      : discovery.isFetchingNextPage,
-    hasNextPage: isAuthed
-      ? useRecommendations
-        ? recommendations.hasNextPage
-        : fallbackSubscriptions.hasNextPage
-      : discovery.hasNextPage,
-    fetchNextPage: () => {
-      if (isAuthed) {
-        if (useRecommendations && recommendations.hasNextPage) {
-          void recommendations.fetchNextPage();
-          return;
-        }
-        if (!useRecommendations && fallbackSubscriptions.hasNextPage)
-          void fallbackSubscriptions.fetchNextPage();
-        return;
-      }
-      if (discovery.hasNextPage) void discovery.fetchNextPage();
-    },
-  };
+  return { ...visit, shorts, target };
 }

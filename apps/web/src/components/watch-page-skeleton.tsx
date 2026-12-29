@@ -1,5 +1,5 @@
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { useMobile } from "../hooks/use-mobile";
-import { useSettings } from "../hooks/use-settings";
 import { watchSecondaryPanelClassName } from "../lib/layout-preferences";
 import { activeStreamCollection, streamCollectionPlaylistItems } from "../lib/stream-collections";
 import { streamPartPlaylistItems } from "../lib/stream-parts";
@@ -7,7 +7,6 @@ import { toPublicWatchParam } from "../lib/watch-url";
 import { m } from "../paraglide/messages.js";
 import { useWatchLayoutStore } from "../stores/watch-layout-store";
 import type { VideoStream } from "../types/stream";
-import { RelatedCardSkeleton } from "./related-card-skeleton";
 import { RelatedVideos } from "./related-videos";
 import { WatchCommentSkeleton } from "./watch-comment-skeleton";
 import { WatchComments } from "./watch-comments";
@@ -16,7 +15,6 @@ import { getWatchLayoutClasses, getWatchSecondaryMetaContainerClass } from "./wa
 import { WatchPlayerPlaceholder, type WatchPlayerWait } from "./watch-player-placeholder";
 import { WatchPlaylistSkeleton } from "./watch-playlist-skeleton";
 
-const RELATED_KEYS = ["related-1", "related-2", "related-3", "related-4", "related-5"];
 const COMMENT_KEYS = ["comment-1", "comment-2", "comment-3"];
 
 type Props = {
@@ -42,7 +40,7 @@ export function WatchPageSkeleton({
 }: Props) {
   const isMobile = useMobile();
   const cinemaMode = useWatchLayoutStore((state) => state.cinemaMode);
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
 
   const currentWatchParam = currentParam ?? (stream ? toPublicWatchParam(stream.id) : "");
   const collection = stream?.collections
@@ -105,15 +103,11 @@ export function WatchPageSkeleton({
     <WatchPlaylistSkeleton title={playlistTitle} count={playlistCount} />
   ) : null;
   const relatedSkeleton = showRelated ? (
-    relatedStreams.length > 0 ? (
-      <RelatedVideos streams={relatedStreams} />
-    ) : (
-      <div className="watch-related-list flex flex-col gap-3">
-        {RELATED_KEYS.map((key) => (
-          <RelatedCardSkeleton key={key} size={settings.relatedVideoSize} />
-        ))}
-      </div>
-    )
+    <RelatedVideos
+      streams={relatedStreams}
+      isLoading={relatedStreams.length === 0}
+      videoUrl={videoUrl}
+    />
   ) : null;
   const secondaryContent = (
     <>

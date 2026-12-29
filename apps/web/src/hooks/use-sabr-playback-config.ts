@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { defaultSabrAudioTrackId, sabrAudioOptions } from "../lib/sabr-audio";
-import { resolvePreferredSabrQuality } from "../lib/sabr-preferred-quality";
+import { startingSabrQuality } from "../lib/sabr-preferred-quality";
 import {
   defaultSabrItag,
   resolveSabrPlaybackConfig,
@@ -36,7 +36,7 @@ export function useSabrPlaybackConfig(
     [defaultAudioLanguage, preferOriginalLanguage, stream],
   );
   const effectiveTrackId = selectedTrackId ?? fallbackTrackId;
-  const preferredQuality = resolvePreferredSabrQuality(defaultQuality);
+  const preferredQuality = startingSabrQuality(stream.id, defaultQuality);
   const defaultItag = useMemo(
     () => defaultSabrItag(options, preferredQuality),
     [options, preferredQuality],

@@ -3,8 +3,8 @@ import { Link } from "@tanstack/react-router";
 import { Film } from "lucide-react";
 import { useAuth } from "../hooks/use-auth";
 import { useBlockedFilter } from "../hooks/use-blocked-filter";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { useDebouncedValue } from "../hooks/use-debounced-value";
-import { useSettings } from "../hooks/use-settings";
 import { fetchSearch } from "../lib/api-discovery";
 import { fetchHomeRecommendations } from "../lib/api-recommendations";
 import { formatDuration } from "../lib/format";
@@ -22,7 +22,7 @@ export function SearchPanelVideos({
   onClose: () => void;
 }) {
   const { isAuthed, authReady } = useAuth();
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const { filter, ready } = useBlockedFilter();
   const term = search.trim();
   const debounced = useDebouncedValue(term, 400);

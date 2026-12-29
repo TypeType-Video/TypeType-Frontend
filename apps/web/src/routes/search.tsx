@@ -2,13 +2,13 @@ import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { useCallback } from "react";
 import { FamilyListEmptyState } from "../components/family-list-empty-state";
 import { ScrollSentinel } from "../components/scroll-sentinel";
-import { SearchFilterBar } from "../components/search-filter-bar";
+import { SearchFilterBar, SearchFilterBarSkeleton } from "../components/search-filter-bar";
 import { type SearchResultItem, SearchResultsGrid } from "../components/search-results-grid";
 import { VideoGridSkeleton } from "../components/video-grid-skeleton";
 import { useBlockedFilter } from "../hooks/use-blocked-filter";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { useSearch } from "../hooks/use-search";
 import { useSearchFilters } from "../hooks/use-search-filters";
-import { useSettings } from "../hooks/use-settings";
 import { resolvePastedLink } from "../lib/pasted-link";
 import { resolvePluginErrorMessage } from "../lib/plugin-error-message";
 import { searchHasNoResults, updateLiveSearchCategory } from "../lib/search-filter-selection";
@@ -28,7 +28,7 @@ function SearchPage() {
   const searchFilters = [...selectedFilters, ...(sortFilter ? [sortFilter] : [])].filter(
     (value, index, values) => values.indexOf(value) === index,
   );
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const {
     data,
     error,
@@ -112,6 +112,8 @@ function SearchPage() {
       onFiltersChange={setSearchFilters}
       onLiveChange={setLiveCategory}
     />
+  ) : filters.isPending ? (
+    <SearchFilterBarSkeleton />
   ) : null;
 
   if (isLoading)

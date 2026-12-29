@@ -5,8 +5,10 @@ import { BAR_BUTTON, BAR_PILL } from "../lib/videojs-menu-classes";
 import type { SponsorBlockSegmentItem } from "../types/api";
 import type { CaptionStyles } from "../types/user";
 import { PlayerReactionButtons } from "./player-reaction-buttons";
+import { PlayerTvButton } from "./player-tv-button";
 import { VideoJsChapterMenu } from "./videojs-chapter-menu";
 import { VideoJsMiniControls } from "./videojs-mini-controls";
+import { VideoJsPageHotkeys } from "./videojs-page-hotkeys";
 import { SkinRemoteButtons } from "./videojs-remote-buttons";
 import {
   SKIN_HIDDEN_WHEN_IDLE,
@@ -135,6 +137,7 @@ export function VideoJsWatchSkin({
                   <SkinWebFullscreenButton />
                 </span>
               )}
+              {!options.flat && <PlayerTvButton className={BAR_BUTTON} iconClassName="size-5" />}
               <SkinRemoteButtons />
               {!options.audioOnly && <SkinPipButton />}
               {!options.audioOnly && <SkinFullscreenButton />}
@@ -143,11 +146,9 @@ export function VideoJsWatchSkin({
         </Controls.Content>
         <VideoJsMiniControls />
       </Controls.Root>
-      <Hotkey target="document" keys="m" action="toggleMuted" />
       <Hotkey keys="ArrowUp" action="volumeStep" />
       <Hotkey keys="ArrowDown" action="volumeStep" />
-      <Hotkey target="document" keys="f" action="toggleFullscreen" />
-      <Hotkey target="document" keys="i" action="togglePictureInPicture" />
+      <VideoJsPageHotkeys />
       <Gesture type="tap" action="togglePaused" pointer="mouse" region="center" />
       <Gesture type="tap" action="toggleControls" pointer="touch" />
       <Gesture type="doubletap" action="seekStep" value={-SEEK_JUMP} region="left" />

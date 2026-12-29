@@ -20,10 +20,10 @@ import { FormatSelector } from "./format-selector";
 import { LoopToggle } from "./loop-toggle";
 import { PlayerReactionButtons } from "./player-reaction-buttons";
 import { PlayerTrackButton } from "./player-track-button";
+import { PlayerTvButton } from "./player-tv-button";
 import { PlayerVolumeControl, PlayerVolumeSlider } from "./player-volume-control";
 import { QualitySelector } from "./quality-selector";
 import { SabrCurrentTime } from "./sabr-current-time";
-import { ShortsPlayerLayout } from "./shorts-player-layout";
 import { UnifiedTimeSlider } from "./unified-time-slider";
 import { WebFullscreenControl } from "./web-fullscreen-control";
 
@@ -32,7 +32,6 @@ const SMALL_LAYOUT_HEIGHT = 380;
 type Props = {
   audioOnly?: boolean;
   hideCinemaMode?: boolean;
-  layoutMode?: "default" | "shorts";
   audioUsesVideoProvider?: boolean;
   sabr?: boolean;
   sabrVideo?: HTMLVideoElement | null;
@@ -46,7 +45,6 @@ type Props = {
 export function VideoPlayerLayout({
   audioOnly = false,
   hideCinemaMode = false,
-  layoutMode = "default",
   audioUsesVideoProvider = false,
   sabr = false,
   sabrVideo = null,
@@ -62,17 +60,6 @@ export function VideoPlayerLayout({
   const translations = playerLayoutTranslations(locale);
 
   if (compact && !fullscreen) return <CompactPlayerControls video={sabrVideo} seeking={seeking} />;
-
-  if (layoutMode === "shorts") {
-    return (
-      <ShortsPlayerLayout
-        sabr={sabr}
-        video={sabrVideo}
-        seeking={seeking}
-        originalAudioLocale={originalAudioLocale}
-      />
-    );
-  }
 
   if (audioOnly) {
     const timePair = (
@@ -180,6 +167,9 @@ export function VideoPlayerLayout({
               <PlayerReactionButtons className="vds-button" iconClassName="vds-icon p-1" />
             )}
             <PlayerVolumeControl />
+            {!hideCinemaMode && (
+              <PlayerTvButton className="vds-button" iconClassName="vds-icon p-1" />
+            )}
             {!hideCinemaMode && <CinemaModeControl />}
             {!hideCinemaMode && <WebFullscreenControl />}
           </>

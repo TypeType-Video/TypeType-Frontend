@@ -7,8 +7,14 @@ export function useWatchLayoutRecommendations(
   stream: VideoStream,
   defaultService: SettingsItem["defaultService"],
   hideRelatedVideos: boolean,
+  relatedPending: boolean,
   filter: (streams: VideoStream[]) => VideoStream[],
 ): VideoStream[] {
-  const recommendations = useWatchRecommendations(stream, defaultService, hideRelatedVideos);
+  const recommendations = useWatchRecommendations(
+    stream,
+    defaultService,
+    hideRelatedVideos,
+    relatedPending,
+  );
   return useMemo(() => filter(recommendations), [filter, recommendations]);
 }

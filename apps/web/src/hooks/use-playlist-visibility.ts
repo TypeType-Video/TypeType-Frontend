@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { useAuthStore } from "../stores/auth-store";
-import { useSettings } from "./use-settings";
+import { useCurrentSettings } from "./use-current-settings";
 
 type State = {
   overrides: Record<string, boolean>;
@@ -21,7 +21,7 @@ const useVisibilityStore = create<State>((set) => ({
 
 export function usePlaylistVisibility(list?: string) {
   const userId = useAuthStore((state) => state.me?.id ?? "anonymous");
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const key = `${userId}:${list ?? "collection"}`;
   const override = useVisibilityStore((state) => state.overrides[key]);
   const setHidden = useVisibilityStore((state) => state.setHidden);

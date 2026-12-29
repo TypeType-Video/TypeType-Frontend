@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Menu } from "lucide-react";
 import { useAuth } from "../hooks/use-auth";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { useInterfaceLocale } from "../hooks/use-interface-locale";
-import { useSettings } from "../hooks/use-settings";
 import { shouldHideHomeNavigation } from "../lib/default-landing";
 import { m } from "../paraglide/messages.js";
 import { useUiStore } from "../stores/ui-store";
@@ -38,7 +38,7 @@ function TabIcon({ children, label }: { children: React.ReactNode; label: string
 export function MobileTabBar() {
   useInterfaceLocale();
   const { me } = useAuth();
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const openMobileSidebar = useUiStore((s) => s.openMobileSidebar);
   const mobileOpen = useUiStore((s) => s.mobileSidebarOpen);
   const hideHome = shouldHideHomeNavigation(

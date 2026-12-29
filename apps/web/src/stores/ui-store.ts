@@ -11,7 +11,6 @@ type UiStore = {
   toggleSidebar: () => void;
   openMobileSidebar: () => void;
   closeMobileSidebar: () => void;
-  toggleMobileSidebar: () => void;
   openNotificationCenter: () => void;
   closeNotificationCenter: () => void;
   toggleNotificationCenter: () => void;
@@ -29,7 +28,6 @@ export const useUiStore = create<UiStore>()(
       toggleSidebar: () => set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
       openMobileSidebar: () => set({ mobileSidebarOpen: true }),
       closeMobileSidebar: () => set({ mobileSidebarOpen: false }),
-      toggleMobileSidebar: () => set((state) => ({ mobileSidebarOpen: !state.mobileSidebarOpen })),
       openNotificationCenter: () => set({ notificationCenterOpen: true }),
       closeNotificationCenter: () => set({ notificationCenterOpen: false }),
       toggleNotificationCenter: () =>

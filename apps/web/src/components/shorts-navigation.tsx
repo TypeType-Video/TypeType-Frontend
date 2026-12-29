@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ArrowDown, ArrowUp, type LucideIcon } from "lucide-react";
 import { m } from "../paraglide/messages.js";
 
 type Props = {
@@ -10,20 +10,20 @@ type Props = {
 
 export function ShortsNavigation({ onPrev, onNext, hasPrev, hasNext }: Props) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="shorts-navigation">
       <NavButton
-        icon={ChevronUp}
+        icon={ArrowUp}
         onClick={onPrev}
         disabled={!hasPrev}
         label={m.player_previous_video()}
       />
-      <NavButton icon={ChevronDown} onClick={onNext} disabled={!hasNext} label={m.ui_next()} />
+      <NavButton icon={ArrowDown} onClick={onNext} disabled={!hasNext} label={m.ui_next()} />
     </div>
   );
 }
 
 type NavButtonProps = {
-  icon: React.ComponentType<{ className?: string }>;
+  icon: LucideIcon;
   onClick: () => void;
   disabled: boolean;
   label: string;
@@ -35,10 +35,11 @@ function NavButton({ icon: Icon, onClick, disabled, label }: NavButtonProps) {
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex h-12 w-12 items-center justify-center rounded-full border border-border-strong bg-surface text-fg transition-colors hover:bg-surface-strong disabled:cursor-not-allowed disabled:opacity-40"
       aria-label={label}
+      title={label}
+      className="flex size-14 items-center justify-center rounded-full bg-surface-strong text-fg transition-[background-color,opacity,scale] duration-200 hover:bg-surface-soft active:scale-95 disabled:pointer-events-none disabled:opacity-0"
     >
-      <Icon className="h-6 w-6" />
+      <Icon className="size-6" aria-hidden="true" />
     </button>
   );
 }

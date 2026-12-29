@@ -59,6 +59,22 @@ export function getLocalProgress(videoUrl: string, userId?: string | null): Prog
   return null;
 }
 
+/** Whether this browser remembers a started video, before the server's history is there to say so. */
+export function hasLocalProgress(userId?: string | null): boolean {
+  if (typeof window === "undefined") return false;
+  const prefix = storageKey("", userId);
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key?.startsWith(prefix) && getLocalProgress(key.slice(prefix.length), userId)?.position)
+        return true;
+    }
+  } catch {
+    // storage unavailable
+  }
+  return false;
+}
+
 export function saveLocalProgress(
   videoUrl: string,
   position: number,

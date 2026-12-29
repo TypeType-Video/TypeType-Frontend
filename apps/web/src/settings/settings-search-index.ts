@@ -1,3 +1,4 @@
+import { RELEASE_NOTICE } from "../lib/release-notice";
 import type { SettingsSearchEntry } from "../lib/settings-search";
 import type { SettingsSection } from "../lib/settings-section";
 import { m } from "../paraglide/messages.js";
@@ -17,8 +18,10 @@ function sectionRows(): Record<SettingsSection, Row[]> {
       { title: m.ui_autoplay_countdown() },
       { title: m.ui_skip_playlist_autoplay_screen() },
       { title: m.ui_hide_upcoming_playlist_videos() },
+      { title: m.shorts_auto_advance(), detail: m.shorts_auto_advance_description() },
       { title: m.ui_audio_only_playback() },
       { title: m.ui_ambient_light(), detail: m.ui_ambient_light_description() },
+      { title: m.ui_ambient_light_subtle(), detail: m.ui_ambient_light_subtle_description() },
       { title: m.ui_default_playback_speed() },
       { title: m.ui_hold_playback_speed(), detail: m.ui_hold_playback_speed_description() },
       { title: m.ui_default_quality() },
@@ -61,6 +64,8 @@ function sectionRows(): Record<SettingsSection, Row[]> {
     api: [{ title: m.presence_title() }],
     plugins: [],
     privacy: [
+      { title: m.shorts_learning(), detail: m.shorts_learning_description() },
+      { title: m.shorts_taste(), detail: m.shorts_taste_description() },
       { title: m.ui_watch_history_tracking() },
       { title: m.portability_category_history() },
       { title: m.portability_category_search_history() },
@@ -80,7 +85,10 @@ function sectionRows(): Record<SettingsSection, Row[]> {
       { title: m.focus_grayscale_thumbnails() },
     ],
     rss: [{ title: m.ui_private_rss_link() }],
-    about: [],
+    about: [
+      { title: m.release_notice_reopen({ version: RELEASE_NOTICE }) },
+      { title: m.release_notice_star(), detail: m.release_notice_star_description() },
+    ],
   };
 }
 

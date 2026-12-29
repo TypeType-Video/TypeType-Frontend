@@ -1,4 +1,4 @@
-import { useSettings } from "../hooks/use-settings";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { videoGridClassName } from "../lib/layout-preferences";
 import { VideoCardSkeleton } from "./video-card-skeleton";
 
@@ -10,7 +10,7 @@ type Props = {
 };
 
 export function VideoGridSkeleton({ count = DEFAULT_COUNT, idPrefix = "video-grid" }: Props) {
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const keys = Array.from({ length: count }, (_, index) => `${idPrefix}-${index}`);
   return (
     <div className={videoGridClassName(settings.videoGridColumns)}>

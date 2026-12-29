@@ -1,11 +1,14 @@
 import { Controls, Gesture, Hotkey, LiveButton } from "@videojs/react";
 import { type CSSProperties, type ReactNode, useContext, useState } from "react";
 import { PlayerBarSlotContext } from "../hooks/use-player-bar-slot";
+import { BAR_BUTTON } from "../lib/videojs-menu-classes";
 import { m } from "../paraglide/messages.js";
 import { useTwitchRewindStore } from "../stores/twitch-rewind-store";
+import { PlayerTvButton } from "./player-tv-button";
 import { useReturnToLive, VideoJsLiveRewind } from "./videojs-live-rewind";
 import { VideoJsLiveTimeline } from "./videojs-live-timeline";
 import { VideoJsMiniControls } from "./videojs-mini-controls";
+import { VideoJsPageHotkeys } from "./videojs-page-hotkeys";
 import { SkinRemoteButtons } from "./videojs-remote-buttons";
 import { VideoJsSettingsMenu } from "./videojs-settings-menu";
 import {
@@ -80,6 +83,7 @@ export function VideoJsLiveSkin({
             <VideoJsSettingsMenu speed={false} latency={flat} />
             <SkinCinemaButton />
             <SkinWebFullscreenButton />
+            {!flat && <PlayerTvButton className={BAR_BUTTON} iconClassName="size-5" />}
             <SkinRemoteButtons />
             <SkinPipButton />
             <SkinFullscreenButton />
@@ -89,11 +93,9 @@ export function VideoJsLiveSkin({
       </Controls.Root>
       <Hotkey keys="Space" action="togglePaused" />
       <Hotkey keys="k" action="togglePaused" />
-      <Hotkey target="document" keys="m" action="toggleMuted" />
       <Hotkey keys="ArrowUp" action="volumeStep" />
       <Hotkey keys="ArrowDown" action="volumeStep" />
-      <Hotkey target="document" keys="f" action="toggleFullscreen" />
-      <Hotkey target="document" keys="i" action="togglePictureInPicture" />
+      <VideoJsPageHotkeys />
       <Gesture type="tap" action="togglePaused" pointer="mouse" region="center" />
       <Gesture type="tap" action="toggleControls" pointer="touch" />
       <Gesture type="doubletap" action="toggleFullscreen" region="center" />

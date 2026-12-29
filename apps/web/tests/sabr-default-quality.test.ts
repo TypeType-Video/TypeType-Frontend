@@ -1,10 +1,12 @@
 import { expect, test } from "bun:test";
+import { recordSpeed, resetConnectionSpeed } from "../src/lib/connection-speed";
 import {
   automaticSabrQuality,
   bootstrapQuality,
   resolvePreferredSabrQuality,
+  startingSabrQuality,
 } from "../src/lib/sabr-preferred-quality";
-import { defaultSabrItag } from "../src/lib/sabr-source";
+import { defaultSabrItag, missingUsualCodecs } from "../src/lib/sabr-source";
 import { type SabrQualityOption, useSabrQualityStore } from "../src/stores/sabr-quality-store";
 
 function option(itag: number, height: number): SabrQualityOption {
@@ -102,10 +104,29 @@ test("does not turn an automatic quality rollback into a manual preference", () 
 });
 
 test("the bootstrap asks for the height the default selection starts at", () => {
-  expect(bootstrapQuality("1080p60")).toBe(1080);
-  expect(bootstrapQuality("480p")).toBe(480);
-  expect(bootstrapQuality("best")).toBe(720);
-  expect(bootstrapQuality("auto")).toBe(
+  expect(bootstrapQuality("video", "1080p60")).toBe(1080);
+  expect(bootstrapQuality("video", "480p")).toBe(480);
+  expect(bootstrapQuality("video", "best")).toBe(720);
+  expect(bootstrapQuality("video", "auto")).toBe(
     Number.parseInt(resolvePreferredSabrQuality("auto") ?? "720", 10),
   );
+});
+
+test("the player starts at the quality the server prepared a moment ago", () => {
+  resetConnectionSpeed();
+  recordSpeed(20_000_000, 1000);
+  const prepared = bootstrapQuality("prepared", "auto", 1000);
+  resetConnectionSpeed();
+  recordSpeed(100_000, 2000);
+  expect(startingSabrQuality("prepared", "auto", 5000)).toBe(`${prepared}p`);
+  expect(startingSabrQuality("prepared", "480p", 5000)).toBe("480p");
+  expect(startingSabrQuality("other", "auto", 5000)).toBe("360p");
+  expect(startingSabrQuality("prepared", "auto", 90_000)).toBe("360p");
+  resetConnectionSpeed();
+});
+
+test("names the usual codecs a browser was built without", () => {
+  expect(missingUsualCodecs(() => true)).toEqual([]);
+  expect(missingUsualCodecs((type) => !type.includes("avc1"))).toEqual(["avc"]);
+  expect(missingUsualCodecs((type) => type.includes("webm"))).toEqual(["avc", "aac"]);
 });

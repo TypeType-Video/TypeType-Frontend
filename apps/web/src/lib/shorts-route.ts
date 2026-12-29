@@ -44,28 +44,6 @@ export function createShortsRouteEntry(value: string | undefined): VideoStream |
   };
 }
 
-export function mergeShortsRouteEntries(
-  entries: VideoStream[],
-  feed: VideoStream[],
-): VideoStream[] {
-  const feedByKey = new Map(feed.map((stream) => [shortsRouteKey(stream.id), stream]));
-  const seen = new Set<string>();
-  const merged: VideoStream[] = [];
-  for (const entry of entries) {
-    const key = shortsRouteKey(entry.id);
-    if (seen.has(key)) continue;
-    seen.add(key);
-    merged.push(feedByKey.get(key) ?? entry);
-  }
-  for (const stream of feed) {
-    const key = shortsRouteKey(stream.id);
-    if (seen.has(key)) continue;
-    seen.add(key);
-    merged.push(stream);
-  }
-  return merged;
-}
-
 export function toPublicShortsUrl(sourceUrl: string, origin: string): string {
   const url = new URL("/shorts", origin);
   url.searchParams.set("v", shortsRouteKey(sourceUrl));

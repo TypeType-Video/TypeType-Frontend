@@ -1,6 +1,6 @@
 import { siBilibili, siNiconico, siYoutube } from "simple-icons";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import type { SearchPanelState } from "../hooks/use-search-panel";
-import { useSettings } from "../hooks/use-settings";
 import { useTwitchEnabled } from "../hooks/use-twitch";
 import { TWITCH_SEARCH_OPTION } from "../lib/service-options";
 import { m } from "../paraglide/messages.js";
@@ -17,7 +17,7 @@ const services = [
 ] as const;
 
 export function SearchPanel({ state, onClose }: { state: SearchPanelState; onClose: () => void }) {
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const twitchEnabled = useTwitchEnabled();
   const twitchSelected = useUiStore((store) => store.searchTwitch);
   const setSearchTwitch = useUiStore((store) => store.setSearchTwitch);

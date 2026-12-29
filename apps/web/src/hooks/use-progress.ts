@@ -1,4 +1,6 @@
 import {
+  type QueryClient,
+  queryOptions,
   type UseQueryResult,
   useMutation,
   useQueries,
@@ -8,12 +10,7 @@ import {
 import { useCallback, useMemo } from "react";
 import { fetchProgress, fetchProgressBatch, updateProgress } from "../lib/api-collections";
 import { debugConsole } from "../lib/debug-console";
-import {
-  type HistoryPageData,
-  type HistoryPagesData,
-  updateHistoryPageProgress,
-  updateHistoryPagesProgress,
-} from "../lib/history-progress-cache";
+import { updateHistoryProgress } from "../lib/history-progress-cache";
 import {
   getBatchLocalProgress,
   getLocalProgress,
@@ -32,12 +29,20 @@ import type { VideoStream } from "../types/stream";
 import type { ProgressItem } from "../types/user";
 import { useAuth } from "./use-auth";
 
-export function useProgress(videoUrl: string) {
-  const { authReady, isAuthed, me } = useAuth();
-  const userId = isAuthed ? me?.id : null;
+type ProgressViewer = {
+  authReady: boolean;
+  isAuthed: boolean;
+  userId: string | null | undefined;
+};
+
+// A position asked for at the click is still the right one when the watch page mounts a moment later.
+const FRESH_PROGRESS_MS = 5_000;
+
+export function progressQueryOptions(videoUrl: string, viewer: ProgressViewer) {
+  const { authReady, isAuthed, userId } = viewer;
   const queryScope = progressCacheScope(userId);
   const localCacheAvailable = authReady && (!isAuthed || Boolean(userId));
-  return useQuery({
+  return queryOptions({
     queryKey: ["progress", videoUrl, queryScope],
     initialData: () => {
       if (!localCacheAvailable) return undefined;
@@ -79,11 +84,35 @@ export function useProgress(videoUrl: string) {
     },
     retry: false,
     staleTime: 0,
-    refetchOnMount: "always",
+    refetchOnMount: (query) =>
+      query.state.dataUpdateCount > 0 && Date.now() - query.state.dataUpdatedAt < FRESH_PROGRESS_MS
+        ? false
+        : "always",
     refetchOnReconnect: false,
     refetchOnWindowFocus: false,
-    enabled: authReady && (!isAuthed || Boolean(userId)) && videoUrl.length > 0,
+    enabled: localCacheAvailable && videoUrl.length > 0,
   });
+}
+
+/** Whether the saved position is the one of this visit: fetched, by this reader or by another a moment ago. */
+export function isProgressCurrent(query: Pick<UseQueryResult, "isFetched" | "isFetching">) {
+  return query.isFetched && !query.isFetching;
+}
+
+/** Asks for the saved position before the watch page does: the player waits for it to start. */
+export function prefetchProgress(queryClient: QueryClient, videoUrl: string): void {
+  const { token, me } = useAuthStore.getState();
+  if (!token || !me?.id) return;
+  void queryClient.prefetchQuery(
+    progressQueryOptions(videoUrl, { authReady: true, isAuthed: true, userId: me.id }),
+  );
+}
+
+export function useProgress(videoUrl: string) {
+  const { authReady, isAuthed, me } = useAuth();
+  return useQuery(
+    progressQueryOptions(videoUrl, { authReady, isAuthed, userId: isAuthed ? me?.id : null }),
+  );
 }
 
 export type VideoProgress = {
@@ -182,14 +211,7 @@ export function useSaveProgress(videoUrl: string) {
       qc.setQueriesData<ProgressItem[]>({ queryKey: ["progress-batch", queryScope] }, (items) =>
         updateProgressItems(items, next),
       );
-      if (authReady && isAuthed) {
-        qc.setQueriesData<HistoryPagesData>({ queryKey: ["history"] }, (data) =>
-          updateHistoryPagesProgress(data, videoUrl, position),
-        );
-        qc.setQueriesData<HistoryPageData>({ queryKey: ["history-filtered"] }, (data) =>
-          updateHistoryPageProgress(data, videoUrl, position),
-        );
-      }
+      if (authReady && isAuthed) updateHistoryProgress(qc, videoUrl, position);
     },
     mutationFn: ({ position, keepalive }: { position: number; keepalive: boolean }) => {
       const auth = useAuthStore.getState();

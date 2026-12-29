@@ -11,6 +11,7 @@ import { parseFocusBlockError } from "../lib/focus-block-error";
 import { detectProvider } from "../lib/provider";
 import { videoProgressUrl } from "../lib/video-progress";
 import { m } from "../paraglide/messages.js";
+import { CardSlot } from "./card-slot";
 import { ChannelFilterBar } from "./channel-filter-bar";
 import { ChannelLoadError } from "./channel-load-error";
 import { ChannelPageHeader } from "./channel-page-header";
@@ -182,16 +183,12 @@ export function ChannelPageContent({ sourceUrl, sort, searchQuery, tab, onNaviga
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8">
                   {visibleVideos.map((v, index) => (
-                    <div
-                      key={v.id}
-                      className="animate-card-pop-in"
-                      style={{ animationDelay: `${Math.min(index * 45, 270)}ms` }}
-                    >
+                    <CardSlot key={v.id} index={index}>
                       <VideoCard
                         stream={v}
                         progressMs={progressByUrl.get(videoProgressUrl(v))?.position}
                       />
-                    </div>
+                    </CardSlot>
                   ))}
                 </div>
               )}

@@ -20,6 +20,7 @@
     "dev:groups-fixture": "bun scripts/fixtures/subscription-groups.ts",
     "build": "bun run --cwd apps/web build",
     "check": "bun run localize && node scripts/check-localization.mjs && biome check .",
+    "check:first-load": "node scripts/check-first-load.mjs",
     "format": "biome format --write .",
     "knip": "knip",
     "sherif": "sherif",
@@ -30,6 +31,7 @@
     "apps/*"
   ],
   "patchedDependencies": {
-    "@vidstack/react@1.15.7": "patches/@vidstack%2Freact@1.15.7.patch"
+    "@vidstack/react@1.15.7": "patches/@vidstack%2Freact@1.15.7.patch",
+    "@videojs/core@10.9.0": "patches/@videojs%2Fcore@10.9.0.patch"
   }
 }

@@ -4,10 +4,10 @@ import { lazy, Suspense, useState } from "react";
 import { siDiscord, siGithubsponsors, siLemmy } from "simple-icons";
 import { useAuth } from "../hooks/use-auth";
 import { useAuthToasts } from "../hooks/use-auth-toasts";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { useInterfaceLocale } from "../hooks/use-interface-locale";
 import { useMobile } from "../hooks/use-mobile";
 import { useSearchShortcut } from "../hooks/use-search-shortcut";
-import { useSettings } from "../hooks/use-settings";
 import { isAuthPage } from "../lib/auth-routes";
 import { defaultLandingPath } from "../lib/default-landing";
 import { DISCORD_INVITE_URL } from "../lib/discord";
@@ -22,6 +22,7 @@ import { NavbarNotifications } from "./navbar-notifications";
 import { NavbarPlayerEngineSwitch } from "./navbar-player-engine-switch";
 import { NavbarSearch } from "./navbar-search";
 import { NavbarServicePicker } from "./navbar-service-picker";
+import { ReleaseNoticeStar } from "./release-notice-star";
 import { ServiceIcon } from "./service-icon";
 import { Toast } from "./toast";
 
@@ -42,9 +43,8 @@ export function Navbar() {
   const toast = useAuthToasts();
   const isMobile = useMobile();
   const toggleSidebar = useUiStore((s) => s.toggleSidebar);
-  const toggleMobileSidebar = useUiStore((s) => s.toggleMobileSidebar);
   const { status, isAuthed, isGuest, isAdmin, me, signOut } = useAuth();
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const logoTarget = defaultLandingPath(settings.defaultLandingPage) ?? "/";
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const authPage = isAuthPage(pathname);
@@ -79,8 +79,9 @@ export function Navbar() {
           <NavbarLeadingControl
             authPage={authPage}
             showBackButton={showBackButton}
+            hasTabBar={isMobile}
             onBack={handleBack}
-            onToggleSidebar={isMobile ? toggleMobileSidebar : toggleSidebar}
+            onToggleSidebar={toggleSidebar}
           />
           <Link to={logoTarget} className="flex shrink-0 items-center gap-2">
             <img src="/logo.svg" alt="TypeType" width={28} height={28} />
@@ -148,6 +149,7 @@ export function Navbar() {
 
         <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
           {canOpenSearch && !isMobile && <XmasButton />}
+          {canOpenSearch && !isMobile && <ReleaseNoticeStar />}
           {canOpenSearch && <NavbarServicePicker compact={isMobile} />}
           {!isAuthed && <InterfaceLanguagePicker />}
           <NavbarNotifications />

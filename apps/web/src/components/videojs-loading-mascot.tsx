@@ -9,10 +9,15 @@ const NEXT_MASCOT_MS = 4000;
 // Until the first frame plays, the mascot covers the poster, like the loading screens of the rest of the app; later
 // stalls show it over the last frame. SABR starts playback itself, so the player reads as paused until that first
 // frame: an intended autoplay counts as starting. A long wait takes turns through the loading reactions.
-export function VideoJsLoadingMascot({ autoplay = false }: { autoplay?: boolean }) {
+type Props = { autoplay?: boolean; stallsOnly?: boolean };
+
+export function VideoJsLoadingMascot({ autoplay = false, stallsOnly = false }: Props) {
   const playback = usePlayer(selectPlayback);
   const starting = Boolean(
-    playback && !playback.started && (autoplay || playback.autoplaying || !playback.paused),
+    !stallsOnly &&
+      playback &&
+      !playback.started &&
+      (autoplay || playback.autoplaying || !playback.paused),
   );
   const stalled = Boolean(playback?.started && playback.waiting && !playback.paused);
   const [late, setLate] = useState(false);

@@ -4,6 +4,7 @@ import {
   ambientFadeGradientStops,
   ambientFadeStops,
   ambientScales,
+  ambientTuning,
 } from "../src/lib/ambient-light";
 
 describe("ambient light", () => {
@@ -45,5 +46,26 @@ describe("ambient light", () => {
       }
     }
     expect(ambientFadeGradientStops(0, 0)).toEqual([]);
+  });
+
+  test("keeps the subtle glow close to the player, whatever the sliders say", () => {
+    const settings = {
+      ambientLightSpread: 200,
+      ambientLightBlur: 100,
+      ambientLightBrightness: 120,
+      ambientLightSubtle: false,
+    };
+    expect(ambientTuning(settings)).toEqual({
+      spread: 200,
+      blur: 100,
+      brightness: 120,
+      opacity: 1,
+      wash: true,
+    });
+    const subtle = ambientTuning({ ...settings, ambientLightSubtle: true });
+    expect(ambientScales(subtle.spread)).toHaveLength(2);
+    expect(subtle.wash).toBe(false);
+    expect(subtle.opacity).toBeLessThan(1);
+    expect(subtle.brightness).toBe(120);
   });
 });

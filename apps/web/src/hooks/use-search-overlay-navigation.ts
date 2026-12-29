@@ -1,8 +1,8 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useUiStore } from "../stores/ui-store";
+import { useCurrentSettings } from "./use-current-settings";
 import { usePastedLink } from "./use-pasted-link";
 import { useSearchHistory } from "./use-search-history";
-import { useSettings } from "./use-settings";
 import { useTwitchEnabled } from "./use-twitch";
 
 type Params = {
@@ -11,7 +11,7 @@ type Params = {
 
 export function useSearchOverlayNavigation({ onClose }: Params) {
   const navigate = useNavigate();
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const service = settings.defaultService;
   const { add } = useSearchHistory();
   const openPastedLink = usePastedLink();

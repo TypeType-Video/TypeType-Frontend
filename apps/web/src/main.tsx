@@ -1,16 +1,16 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import { NotFoundPage } from "./components/not-found-page";
 import { PageSpinner } from "./components/page-spinner";
 import { InterfaceLocaleProvider } from "./hooks/use-interface-locale";
-import { apiRetryDelay, shouldRetryApiError } from "./lib/api-retry";
 import { startConnectionSpeed } from "./lib/connection-speed";
 import { installConsoleWarningFilter } from "./lib/console-warning-filter";
 import { initializeDefaultLandingRedirect } from "./lib/default-landing";
 import { initErrorCapture } from "./lib/error-capture";
 import { clearProfileQueries, resetProfileQueries } from "./lib/profile-query-cache";
+import { queryClient } from "./lib/query-client";
 import { stringifyReadableSearch } from "./lib/readable-search";
 import { getLocale, getTextDirection } from "./paraglide/runtime.js";
 import { routeTree } from "./routeTree.gen";
@@ -29,14 +29,6 @@ const router = createRouter({
   defaultPendingComponent: PageSpinner,
   scrollRestoration: true,
   stringifySearch: stringifyReadableSearch,
-});
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      retry: shouldRetryApiError,
-      retryDelay: apiRetryDelay,
-    },
-  },
 });
 
 useAuthStore.subscribe((session, previous) => {

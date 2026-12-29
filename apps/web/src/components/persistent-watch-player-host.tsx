@@ -8,6 +8,7 @@ import {
   usePersistentWatchPlayerStore,
 } from "../hooks/use-persistent-watch-player";
 import { isPlayerOutsideViewport } from "../lib/compact-player-position";
+import { pausePlayerIn } from "../lib/pause-player";
 import { playerPagePath } from "../lib/persistent-player-navigation";
 import { m } from "../paraglide/messages.js";
 import { useUiStore } from "../stores/ui-store";
@@ -358,18 +359,7 @@ export function PersistentWatchPlayerHost() {
       close(entry.owner);
       return;
     }
-    const vidstackPlayer = frameRef.current?.querySelector("[data-media-player]") ?? null;
-    if (vidstackPlayer) {
-      // Vidstack is already loaded when its player is on the page; Video.js users never fetch it.
-      void import("../lib/vidstack").then(({ MediaRemoteControl }) => {
-        const remote = new MediaRemoteControl();
-        remote.setTarget(vidstackPlayer);
-        // No trigger event: the remote would send the request from the close button, which sits outside the player.
-        remote.pause();
-      });
-    } else {
-      frameRef.current?.querySelector("video")?.pause();
-    }
+    pausePlayerIn(frameRef.current);
     setFloatingDismissed(true);
   };
 

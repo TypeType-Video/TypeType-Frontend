@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchDeArrow, resolveDeArrowBranding } from "../lib/api-dearrow";
 import { youtubeVideoId } from "../lib/watch-url";
-import { useSettings } from "./use-settings";
+import { useCurrentSettings } from "./use-current-settings";
 
 function useDeArrow(sourceUrl: string, enabled: boolean) {
   const videoId = youtubeVideoId(sourceUrl);
@@ -21,7 +21,7 @@ export function useDeArrowBranding(
   thumbnail: string,
   duration?: number,
 ) {
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const item = useDeArrow(sourceUrl, settings.deArrowEnabled).data;
   return resolveDeArrowBranding(
     item,

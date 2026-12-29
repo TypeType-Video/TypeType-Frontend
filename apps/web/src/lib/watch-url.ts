@@ -186,6 +186,7 @@ export function toPublicWatchParam(sourceUrl: string): string {
       ? `${bilibiliMatch[1]}?p=${page}`
       : bilibiliMatch[1];
   }
+  if (YOUTUBE_VIDEO_ID_PATTERN.test(trimmed)) return trimmed;
   const parsed = parseUrl(trimmed);
   if (parsed) {
     const host = parsed.hostname.toLowerCase();

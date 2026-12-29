@@ -15,6 +15,7 @@ export type PlayerMedia = {
   pause: () => void;
   seek: (seconds: number) => void;
   setVolume: (level: number) => void;
+  setMuted: (muted: boolean) => void;
   setPlaybackRate: (rate: number) => void;
 };
 

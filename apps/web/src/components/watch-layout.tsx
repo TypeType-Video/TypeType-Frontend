@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { useBlockedFilter } from "../hooks/use-blocked-filter";
 import { useDeArrowBranding } from "../hooks/use-dearrow";
 import { useMobile } from "../hooks/use-mobile";
+import { usePagePlayer } from "../hooks/use-page-player";
 import { usePlayerError } from "../hooks/use-player-error";
 import {
   resolvePlayerRetryStartTime,
@@ -10,7 +11,6 @@ import {
 import { useSaveProgress } from "../hooks/use-progress";
 import { useSabrPlaybackConfig } from "../hooks/use-sabr-playback-config";
 import { useSettings } from "../hooks/use-settings";
-import { useSponsorBlockPlayer } from "../hooks/use-sponsorblock-player";
 import { useVolumeSync } from "../hooks/use-volume-sync";
 import { useWatchAudioOnlyPlayback } from "../hooks/use-watch-audio-only-playback";
 import { useWatchBulletComments } from "../hooks/use-watch-bullet-comments";
@@ -41,6 +41,7 @@ export function WatchLayout({
   navigating,
   list,
   shuffle,
+  relatedPending,
   streamLoadedAt,
   onStreamExpired,
 }: WatchLayoutProps) {
@@ -65,6 +66,7 @@ export function WatchLayout({
     stream,
     settings.defaultService,
     settings.hideRelatedVideos,
+    relatedPending,
     filter,
   );
   const playlist = useWatchPlaylist(
@@ -76,7 +78,7 @@ export function WatchLayout({
     settings.audioOnlyPlayback,
     stream.channelUrl,
   );
-  const queue = useWatchQueue(stream, currentParam);
+  const queue = useWatchQueue(stream, currentParam, list);
   const sidePanel = queue.panel ?? playlist.panel;
   const cinemaMode = useWatchLayoutStore((state) => state.cinemaMode);
   const webFullscreen = useWatchLayoutStore((state) => state.webFullscreen);
@@ -84,7 +86,7 @@ export function WatchLayout({
   useWatchLayoutFullscreenCleanup();
   const seekRef = useRef<((seconds: number) => void) | null>(null);
   const positionReaderRef = useRef<(() => number | null) | null>(null);
-  useSponsorBlockPlayer(stream.id, seekRef, positionReaderRef);
+  usePagePlayer(stream.id, seekRef, positionReaderRef);
   const handleVolumeChange = useVolumeSync(update.mutate, settings);
   const { thumbnailVtt, chaptersVtt } = useWatchVttAssets(
     stream,
@@ -149,9 +151,10 @@ export function WatchLayout({
     navigating,
     playbackIntent: playerEvents.playbackIntent,
   });
+  const hasRelated = relatedStreams.length > 0 || relatedPending;
   const classes = getWatchLayoutClasses(
     cinemaMode,
-    Boolean(!isMobile && (sidePanel || relatedStreams.length > 0 || liveChat.open)),
+    Boolean(!isMobile && (sidePanel || hasRelated || liveChat.open)),
     webFullscreen,
   );
   const secondaryContent = (
@@ -159,6 +162,7 @@ export function WatchLayout({
       cinemaMode={cinemaMode}
       stream={displayStream}
       relatedStreams={relatedStreams}
+      relatedPending={relatedPending}
       showComments={!settings.hideComments}
       playlistPanel={isMobile ? null : sidePanel}
       onSeekTimestamp={(seconds) => seekRef.current?.(seconds)}
@@ -208,7 +212,7 @@ export function WatchLayout({
         hideComments={settings.hideComments}
         mobilePanel={isMobile ? sidePanel : null}
         mobileSecondaryContent={
-          isMobile && !cinemaMode && !webFullscreen && (relatedStreams.length > 0 || liveChat.open)
+          isMobile && !cinemaMode && !webFullscreen && (hasRelated || liveChat.open)
             ? secondaryContent
             : null
         }

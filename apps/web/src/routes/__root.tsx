@@ -256,6 +256,7 @@ function RootLayoutContent() {
     return (
       <div className="min-h-screen bg-app text-fg">
         <ServerStatusHost />
+        <ReleaseNotice announces={false} />
         <Navbar />
         <Sidebar />
         <main

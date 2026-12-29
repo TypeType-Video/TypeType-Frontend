@@ -4,6 +4,7 @@ import {
   isDanmakuPlaybackPaused,
   N_LANES,
   REGULAR_DISPLAY_MS,
+  thinBusySeconds,
 } from "../lib/danmaku";
 import { usePlayerMedia } from "../lib/player-media";
 import { useDanmakuStore } from "../stores/danmaku-store";
@@ -19,6 +20,9 @@ type Props = {
 type IndexedComment = BulletCommentItem & { lane: number; id: number };
 
 const PRE_MOUNT_MS = 1000;
+// The browser moves the comments by itself; asking for every frame made it work out the style of each one 60 times a
+// second. Comments are mounted a second ahead, so ten looks a second are enough.
+const TICK_MS = 100;
 
 export function DanmakuOverlay({ comments, positionRef, paused: pausedProp }: Props) {
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -152,7 +156,7 @@ export function DanmakuOverlay({ comments, positionRef, paused: pausedProp }: Pr
   }, [playerRoot]);
 
   const indexed = useMemo<IndexedComment[]>(
-    () => comments.map((c, i) => ({ ...c, lane: i % N_LANES, id: i })),
+    () => thinBusySeconds(comments).map((c, i) => ({ ...c, lane: i % N_LANES, id: i })),
     [comments],
   );
 
@@ -165,7 +169,6 @@ export function DanmakuOverlay({ comments, positionRef, paused: pausedProp }: Pr
   }, [indexed, speed, playbackRate]);
 
   useEffect(() => {
-    let rafId: number;
     let prevKey = "";
     let lastAdvTime = typeof performance !== "undefined" ? performance.now() : Date.now();
     let lastVideoTime = -1;
@@ -246,18 +249,17 @@ export function DanmakuOverlay({ comments, positionRef, paused: pausedProp }: Pr
             startMsMap.current.set(c.id, ms);
           }
         }
+        const shown = new Set(vis.map((c) => c.id));
         for (const id of Array.from(startMsMap.current.keys())) {
-          if (!vis.some((c) => c.id === id)) {
-            startMsMap.current.delete(id);
-          }
+          if (!shown.has(id)) startMsMap.current.delete(id);
         }
         setVisible(vis);
       }
-      rafId = requestAnimationFrame(tick);
     }
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    tick();
+    const timer = setInterval(tick, TICK_MS);
+    return () => clearInterval(timer);
   }, [indexed, positionRef, playerRoot]);
 
   const [containerWidth, setContainerWidth] = useState(0);

@@ -4,27 +4,19 @@ import { resolveShortsRouteTarget, shortsRouteKey } from "../lib/shorts-route";
 import type { VideoStream } from "../types/stream";
 
 type Params = {
+  // The Short in the address, and the one to show for it: they differ once the first is hidden.
+  address: string | undefined;
   targetUrl: string | undefined;
   shorts: VideoStream[];
   index: number;
+  settled: boolean;
   moveTo: (target: number) => void;
-  activeId: string;
-  onActiveChange: () => void;
 };
 
-export function useShortsRouteSync({
-  targetUrl,
-  shorts,
-  index,
-  moveTo,
-  activeId,
-  onActiveChange,
-}: Params) {
+export function useShortsRouteSync({ address, targetUrl, shorts, index, settled, moveTo }: Params) {
   const navigate = useNavigate({ from: "/shorts" });
   const syncedTargetRef = useRef<string | null>(null);
   const routeMovePendingRef = useRef<string | null>(null);
-  const onActiveChangeRef = useRef(onActiveChange);
-  onActiveChangeRef.current = onActiveChange;
 
   useEffect(() => {
     const target = resolveShortsRouteTarget(targetUrl);
@@ -47,18 +39,13 @@ export function useShortsRouteSync({
 
   useEffect(() => {
     const active = shorts[index];
-    if (!active) return;
+    if (!active || !settled) return;
     const activeParam = shortsRouteKey(active.id);
     const pendingTarget = routeMovePendingRef.current;
     if (pendingTarget && pendingTarget !== activeParam) return;
     routeMovePendingRef.current = null;
-    const targetParam = resolveShortsRouteTarget(targetUrl)?.publicParam;
+    const targetParam = resolveShortsRouteTarget(address)?.publicParam;
     if (targetParam === activeParam) return;
     void navigate({ search: { v: activeParam }, replace: true });
-  }, [shorts, index, navigate, targetUrl]);
-
-  useEffect(() => {
-    if (!activeId) return;
-    onActiveChangeRef.current();
-  }, [activeId]);
+  }, [shorts, index, settled, navigate, address]);
 }

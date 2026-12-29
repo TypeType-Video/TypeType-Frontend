@@ -15,6 +15,7 @@ import {
 import { usePlayerEngine } from "../lib/player-engine";
 import { usePlayerKeySignal } from "../lib/player-key-signal";
 import { useDanmakuStore } from "../stores/danmaku-store";
+import { useTvCastStore } from "../stores/tv-cast-store";
 import { useWatchLayoutStore } from "../stores/watch-layout-store";
 import { useHoldFastForward } from "./use-hold-fast-forward";
 
@@ -72,6 +73,8 @@ export function usePlayerKeyboard(canSeek: boolean, playbackOnly = false) {
           return;
         }
       }
+      // The keys belong to the TV while it plays the video.
+      if (useTvCastStore.getState().cast) return;
       if (playbackOnly && !isPlaybackToggleShortcut(event.code)) return;
       const seekOffset = keyboardSeekOffset(event.code);
       if (seekOffset !== null && isPlayerSeekShortcutTarget(event.target, engine.element())) {

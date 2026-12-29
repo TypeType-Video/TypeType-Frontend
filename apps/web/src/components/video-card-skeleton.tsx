@@ -1,6 +1,6 @@
-export function VideoCardSkeleton() {
+export function VideoCardSkeleton({ still = false }: { still?: boolean }) {
   return (
-    <div className="animate-pulse">
+    <div className={still ? undefined : "animate-pulse"}>
       <div className="aspect-video bg-fg/10 rounded-xl mb-3" />
       <div className="flex gap-3">
         <div className="w-9 h-9 rounded-full bg-fg/10 shrink-0 mt-0.5" />

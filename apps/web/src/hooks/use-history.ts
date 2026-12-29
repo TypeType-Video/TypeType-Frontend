@@ -1,19 +1,12 @@
 import type { InfiniteData } from "@tanstack/react-query";
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateProgress } from "../lib/api-collections";
-import {
-  addHistory,
-  clearHistory,
-  fetchHistory,
-  removeHistory,
-  removeHistoryViewing,
-} from "../lib/api-user";
+import { addHistory, clearHistory, removeHistory, removeHistoryViewing } from "../lib/api-user";
+import { historyQueryOptions } from "../lib/home-queries";
 import { progressCacheScope } from "../lib/local-progress";
 import type { HistoryItem, ProgressItem } from "../types/user";
 import { useAuth } from "./use-auth";
 import { useDebouncedValue } from "./use-debounced-value";
-
-const PAGE_SIZE = 40;
 
 const historyKey = (q: string) => ["history", q];
 
@@ -48,22 +41,8 @@ export function useHistory(searchQuery = "") {
   const debouncedQuery = useDebouncedValue(searchQuery, 300);
 
   const query = useInfiniteQuery({
-    queryKey: historyKey(debouncedQuery),
-    queryFn: ({ pageParam = 0 }) =>
-      fetchHistory({
-        q: debouncedQuery || undefined,
-        limit: PAGE_SIZE,
-        offset: pageParam,
-      }),
-    getNextPageParam: (lastPage, pages) => {
-      const fetched = pages.reduce((sum, p) => sum + p.items.length, 0);
-      return fetched < lastPage.total ? fetched : undefined;
-    },
-    initialPageParam: 0,
+    ...historyQueryOptions(debouncedQuery),
     enabled: authReady && isAuthed,
-    staleTime: 30 * 1000,
-    gcTime: 10 * 60 * 1000,
-    refetchOnWindowFocus: false,
   });
 
   const add = useMutation({

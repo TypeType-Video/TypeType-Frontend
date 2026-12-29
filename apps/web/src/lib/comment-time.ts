@@ -1,4 +1,5 @@
 import { normalizeClientLocale } from "./client-locale";
+import { relativeTimeFormatter } from "./intl-formatters";
 
 const SECOND_MS = 1000;
 const MINUTE_MS = 60 * SECOND_MS;
@@ -13,8 +14,7 @@ function normalizedLocale(locale: string | undefined): string {
 }
 
 function relativeLabel(unit: Intl.RelativeTimeFormatUnit, value: number, locale: string): string {
-  const formatter = new Intl.RelativeTimeFormat(normalizedLocale(locale), { numeric: "auto" });
-  return formatter.format(value, unit);
+  return relativeTimeFormatter(normalizedLocale(locale)).format(value, unit);
 }
 
 export function formatCommentPublishedTime(

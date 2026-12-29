@@ -1,5 +1,4 @@
-import { Suspense } from "react";
-import { useSettings } from "../hooks/use-settings";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { videoJsSourceFor } from "../lib/video-js-source";
 import { LazyVideoJsVideoPlayer } from "./lazy-videojs-video-player";
 import { VideoPlayer } from "./video-player";
@@ -11,7 +10,7 @@ type Props = VideoPlayerProps & {
 };
 
 export function EmbedVideoPlayer({ playerKey, watchUrl, ...props }: Props) {
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const videoJs = videoJsSourceFor({
     engine: settings.playerEngine,
     source: props.src,
@@ -36,9 +35,7 @@ export function EmbedVideoPlayer({ playerKey, watchUrl, ...props }: Props) {
   return (
     <div className="fixed inset-0 bg-black group">
       {videoJs ? (
-        <Suspense fallback={<div aria-hidden="true" className="h-full w-full bg-black" />}>
-          <LazyVideoJsVideoPlayer key={playerKey} overlay={overlay} {...props} source={videoJs} />
-        </Suspense>
+        <LazyVideoJsVideoPlayer key={playerKey} overlay={overlay} {...props} source={videoJs} />
       ) : (
         <VideoPlayer key={playerKey} overlay={overlay} hideCinemaMode {...props} />
       )}

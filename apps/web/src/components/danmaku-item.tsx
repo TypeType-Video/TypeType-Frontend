@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { argbToColor, LANE_HEIGHT_PX, REGULAR_DISPLAY_MS } from "../lib/danmaku";
 import type { BulletCommentItem } from "../types/api";
 import { DanmakuRichText } from "./danmaku-rich-text";
@@ -29,7 +30,8 @@ const BASE: React.CSSProperties = {
   WebkitBackfaceVisibility: "hidden",
 };
 
-export function DanmakuItem({
+// A comment entering or leaving re-renders the overlay; the ones already crossing the screen have nothing to redo.
+export const DanmakuItem = memo(function DanmakuItem({
   comment,
   lane,
   containerWidth,
@@ -122,4 +124,4 @@ export function DanmakuItem({
   }
 
   return null;
-}
+});

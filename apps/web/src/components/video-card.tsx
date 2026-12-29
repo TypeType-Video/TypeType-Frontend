@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { memo, useCallback, useEffect, useRef } from "react";
+import { memo, useCallback } from "react";
 import { useClientLocale } from "../hooks/use-client-locale";
 import { useDeArrowBranding } from "../hooks/use-dearrow";
 import { useFocusVisualFilter } from "../hooks/use-focus-visual-filter";
@@ -25,24 +25,15 @@ import { WatchedBadge } from "./watched-badge";
 
 type Props = {
   stream: VideoStream;
-  onOpen?: () => void;
-  onImpression?: () => void;
   listId?: string;
-  relatedStreams?: VideoStream[];
+  /** Read at the click, so a card is not drawn again each time the list around it grows. */
+  related?: () => VideoStream[];
   progressMs?: number;
 };
 
-function VideoCardComponent({
-  stream,
-  onOpen,
-  onImpression,
-  listId,
-  relatedStreams,
-  progressMs = 0,
-}: Props) {
+function VideoCardComponent({ stream, listId, related, progressMs = 0 }: Props) {
   const locale = useClientLocale();
   const watchedThreshold = useWatchedThreshold();
-  const rootRef = useRef<HTMLElement | null>(null);
   const setNavigation = useWatchNavigationStore((state) => state.setNavigation);
   const preview = useVideoCardPreview(stream);
   const { title, thumbnail } = useDeArrowBranding(
@@ -63,33 +54,11 @@ function VideoCardComponent({
   const handleOpen = useCallback(() => {
     markWatchIntent(stream.id, warmed());
     commit();
-    setNavigation(stream, relatedStreams);
-    onOpen?.();
-  }, [commit, onOpen, relatedStreams, setNavigation, stream, warmed]);
-
-  useEffect(() => {
-    if (!onImpression || typeof IntersectionObserver === "undefined") return;
-    const element = rootRef.current;
-    if (!element) return;
-    let seen = false;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (seen || !entry.isIntersecting || entry.intersectionRatio < 0.6) continue;
-          seen = true;
-          onImpression();
-          observer.disconnect();
-        }
-      },
-      { threshold: [0.6] },
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [onImpression]);
+    setNavigation(stream, related?.());
+  }, [commit, related, setNavigation, stream, warmed]);
 
   return (
     <article
-      ref={rootRef}
       className="group flex flex-col gap-2"
       onMouseEnter={preview.onMouseEnter}
       onMouseLeave={preview.onMouseLeave}

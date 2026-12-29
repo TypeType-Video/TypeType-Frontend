@@ -1,7 +1,7 @@
 import { includesOriginal, normalizeLanguageTag } from "../components/player-language";
 
 type AudioTrack = { id: string; label: string; language: string };
-type TextTrack = { id: string; kind: string; language: string };
+type TextTrack = { id: string; kind: string; language: string; label?: string };
 
 export type AudioPreference = {
   forceOriginal: boolean;
@@ -27,16 +27,21 @@ export function pickAudioTrack<T extends AudioTrack>(tracks: T[], pref: AudioPre
   return chosen ?? byTag(preferredTag) ?? tracks[0] ?? null;
 }
 
+const baseLanguage = (language: string) => language.toLowerCase().split("-")[0];
+
+// Without a chosen language, a video with forty tracks opened on the first of the alphabet: the browser language comes
+// first, then English, then a track written by hand.
 export function pickSubtitleTrack<T extends TextTrack>(
   tracks: T[],
   enabled: boolean,
   language: string | undefined,
+  browserLanguage: string = navigator.language,
 ): T | null {
   if (!enabled) return null;
-  return (
-    tracks.find(
-      (t) =>
-        (t.kind === "subtitles" || t.kind === "captions") && (!language || t.language === language),
-    ) ?? null
-  );
+  const subtitles = tracks.filter((t) => t.kind === "subtitles" || t.kind === "captions");
+  if (language) return subtitles.find((t) => t.language === language) ?? null;
+  const written = subtitles.filter((t) => !/auto/i.test(t.label ?? ""));
+  const inLanguage = (wanted: string) =>
+    [...written, ...subtitles].find((t) => baseLanguage(t.language) === baseLanguage(wanted));
+  return inLanguage(browserLanguage) ?? inLanguage("en") ?? written[0] ?? subtitles[0] ?? null;
 }

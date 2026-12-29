@@ -8,6 +8,7 @@
 @import "./styles/watch-layout.css";
 @import "./styles/ambient-light.css";
 @import "./styles/shorts-overrides.css";
+@import "./styles/shorts-controls.css";
 @import "./styles/player-menu-overrides.css";
 @import "./styles/audio-only-player.css";
 @import "./styles/audio-only-controls.css";

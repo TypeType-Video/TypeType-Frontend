@@ -1,21 +1,22 @@
-import { ThumbsDown } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useAuth } from "../hooks/use-auth";
+import { useCurrentSettings } from "../hooks/use-current-settings";
+import { useLatestValue } from "../hooks/use-latest-value";
 import { useVideoProgressMap } from "../hooks/use-progress";
 import { useRecommenderFeedback } from "../hooks/use-recommender-feedback";
-import { useSettings } from "../hooks/use-settings";
-import { HiddenVideoPlaceContext } from "../lib/hidden-video-place";
+import { useWatchedThreshold } from "../hooks/use-watched-threshold";
 import { seenVideoLabels, visibleHomeRows } from "../lib/home-recommendation-rows";
 import { videoGridClassName } from "../lib/layout-preferences";
 import { spreadCreators } from "../lib/spread-creators";
 import { videoProgressUrl } from "../lib/video-progress";
+import { isVideoWatched } from "../lib/watch-progress";
 import { m } from "../paraglide/messages.js";
 import { EMPTY_REFUSED_VIDEOS, useRefusedVideosStore } from "../stores/refused-videos-store";
 import type { HomeRecommendationRow } from "../types/recommender";
 import type { VideoStream } from "../types/stream";
 import { reasonLabel } from "./algorithm/algorithm-labels";
+import { HomeRecommenderCard } from "./home-recommender-card";
 import { HomeRefusedCard } from "./home-refused-card";
-import { VideoCard } from "./video-card";
 
 const ROW_VISIBLE = 12;
 const ROW_SLACK = 4;
@@ -27,40 +28,50 @@ type Props = {
 };
 
 export function HomeRecommenderRows({ rows: allRows, streams, flat = false }: Props) {
-  const { settings } = useSettings();
-  const rows = useMemo(
-    () => visibleHomeRows(allRows, settings.hideContinueWatching),
-    [allRows, settings.hideContinueWatching],
-  );
+  const { settings } = useCurrentSettings();
   const { me } = useAuth();
   const profileId = me?.id ?? null;
-  const { send } = useRecommenderFeedback(false);
+  const { mutate: sendFeedback } = useRecommenderFeedback(false).send;
   const byUrl = useMemo(() => new Map(streams.map((stream) => [stream.id, stream])), [streams]);
   const progressByUrl = useVideoProgressMap(streams);
+  const watchedThreshold = useWatchedThreshold();
+  const rows = useMemo(
+    () =>
+      visibleHomeRows(allRows, settings.hideContinueWatching, (url) => {
+        const stream = byUrl.get(url);
+        if (!stream) return false;
+        const position = progressByUrl.get(videoProgressUrl(stream))?.position ?? 0;
+        return isVideoWatched(position / 1_000, stream.duration, watchedThreshold);
+      }),
+    [allRows, settings.hideContinueWatching, byUrl, progressByUrl, watchedThreshold],
+  );
   const refused = useRefusedVideosStore((state) =>
     profileId ? (state.refused[profileId] ?? EMPTY_REFUSED_VIDEOS) : EMPTY_REFUSED_VIDEOS,
   );
   const refuse = useRefusedVideosStore((state) => state.refuse);
   const restore = useRefusedVideosStore((state) => state.restore);
 
-  const notForMe = (stream: VideoStream) => {
-    if (!profileId) return;
-    refuse(profileId, stream.id, { id: null, explained: false });
-    send.mutate(
-      {
-        kind: "video",
-        verdict: "not_for_me",
-        videoUrl: stream.id,
-        title: stream.title,
-        channelName: stream.channelName,
-        thumbnailUrl: stream.thumbnail,
-      },
-      {
-        onSuccess: (saved) => refuse(profileId, stream.id, { id: saved.id, explained: false }),
-        onError: () => restore(profileId, stream.id),
-      },
-    );
-  };
+  const notForMe = useCallback(
+    (stream: VideoStream) => {
+      if (!profileId) return;
+      refuse(profileId, stream.id, { id: null, explained: false });
+      sendFeedback(
+        {
+          kind: "video",
+          verdict: "not_for_me",
+          videoUrl: stream.id,
+          title: stream.title,
+          channelName: stream.channelName,
+          thumbnailUrl: stream.thumbnail,
+        },
+        {
+          onSuccess: (saved) => refuse(profileId, stream.id, { id: saved.id, explained: false }),
+          onError: () => restore(profileId, stream.id),
+        },
+      );
+    },
+    [profileId, refuse, restore, sendFeedback],
+  );
 
   const subjectOf = useMemo(() => {
     const found = new Map<string, { id: string; title: string }>();
@@ -91,6 +102,12 @@ export function HomeRecommenderRows({ rows: allRows, streams, flat = false }: Pr
     );
     return order;
   };
+  const latestByUrl = useLatestValue(byUrl);
+  const relatedIn = useCallback(
+    (rowId: string) =>
+      (settled.current.get(rowId) ?? []).flatMap((id) => latestByUrl().get(id) ?? []),
+    [latestByUrl],
+  );
   const shownRows = useMemo(
     () =>
       flat
@@ -107,6 +124,7 @@ export function HomeRecommenderRows({ rows: allRows, streams, flat = false }: Pr
     [flat, rows],
   );
 
+  let placed = 0;
   return (
     <div className="flex flex-col gap-8">
       {shownRows.map((row) => {
@@ -127,6 +145,7 @@ export function HomeRecommenderRows({ rows: allRows, streams, flat = false }: Pr
             )}
             <div className={videoGridClassName(settings.videoGridColumns)}>
               {videos.map((stream) => {
+                const index = placed++;
                 const refusal = refused[stream.id];
                 if (refusal)
                   return (
@@ -139,28 +158,17 @@ export function HomeRecommenderRows({ rows: allRows, streams, flat = false }: Pr
                     />
                   );
                 return (
-                  <div key={stream.id} className="group/card flex flex-col gap-1.5">
-                    <HiddenVideoPlaceContext value={inProgress.has(stream.id) ? "continue" : null}>
-                      <VideoCard
-                        stream={stream}
-                        relatedStreams={videos}
-                        progressMs={progressByUrl.get(videoProgressUrl(stream))?.position}
-                      />
-                    </HiddenVideoPlaceContext>
-                    {seenLabels?.has(stream.id) && (
-                      <span className="text-xs font-medium text-fg-muted">
-                        {seenLabels.get(stream.id)}
-                      </span>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => notForMe(stream)}
-                      className="flex w-fit items-center gap-1.5 text-xs text-fg-soft transition-[color,opacity] duration-200 hover:text-fg focus-visible:opacity-100 group-focus-within/card:opacity-100 group-hover/card:opacity-100 disabled:cursor-not-allowed [@media(hover:hover)]:opacity-0"
-                    >
-                      <ThumbsDown className="size-3.5" aria-hidden="true" />
-                      {m.home_algo_not_for_me()}
-                    </button>
-                  </div>
+                  <HomeRecommenderCard
+                    key={stream.id}
+                    index={index}
+                    stream={stream}
+                    rowId={row.id}
+                    relatedIn={relatedIn}
+                    progressMs={progressByUrl.get(videoProgressUrl(stream))?.position}
+                    inProgress={inProgress.has(stream.id)}
+                    seenLabel={seenLabels?.get(stream.id)}
+                    onNotForMe={notForMe}
+                  />
                 );
               })}
             </div>

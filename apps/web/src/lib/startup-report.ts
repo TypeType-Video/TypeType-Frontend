@@ -23,6 +23,8 @@ export function markWatchIntent(videoUrl: string, warmed: boolean): void {
   if (!videoId) return;
   if (intent?.videoId === videoId && performance.now() - intent.at < 2_000) return;
   intent = { videoId, at: performance.now(), warmed };
+  // The browser keeps 250 entries and the thumbnails of a list fill them: the steps of the start would be missing.
+  performance.clearResourceTimings?.();
 }
 
 /**

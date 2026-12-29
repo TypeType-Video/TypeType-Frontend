@@ -5,8 +5,8 @@ import { EmbedLoading } from "../components/embed-loading";
 import { EmbedPlayerShell } from "../components/embed-player-shell";
 import { YoutubeBlocked } from "../components/youtube-blocked";
 import { useAuth } from "../hooks/use-auth";
+import { useCurrentSettings } from "../hooks/use-current-settings";
 import { useInstance } from "../hooks/use-instance";
-import { useSettings } from "../hooks/use-settings";
 import { isStreamUnavailableError, useSabrBootstrap, useStream } from "../hooks/use-stream";
 import { familyListBlockedMessage, isChannelNotAllowedError } from "../lib/allow-list-error";
 import { ApiError } from "../lib/api";
@@ -51,7 +51,7 @@ function EmbedPage() {
     isGuest,
     settingsReady: false,
   });
-  const { settingsReady } = useSettings({
+  const { settingsReady } = useCurrentSettings({
     forceAnonymous: !accessWithoutSettings.sessionEnabled,
   });
   const access = resolveEmbedAccess({

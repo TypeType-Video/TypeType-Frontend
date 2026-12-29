@@ -3,6 +3,7 @@ import type { SponsorBlockDraft } from "../lib/sponsorblock-direct";
 import { readSponsorBlockDraft, SUBMITTED_CATEGORIES } from "../lib/sponsorblock-draft";
 import { getSponsorBlockCategoryLabel } from "../lib/sponsorblock-settings";
 import { m } from "../paraglide/messages.js";
+import { usePagePlayerStore } from "../stores/page-player-store";
 import { useSponsorBlockEditorStore } from "../stores/sponsorblock-editor-store";
 import { SponsorBlockTimeField } from "./sponsorblock-time-field";
 
@@ -21,7 +22,7 @@ type Props = {
 export function SponsorBlockSegmentForm(props: Props) {
   const { videoUrl, duration, sending, sent, error, onSubmit, onEdit } = props;
   const categoryId = useId();
-  const player = useSponsorBlockEditorStore((state) => state.player);
+  const player = usePagePlayerStore((state) => state.player);
   const setDraft = useSponsorBlockEditorStore((state) => state.setDraft);
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");

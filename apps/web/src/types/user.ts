@@ -123,6 +123,9 @@ export type SettingsItem = {
   ambientLightSpread: number;
   ambientLightBlur: number;
   ambientLightBrightness: number;
+  ambientLightSubtle: boolean;
+  shortsAutoAdvance: boolean;
+  shortsLearning: boolean;
   audioOnlyPlayback: boolean;
   videoGridColumns: VideoGridColumns;
   relatedVideoSize: RelatedVideoSize;
@@ -167,6 +170,7 @@ export type SettingsItem = {
   miniPlayerEnabled: boolean;
   hideSearchShorts: boolean;
   hideAiLabeledVideos: boolean;
+  hideMusicOnHome: boolean;
 };
 
 export type SeekbarIcon = "typetype" | "custom" | "none";

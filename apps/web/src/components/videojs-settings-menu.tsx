@@ -6,6 +6,7 @@ import {
   useQualityOptions,
 } from "@videojs/react";
 import { Gauge, Settings, SlidersHorizontal, Zap } from "lucide-react";
+import { renditionLabel } from "../lib/video-js-quality-label";
 import { isSourceRendition, qualityOptionsBestFirst } from "../lib/video-js-quality-order";
 import { BAR_BUTTON, BAR_MENU_ITEM, BAR_MENU_POPUP } from "../lib/videojs-menu-classes";
 import { m } from "../paraglide/messages.js";
@@ -22,9 +23,7 @@ export function VideoJsSettingsMenu({
 }) {
   const quality = useQualityOptions({
     formatRendition: (rendition) =>
-      isSourceRendition(rendition)
-        ? m.player_quality_source()
-        : `${rendition.height ?? rendition.width}p`,
+      isSourceRendition(rendition) ? m.player_quality_source() : renditionLabel(rendition),
   });
   const renditions = usePlayer(selectQuality)?.videoRenditionList;
   const rate = usePlaybackRateOptions();

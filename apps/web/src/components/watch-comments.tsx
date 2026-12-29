@@ -76,7 +76,9 @@ export function WatchComments({ videoUrl, onSeekTimestamp }: Props) {
             onSeekTimestamp={onSeekTimestamp}
           />
           {showSkeletons && SKELETON_KEYS.map((k) => <WatchCommentSkeleton key={k} />)}
+          {/* A new one after each step: still in view, the same one would never call again. */}
           <ScrollSentinel
+            key={visibleComments.length}
             onIntersect={loadMore}
             enabled={canLoadMore && !isLoading && !isFetchingNextPage}
           />

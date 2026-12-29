@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from "bun:test";
 import {
   getBatchLocalProgress,
   getLocalProgress,
+  hasLocalProgress,
   pruneLocalProgress,
   saveLocalProgress,
 } from "../src/lib/local-progress";
@@ -15,6 +16,15 @@ describe("local-progress", () => {
   it("returns null for non-existent or empty videoUrl", () => {
     expect(getLocalProgress("")).toBeNull();
     expect(getLocalProgress("https://example.com/not-saved")).toBeNull();
+  });
+
+  it("knows whether this viewer has a started video", () => {
+    saveLocalProgress("https://example.com/finished", 0, 1, "viewer");
+    expect(hasLocalProgress("viewer")).toBe(false);
+    saveLocalProgress("https://example.com/started", 5_000, 1, "viewer");
+    expect(hasLocalProgress("viewer")).toBe(true);
+    expect(hasLocalProgress("someone-else")).toBe(false);
+    expect(hasLocalProgress(null)).toBe(false);
   });
 
   it("saves and retrieves progress accurately", () => {

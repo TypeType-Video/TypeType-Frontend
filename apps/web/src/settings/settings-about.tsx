@@ -2,6 +2,7 @@ import { ExternalLink, RefreshCw } from "lucide-react";
 import { useVersionInfo } from "../hooks/use-version-info";
 import type { ComponentVersion, VersionComponent } from "../lib/api-version";
 import { m } from "../paraglide/messages.js";
+import { SettingsReleaseNotice } from "./settings-release-notice";
 
 const OPTIONAL: ReadonlySet<VersionComponent> = new Set(["live", "recommender"]);
 
@@ -30,6 +31,7 @@ export function SettingsAbout() {
 
   return (
     <section className="flex flex-col gap-3">
+      <SettingsReleaseNotice />
       <div className="flex items-center justify-between px-1">
         <p className="text-xs font-medium text-fg-soft uppercase tracking-wider">
           {m.ui_versions()}

@@ -23,6 +23,7 @@ import {
 import { useEffect, useState } from "react";
 import { useVideoJsTextTrackVersion } from "../hooks/use-videojs-text-track-version";
 import { canBoost } from "../lib/audio-boost";
+import { renditionLabel } from "../lib/video-js-quality-label";
 import { isSourceRendition, qualityOptionsBestFirst } from "../lib/video-js-quality-order";
 import { BAR_BUTTON, BAR_MENU_ITEM, BAR_MENU_POPUP } from "../lib/videojs-menu-classes";
 import { m } from "../paraglide/messages.js";
@@ -41,6 +42,7 @@ import {
   MenuSwitch,
   RowLabel,
 } from "./videojs-menu-section";
+import { VideoJsShortsAdvanceItem } from "./videojs-shorts-advance";
 import { VideoJsSpeedPanel } from "./videojs-speed-panel";
 
 const ON = "on";
@@ -138,13 +140,15 @@ type Props = {
   danmaku: boolean;
   captionStyles?: CaptionStyles;
   onCaptionStylesChange?: (styles: CaptionStyles) => void;
+  // The top bar of a Short: the popup opens downwards and is only built on demand.
+  shorts?: boolean;
 };
 
 // The rows follow the player store, which changes on every frame while playing; keeping them in their own component
 // stops the popup from re-rendering, because each popup render re-measures its anchor and forces a page layout.
-export function VideoJsWatchSettings(props: Props) {
+export function VideoJsWatchSettings({ shorts = false, ...props }: Props) {
   return (
-    <Menu.Root side="top" align="end">
+    <Menu.Root side={shorts ? "bottom" : "top"} align="end">
       <Menu.Trigger
         aria-label={m.player_settings()}
         title={m.player_settings()}
@@ -153,21 +157,19 @@ export function VideoJsWatchSettings(props: Props) {
       >
         <Settings className="size-5" aria-hidden="true" />
       </Menu.Trigger>
-      <Menu.Popup keepMounted className={`typetype-settings-menu ${BAR_MENU_POPUP}`}>
+      <Menu.Popup keepMounted={!shorts} className={`typetype-settings-menu ${BAR_MENU_POPUP}`}>
         <Menu.Content className="typetype-menu-content">
-          <WatchSettingsRows {...props} />
+          <WatchSettingsRows {...props} shorts={shorts} />
         </Menu.Content>
       </Menu.Popup>
     </Menu.Root>
   );
 }
 
-function WatchSettingsRows({ danmaku, captionStyles, onCaptionStylesChange }: Props) {
+function WatchSettingsRows({ danmaku, captionStyles, onCaptionStylesChange, shorts }: Props) {
   const quality = useQualityOptions({
     formatRendition: (rendition) =>
-      isSourceRendition(rendition)
-        ? m.player_quality_source()
-        : `${rendition.height ?? rendition.width}p`,
+      isSourceRendition(rendition) ? m.player_quality_source() : renditionLabel(rendition),
   });
   const renditions = usePlayer(selectQuality)?.videoRenditionList;
   const format = useFormatSection();
@@ -224,14 +226,18 @@ function WatchSettingsRows({ danmaku, captionStyles, onCaptionStylesChange }: Pr
         </MenuGroupSubmenu>
       )}
       <VideoJsAccessibilitySubmenu />
-      <Menu.CheckboxItem
-        checked={loop.value === ON}
-        onCheckedChange={(checked: boolean) => loop.onChange(checked ? ON : OFF)}
-        className={`${BAR_MENU_ITEM} min-h-12`}
-      >
-        <RowLabel icon={Repeat} label={m.player_loop()} />
-        <MenuSwitch on={loop.value === ON} />
-      </Menu.CheckboxItem>
+      {shorts ? (
+        <VideoJsShortsAdvanceItem />
+      ) : (
+        <Menu.CheckboxItem
+          checked={loop.value === ON}
+          onCheckedChange={(checked: boolean) => loop.onChange(checked ? ON : OFF)}
+          className={`${BAR_MENU_ITEM} min-h-12`}
+        >
+          <RowLabel icon={Repeat} label={m.player_loop()} />
+          <MenuSwitch on={loop.value === ON} />
+        </Menu.CheckboxItem>
+      )}
       {danmaku && (
         <MenuGroupSubmenu icon={MessageSquareText} label={m.ui_danmaku()}>
           <DanmakuSections />

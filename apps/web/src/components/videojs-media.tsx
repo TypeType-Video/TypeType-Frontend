@@ -1,17 +1,14 @@
 import { Video } from "@videojs/react/video";
-import { lazy, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useWebVttUrl } from "../hooks/use-web-vtt-url";
 import { normalizeTrackOnLoad } from "../lib/normalize-text-track";
 import type { Provider } from "../lib/provider";
 import type { VideoJsSource } from "../lib/video-js-source";
-import { loadDashMedia, loadHlsMedia } from "../lib/videojs-media-loaders";
+import { PreloadableDashMedia, PreloadableHlsMedia } from "../lib/videojs-media-loaders";
 import { buildSafeSubtitleTracks } from "./subtitle-track-utils";
 import type { VideoPlayerProps } from "./video-player-types";
 import type { VideoJsMediaProps } from "./videojs-media-props";
 import { SabrVideo } from "./videojs-sabr-video";
-
-const HlsMedia = lazy(loadHlsMedia);
-const DashMedia = lazy(loadDashMedia);
 
 type Props = {
   source: VideoJsSource;
@@ -25,6 +22,7 @@ type Props = {
   chaptersVtt?: string;
   mediaRef: (element: HTMLVideoElement | null) => void;
   mediaProps: VideoJsMediaProps;
+  onFailure: () => void;
 };
 
 function Tracks({
@@ -63,6 +61,7 @@ export function VideoJsMedia({
   chaptersVtt,
   mediaRef,
   mediaProps,
+  onFailure,
 }: Props) {
   const tracks = (
     <Tracks subtitles={subtitles} thumbnailVtt={thumbnailVtt} chaptersVtt={chaptersVtt} />
@@ -74,7 +73,8 @@ export function VideoJsMedia({
           {tracks}
         </SabrVideo>
       );
-    case "hls":
+    case "hls": {
+      const HlsMedia = PreloadableHlsMedia.current();
       return (
         <HlsMedia
           src={source.src}
@@ -84,16 +84,26 @@ export function VideoJsMedia({
           startTime={startTime}
           mediaRef={mediaRef}
           mediaProps={mediaProps}
+          onFailure={onFailure}
         >
           {tracks}
         </HlsMedia>
       );
-    case "dash":
+    }
+    case "dash": {
+      const DashMedia = PreloadableDashMedia.current();
       return (
-        <DashMedia src={source.src} provider={provider} mediaRef={mediaRef} mediaProps={mediaProps}>
+        <DashMedia
+          src={source.src}
+          provider={provider}
+          mediaRef={mediaRef}
+          mediaProps={mediaProps}
+          onFailure={onFailure}
+        >
           {tracks}
         </DashMedia>
       );
+    }
     default:
       return (
         <Video ref={mediaRef} {...mediaProps} src={source.src}>

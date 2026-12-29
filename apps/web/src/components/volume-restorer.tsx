@@ -58,7 +58,12 @@ export function VolumeRestorer({
     const root = player?.el;
     if (!root?.isConnected) return;
     const restored = restoredTargetRef.current;
-    const current = { volume: volumeRef.current, muted: mutedRef.current };
+    // The state of the player is one event late on its media, which is what decides whether to restore.
+    const media = root.querySelector<HTMLMediaElement>("video,audio");
+    const current = {
+      volume: media?.volume ?? volumeRef.current,
+      muted: media?.muted ?? mutedRef.current,
+    };
     const step = nextVolumeRestoreStep(
       restored?.root === root && restored.sourceKey === sourceKey,
       current,

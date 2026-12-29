@@ -7,15 +7,13 @@ import { ChannelAvatar } from "./channel-avatar";
 import { ChannelRouteLink } from "./channel-route-link";
 import { Toast } from "./toast";
 
-type Props = {
-  stream: VideoStream;
-  className?: string;
-};
+type Props = { stream: VideoStream };
 
-export function ShortsInfoOverlay({ stream, className }: Props) {
+export function ShortsInfoOverlay({ stream }: Props) {
   const { isAuthed } = useAuth();
   const { add, remove, isSubscribed } = useSubscriptions();
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState(false);
   const subscribed = stream.channelUrl ? isSubscribed(stream.channelUrl) : false;
 
   useEffect(() => {
@@ -48,44 +46,43 @@ export function ShortsInfoOverlay({ stream, className }: Props) {
     }
   }
 
-  const overlayButtonClass = `ml-1 rounded-full px-3 py-1 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
-    subscribed
-      ? "border border-border-strong bg-surface-strong text-fg hover:bg-surface-soft"
-      : "bg-fg text-app hover:bg-white"
-  }`;
-
   return (
-    <div
-      className={`shorts-info-overlay dark-surface pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-3 pb-3 pt-20 sm:px-4 sm:pb-4 ${className ?? ""}`}
-    >
-      <div className="max-w-[calc(100%-4.5rem)]">
-        <div className="flex items-center gap-2">
-          <ChannelLink url={stream.channelUrl}>
-            <ChannelAvatar
-              src={stream.channelAvatar}
-              name={stream.channelName}
-              className="h-9 w-9"
-            />
-          </ChannelLink>
-          <ChannelLink url={stream.channelUrl}>
-            <span className="line-clamp-1 text-sm font-medium text-white">
-              {stream.channelName}
-            </span>
-          </ChannelLink>
-          {stream.channelUrl && (
-            <button
-              type="button"
-              onClick={handleSubscribe}
-              disabled={add.isPending || remove.isPending}
-              aria-pressed={subscribed}
-              className={`${overlayButtonClass} pointer-events-auto`}
-            >
-              {subscribed ? m.watch_subscribed() : m.watch_subscribe()}
-            </button>
-          )}
-        </div>
-        <p className="mt-2 line-clamp-2 text-sm text-white/90">{stream.title}</p>
+    <div className="shorts-info dark-surface">
+      <div className="flex min-w-0 items-center gap-2.5">
+        <ChannelLink url={stream.channelUrl}>
+          <ChannelAvatar src={stream.channelAvatar} name={stream.channelName} className="size-9" />
+        </ChannelLink>
+        <ChannelLink url={stream.channelUrl}>
+          <span className="block truncate font-semibold text-sm text-white">
+            {stream.channelName}
+          </span>
+        </ChannelLink>
+        {stream.channelUrl && (
+          <button
+            type="button"
+            onClick={handleSubscribe}
+            disabled={add.isPending || remove.isPending}
+            aria-pressed={subscribed}
+            className={`h-8 shrink-0 rounded-full px-3.5 font-semibold text-xs transition-colors disabled:opacity-60 ${
+              subscribed
+                ? "bg-white/20 text-white hover:bg-white/30"
+                : "bg-white text-black hover:bg-white/85"
+            }`}
+          >
+            {subscribed ? m.watch_subscribed() : m.watch_subscribe()}
+          </button>
+        )}
       </div>
+      <button
+        type="button"
+        aria-expanded={expanded}
+        onClick={() => setExpanded((open) => !open)}
+        className={`mt-2.5 block w-full text-left text-sm text-white leading-5 ${
+          expanded ? "max-h-40 overflow-y-auto" : "line-clamp-2"
+        }`}
+      >
+        {stream.title}
+      </button>
       <Toast message={toastMsg} />
     </div>
   );
@@ -99,7 +96,7 @@ type ChannelLinkProps = {
 function ChannelLink({ url, children }: ChannelLinkProps) {
   if (!url) return <>{children}</>;
   return (
-    <ChannelRouteLink url={url} className="pointer-events-auto hover:opacity-80 transition-opacity">
+    <ChannelRouteLink url={url} className="min-w-0 transition-opacity hover:opacity-80">
       {children}
     </ChannelRouteLink>
   );

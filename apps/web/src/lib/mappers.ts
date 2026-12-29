@@ -11,7 +11,18 @@ function normalizeDescription(raw: string): string {
     .trim();
 }
 
+// The same item gives the same video: when a list grows, the cards already drawn have nothing to draw again.
+const mappedVideos = new WeakMap<VideoItem, VideoStream>();
+
 export function mapVideoItem(item: VideoItem): VideoStream {
+  const known = mappedVideos.get(item);
+  if (known) return known;
+  const video = toVideoStream(item);
+  mappedVideos.set(item, video);
+  return video;
+}
+
+function toVideoStream(item: VideoItem): VideoStream {
   const canonicalUrl = item.url.trim().length > 0 ? item.url : item.id;
   const publishedAt =
     typeof item.publishedAt === "number" && item.publishedAt > 0

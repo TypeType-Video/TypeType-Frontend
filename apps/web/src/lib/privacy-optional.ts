@@ -5,10 +5,13 @@ import {
   dislikesServerCode,
   downloaderCode,
   liveCode,
+  musicServerCode,
   newServerCode,
   newWebCode,
   schema,
   serverCode,
+  serverTvCode,
+  shortsServerCode,
 } from "./privacy-links";
 import { RETURN_YOUTUBE_DISLIKE } from "./return-youtube-dislike";
 
@@ -109,10 +112,25 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
     title: m.privacy_recommender_title,
     facts: [
       { label: m.privacy_fact_turned_on_by, items: [m.privacy_recommender_on] },
-      { label: m.privacy_fact_stored, items: [m.privacy_recommender_stored] },
+      {
+        label: m.privacy_fact_stored,
+        items: [
+          m.privacy_recommender_stored,
+          m.privacy_recommender_stored_shorts,
+          m.privacy_recommender_stored_summary,
+        ],
+      },
       {
         label: m.privacy_fact_sent,
-        items: [m.privacy_recommender_sent, m.privacy_recommender_sent_none],
+        items: [
+          m.privacy_recommender_sent,
+          m.privacy_recommender_sent_shorts,
+          m.privacy_recommender_sent_pictures,
+          m.privacy_recommender_sent_search,
+          m.privacy_recommender_sent_music,
+          m.privacy_recommender_sent_catalogue,
+          m.privacy_recommender_sent_none,
+        ],
       },
     ],
     code: [
@@ -125,8 +143,16 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
         href: serverCode("internal/recommender/history.go#L173-L196"),
       },
       {
+        text: m.privacy_code_recommender_catalogue,
+        href: musicServerCode("internal/recommender/catalogue.go#L42-L53"),
+      },
+      {
         text: m.privacy_code_recommender_snapshot,
         href: serverCode("internal/recommender/snapshot.go#L79-L113"),
+      },
+      {
+        text: m.privacy_code_recommender_shorts,
+        href: shortsServerCode("internal/recommend/shorts_taste.go#L41-L64"),
       },
     ],
     activeOn: (instance) => instance.recommender.enabled,
@@ -284,6 +310,19 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
     code: [
       { text: m.privacy_code_device_signin, href: serverCode("internal/api/device_auth.go#L23") },
     ],
+  },
+  {
+    id: "tv-play",
+    title: m.privacy_tv_play_title,
+    facts: [
+      { label: m.privacy_fact_turned_on_by, items: [m.privacy_tv_play_on] },
+      {
+        label: m.privacy_fact_stored,
+        items: [m.privacy_tv_play_stored, m.privacy_tv_play_closed],
+      },
+      nothing,
+    ],
+    code: [{ text: m.privacy_code_tv_play, href: serverTvCode("internal/api/remote.go#L12-L39") }],
   },
   {
     id: "sso",

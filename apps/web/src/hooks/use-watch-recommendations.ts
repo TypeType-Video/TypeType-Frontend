@@ -14,6 +14,7 @@ export function useWatchRecommendations(
   stream: VideoStream,
   service: number,
   hidden: boolean,
+  pending: boolean,
 ): VideoStream[] {
   const { authReady, isAuthed } = useAuth();
   const primary = hidden ? EMPTY_RECOMMENDATIONS : (stream.related ?? EMPTY_RECOMMENDATIONS);
@@ -22,7 +23,7 @@ export function useWatchRecommendations(
     queryKey: ["watch-recommendations", recommendationService],
     queryFn: () =>
       fetchHomeRecommendations(recommendationService, FALLBACK_LIMIT, undefined, "quick"),
-    enabled: authReady && isAuthed && !hidden && primary.length === 0,
+    enabled: authReady && isAuthed && !hidden && !pending && primary.length === 0,
     staleTime: 90 * 1000,
   });
 

@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import {
   blocksPlayerShortcut,
+  isInDialog,
   isInteractiveTarget,
   isMouseClickPastTap,
   isPlaybackToggleShortcut,
@@ -65,7 +66,7 @@ test("< and > step the speed by a quarter within the menu range", () => {
   expect(nextKeyboardRate(0.25, -0.25)).toBe(0.25);
 });
 
-test("a player button keeps the shortcuts, fields and menus do not", () => {
+test("a player button keeps the shortcuts, fields, menus and dialogs do not", () => {
   const elementDescriptor = Object.getOwnPropertyDescriptor(globalThis, "Element");
   const htmlDescriptor = Object.getOwnPropertyDescriptor(globalThis, "HTMLElement");
   class Node extends EventTarget {
@@ -114,6 +115,13 @@ test("a player button keeps the shortcuts, fields and menus do not", () => {
     expect(blocksPlayerShortcut(target(outside), root)).toBe(true);
     expect(blocksPlayerShortcut(target(field), root)).toBe(true);
     expect(blocksPlayerShortcut(target(page), root)).toBe(false);
+    const native = new Node("dialog", page);
+    const words = new Node("p", new Node("div", page, "dialog"));
+    for (const inside of [native, words]) {
+      expect(isInDialog(target(inside))).toBe(true);
+      expect(blocksPlayerShortcut(target(inside), root)).toBe(true);
+    }
+    expect(isInDialog(target(outside))).toBe(false);
   } finally {
     if (elementDescriptor) Object.defineProperty(globalThis, "Element", elementDescriptor);
     else Reflect.deleteProperty(globalThis, "Element");

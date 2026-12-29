@@ -4,11 +4,18 @@ import { m } from "../paraglide/messages.js";
 type Props = {
   authPage: boolean;
   showBackButton: boolean;
+  hasTabBar: boolean;
   onBack: () => void;
   onToggleSidebar: () => void;
 };
 
-export function NavbarLeadingControl({ authPage, showBackButton, onBack, onToggleSidebar }: Props) {
+export function NavbarLeadingControl({
+  authPage,
+  showBackButton,
+  hasTabBar,
+  onBack,
+  onToggleSidebar,
+}: Props) {
   if (authPage) return null;
 
   if (showBackButton) {
@@ -23,6 +30,8 @@ export function NavbarLeadingControl({ authPage, showBackButton, onBack, onToggl
       </button>
     );
   }
+
+  if (hasTabBar) return null;
 
   return (
     <button

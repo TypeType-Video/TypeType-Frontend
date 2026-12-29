@@ -53,6 +53,7 @@ const DROP_LABEL: Record<string, (inputs: { count: number }) => string> = {
   not_interested: m.algo_drop_not_interested,
   short: m.algo_drop_short,
   obscure: m.algo_drop_obscure,
+  music: m.algo_drop_music,
 };
 
 const GROUP_TEXT: Record<string, { label: Text; help: Text; icon: LucideIcon }> = {

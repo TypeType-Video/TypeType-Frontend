@@ -31,6 +31,7 @@ export type AdminSettings = {
   returnYoutubeDislikeEnabled?: boolean;
   returnYoutubeDislikeUrl?: string | null;
   aiLabelsEnabled?: boolean;
+  subscriptionVideosPerChannel?: number;
 };
 
 type AdminSessionNowPlaying = {

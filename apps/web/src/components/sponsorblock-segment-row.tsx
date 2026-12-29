@@ -6,7 +6,7 @@ import {
 } from "../lib/sponsorblock-settings";
 import { formatSegmentTime } from "../lib/sponsorblock-time";
 import { m } from "../paraglide/messages.js";
-import { useSponsorBlockEditorStore } from "../stores/sponsorblock-editor-store";
+import { usePagePlayerStore } from "../stores/page-player-store";
 import type { SponsorBlockSegmentItem } from "../types/api";
 
 type Props = {
@@ -16,7 +16,7 @@ type Props = {
 };
 
 export function SponsorBlockSegmentRow({ segment, choice, onVote }: Props) {
-  const player = useSponsorBlockEditorStore((state) => state.player);
+  const player = usePagePlayerStore((state) => state.player);
   const start = formatSegmentTime(segment.startTime);
   const buttons = [
     { vote: "up", label: m.sponsorblock_edit_vote_up(), Icon: ThumbsUp },

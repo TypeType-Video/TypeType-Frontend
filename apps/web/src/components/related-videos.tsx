@@ -1,8 +1,10 @@
 import { useMemo } from "react";
 import { useAfterFirstFrame } from "../hooks/use-after-first-frame";
 import { useBlockedFilter } from "../hooks/use-blocked-filter";
+import { useCurrentSettings } from "../hooks/use-current-settings";
+import { useGrowingCount } from "../hooks/use-growing-count";
+import { useLatestValue } from "../hooks/use-latest-value";
 import { useVideoProgressMap } from "../hooks/use-progress";
-import { useSettings } from "../hooks/use-settings";
 import { videoProgressUrl } from "../lib/video-progress";
 import type { VideoStream } from "../types/stream";
 import { AutoplayToggle } from "./autoplay-toggle";
@@ -29,7 +31,7 @@ function uniqueStreams(streams: VideoStream[]): VideoStream[] {
 }
 
 export function RelatedVideos({ streams, isLoading = false, videoUrl = "" }: Props) {
-  const { settings } = useSettings();
+  const { settings } = useCurrentSettings();
   const { filter } = useBlockedFilter();
   const afterFirstFrame = useAfterFirstFrame(videoUrl);
   const visible = useMemo(
@@ -37,6 +39,8 @@ export function RelatedVideos({ streams, isLoading = false, videoUrl = "" }: Pro
     [afterFirstFrame, filter, streams],
   );
   const progressByUrl = useVideoProgressMap(visible);
+  const related = useLatestValue(visible);
+  const drawn = useGrowingCount(visible.length);
   return (
     <div className="watch-related-list flex flex-col gap-3">
       <div className="watch-related-header">
@@ -44,7 +48,7 @@ export function RelatedVideos({ streams, isLoading = false, videoUrl = "" }: Pro
       </div>
       {isLoading || !afterFirstFrame
         ? SKELETON_KEYS.map((k) => <RelatedCardSkeleton key={k} size={settings.relatedVideoSize} />)
-        : visible.map((stream, index) => (
+        : visible.slice(0, drawn).map((stream, index) => (
             <div
               key={stream.id}
               className="animate-card-pop-in"
@@ -52,7 +56,7 @@ export function RelatedVideos({ streams, isLoading = false, videoUrl = "" }: Pro
             >
               <RelatedCard
                 stream={stream}
-                relatedStreams={visible}
+                related={related}
                 size={settings.relatedVideoSize}
                 progressMs={progressByUrl.get(videoProgressUrl(stream))?.position}
               />

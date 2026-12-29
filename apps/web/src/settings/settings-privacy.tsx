@@ -5,12 +5,13 @@ import { useHistory } from "../hooks/use-history";
 import { useSearchHistory } from "../hooks/use-search-history";
 import { useSettings } from "../hooks/use-settings";
 import { useSubscriptions } from "../hooks/use-subscriptions";
+import { forgetShortsTaste } from "../lib/api-recommendations";
 import { m } from "../paraglide/messages.js";
 import { ROW, ToggleSwitch } from "./settings-toggle-switch";
 
 const SECTION_LABEL = "text-xs font-medium text-fg-soft uppercase tracking-wider px-1";
 const GROUP = "divide-y divide-border border-y border-border";
-type ActiveModal = "history" | "subscriptions" | "search-history" | null;
+type ActiveModal = "history" | "subscriptions" | "search-history" | "shorts" | null;
 
 export function SettingsPrivacy() {
   const { total: historyTotal, clear: clearHistory } = useHistory();
@@ -45,6 +46,10 @@ export function SettingsPrivacy() {
         await clearSearchHistory.mutateAsync();
         setToast(m.ui_search_history_cleared());
       }
+      if (activeModal === "shorts") {
+        await forgetShortsTaste();
+        setToast(m.shorts_taste_forgotten());
+      }
     } catch {
       setToast(m.ui_action_failed());
     }
@@ -59,7 +64,9 @@ export function SettingsPrivacy() {
       ? m.ui_clear_history_question({ label: historyLabel })
       : modal === "subscriptions"
         ? m.ui_unsubscribe_from_count_question({ label: subsLabel })
-        : m.ui_clear_search_history_question({ label: searchLabel });
+        : modal === "shorts"
+          ? m.shorts_taste_question()
+          : m.ui_clear_search_history_question({ label: searchLabel });
   const confirmLabel =
     modal === "subscriptions" ? m.ui_unsubscribe_all() : m.groups_preview_clear();
 
@@ -103,6 +110,30 @@ export function SettingsPrivacy() {
             disabled={searchHistoryTotal === 0}
             onClick={() => setModal("search-history")}
             className="typetype-adaptive-control ml-0 shrink-0 text-xs text-danger transition-colors hover:text-danger-strong disabled:cursor-not-allowed disabled:text-fg-soft sm:ml-6"
+          >
+            {m.groups_preview_clear()}
+          </button>
+        </div>
+        <div className={ROW}>
+          <div className="typetype-adaptive-label flex min-w-0 flex-1 flex-col gap-1">
+            <span className="text-sm text-fg">{m.shorts_learning()}</span>
+            <span className="text-xs text-fg-soft">{m.shorts_learning_description()}</span>
+          </div>
+          <ToggleSwitch
+            checked={settings.shortsLearning && !settings.disableWatchHistory}
+            onClick={() => update.mutate({ shortsLearning: !settings.shortsLearning })}
+            disabled={settings.disableWatchHistory}
+          />
+        </div>
+        <div className={ROW}>
+          <div className="typetype-adaptive-label flex min-w-0 flex-1 flex-col gap-1">
+            <span className="text-sm text-fg">{m.shorts_taste()}</span>
+            <span className="text-xs text-fg-soft">{m.shorts_taste_description()}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setModal("shorts")}
+            className="typetype-adaptive-control ml-0 shrink-0 text-xs text-danger transition-colors hover:text-danger-strong sm:ml-6"
           >
             {m.groups_preview_clear()}
           </button>

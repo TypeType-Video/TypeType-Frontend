@@ -1,3 +1,4 @@
+import { memo } from "react";
 import type { Comment } from "../types/comment";
 import { WatchComment } from "./watch-comment";
 
@@ -8,7 +9,12 @@ type Props = {
   onSeekTimestamp?: (seconds: number) => void;
 };
 
-export function WatchCommentRow({ comment, videoUrl, index, onSeekTimestamp }: Props) {
+export const WatchCommentRow = memo(function WatchCommentRow({
+  comment,
+  videoUrl,
+  index,
+  onSeekTimestamp,
+}: Props) {
   return (
     <div
       className="animate-card-pop-in"
@@ -21,4 +27,4 @@ export function WatchCommentRow({ comment, videoUrl, index, onSeekTimestamp }: P
       <WatchComment comment={comment} videoUrl={videoUrl} onSeekTimestamp={onSeekTimestamp} />
     </div>
   );
-}
+});

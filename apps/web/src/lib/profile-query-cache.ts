@@ -29,8 +29,6 @@ const PROFILE_QUERIES = new Set([
   "search-history",
   "search-panel-videos",
   "settings",
-  "shorts-recommendations",
-  "shorts-subscriptions-fallback",
   "subscription-feed",
   "subscription-groups",
   "subscription-group-memberships",

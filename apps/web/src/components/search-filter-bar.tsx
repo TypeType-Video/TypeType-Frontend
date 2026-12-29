@@ -29,6 +29,19 @@ function isOptionSelected(
   );
 }
 
+/** Keeps the place of the bar until the filters are there. */
+export function SearchFilterBarSkeleton() {
+  return (
+    <div className="mb-5 border-y border-border py-3" aria-hidden="true">
+      <div className="flex h-9 animate-pulse items-center gap-2">
+        {["w-12", "w-20", "w-24", "w-28"].map((width) => (
+          <div key={width} className={`h-8 rounded-md bg-fg/10 ${width}`} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 type Props = {
   filters: SearchFiltersResponse;
   contentFilter: string | undefined;

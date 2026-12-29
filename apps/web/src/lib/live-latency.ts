@@ -29,3 +29,7 @@ export function liveLatencyConfig(lowLatency: boolean): LatencyConfig {
         maxLiveSyncPlaybackRate: 1,
       };
 }
+
+// NicoNico announces half-second parts, and hls.js reads them by default: a second of buffer, a request for each part
+// of the picture and of the sound, and a stall every few seconds. Whole segments start sooner and stay ahead.
+export const WHOLE_SEGMENTS = { lowLatencyMode: false } as const;
