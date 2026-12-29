@@ -10,12 +10,7 @@ import {
 import { useCallback, useMemo } from "react";
 import { fetchProgress, fetchProgressBatch, updateProgress } from "../lib/api-collections";
 import { debugConsole } from "../lib/debug-console";
-import {
-  type HistoryPageData,
-  type HistoryPagesData,
-  updateHistoryPageProgress,
-  updateHistoryPagesProgress,
-} from "../lib/history-progress-cache";
+import { updateHistoryProgress } from "../lib/history-progress-cache";
 import {
   getBatchLocalProgress,
   getLocalProgress,
@@ -216,14 +211,7 @@ export function useSaveProgress(videoUrl: string) {
       qc.setQueriesData<ProgressItem[]>({ queryKey: ["progress-batch", queryScope] }, (items) =>
         updateProgressItems(items, next),
       );
-      if (authReady && isAuthed) {
-        qc.setQueriesData<HistoryPagesData>({ queryKey: ["history"] }, (data) =>
-          updateHistoryPagesProgress(data, videoUrl, position),
-        );
-        qc.setQueriesData<HistoryPageData>({ queryKey: ["history-filtered"] }, (data) =>
-          updateHistoryPageProgress(data, videoUrl, position),
-        );
-      }
+      if (authReady && isAuthed) updateHistoryProgress(qc, videoUrl, position);
     },
     mutationFn: ({ position, keepalive }: { position: number; keepalive: boolean }) => {
       const auth = useAuthStore.getState();

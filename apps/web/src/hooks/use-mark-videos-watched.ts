@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateProgressMany } from "../lib/api-collections";
+import { updateHistoryProgress } from "../lib/history-progress-cache";
 import { saveLocalProgress } from "../lib/local-progress";
 import { videoProgressUrl } from "../lib/video-progress";
 import type { VideoStream } from "../types/stream";
@@ -26,7 +27,10 @@ export function useMarkVideosWatched() {
       }
       await updateProgressMany(marks);
       const savedAt = Date.now();
-      for (const mark of marks) saveLocalProgress(mark.url, mark.position, savedAt, userId);
+      for (const mark of marks) {
+        saveLocalProgress(mark.url, mark.position, savedAt, userId);
+        updateHistoryProgress(queryClient, mark.url, mark.position);
+      }
       return marks.length;
     },
     onSettled: () => {

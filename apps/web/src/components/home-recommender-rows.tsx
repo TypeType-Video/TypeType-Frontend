@@ -4,10 +4,12 @@ import { useCurrentSettings } from "../hooks/use-current-settings";
 import { useLatestValue } from "../hooks/use-latest-value";
 import { useVideoProgressMap } from "../hooks/use-progress";
 import { useRecommenderFeedback } from "../hooks/use-recommender-feedback";
+import { useWatchedThreshold } from "../hooks/use-watched-threshold";
 import { seenVideoLabels, visibleHomeRows } from "../lib/home-recommendation-rows";
 import { videoGridClassName } from "../lib/layout-preferences";
 import { spreadCreators } from "../lib/spread-creators";
 import { videoProgressUrl } from "../lib/video-progress";
+import { isVideoWatched } from "../lib/watch-progress";
 import { m } from "../paraglide/messages.js";
 import { EMPTY_REFUSED_VIDEOS, useRefusedVideosStore } from "../stores/refused-videos-store";
 import type { HomeRecommendationRow } from "../types/recommender";
@@ -27,15 +29,22 @@ type Props = {
 
 export function HomeRecommenderRows({ rows: allRows, streams, flat = false }: Props) {
   const { settings } = useCurrentSettings();
-  const rows = useMemo(
-    () => visibleHomeRows(allRows, settings.hideContinueWatching),
-    [allRows, settings.hideContinueWatching],
-  );
   const { me } = useAuth();
   const profileId = me?.id ?? null;
   const { mutate: sendFeedback } = useRecommenderFeedback(false).send;
   const byUrl = useMemo(() => new Map(streams.map((stream) => [stream.id, stream])), [streams]);
   const progressByUrl = useVideoProgressMap(streams);
+  const watchedThreshold = useWatchedThreshold();
+  const rows = useMemo(
+    () =>
+      visibleHomeRows(allRows, settings.hideContinueWatching, (url) => {
+        const stream = byUrl.get(url);
+        if (!stream) return false;
+        const position = progressByUrl.get(videoProgressUrl(stream))?.position ?? 0;
+        return isVideoWatched(position / 1_000, stream.duration, watchedThreshold);
+      }),
+    [allRows, settings.hideContinueWatching, byUrl, progressByUrl, watchedThreshold],
+  );
   const refused = useRefusedVideosStore((state) =>
     profileId ? (state.refused[profileId] ?? EMPTY_REFUSED_VIDEOS) : EMPTY_REFUSED_VIDEOS,
   );

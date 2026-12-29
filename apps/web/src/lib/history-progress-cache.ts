@@ -1,4 +1,4 @@
-import type { InfiniteData } from "@tanstack/react-query";
+import type { InfiniteData, QueryClient } from "@tanstack/react-query";
 import type { HistoryItem } from "../types/user";
 
 export type HistoryPageData = {
@@ -8,12 +8,11 @@ export type HistoryPageData = {
 
 export type HistoryPagesData = InfiniteData<HistoryPageData, number>;
 
+// A video watched on several days has one line per day, and they all share its progress.
 function updateItems(items: HistoryItem[], videoUrl: string, progress: number): HistoryItem[] {
-  const index = items.findIndex((item) => item.url === videoUrl);
-  if (index < 0 || items[index].progress === progress) return items;
-  const next = [...items];
-  next[index] = { ...items[index], progress };
-  return next;
+  const moved = (item: HistoryItem) => item.url === videoUrl && item.progress !== progress;
+  if (!items.some(moved)) return items;
+  return items.map((item) => (moved(item) ? { ...item, progress } : item));
 }
 
 export function updateHistoryPageProgress(
@@ -36,4 +35,13 @@ export function updateHistoryPagesProgress(
     (page) => updateHistoryPageProgress(page, videoUrl, positionMs) ?? page,
   );
   return pages.every((page, index) => page === data.pages[index]) ? data : { ...data, pages };
+}
+
+export function updateHistoryProgress(client: QueryClient, videoUrl: string, positionMs: number) {
+  client.setQueriesData<HistoryPagesData>({ queryKey: ["history"] }, (data) =>
+    updateHistoryPagesProgress(data, videoUrl, positionMs),
+  );
+  client.setQueriesData<HistoryPageData>({ queryKey: ["history-filtered"] }, (data) =>
+    updateHistoryPageProgress(data, videoUrl, positionMs),
+  );
 }
