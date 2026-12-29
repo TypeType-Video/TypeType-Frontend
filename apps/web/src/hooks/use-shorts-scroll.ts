@@ -12,7 +12,7 @@ import { createShortsWheel } from "../lib/shorts-wheel";
 
 const SETTLED_MS = 140;
 const KEY_REPEAT_MS = 260;
-const OWN_KEYS = "[role='menu'], [role='slider'], [role='dialog'], [data-shorts-panel]";
+const OWN_KEYS = "[role='menu'], [role='slider'], dialog, [role='dialog'], [data-shorts-panel]";
 const OWN_WHEEL = "[role='menu'], [data-shorts-wheel]";
 const KEY_STEPS: Record<string, number> = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 };
 

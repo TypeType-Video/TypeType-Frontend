@@ -1,6 +1,11 @@
+export function isInDialog(target: EventTarget | null): boolean {
+  return target instanceof Element && target.closest("dialog, [role='dialog']") !== null;
+}
+
 export function isInteractiveTarget(target: EventTarget | null): boolean {
   if (!(target instanceof Element)) return false;
   if (target instanceof HTMLElement && target.isContentEditable) return true;
+  if (isInDialog(target)) return true;
   return Boolean(
     target.closest(
       "a, button, input, textarea, select, summary, [contenteditable='true'], [role='button'], [role='menuitem'], [role='slider']",

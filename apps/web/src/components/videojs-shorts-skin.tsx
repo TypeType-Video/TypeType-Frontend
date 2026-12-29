@@ -1,7 +1,8 @@
-import { ErrorDialog, Gesture, Hotkey } from "@videojs/react";
+import { ErrorDialog, Gesture } from "@videojs/react";
 import type { CSSProperties, ReactNode } from "react";
 import { BAR_PILL } from "../lib/videojs-menu-classes";
 import { ShortsControls } from "./shorts-controls";
+import { VideoJsPageHotkeys } from "./videojs-page-hotkeys";
 import { useShortsLoop } from "./videojs-shorts-advance";
 import { SkinFrame, SkinFullscreenButton, SkinPipButton } from "./videojs-skin-controls";
 import { SkinCaptionsButton } from "./videojs-watch-buttons";
@@ -16,9 +17,7 @@ export function VideoJsShortsSkin({ children, style }: Props) {
   return (
     <SkinFrame style={{ ...style, ...SQUARE }} bare>
       {children}
-      <Hotkey target="document" keys="m" action="toggleMuted" />
-      <Hotkey target="document" keys="f" action="toggleFullscreen" />
-      <Hotkey target="document" keys="i" action="togglePictureInPicture" />
+      <VideoJsPageHotkeys />
       <Gesture type="tap" action="togglePaused" />
       <ErrorDialog.Root>
         <ErrorDialog.Popup className="absolute inset-0 z-40 grid place-content-center gap-3 bg-black/85 p-6 text-center text-white [&:not([data-open])]:hidden">

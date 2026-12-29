@@ -7,6 +7,7 @@ import type { CaptionStyles } from "../types/user";
 import { PlayerReactionButtons } from "./player-reaction-buttons";
 import { VideoJsChapterMenu } from "./videojs-chapter-menu";
 import { VideoJsMiniControls } from "./videojs-mini-controls";
+import { VideoJsPageHotkeys } from "./videojs-page-hotkeys";
 import { SkinRemoteButtons } from "./videojs-remote-buttons";
 import {
   SKIN_HIDDEN_WHEN_IDLE,
@@ -143,11 +144,9 @@ export function VideoJsWatchSkin({
         </Controls.Content>
         <VideoJsMiniControls />
       </Controls.Root>
-      <Hotkey target="document" keys="m" action="toggleMuted" />
       <Hotkey keys="ArrowUp" action="volumeStep" />
       <Hotkey keys="ArrowDown" action="volumeStep" />
-      <Hotkey target="document" keys="f" action="toggleFullscreen" />
-      <Hotkey target="document" keys="i" action="togglePictureInPicture" />
+      <VideoJsPageHotkeys />
       <Gesture type="tap" action="togglePaused" pointer="mouse" region="center" />
       <Gesture type="tap" action="toggleControls" pointer="touch" />
       <Gesture type="doubletap" action="seekStep" value={-SEEK_JUMP} region="left" />
