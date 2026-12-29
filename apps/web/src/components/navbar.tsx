@@ -22,6 +22,7 @@ import { NavbarNotifications } from "./navbar-notifications";
 import { NavbarPlayerEngineSwitch } from "./navbar-player-engine-switch";
 import { NavbarSearch } from "./navbar-search";
 import { NavbarServicePicker } from "./navbar-service-picker";
+import { ReleaseNoticeStar } from "./release-notice-star";
 import { ServiceIcon } from "./service-icon";
 import { Toast } from "./toast";
 
@@ -148,6 +149,7 @@ export function Navbar() {
 
         <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
           {canOpenSearch && !isMobile && <XmasButton />}
+          {canOpenSearch && !isMobile && <ReleaseNoticeStar />}
           {canOpenSearch && <NavbarServicePicker compact={isMobile} />}
           {!isAuthed && <InterfaceLanguagePicker />}
           <NavbarNotifications />

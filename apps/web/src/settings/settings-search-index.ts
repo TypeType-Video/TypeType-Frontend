@@ -1,3 +1,4 @@
+import { RELEASE_NOTICE } from "../lib/release-notice";
 import type { SettingsSearchEntry } from "../lib/settings-search";
 import type { SettingsSection } from "../lib/settings-section";
 import { m } from "../paraglide/messages.js";
@@ -84,7 +85,10 @@ function sectionRows(): Record<SettingsSection, Row[]> {
       { title: m.focus_grayscale_thumbnails() },
     ],
     rss: [{ title: m.ui_private_rss_link() }],
-    about: [],
+    about: [
+      { title: m.release_notice_reopen({ version: RELEASE_NOTICE }) },
+      { title: m.release_notice_star(), detail: m.release_notice_star_description() },
+    ],
   };
 }
 
