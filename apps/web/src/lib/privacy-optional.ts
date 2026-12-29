@@ -10,6 +10,7 @@ import {
   newWebCode,
   schema,
   serverCode,
+  serverTvCode,
   shortsServerCode,
 } from "./privacy-links";
 import { RETURN_YOUTUBE_DISLIKE } from "./return-youtube-dislike";
@@ -309,6 +310,19 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
     code: [
       { text: m.privacy_code_device_signin, href: serverCode("internal/api/device_auth.go#L23") },
     ],
+  },
+  {
+    id: "tv-play",
+    title: m.privacy_tv_play_title,
+    facts: [
+      { label: m.privacy_fact_turned_on_by, items: [m.privacy_tv_play_on] },
+      {
+        label: m.privacy_fact_stored,
+        items: [m.privacy_tv_play_stored, m.privacy_tv_play_closed],
+      },
+      nothing,
+    ],
+    code: [{ text: m.privacy_code_tv_play, href: serverTvCode("internal/api/remote.go#L12-L39") }],
   },
   {
     id: "sso",

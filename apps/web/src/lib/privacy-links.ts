@@ -9,6 +9,7 @@ const SERVER_DISLIKES_REF = "79445f72d7316acb856197f4e79b04ac5c543702";
 const SERVER_AI_LABELS_REF = "aca71095879256590d7890ec7ae753c0eee3e6da";
 const SERVER_SHORTS_REF = "bd5e103a67fdaf49cbba607356e9721cf9112cbe";
 const SERVER_MUSIC_REF = "04c488741eaad423253a09a3b959773725af3c26";
+const SERVER_TV_REF = "d35966cdcde52c8ad07941d33c4152409e3f9463";
 const LIVE_REF = "09204c166941524bd4a361f32bb70fde936e3935";
 const DOWNLOADER_REF = "3f17dbadf0b36519fcec538ecd4c1ad480b01601";
 
@@ -28,6 +29,8 @@ export const musicServerCode = (path: string) =>
   `${GITHUB}/TypeType-Server/blob/${SERVER_MUSIC_REF}/${path}`;
 export const newWebCode = (path: string) =>
   `${GITHUB}/TypeType-Frontend/blob/${WEB_NEW_REF}/${path}`;
+export const serverTvCode = (path: string) =>
+  `${GITHUB}/TypeType-Server/blob/${SERVER_TV_REF}/${path}`;
 export const liveCode = (path: string) => `${GITHUB}/TypeType-Live/blob/${LIVE_REF}/${path}`;
 export const downloaderCode = (path: string) =>
   `${GITHUB}/TypeType-Downloader/blob/${DOWNLOADER_REF}/${path}`;
