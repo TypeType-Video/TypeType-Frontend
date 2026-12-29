@@ -12,8 +12,8 @@ import type { ReactNode } from "react";
 import { AD_BUTTON, AD_CHIP } from "../lib/ad-player";
 import { m } from "../paraglide/messages.js";
 import { useWatchLayoutStore } from "../stores/watch-layout-store";
-import { AdSlider } from "./ad-slider";
 import { type AdSubtitles, AdSubtitlesButton } from "./ad-subtitles";
+import { ThinSlider } from "./thin-slider";
 
 type Props = {
   shown: boolean;
@@ -74,7 +74,7 @@ export function AdControls({
       className={`absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-3 pb-3 pt-10 transition-opacity duration-300 ${shown ? "opacity-100" : "pointer-events-none opacity-0"}`}
     >
       {onSeek && duration > 0 && (
-        <AdSlider
+        <ThinSlider
           label={m.player_seek()}
           value={elapsed}
           max={duration}
@@ -108,7 +108,7 @@ export function AdControls({
           >
             <VolumeIcon muted={muted} volume={volume} />
           </button>
-          <AdSlider
+          <ThinSlider
             label={m.player_volume()}
             value={muted ? 0 : volume}
             max={1}
