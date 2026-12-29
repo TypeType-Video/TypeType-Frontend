@@ -16,6 +16,7 @@ import androidDesign from "../assets/release-notice/android-design.mp4";
 import androidLibrary from "../assets/release-notice/android-library.mp4";
 import androidShorts from "../assets/release-notice/android-shorts.mp4";
 import androidTwitch from "../assets/release-notice/android-twitch.webp";
+import appleCast from "../assets/release-notice/apple-cast.webp";
 import appleIpad from "../assets/release-notice/apple-ipad.webp";
 import appleLibrary from "../assets/release-notice/apple-library.webp";
 import applePlayer from "../assets/release-notice/apple-player.webp";
@@ -174,6 +175,17 @@ function appleNews(): NoticeApp["subjects"] {
         m.release_notice_apple_player_colors(),
         m.release_notice_apple_player_scenes(),
         m.release_notice_apple_player_comments(),
+      ],
+    },
+    {
+      id: "tv",
+      icon: TvMinimalPlay,
+      name: m.tv_play(),
+      media: appleCast,
+      points: [
+        m.release_notice_web_tv_choose(),
+        m.release_notice_apple_tv_remote(),
+        m.release_notice_apple_tv_back({ action: m.tv_play_here() }),
       ],
     },
     {

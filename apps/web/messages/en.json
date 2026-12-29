@@ -2282,6 +2282,8 @@
   "release_notice_apple_player_colors": "The page takes on the colors of the video.",
   "release_notice_apple_player_scenes": "The seek bar shows the scenes and their names.",
   "release_notice_apple_player_comments": "Comments and the description open on top while the video goes on.",
+  "release_notice_apple_tv_remote": "The phone becomes the remote: pause, skip, position.",
+  "release_notice_apple_tv_back": "“{action}” brings the video back to the phone.",
   "release_notice_apple_library": "Shorts, playlists and plugins",
   "release_notice_apple_library_shorts": "Shorts have their own vertical player.",
   "release_notice_apple_library_playlists": "A playlist plays its videos one after the other, in order or shuffled.",

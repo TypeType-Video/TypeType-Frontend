@@ -2282,6 +2282,8 @@
   "release_notice_apple_player_colors": "La page prend les couleurs de la vidéo.",
   "release_notice_apple_player_scenes": "La barre de lecture montre les scènes et leur nom.",
   "release_notice_apple_player_comments": "Commentaires et description s'ouvrent par-dessus, la vidéo continue.",
+  "release_notice_apple_tv_remote": "Le téléphone devient la télécommande : pause, avance, position.",
+  "release_notice_apple_tv_back": "« {action} » reprend sur le téléphone.",
   "release_notice_apple_library": "Shorts, playlists et plugins",
   "release_notice_apple_library_shorts": "Les Shorts ont leur lecteur vertical.",
   "release_notice_apple_library_playlists": "Une playlist enchaîne ses vidéos, dans l'ordre ou au hasard.",

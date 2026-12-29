@@ -2282,6 +2282,8 @@
   "release_notice_apple_player_colors": "页面会呈现视频的颜色。",
   "release_notice_apple_player_scenes": "进度条会显示场景及其名称。",
   "release_notice_apple_player_comments": "评论和简介会覆盖打开，视频继续播放。",
+  "release_notice_apple_tv_remote": "手机变成遥控器：暂停、快进、调整进度。",
+  "release_notice_apple_tv_back": "点击“{action}”即可回到手机继续观看。",
   "release_notice_apple_library": "Shorts、播放列表和插件",
   "release_notice_apple_library_shorts": "Shorts 拥有专属的竖屏播放器。",
   "release_notice_apple_library_playlists": "播放列表会按顺序或随机连续播放。",

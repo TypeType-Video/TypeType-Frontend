@@ -2282,6 +2282,8 @@
   "release_notice_apple_player_colors": "Die Seite nimmt die Farben des Videos an.",
   "release_notice_apple_player_scenes": "Die Zeitleiste zeigt die Szenen und ihre Namen.",
   "release_notice_apple_player_comments": "Kommentare und Beschreibung öffnen sich darüber, das Video läuft weiter.",
+  "release_notice_apple_tv_remote": "Das Telefon wird zur Fernbedienung: Pause, Springen, Position.",
+  "release_notice_apple_tv_back": "„{action}“ holt das Video aufs Telefon zurück.",
   "release_notice_apple_library": "Shorts, Playlists und Plugins",
   "release_notice_apple_library_shorts": "Shorts haben ihren eigenen Hochkant-Player.",
   "release_notice_apple_library_playlists": "Eine Playlist spielt ihre Videos nacheinander ab, der Reihe nach oder zufällig.",
