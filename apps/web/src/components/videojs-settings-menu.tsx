@@ -1,13 +1,6 @@
-import {
-  Menu,
-  selectQuality,
-  usePlaybackRateOptions,
-  usePlayer,
-  useQualityOptions,
-} from "@videojs/react";
+import { Menu, usePlaybackRateOptions } from "@videojs/react";
 import { Gauge, Settings, SlidersHorizontal, Zap } from "lucide-react";
-import { renditionLabel } from "../lib/video-js-quality-label";
-import { isSourceRendition, qualityOptionsBestFirst } from "../lib/video-js-quality-order";
+import { useVideoJsQualityMenu } from "../hooks/use-videojs-quality-menu";
 import { BAR_BUTTON, BAR_MENU_ITEM, BAR_MENU_POPUP } from "../lib/videojs-menu-classes";
 import { m } from "../paraglide/messages.js";
 import { useLiveLatencyStore } from "../stores/live-latency-store";
@@ -21,16 +14,11 @@ export function VideoJsSettingsMenu({
   speed: boolean;
   latency?: boolean;
 }) {
-  const quality = useQualityOptions({
-    formatRendition: (rendition) =>
-      isSourceRendition(rendition) ? m.player_quality_source() : renditionLabel(rendition),
-  });
-  const renditions = usePlayer(selectQuality)?.videoRenditionList;
+  const quality = useVideoJsQualityMenu();
   const rate = usePlaybackRateOptions();
-  const hasQuality = quality?.state.availability === "available";
   const hasSpeed = speed && rate?.state.availability === "available";
   const { lowLatency, setLowLatency } = useLiveLatencyStore();
-  if (!hasQuality && !hasSpeed && !latency) return null;
+  if (!quality && !hasSpeed && !latency) return null;
   return (
     <Menu.Root side="top" align="end">
       <Menu.Trigger
@@ -43,14 +31,8 @@ export function VideoJsSettingsMenu({
       </Menu.Trigger>
       <Menu.Popup keepMounted className={`typetype-settings-menu ${BAR_MENU_POPUP}`}>
         <Menu.Content className="typetype-menu-content">
-          {hasQuality && quality && (
-            <MenuSubmenu
-              icon={SlidersHorizontal}
-              label={m.player_quality()}
-              value={quality.value}
-              options={qualityOptionsBestFirst(quality.options, renditions ?? [])}
-              onChange={quality.setValue}
-            />
+          {quality && (
+            <MenuSubmenu icon={SlidersHorizontal} label={m.player_quality()} {...quality} />
           )}
           {hasSpeed && rate && (
             <MenuSubmenu

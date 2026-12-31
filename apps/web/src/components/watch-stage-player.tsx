@@ -40,7 +40,7 @@ export type WatchStagePlayerProps = {
   chaptersVtt?: string;
   playerClassName?: string;
   mediaClassName?: string;
-  ownSkin?: boolean;
+  twitchStreamId?: string;
   onCaptionStylesChange: (styles: CaptionStyles) => void;
   onVolumeChange: (volume: number, muted: boolean) => void;
   onTimeUpdate: (positionMs: number) => void;
@@ -68,7 +68,7 @@ export function WatchStagePlayer(props: WatchStagePlayerProps) {
     }
   }, [settings.defaultPlaybackSpeed]);
   // An own skin exists only in Video.js: Twitch plays there whatever the engine setting says.
-  const engine = props.ownSkin ? "videojs" : settings.playerEngine;
+  const engine = props.twitchStreamId ? "videojs" : settings.playerEngine;
   const handoff = useEngineHandoff(
     engine,
     props.playerKey,
@@ -85,6 +85,7 @@ export function WatchStagePlayer(props: WatchStagePlayerProps) {
   if (videoJs)
     return (
       <VideoJsStagePlayer
+        key={props.twitchStreamId}
         {...props}
         startTime={startTime}
         onTimeUpdate={handoff.onTimeUpdate}

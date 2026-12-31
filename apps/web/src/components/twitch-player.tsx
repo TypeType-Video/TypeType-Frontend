@@ -109,7 +109,7 @@ export function TwitchPlayer({
         </TwitchFullscreenChat>
       ) : null,
       seekRef,
-      ownSkin: true,
+      twitchStreamId: streamId,
       onCaptionStylesChange: (captionStyles) => update.mutate({ captionStyles }),
       onVolumeChange,
       onTimeUpdate: (at) => {
@@ -125,6 +125,7 @@ export function TwitchPlayer({
       onEnded: () => eventsRef.current.onEnded?.(),
     }),
     [
+      streamId,
       chatLogin,
       vodChatLogin,
       vodId,

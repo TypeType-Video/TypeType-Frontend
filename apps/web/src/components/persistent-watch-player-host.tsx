@@ -327,7 +327,7 @@ export function PersistentWatchPlayerHost() {
 
   // A Twitch page keeps its chat field at the bottom of the phone screen, so its player floats under the navbar
   // instead; the top comes from CSS because the docked frame's direct styles clear an inline one.
-  const floatUnderNavbar = floating && !position && isMobile && Boolean(entry.props.ownSkin);
+  const floatUnderNavbar = floating && !position && isMobile && Boolean(entry.props.twitchStreamId);
   const style: React.CSSProperties =
     webFullscreen && watchPage
       ? {}
