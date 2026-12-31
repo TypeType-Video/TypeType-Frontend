@@ -1,10 +1,12 @@
 import {
   Menu,
   selectPlaybackRate,
+  selectQuality,
   useAudioTrackOptions,
   useCaptionsOptions,
   useMedia,
   usePlayer,
+  useQualityOptions,
 } from "@videojs/react";
 import {
   AudioLines,
@@ -19,9 +21,10 @@ import {
   Volume2,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useVideoJsQualityMenu } from "../hooks/use-videojs-quality-menu";
 import { useVideoJsTextTrackVersion } from "../hooks/use-videojs-text-track-version";
 import { canBoost } from "../lib/audio-boost";
+import { renditionLabel } from "../lib/video-js-quality-label";
+import { isSourceRendition, qualityOptionsBestFirst } from "../lib/video-js-quality-order";
 import { BAR_BUTTON, BAR_MENU_ITEM, BAR_MENU_POPUP } from "../lib/videojs-menu-classes";
 import { m } from "../paraglide/messages.js";
 import { useDanmakuStore } from "../stores/danmaku-store";
@@ -164,7 +167,11 @@ export function VideoJsWatchSettings({ shorts = false, ...props }: Props) {
 }
 
 function WatchSettingsRows({ danmaku, captionStyles, onCaptionStylesChange, shorts }: Props) {
-  const quality = useVideoJsQualityMenu();
+  const quality = useQualityOptions({
+    formatRendition: (rendition) =>
+      isSourceRendition(rendition) ? m.player_quality_source() : renditionLabel(rendition),
+  });
+  const renditions = usePlayer(selectQuality)?.videoRenditionList;
   const format = useFormatSection();
   const speed = useSpeedValue();
   const audio = useAudioSection();
@@ -172,9 +179,18 @@ function WatchSettingsRows({ danmaku, captionStyles, onCaptionStylesChange, shor
   const captions = useCaptionsOptions();
   const boostTarget = useBoostTarget();
   const loop = useLoop();
+  const hasQuality = quality?.state.availability === "available";
   return (
     <>
-      {quality && <MenuSubmenu icon={SlidersHorizontal} label={m.player_quality()} {...quality} />}
+      {hasQuality && quality && (
+        <MenuSubmenu
+          icon={SlidersHorizontal}
+          label={m.player_quality()}
+          value={quality.value}
+          options={qualityOptionsBestFirst(quality.options, renditions ?? [])}
+          onChange={quality.setValue}
+        />
+      )}
       {format && <MenuSubmenu icon={Film} label={m.player_format()} {...format} />}
       {speed && (
         <MenuGroupSubmenu

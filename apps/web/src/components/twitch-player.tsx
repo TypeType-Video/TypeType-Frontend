@@ -10,6 +10,7 @@ import { TwitchAdBreak } from "./twitch-ad-break";
 import { TwitchChat } from "./twitch-chat";
 import { TwitchFullscreenChat } from "./twitch-fullscreen-chat";
 import { TwitchVodChatOverlay } from "./twitch-vod-chat-overlay";
+import { VideoJsQualityDefault } from "./videojs-quality-default";
 import type { WatchStagePlayerProps } from "./watch-stage-player";
 
 const noop = () => undefined;
@@ -96,20 +97,27 @@ export function TwitchPlayer({
       settingsReady,
       autoplay: recording || settings.autoplayOnOpen,
       originalLocale: null,
-      overlay: chatLogin ? (
+      overlay: (
         <>
-          <TwitchAdBreak login={chatLogin} />
-          <TwitchFullscreenChat>
-            <TwitchChat login={chatLogin} overlay />
-          </TwitchFullscreenChat>
+          {settingsReady && !audioOnly && !mp4 && (
+            <VideoJsQualityDefault quality={settings.defaultQuality} />
+          )}
+          {chatLogin ? (
+            <>
+              <TwitchAdBreak login={chatLogin} />
+              <TwitchFullscreenChat>
+                <TwitchChat login={chatLogin} overlay />
+              </TwitchFullscreenChat>
+            </>
+          ) : vodChatLogin && vodId ? (
+            <TwitchFullscreenChat>
+              <TwitchVodChatOverlay videoId={vodId} login={vodChatLogin} />
+            </TwitchFullscreenChat>
+          ) : null}
         </>
-      ) : vodChatLogin && vodId ? (
-        <TwitchFullscreenChat>
-          <TwitchVodChatOverlay videoId={vodId} login={vodChatLogin} />
-        </TwitchFullscreenChat>
-      ) : null,
+      ),
       seekRef,
-      twitchStreamId: streamId,
+      ownSkin: true,
       onCaptionStylesChange: (captionStyles) => update.mutate({ captionStyles }),
       onVolumeChange,
       onTimeUpdate: (at) => {
@@ -125,7 +133,6 @@ export function TwitchPlayer({
       onEnded: () => eventsRef.current.onEnded?.(),
     }),
     [
-      streamId,
       chatLogin,
       vodChatLogin,
       vodId,

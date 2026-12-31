@@ -1,6 +1,4 @@
-import { useState } from "react";
 import type { SabrPlaybackRatePreference } from "../lib/sabr-playback-rate-preference";
-import { TwitchQualityContext } from "../lib/twitch-quality";
 import type { VideoJsSource } from "../lib/video-js-source";
 import { LazyVideoJsVideoPlayer } from "./lazy-videojs-video-player";
 import type { WatchStagePlayerProps } from "./watch-stage-player";
@@ -11,11 +9,7 @@ type Props = WatchStagePlayerProps & {
 };
 
 export function VideoJsStagePlayer(props: Props) {
-  // The stage lasts for one Twitch stream. A retry replaces only the player below it.
-  const [quality, setQuality] = useState<string>();
-  const twitchVideo = props.twitchStreamId && props.source.kind === "hls" && !props.audioOnly;
-  const preference = quality ?? (props.settingsReady ? props.settings.defaultQuality : undefined);
-  const player = (
+  return (
     <LazyVideoJsVideoPlayer
       key={props.playerKey}
       source={props.source}
@@ -25,8 +19,7 @@ export function VideoJsStagePlayer(props: Props) {
       sabrRetryKey={props.sabrRetryKey}
       sabrPlaybackRatePreference={props.playbackRatePreference}
       defaultPlaybackSpeed={props.settings.defaultPlaybackSpeed}
-      defaultQuality={twitchVideo ? preference : undefined}
-      ownSkin={Boolean(props.twitchStreamId)}
+      ownSkin={props.ownSkin}
       overlay={props.overlay}
       src={props.manifestSrc}
       title={props.streamTitle}
@@ -67,6 +60,4 @@ export function VideoJsStagePlayer(props: Props) {
       mediaClassName={props.mediaClassName}
     />
   );
-  if (!twitchVideo) return player;
-  return <TwitchQualityContext.Provider value={setQuality}>{player}</TwitchQualityContext.Provider>;
 }

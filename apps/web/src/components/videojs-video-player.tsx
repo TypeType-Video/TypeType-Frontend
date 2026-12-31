@@ -22,7 +22,6 @@ import { VideoJsPlayerBridge } from "./videojs-player-bridge";
 import { VideoJsPlayerEngine } from "./videojs-player-engine";
 import { VideoJsPlayerMedia } from "./videojs-player-media";
 import { VideoJsLivePlayer, VideoJsOnDemandPlayer } from "./videojs-players";
-import { VideoJsQualityDefault } from "./videojs-quality-default";
 import { VideoJsRecoveryCover } from "./videojs-recovery-cover";
 import { VideoJsSabrEngine } from "./videojs-sabr-engine";
 import { VideoJsShortsSkin } from "./videojs-shorts-skin";
@@ -33,7 +32,6 @@ import { YoutubeRepairCover } from "./youtube-repair-cover";
 export type VideoJsVideoPlayerProps = VideoPlayerProps & {
   source: VideoJsSource;
   defaultPlaybackSpeed?: number;
-  defaultQuality?: string;
   ownSkin?: boolean;
   liveRecording?: boolean;
   shorts?: boolean;
@@ -182,7 +180,6 @@ export default function VideoJsVideoPlayer(props: VideoJsVideoPlayerProps) {
                 </VideoJsPlayerMedia>
               </Skin>
               <VideoJsPlaybackSpeedDefault speed={props.defaultPlaybackSpeed} />
-              {props.defaultQuality && <VideoJsQualityDefault quality={props.defaultQuality} />}
               {sabr ? (
                 <VideoJsSabrEngine video={video} player={props} />
               ) : (
