@@ -8,6 +8,7 @@ import {
   musicServerCode,
   newServerCode,
   newWebCode,
+  pluginsServerCode,
   schema,
   serverCode,
   serverTvCode,
@@ -236,6 +237,14 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
       {
         text: m.privacy_code_plugins_table,
         href: serverCode("internal/db/migrations.sql#L724-L733"),
+      },
+      {
+        text: m.privacy_code_plugins_accepted,
+        href: pluginsServerCode("internal/db/migrations.sql#L815"),
+      },
+      {
+        text: m.privacy_code_plugins_history,
+        href: pluginsServerCode("internal/plugins/history.go#L57-L91"),
       },
       {
         text: m.privacy_code_plugins_sealed,
