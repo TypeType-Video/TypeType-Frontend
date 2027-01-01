@@ -1,1 +1,1 @@
-export const FLUXER_URL = "https://fluxer.com";
+export const FLUXER_URL = "https://fluxer.gg/USlSJexZ";
