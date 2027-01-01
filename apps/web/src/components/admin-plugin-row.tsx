@@ -3,7 +3,8 @@ import { type ReactNode, useState } from "react";
 import { toApiUrl } from "../lib/env";
 import { askedPermissions, toggleDenied } from "../lib/plugin-permissions";
 import { m } from "../paraglide/messages.js";
-import type { InstalledPlugin, PluginPermission } from "../types/plugins";
+import { getLocale } from "../paraglide/runtime.js";
+import type { InstalledPlugin, PluginFailure, PluginPermission } from "../types/plugins";
 import { ActionButton } from "./admin-action-button";
 import { AdminPluginPermissions } from "./admin-plugin-permissions";
 import { PluginIcon } from "./plugin-icon";
@@ -120,13 +121,7 @@ export function AdminPluginRow({ plugin, systemOn, latest, pending, actions, chi
         <p className="break-words text-xs text-danger-strong">
           {plugin.loadError
             ? m.admin_plugins_load_error({ detail: plugin.loadError })
-            : lastError &&
-              m.admin_plugins_last_error({
-                code: lastError.code,
-                source: lastError.source,
-                detail: lastError.detail,
-                requestId: lastError.requestId,
-              })}
+            : lastError && failureText(lastError)}
         </p>
       )}
       {permissionsOpen && (
@@ -163,4 +158,19 @@ function tierName(tier: InstalledPlugin["tier"]): string {
     local: m.admin_plugins_tier_local,
   };
   return names[tier]();
+}
+
+function failureText(failure: PluginFailure): string {
+  const when = new Date(failure.at).toLocaleString(getLocale(), {
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
+  const text = m.admin_plugins_last_error({
+    when,
+    code: failure.code,
+    source: failure.source,
+    detail: failure.detail,
+  });
+  if (!failure.requestId) return text;
+  return `${text} · ${m.admin_plugins_last_error_request({ requestId: failure.requestId })}`;
 }

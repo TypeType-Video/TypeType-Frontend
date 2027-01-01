@@ -41,7 +41,7 @@ type PluginManifest = {
   settings?: PluginSetting[];
 };
 
-type PluginFailure = {
+export type PluginFailure = {
   at: number;
   function: string;
   code: string;
