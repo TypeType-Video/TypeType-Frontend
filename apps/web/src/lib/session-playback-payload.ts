@@ -19,6 +19,7 @@ export function sessionPlaybackPayload(
   isLive: boolean,
   positionMs: number,
   paused: boolean,
+  playbackSpeed: number,
   device: SessionDevicePayload,
 ): SessionPlaybackStartPayload {
   return {
@@ -32,5 +33,6 @@ export function sessionPlaybackPayload(
     durationMs: isLive ? null : durationMs(video.duration),
     isLive,
     paused,
+    playbackSpeed,
   };
 }

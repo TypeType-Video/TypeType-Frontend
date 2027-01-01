@@ -11,6 +11,11 @@ import { useAuth } from "./use-auth";
 
 const PROGRESS_INTERVAL_MS = 15_000;
 
+// Every player of a watch page sits in a player root; previews and dialogs do not.
+function playerMedia(): HTMLMediaElement | null {
+  return document.querySelector<HTMLMediaElement>("[data-player-root] :is(video, audio)");
+}
+
 type Args = {
   stream: SessionVideo;
   isLive: boolean;
@@ -33,10 +38,21 @@ export function useWatchSessionReporting({
   const startedRef = useRef(false);
   const lastReportRef = useRef(0);
   const positionRef = useRef(0);
+  const reportedRef = useRef({ paused: false, speed: 1 });
 
   const buildPayload = useCallback(
-    (positionMs: number, paused: boolean) =>
-      sessionPlaybackPayload(stream, isLive, positionMs, paused, getSessionDevicePayload()),
+    (positionMs: number, paused: boolean) => {
+      const speed = playerMedia()?.playbackRate || 1;
+      reportedRef.current = { paused, speed };
+      return sessionPlaybackPayload(
+        stream,
+        isLive,
+        positionMs,
+        paused,
+        speed,
+        getSessionDevicePayload(),
+      );
+    },
     [stream, isLive],
   );
 
@@ -55,7 +71,8 @@ export function useWatchSessionReporting({
       if (!enabled) return;
       if (!startedRef.current) start(positionMs);
       const now = Date.now();
-      if (!force && now - lastReportRef.current < PROGRESS_INTERVAL_MS) return;
+      const resumed = reportedRef.current.paused && !paused;
+      if (!force && !resumed && now - lastReportRef.current < PROGRESS_INTERVAL_MS) return;
       lastReportRef.current = now;
       const payload: SessionPlaybackPayload = buildPayload(positionMs, paused);
       void reportPlaybackProgress(payload).catch(() => {});
@@ -67,7 +84,7 @@ export function useWatchSessionReporting({
     (positionMs: number) => {
       positionRef.current = positionMs;
       onTimeUpdate(positionMs);
-      progress(positionMs, false, false);
+      progress(positionMs, playerMedia()?.paused ?? false, false);
     },
     [onTimeUpdate, progress],
   );
@@ -79,7 +96,7 @@ export function useWatchSessionReporting({
 
   const handleSeeked = useCallback(() => {
     onSeeked();
-    progress(positionRef.current, false, true);
+    progress(positionRef.current, playerMedia()?.paused ?? false, true);
   }, [onSeeked, progress]);
 
   const handleEnded = useCallback(() => {
@@ -89,6 +106,18 @@ export function useWatchSessionReporting({
     }
     onEnded();
   }, [enabled, onEnded]);
+
+  useEffect(() => {
+    if (!enabled || isLive) return;
+    const handleRateChange = (event: Event) => {
+      const media = playerMedia();
+      if (!startedRef.current || !media || event.target !== media) return;
+      if (media.playbackRate === reportedRef.current.speed) return;
+      progress(positionRef.current, media.paused, true);
+    };
+    document.addEventListener("ratechange", handleRateChange, true);
+    return () => document.removeEventListener("ratechange", handleRateChange, true);
+  }, [enabled, isLive, progress]);
 
   useEffect(() => {
     const videoUrl = stream.id;

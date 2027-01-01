@@ -21,6 +21,7 @@ export type SessionPlaybackPayload = SessionDevicePayload & {
   durationMs?: number | null;
   isLive?: boolean;
   paused?: boolean;
+  playbackSpeed?: number;
 };
 
 export type SessionPlaybackStartPayload = SessionDevicePayload & {
@@ -33,6 +34,7 @@ export type SessionPlaybackStartPayload = SessionDevicePayload & {
   durationMs?: number | null;
   isLive?: boolean;
   paused?: boolean;
+  playbackSpeed?: number;
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {

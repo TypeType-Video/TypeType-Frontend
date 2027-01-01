@@ -12,7 +12,7 @@ const video = {
 };
 
 test("a live is reported with its channel and no duration", () => {
-  const payload = sessionPlaybackPayload(video, true, 12_345.6, false, device);
+  const payload = sessionPlaybackPayload(video, true, 12_345.6, false, 1, device);
 
   expect(payload).toMatchObject({
     clientName: "TypeType Web",
@@ -31,6 +31,7 @@ test("a video keeps its duration and a missing channel link stays null", () => {
     false,
     -5,
     true,
+    1.5,
     device,
   );
 
@@ -38,4 +39,5 @@ test("a video keeps its duration and a missing channel link stays null", () => {
   expect(payload.channelUrl).toBeNull();
   expect(payload.positionMs).toBe(0);
   expect(payload.isLive).toBe(false);
+  expect(payload.playbackSpeed).toBe(1.5);
 });
