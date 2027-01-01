@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
+import { PluginHosts } from "../components/plugin-hosts";
 import { overlayLayer } from "../lib/overlay-layers";
+import { receivedTexts } from "../lib/plugin-permissions";
 import { m } from "../paraglide/messages.js";
 import type { AccountPlugin } from "../types/plugins";
 
@@ -11,6 +13,7 @@ type Props = {
   onCancel: () => void;
 };
 
+/** Asks a user to turn a plugin on, or to accept what an update of a plugin already on wants on top. */
 export function AccountPluginWarning({ plugin, pending, onConfirm, onCancel }: Props) {
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -20,6 +23,9 @@ export function AccountPluginWarning({ plugin, pending, onConfirm, onCancel }: P
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [onCancel]);
 
+  const wanted = plugin.enabled
+    ? plugin.receives.filter((permission) => !plugin.accepted?.includes(permission))
+    : plugin.receives;
   const hosts = [...new Set([...(plugin.fetch ?? []), ...(plugin.sockets ?? [])])].sort();
   const hasSecrets = plugin.fields.some((field) => field.type === "secret");
   return createPortal(
@@ -36,24 +42,25 @@ export function AccountPluginWarning({ plugin, pending, onConfirm, onCancel }: P
         className={`fixed left-1/2 top-1/2 ${overlayLayer.confirm} flex max-h-[85vh] w-[min(28rem,92vw)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto rounded-xl border border-border-strong bg-surface p-5 shadow-2xl`}
       >
         <p id="account-plugin-warning-title" className="text-sm font-semibold text-fg">
-          {m.settings_plugins_warning_title({ plugin: plugin.name })}
+          {plugin.enabled
+            ? m.settings_plugins_more_title({ plugin: plugin.name })
+            : m.settings_plugins_warning_title({ plugin: plugin.name })}
         </p>
-        <p className="text-xs text-fg-muted">{m.settings_plugins_warning_receives()}</p>
+        <ul className="space-y-2">
+          {receivedTexts(wanted).map(({ id, name, detail }) => (
+            <li key={id} className="space-y-0.5">
+              <p className="text-xs font-medium text-fg">{name}</p>
+              <p className="text-xs text-fg-muted">{detail}</p>
+            </li>
+          ))}
+        </ul>
         <p className="text-xs text-fg-muted">{m.settings_plugins_warning_acts()}</p>
-        <div className="space-y-1.5">
-          <p className="text-xs font-medium text-fg-muted">{m.settings_plugins_warning_hosts()}</p>
-          {hosts.length === 0 ? (
-            <p className="text-xs text-fg-soft">{m.admin_plugins_no_host()}</p>
-          ) : (
-            <ul className="space-y-0.5">
-              {hosts.map((host) => (
-                <li key={host} className="break-all font-mono text-xs text-fg">
-                  {host}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+        {(hosts.length > 0 || !plugin.local) && (
+          <PluginHosts label={m.settings_plugins_warning_hosts()} hosts={hosts} />
+        )}
+        {plugin.local && (
+          <p className="text-xs text-fg-muted">{m.settings_plugins_warning_local()}</p>
+        )}
         {hasSecrets && (
           <p className="text-xs text-fg-muted">{m.settings_plugins_warning_secrets()}</p>
         )}
@@ -74,7 +81,9 @@ export function AccountPluginWarning({ plugin, pending, onConfirm, onCancel }: P
             onClick={onConfirm}
             className="rounded-lg bg-fg px-3.5 py-1.5 text-sm font-medium text-app transition-opacity hover:opacity-85 disabled:opacity-50"
           >
-            {m.settings_plugins_warning_confirm()}
+            {plugin.enabled
+              ? m.settings_plugins_more_confirm()
+              : m.settings_plugins_warning_confirm()}
           </button>
         </div>
       </div>
