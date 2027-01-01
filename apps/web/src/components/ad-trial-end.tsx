@@ -1,7 +1,7 @@
 import { CornerUpLeft, Play, RotateCcw } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { useAdEntrance } from "../hooks/use-ad-entrance";
-import { LEMMY_COMMUNITY_URL } from "../lib/lemmy";
+import { FLUXER_URL } from "../lib/fluxer";
 import { m } from "../paraglide/messages.js";
 import { AdCredits } from "./ad-credits";
 
@@ -63,7 +63,7 @@ export function AdTrialEnd({ ending, title, found, fresh, onBack, onRestart, onF
           <p className="text-xl font-semibold sm:text-3xl">{m.ad_thanks_title()}</p>
           <p className="text-sm leading-6 text-white/80 sm:text-base">{m.ad_thanks_text()}</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href={LEMMY_COMMUNITY_URL} target="_blank" rel="noreferrer" className={SOFT}>
+            <a href={FLUXER_URL} target="_blank" rel="noreferrer" className={SOFT}>
               {m.ad_thanks_message()}
             </a>
             <button type="button" onClick={onFinish} className={SOLID}>

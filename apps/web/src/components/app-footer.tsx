@@ -1,7 +1,7 @@
-import { siDiscord, siGithub, siGithubsponsors, siLemmy } from "simple-icons";
+import { siDiscord, siFluxer, siGithub, siGithubsponsors } from "simple-icons";
 import { useInterfaceLocale } from "../hooks/use-interface-locale";
 import { DISCORD_INVITE_URL } from "../lib/discord";
-import { LEMMY_COMMUNITY_URL } from "../lib/lemmy";
+import { FLUXER_URL } from "../lib/fluxer";
 import { m } from "../paraglide/messages.js";
 import { ServiceIcon } from "./service-icon";
 
@@ -22,13 +22,13 @@ export function AppFooter() {
         {m.shell_built_by_community()}
       </a>
       <a
-        href={LEMMY_COMMUNITY_URL}
+        href={FLUXER_URL}
         target="_blank"
         rel="noreferrer"
         className="inline-flex items-center gap-1.5 text-fg-muted hover:text-fg"
       >
-        <ServiceIcon path={siLemmy.path} color="currentColor" label="Lemmy" className="text-fg" />
-        Lemmy
+        <ServiceIcon path={siFluxer.path} color={`#${siFluxer.hex}`} label="Fluxer" />
+        Fluxer
       </a>
       <a
         href={DISCORD_INVITE_URL}

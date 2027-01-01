@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
-import { siDiscord, siGithubsponsors, siLemmy } from "simple-icons";
+import { siDiscord, siFluxer, siGithubsponsors } from "simple-icons";
 import { useAuth } from "../hooks/use-auth";
 import { useAuthToasts } from "../hooks/use-auth-toasts";
 import { useCurrentSettings } from "../hooks/use-current-settings";
@@ -11,7 +11,7 @@ import { useSearchShortcut } from "../hooks/use-search-shortcut";
 import { isAuthPage } from "../lib/auth-routes";
 import { defaultLandingPath } from "../lib/default-landing";
 import { DISCORD_INVITE_URL } from "../lib/discord";
-import { LEMMY_COMMUNITY_URL } from "../lib/lemmy";
+import { FLUXER_URL } from "../lib/fluxer";
 import { m } from "../paraglide/messages.js";
 import { useUiStore } from "../stores/ui-store";
 import { XmasButton } from "../xmas/xmas-button";
@@ -105,20 +105,15 @@ export function Navbar() {
             <span className="hidden sm:inline">{m.shell_support()}</span>
           </a>
           <a
-            href={LEMMY_COMMUNITY_URL}
+            href={FLUXER_URL}
             target="_blank"
             rel="noreferrer"
-            aria-label="Lemmy"
-            title="Lemmy"
+            aria-label="Fluxer"
+            title="Fluxer"
             className={COMMUNITY_LINK}
           >
-            <ServiceIcon
-              path={siLemmy.path}
-              color="currentColor"
-              label="Lemmy"
-              className="text-fg"
-            />
-            <span className="hidden sm:inline">Lemmy</span>
+            <ServiceIcon path={siFluxer.path} color={`#${siFluxer.hex}`} label="Fluxer" />
+            <span className="hidden sm:inline">Fluxer</span>
           </a>
           <a
             href={DISCORD_INVITE_URL}

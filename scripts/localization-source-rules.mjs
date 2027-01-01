@@ -1,7 +1,7 @@
 export const allowedText = new Set([
   "TYPETYPE",
   "TypeType",
-  "Lemmy",
+  "Fluxer",
   "Discord",
   "OpenMoji",
   "takeout.google.com",

@@ -13,7 +13,7 @@
 
 第三方平台、外部协议和专有技术名词保留官方的拉丁字母原名，不意译、不音译，也不用中文俗称。
 
-- 正确：`YouTube`、`BiliBili`、`NicoNico`、`Gemini`、`SponsorBlock`、`Weblate`、`Lemmy`、`DASH`、`HLS`、`RSS`、`Token`、`API`、`JSON`、`Chromium`
+- 正确：`YouTube`、`BiliBili`、`NicoNico`、`Gemini`、`SponsorBlock`、`Weblate`、`Fluxer`、`DASH`、`HLS`、`RSS`、`Token`、`API`、`JSON`、`Chromium`
 - 错误：油管、哔哩哔哩、B站、Nico动画、双子座、赞助屏蔽
 
 ### R1.2 拼写与大小写
