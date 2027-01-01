@@ -1,17 +1,21 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { askedPermissions, toggleDenied } from "../lib/plugin-permissions";
 import { m } from "../paraglide/messages.js";
 import type { PluginPolicy } from "../types/plugins";
+import { AdminPluginPermissions } from "./admin-plugin-permissions";
+import { PluginHosts } from "./plugin-hosts";
 
 type Props = {
   name: string;
   policy: PluginPolicy;
   pending: boolean;
-  onApprove: () => void;
+  onApprove: (policy: PluginPolicy) => void;
   onCancel: () => void;
 };
 
 export function AdminPluginApproval({ name, policy, pending, onApprove, onCancel }: Props) {
+  const [answer, setAnswer] = useState(policy);
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") onCancel();
@@ -20,7 +24,14 @@ export function AdminPluginApproval({ name, policy, pending, onApprove, onCancel
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [onCancel]);
 
+  const permissions = askedPermissions(policy).length > 0;
   const media = policy.anyMedia ? [m.admin_plugins_any_host()] : policy.media;
+  const hosts = [
+    { label: m.admin_plugins_policy_fetch(), list: policy.fetch },
+    { label: m.admin_plugins_policy_media(), list: media },
+    { label: m.admin_plugins_policy_urls(), list: policy.urls },
+  ];
+  if (policy.sockets) hosts.push({ label: m.admin_plugins_policy_sockets(), list: policy.sockets });
   return createPortal(
     <>
       <div
@@ -40,15 +51,18 @@ export function AdminPluginApproval({ name, policy, pending, onApprove, onCancel
           </p>
           <p className="text-xs text-fg-muted">{m.admin_plugins_approval_description()}</p>
         </div>
-        <HostList label={m.admin_plugins_policy_fetch()} hosts={policy.fetch} />
-        <HostList label={m.admin_plugins_policy_media()} hosts={media} />
-        <HostList label={m.admin_plugins_policy_urls()} hosts={policy.urls} />
-        {policy.playback && (
-          <>
-            <p className="text-xs text-fg">{m.admin_plugins_policy_playback()}</p>
-            <HostList label={m.admin_plugins_policy_sockets()} hosts={policy.sockets ?? []} />
-          </>
+        {permissions && (
+          <AdminPluginPermissions
+            policy={answer}
+            pending={pending}
+            onToggle={(id) => setAnswer({ ...answer, denied: toggleDenied(answer, id) })}
+          />
         )}
+        {hosts
+          .filter(({ list }) => !permissions || list.length > 0)
+          .map(({ label, list }) => (
+            <PluginHosts key={label} label={label} hosts={list} />
+          ))}
         <div className="flex justify-end gap-2">
           <button
             type="button"
@@ -60,7 +74,7 @@ export function AdminPluginApproval({ name, policy, pending, onApprove, onCancel
           <button
             type="button"
             disabled={pending}
-            onClick={onApprove}
+            onClick={() => onApprove(answer)}
             className="rounded-lg bg-fg px-3.5 py-1.5 text-sm font-medium text-app transition-opacity hover:opacity-85 disabled:opacity-50"
           >
             {m.admin_plugins_approve()}
@@ -69,24 +83,5 @@ export function AdminPluginApproval({ name, policy, pending, onApprove, onCancel
       </div>
     </>,
     document.body,
-  );
-}
-
-function HostList({ label, hosts }: { label: string; hosts: string[] }) {
-  return (
-    <div className="space-y-1.5">
-      <p className="text-xs font-medium text-fg-muted">{label}</p>
-      {hosts.length === 0 ? (
-        <p className="text-xs text-fg-soft">{m.admin_plugins_no_host()}</p>
-      ) : (
-        <ul className="space-y-0.5">
-          {hosts.map((host) => (
-            <li key={host} className="break-all font-mono text-xs text-fg">
-              {host}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
   );
 }

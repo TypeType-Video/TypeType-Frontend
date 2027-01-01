@@ -1,5 +1,12 @@
 type PluginTier = "official" | "community" | "local";
 
+export type PluginPermission = "playback" | "history" | "local";
+
+export type PluginUsage = {
+  users: number;
+  permissions: Partial<Record<PluginPermission, { calls: number; refused: number }>>;
+};
+
 export type PluginPolicy = {
   fetch: string[];
   media: string[];
@@ -7,6 +14,9 @@ export type PluginPolicy = {
   anyMedia: boolean;
   sockets?: string[];
   playback?: boolean;
+  history?: boolean;
+  local?: string[];
+  denied?: PluginPermission[];
 };
 
 export type PluginSetting = {
@@ -54,6 +64,7 @@ type PluginStatus = {
     p95Ms: number;
     lastError: PluginFailure | null;
   };
+  usage?: PluginUsage;
 };
 
 type PluginBuild = { version: string; sha256: string; commit: string };
@@ -129,6 +140,8 @@ export type AccountPlugin = {
   tier: PluginTier;
   icon?: string;
   receives: string[];
+  accepted?: string[];
+  local?: boolean;
   fetch: string[] | null;
   sockets: string[] | null;
   fields: PluginSetting[];
@@ -142,4 +155,5 @@ export type AccountPluginChange = {
   settings?: Record<string, unknown>;
   secrets?: Record<string, string | null>;
   acknowledged?: boolean;
+  accept?: string[];
 };

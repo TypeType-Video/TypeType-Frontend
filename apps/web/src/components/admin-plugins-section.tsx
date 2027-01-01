@@ -135,6 +135,11 @@ export function AdminPluginsSection({ enabled, onToast }: Props) {
                         : undefined,
                       onSettings: () =>
                         setSettingsFor(settingsFor === plugin.id ? null : plugin.id),
+                      onDeny: (denied) =>
+                        act(
+                          () => plugins.deny.mutateAsync({ id: plugin.id, denied }),
+                          m.admin_plugins_permissions_saved({ plugin: name }),
+                        ),
                       onRemove: () => setRemoving(plugin),
                     }}
                   >
@@ -194,8 +199,8 @@ export function AdminPluginsSection({ enabled, onToast }: Props) {
           policy={approval.policy}
           pending={busy}
           onCancel={() => setApproval(null)}
-          onApprove={() => {
-            const { policy, done, run } = approval;
+          onApprove={(policy) => {
+            const { done, run } = approval;
             setApproval(null);
             void act(() => run(policy), done);
           }}

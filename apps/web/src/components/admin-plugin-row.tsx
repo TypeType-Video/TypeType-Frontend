@@ -1,9 +1,11 @@
-import { ArrowUpCircle, Power, Settings2, Trash2, Undo2 } from "lucide-react";
-import type { ReactNode } from "react";
+import { ArrowUpCircle, Power, Settings2, ShieldCheck, Trash2, Undo2 } from "lucide-react";
+import { type ReactNode, useState } from "react";
 import { toApiUrl } from "../lib/env";
+import { askedPermissions, toggleDenied } from "../lib/plugin-permissions";
 import { m } from "../paraglide/messages.js";
-import type { InstalledPlugin } from "../types/plugins";
+import type { InstalledPlugin, PluginPermission } from "../types/plugins";
 import { ActionButton } from "./admin-action-button";
+import { AdminPluginPermissions } from "./admin-plugin-permissions";
 import { PluginIcon } from "./plugin-icon";
 
 type PluginRowActions = {
@@ -11,6 +13,7 @@ type PluginRowActions = {
   onUpdate?: () => void;
   onRollback?: () => void;
   onSettings: () => void;
+  onDeny: (denied: PluginPermission[]) => void;
   onRemove: () => void;
 };
 
@@ -24,7 +27,9 @@ type Props = {
 };
 
 export function AdminPluginRow({ plugin, systemOn, latest, pending, actions, children }: Props) {
+  const [permissionsOpen, setPermissionsOpen] = useState(false);
   const status = plugin.status;
+  const policy = plugin.approvedPolicy;
   const name = status?.manifest?.name ?? plugin.id;
   const state = pluginState(plugin, systemOn);
   const lastError = status?.stats.lastError;
@@ -74,6 +79,15 @@ export function AdminPluginRow({ plugin, systemOn, latest, pending, actions, chi
               <Undo2 size={14} />
             </ActionButton>
           )}
+          {askedPermissions(policy).length > 0 && (
+            <ActionButton
+              label={m.admin_plugins_permissions()}
+              disabled={pending}
+              onClick={() => setPermissionsOpen(!permissionsOpen)}
+            >
+              <ShieldCheck size={14} />
+            </ActionButton>
+          )}
           {(status?.manifest?.settings?.length ?? 0) > 0 && (
             <ActionButton
               label={m.admin_plugins_settings()}
@@ -114,6 +128,14 @@ export function AdminPluginRow({ plugin, systemOn, latest, pending, actions, chi
                 requestId: lastError.requestId,
               })}
         </p>
+      )}
+      {permissionsOpen && (
+        <AdminPluginPermissions
+          policy={policy}
+          usage={status?.usage}
+          pending={pending}
+          onToggle={(permission) => actions.onDeny(toggleDenied(policy, permission))}
+        />
       )}
       {children}
     </article>

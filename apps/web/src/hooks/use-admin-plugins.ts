@@ -8,12 +8,13 @@ import {
   removePlugin,
   rollbackPlugin,
   savePluginSettings,
+  setDeniedPermissions,
   setPluginEnabled,
   setPluginSource,
   setPluginSystem,
   updatePlugin,
 } from "../lib/api-plugins";
-import type { PluginPolicy } from "../types/plugins";
+import type { PluginPermission, PluginPolicy } from "../types/plugins";
 
 const PLUGINS_KEY = ["admin-plugins"];
 
@@ -69,6 +70,11 @@ export function useAdminPlugins(enabled: boolean, query: string) {
     mutationFn: ({ id, value }: { id: string; value: boolean }) => setPluginEnabled(id, value),
     onSuccess: refresh,
   });
+  const deny = useMutation({
+    mutationFn: ({ id, denied }: { id: string; denied: PluginPermission[] }) =>
+      setDeniedPermissions(id, denied),
+    onSuccess: refresh,
+  });
   const source = useMutation({
     mutationFn: ({
       url,
@@ -93,6 +99,7 @@ export function useAdminPlugins(enabled: boolean, query: string) {
     rollback,
     remove,
     toggle,
+    deny,
     source,
   };
 }

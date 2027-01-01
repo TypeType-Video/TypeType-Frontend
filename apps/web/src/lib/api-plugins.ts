@@ -1,4 +1,10 @@
-import type { InstalledPlugin, PluginCatalog, PluginPolicy, PluginSource } from "../types/plugins";
+import type {
+  InstalledPlugin,
+  PluginCatalog,
+  PluginPermission,
+  PluginPolicy,
+  PluginSource,
+} from "../types/plugins";
 import { authedJson } from "./authed";
 import { API_BASE as BASE } from "./env";
 
@@ -66,6 +72,17 @@ export function savePluginSettings(
     method: "PUT",
     headers: JSON_HEADERS,
     body: JSON.stringify({ settings, approve }),
+  });
+}
+
+export function setDeniedPermissions(
+  id: string,
+  denied: PluginPermission[],
+): Promise<{ ok: boolean }> {
+  return authedJson(`${BASE}/admin/plugins${pluginPath(id, "permissions")}`, {
+    method: "PUT",
+    headers: JSON_HEADERS,
+    body: JSON.stringify({ denied }),
   });
 }
 
