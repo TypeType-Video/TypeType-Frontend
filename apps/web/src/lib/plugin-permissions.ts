@@ -12,6 +12,10 @@ const ADMIN: Record<Exclude<PluginPermission, "local">, Texts> = {
     name: m.admin_plugins_permission_history,
     detail: m.admin_plugins_permission_history_detail,
   },
+  audio: {
+    name: m.admin_plugins_permission_audio,
+    detail: m.admin_plugins_permission_audio_detail,
+  },
 };
 
 const ACCOUNT: Record<string, Texts> = {
@@ -23,6 +27,10 @@ const ACCOUNT: Record<string, Texts> = {
     name: m.settings_plugins_receives_history,
     detail: m.settings_plugins_warning_history,
   },
+  audio: {
+    name: m.settings_plugins_receives_audio,
+    detail: m.settings_plugins_warning_audio,
+  },
 };
 
 export type AskedPermission = { id: PluginPermission; name: string; lines: string[] };
@@ -30,7 +38,7 @@ export type AskedPermission = { id: PluginPermission; name: string; lines: strin
 /** What a plugin asks the admin for, refused or not. An address is written whole: it is what the admin approves. */
 export function askedPermissions(policy: PluginPolicy): AskedPermission[] {
   const asked: AskedPermission[] = [];
-  for (const id of ["playback", "history"] as const) {
+  for (const id of ["playback", "history", "audio"] as const) {
     if (policy[id]) asked.push({ id, name: ADMIN[id].name(), lines: [ADMIN[id].detail()] });
   }
   if (policy.local?.length) {

@@ -1,6 +1,6 @@
 type PluginTier = "official" | "community" | "local";
 
-export type PluginPermission = "playback" | "history" | "local";
+export type PluginPermission = "playback" | "history" | "audio" | "local";
 
 export type PluginUsage = {
   users: number;
@@ -15,6 +15,7 @@ export type PluginPolicy = {
   sockets?: string[];
   playback?: boolean;
   history?: boolean;
+  audio?: boolean;
   local?: string[];
   denied?: PluginPermission[];
 };

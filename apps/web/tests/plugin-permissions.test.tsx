@@ -11,13 +11,21 @@ const policy: PluginPolicy = {
   anyMedia: false,
   playback: true,
   history: true,
+  audio: true,
   local: ["10.0.0.5:8000"],
 };
 
 test("the admin answers each permission a plugin asks for, with local addresses written whole", () => {
-  expect(askedPermissions(policy).map(({ id }) => id)).toEqual(["playback", "history", "local"]);
-  expect(askedPermissions(policy)[2].lines).toEqual(["http://10.0.0.5:8000"]);
-  expect(askedPermissions({ ...policy, playback: false, history: false, local: [] })).toEqual([]);
+  expect(askedPermissions(policy).map(({ id }) => id)).toEqual([
+    "playback",
+    "history",
+    "audio",
+    "local",
+  ]);
+  expect(askedPermissions(policy)[3].lines).toEqual(["http://10.0.0.5:8000"]);
+  expect(
+    askedPermissions({ ...policy, playback: false, history: false, audio: false, local: [] }),
+  ).toEqual([]);
   expect(toggleDenied(policy, "history")).toEqual(["history"]);
   expect(toggleDenied({ ...policy, denied: ["history", "local"] }, "history")).toEqual(["local"]);
 });
@@ -36,6 +44,7 @@ test("a refused permission shows as off, next to how often it was used", () => {
   expect(switches.map(([, name, checked]) => [name, checked])).toEqual([
     ["What users play", "true"],
     ["Watch history", "false"],
+    ["The sound of what users play", "true"],
     ["Addresses on your network", "true"],
   ]);
   expect(html).toContain("12 uses · 4 refused");

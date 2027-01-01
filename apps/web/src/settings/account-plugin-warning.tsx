@@ -54,7 +54,9 @@ export function AccountPluginWarning({ plugin, pending, onConfirm, onCancel }: P
             </li>
           ))}
         </ul>
-        <p className="text-xs text-fg-muted">{m.settings_plugins_warning_acts()}</p>
+        {hosts.length > 0 && (
+          <p className="text-xs text-fg-muted">{m.settings_plugins_warning_acts()}</p>
+        )}
         {(hosts.length > 0 || !plugin.local) && (
           <PluginHosts label={m.settings_plugins_warning_hosts()} hosts={hosts} />
         )}
