@@ -86,7 +86,7 @@ export function TwitchLiveView({
     if (wentLive) void refetch();
   }, [wentLive, refetch]);
   return (
-    <TwitchWatchLayout chat={<TwitchChat login={login} />}>
+    <TwitchWatchLayout chat={<TwitchChat login={login} />} player={!offline}>
       {offline ? (
         <TwitchOfflineChannel login={login} />
       ) : (
