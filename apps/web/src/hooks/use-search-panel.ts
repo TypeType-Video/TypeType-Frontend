@@ -10,6 +10,7 @@ import {
 import { searchRouteService } from "../lib/service-options";
 import type { ServiceId } from "../types/user";
 import { useDebouncedValue } from "./use-debounced-value";
+import { usePreparedSearch } from "./use-open-search";
 import { useSearchHistory } from "./use-search-history";
 import { useSearchOverlayNavigation } from "./use-search-overlay-navigation";
 
@@ -45,6 +46,7 @@ export function useSearchPanel(onClose: () => void, open: boolean, restoreDraft 
     history.visibleItems,
     query.trim() === debounced ? (suggestions.data ?? []) : [],
   );
+  usePreparedSearch(service, open);
   const showHistory = !query.trim();
   useEffect(() => {
     if (!restoreDraft) setQuery(routeQuery);

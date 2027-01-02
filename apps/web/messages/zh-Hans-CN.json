@@ -2350,6 +2350,8 @@
   "settings_hide_watched_description": "在订阅动态中隐藏已经看过的视频。",
   "settings_hide_search_shorts_title": "搜索结果中的短视频",
   "settings_hide_search_shorts_description": "在搜索结果中隐藏短视频，短视频页面仍可使用。",
+  "settings_search_category": "默认搜索类别",
+  "settings_search_category_description": "新搜索首先显示的内容。没有该类别的服务会显示全部结果。",
   "settings_mini_player_title": "迷你播放器",
   "settings_mini_player_description": "离开播放页面时在小播放器中继续播放。",
   "focus_intro_strict": "娱乐分组会随周期逐步淡出并仅保留近期视频；未加入学习分组的频道在专注期间无法直接播放，新加入学习分组的频道需经历 24 小时冷静期后生效。",

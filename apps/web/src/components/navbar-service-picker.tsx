@@ -1,6 +1,7 @@
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useOpenSearch } from "../hooks/use-open-search";
 import { useServiceOptions } from "../hooks/use-service-options";
 import { useSettings } from "../hooks/use-settings";
 import { useTwitchEnabled } from "../hooks/use-twitch";
@@ -23,6 +24,7 @@ export function NavbarServicePicker({ compact = false }: Props) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+  const openSearch = useOpenSearch();
   const location = useRouterState({ select: (state) => state.location });
   const { settings, update } = useSettings();
   const twitchEnabled = useTwitchEnabled();
@@ -56,7 +58,8 @@ export function NavbarServicePicker({ compact = false }: Props) {
     if (service !== settings.defaultService) update.mutate({ defaultService: service });
     setOpen(false);
     const target = nextServiceRoute(location.pathname, location.searchStr, service);
-    if (target) navigate(target);
+    if (target?.to === "/search") void openSearch(target.search.q, service);
+    else if (target) navigate(target);
   }
 
   function selectTwitch() {

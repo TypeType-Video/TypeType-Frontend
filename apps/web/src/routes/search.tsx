@@ -73,7 +73,7 @@ function SearchPage() {
 
   function handleSuggestion() {
     if (!suggestion) return;
-    navigate({ to: "/search", search: { q: suggestion, service } });
+    navigate({ to: "/search", search: { q: suggestion, service, contentFilter } });
   }
 
   function setContentFilter(value: string | undefined) {

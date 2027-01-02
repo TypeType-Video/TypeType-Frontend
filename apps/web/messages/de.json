@@ -2350,6 +2350,8 @@
   "settings_hide_watched_description": "Bereits gesehene Videos im Abo-Feed ausblenden.",
   "settings_hide_search_shorts_title": "Shorts in der Suche",
   "settings_hide_search_shorts_description": "Shorts in den Suchergebnissen ausblenden. Die Shorts-Seite bleibt verfügbar.",
+  "settings_search_category": "Standardkategorie der Suche",
+  "settings_search_category_description": "Was eine neue Suche zuerst zeigt. Ein Dienst ohne diese Kategorie zeigt alles.",
   "settings_mini_player_title": "Miniplayer",
   "settings_mini_player_description": "Beim Verlassen der Wiedergabeseite in einem kleinen Player weiterspielen.",
   "focus_intro_strict": "Ablenkende Kanäle werden schrittweise ausgeblendet und zeigen nur aktuelle Videos. Kanäle außerhalb deiner Lerngruppe sind im Fokus blockiert; neu hinzugefügte Lernkanäle werden nach 24 Stunden freigeschaltet.",

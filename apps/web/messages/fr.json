@@ -2350,6 +2350,8 @@
   "settings_hide_watched_description": "Masquer les vidéos déjà vues dans le fil des abonnements.",
   "settings_hide_search_shorts_title": "Shorts dans la recherche",
   "settings_hide_search_shorts_description": "Masquer les Shorts dans les résultats de recherche. La page Shorts reste disponible.",
+  "settings_search_category": "Catégorie de recherche par défaut",
+  "settings_search_category_description": "Ce qu'une nouvelle recherche montre en premier. Un service sans cette catégorie affiche tout.",
   "settings_mini_player_title": "Mini-lecteur",
   "settings_mini_player_description": "Continuer la lecture dans un petit lecteur quand vous quittez la page de lecture.",
   "focus_intro_strict": "Les chaînes distrayantes s'estompent progressivement et ne gardent que les vidéos récentes. Les chaînes hors de votre groupe d'étude sont bloquées pendant le Focus, et les nouveaux ajouts prennent 24 heures à être débloqués.",

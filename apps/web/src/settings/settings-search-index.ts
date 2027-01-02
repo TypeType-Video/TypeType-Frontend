@@ -54,7 +54,10 @@ function sectionRows(): Record<SettingsSection, Row[]> {
       { title: m.settings_audio_language_label() },
       { title: m.settings_original_audio_label() },
     ],
-    service: [{ title: m.ui_default_service() }],
+    service: [
+      { title: m.ui_default_service() },
+      { title: m.settings_search_category(), detail: m.settings_search_category_description() },
+    ],
     notifications: [{ title: m.ui_notification_popups() }],
     import: [
       { title: m.ui_typetype_backup() },

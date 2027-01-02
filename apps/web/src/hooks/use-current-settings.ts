@@ -74,6 +74,7 @@ export const DEFAULT_SETTINGS: SettingsItem = {
   hideSearchShorts: true,
   hideAiLabeledVideos: false,
   hideMusicOnHome: false,
+  defaultSearchCategory: "all",
 };
 
 function readAudioOnlyPlayback(): boolean | null {

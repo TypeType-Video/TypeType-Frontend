@@ -2350,6 +2350,8 @@
   "settings_hide_watched_description": "Hide videos you already watched from the subscriptions feed.",
   "settings_hide_search_shorts_title": "Shorts in search",
   "settings_hide_search_shorts_description": "Hide Shorts from search results. The Shorts page stays available.",
+  "settings_search_category": "Default search category",
+  "settings_search_category_description": "What a new search shows first. A service without this category shows everything.",
   "settings_mini_player_title": "Mini player",
   "settings_mini_player_description": "Keep playing in a small player when you leave the watch page.",
   "focus_intro_strict": "Distracting channels fade out over time and only keep recent videos. Channels outside your study group are blocked during Focus, and newly added study channels take 24 hours to unlock.",

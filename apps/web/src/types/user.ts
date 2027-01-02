@@ -1,3 +1,5 @@
+import type { SearchCategory } from "../lib/default-search-category";
+
 export type PlayerEngine = "vidstack" | "videojs";
 
 export type ServiceId = number;
@@ -171,6 +173,7 @@ export type SettingsItem = {
   hideSearchShorts: boolean;
   hideAiLabeledVideos: boolean;
   hideMusicOnHome: boolean;
+  defaultSearchCategory: SearchCategory;
 };
 
 export type SeekbarIcon = "typetype" | "custom" | "none";

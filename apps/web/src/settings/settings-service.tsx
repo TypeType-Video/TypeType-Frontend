@@ -2,6 +2,7 @@ import { ServiceOptionIcon } from "../components/service-option-icon";
 import { useServiceOptions } from "../hooks/use-service-options";
 import { useSettings } from "../hooks/use-settings";
 import { m } from "../paraglide/messages.js";
+import { SettingsSearchCategory } from "./settings-search-category";
 
 const SECTION_LABEL = "text-xs font-medium text-fg-soft uppercase tracking-wider px-1";
 const GROUP = "divide-y divide-border border-y border-border";
@@ -43,6 +44,7 @@ export function SettingsService() {
           </button>
         ))}
       </div>
+      <SettingsSearchCategory />
     </section>
   );
 }
