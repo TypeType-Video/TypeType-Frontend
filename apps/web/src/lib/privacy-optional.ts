@@ -117,6 +117,7 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
         label: m.privacy_fact_stored,
         items: [
           m.privacy_recommender_stored,
+          m.privacy_recommender_stored_shown,
           m.privacy_recommender_stored_shorts,
           m.privacy_recommender_stored_summary,
         ],
@@ -129,6 +130,7 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
           m.privacy_recommender_sent_pictures,
           m.privacy_recommender_sent_search,
           m.privacy_recommender_sent_music,
+          m.privacy_recommender_sent_shown,
           m.privacy_recommender_sent_catalogue,
           m.privacy_recommender_sent_none,
         ],

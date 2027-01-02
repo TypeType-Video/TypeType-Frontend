@@ -1382,6 +1382,8 @@
   "privacy_watch_stored_music": "ここで開かれた YouTube 動画が音楽かどうか。誰が開いたかとは結び付けません。",
   "privacy_recommender_sent_catalogue": "ここで開かれた各 YouTube 動画について、誰が開いたかとは結び付けずに、タイトル、チャンネル、カテゴリ、キーワード、説明文の冒頭。",
   "privacy_recommender_sent_music": "ホームから音楽を外しているかどうか、および履歴のどの動画が音楽か。",
+  "privacy_recommender_stored_shown": "ホームに表示された直近500本の動画とその回数（14日間）。履歴を消去すると一緒に消えます。",
+  "privacy_recommender_sent_shown": "ホームに表示されたそれらの動画。ほかの動画を先に出すためです。",
   "privacy_code_music_kept": "音楽かどうかの保存",
   "privacy_code_recommender_catalogue": "動画情報の送信",
   "algo_drop_music": "{count} 件の音楽"

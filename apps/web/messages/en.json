@@ -2843,6 +2843,8 @@
   "privacy_watch_stored_music": "Whether a YouTube video opened here is music, without any link to who opened it.",
   "privacy_recommender_sent_catalogue": "For each YouTube video opened here, without any link to who opened it: its title, channel, category, keywords and the start of its description.",
   "privacy_recommender_sent_music": "Whether you keep music off your home page, and which videos of your history are music.",
+  "privacy_recommender_stored_shown": "The last 500 videos your home page showed you, and how many times, for 14 days. They go when you clear your history.",
+  "privacy_recommender_sent_shown": "Those videos your home page showed you, so it can put others first.",
   "privacy_code_music_kept": "Music fact kept",
   "privacy_code_recommender_catalogue": "Video facts sent",
   "admin_subscriptions_label": "Subscriptions",

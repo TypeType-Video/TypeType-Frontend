@@ -2843,6 +2843,8 @@
   "privacy_watch_stored_music": "Ob ein hier geöffnetes YouTube-Video Musik ist, ohne Verbindung zu der Person, die es geöffnet hat.",
   "privacy_recommender_sent_catalogue": "Für jedes hier geöffnete YouTube-Video, ohne Verbindung zu der Person, die es geöffnet hat: Titel, Kanal, Kategorie, Schlagwörter und der Anfang der Beschreibung.",
   "privacy_recommender_sent_music": "Ob du Musik von deiner Startseite fernhältst und welche Videos deines Verlaufs Musik sind.",
+  "privacy_recommender_stored_shown": "Die letzten 500 Videos, die deine Startseite gezeigt hat, und wie oft, für 14 Tage. Sie verschwinden, wenn du deinen Verlauf löschst.",
+  "privacy_recommender_sent_shown": "Diese auf deiner Startseite gezeigten Videos, damit andere zuerst kommen.",
   "privacy_code_music_kept": "Musik-Merkmal gespeichert",
   "privacy_code_recommender_catalogue": "Gesendete Videodaten",
   "admin_subscriptions_label": "Abos",

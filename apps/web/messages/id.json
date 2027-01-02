@@ -1889,6 +1889,8 @@
   "privacy_watch_stored_music": "Apakah sebuah video YouTube yang dibuka di sini adalah musik, tanpa kaitan dengan siapa yang membukanya.",
   "privacy_recommender_sent_catalogue": "Untuk setiap video YouTube yang dibuka di sini, tanpa kaitan dengan siapa yang membukanya: judul, kanal, kategori, kata kunci, dan awal deskripsinya.",
   "privacy_recommender_sent_music": "Apakah Anda menyembunyikan musik dari beranda, dan video mana dalam riwayat Anda yang merupakan musik.",
+  "privacy_recommender_stored_shown": "500 video terakhir yang ditampilkan beranda Anda, dan berapa kali, selama 14 hari. Data ini hilang saat Anda menghapus riwayat.",
+  "privacy_recommender_sent_shown": "Video yang sudah ditampilkan beranda Anda itu, agar video lain didahulukan.",
   "privacy_code_music_kept": "Fakta musik disimpan",
   "privacy_code_recommender_catalogue": "Fakta video dikirim"
 }
