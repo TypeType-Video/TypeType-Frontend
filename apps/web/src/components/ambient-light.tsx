@@ -8,6 +8,8 @@ import {
   ambientScales,
   ambientTuning,
 } from "../lib/ambient-light";
+import { canvasBlurWorks, currentPlayer } from "../lib/ambient-player";
+import { AmbientGlow } from "./ambient-glow";
 
 const RESOLUTION = 1 / 3;
 const FRAME_INTERVAL_MS = 1000 / 30;
@@ -18,35 +20,6 @@ const WASH_HEIGHT = 5;
 const WASH_ALPHA = 0.4;
 
 type Target = { x: number; y: number; width: number; height: number };
-
-// The halo follows the player frame wherever it sits, docked or floating; a frame scrolled out
-// of view or dismissed keeps only the page-wide wash.
-function currentPlayer(): { video: HTMLVideoElement; rect: DOMRect | null } | null {
-  const frame = document.querySelector<HTMLElement>(".typetype-persistent-player-frame");
-  if (!frame || "webFullscreen" in frame.dataset) return null;
-  const video = frame.querySelector("video");
-  if (!video || video.readyState < 2 || video.videoWidth === 0) return null;
-  const rect = frame.getBoundingClientRect();
-  const shown =
-    !frame.classList.contains("invisible") &&
-    rect.width > 0 &&
-    rect.bottom > 0 &&
-    rect.top < window.innerHeight;
-  return { video, rect: shown ? rect : null };
-}
-
-// Safari accepts a filter value without drawing it, so the blur has to be seen to be trusted.
-function canvasBlurWorks(): boolean {
-  const probe = document.createElement("canvas");
-  probe.width = 9;
-  probe.height = 9;
-  const context = probe.getContext("2d", { willReadFrequently: true });
-  if (!context) return false;
-  context.filter = "blur(2px)";
-  context.fillStyle = "#fff";
-  context.fillRect(4, 4, 1, 1);
-  return context.getImageData(2, 4, 1, 1).data[3] > 0;
-}
 
 function fadeGradient(
   context: CanvasRenderingContext2D,
@@ -134,37 +107,33 @@ function AmbientLight({ tuning }: { tuning: AmbientTuning }) {
         delete root.dataset.ambientLight;
         return;
       }
-      const { spread, blur, brightness, opacity, wash: washed } = tuningRef.current;
-      root.dataset.ambientLight = washed ? "page" : "player";
+      const { spread, blur, brightness } = tuningRef.current;
+      root.dataset.ambientLight = "page";
       const target: Target | null = player.rect && {
         x: player.rect.left * RESOLUTION,
         y: player.rect.top * RESOLUTION,
         width: player.rect.width * RESOLUTION,
         height: player.rect.height * RESOLUTION,
       };
-      const key = `${player.video.currentTime}:${target?.x}:${target?.y}:${target?.width}:${spread}:${blur}:${brightness}:${washed}`;
+      const key = `${player.video.currentTime}:${target?.x}:${target?.y}:${target?.width}:${spread}:${blur}:${brightness}`;
       if (key === lastKey) return;
       lastKey = key;
       lastDraw = now;
 
       context.clearRect(0, 0, canvas.width, canvas.height);
-      if (washed) {
-        wash.drawImage(player.video, 0, 0, WASH_WIDTH, WASH_HEIGHT);
-        context.imageSmoothingQuality = "high";
-        context.globalAlpha = Math.min(1, (WASH_ALPHA * brightness) / 100);
-        context.drawImage(washCanvas, 0, 0, canvas.width, canvas.height);
-        context.globalAlpha = 1;
-      }
+      wash.drawImage(player.video, 0, 0, WASH_WIDTH, WASH_HEIGHT);
+      context.imageSmoothingQuality = "high";
+      context.globalAlpha = Math.min(1, (WASH_ALPHA * brightness) / 100);
+      context.drawImage(washCanvas, 0, 0, canvas.width, canvas.height);
+      context.globalAlpha = 1;
       if (!target) return;
 
       drawLight(layers, player.video, target, spread);
       const blurPx = ambientBlurPx(blur, target.height);
       if (filterSupported) {
         context.filter = `blur(${blurPx}px) brightness(${brightness}%)`;
-        context.globalAlpha = opacity;
         context.drawImage(layersCanvas, 0, 0);
         context.filter = "none";
-        context.globalAlpha = 1;
         return;
       }
       const shrink = Math.max(1, blurPx / 2);
@@ -173,7 +142,7 @@ function AmbientLight({ tuning }: { tuning: AmbientTuning }) {
       small.imageSmoothingQuality = "high";
       small.drawImage(layersCanvas, 0, 0, smallCanvas.width, smallCanvas.height);
       context.imageSmoothingQuality = "high";
-      context.globalAlpha = Math.min(1, brightness / 100) * opacity;
+      context.globalAlpha = Math.min(1, brightness / 100);
       context.drawImage(smallCanvas, 0, 0, canvas.width, canvas.height);
       context.globalAlpha = 1;
     };
@@ -202,5 +171,8 @@ function AmbientLight({ tuning }: { tuning: AmbientTuning }) {
 export function AmbientLightHost({ disabled }: { disabled: boolean }) {
   const { settings } = useCurrentSettings();
   if (!settings.ambientLight || disabled) return null;
+  if (settings.ambientLightSubtle) {
+    return <AmbientGlow brightness={settings.ambientLightBrightness} />;
+  }
   return <AmbientLight tuning={ambientTuning(settings)} />;
 }

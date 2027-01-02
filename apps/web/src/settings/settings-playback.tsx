@@ -174,7 +174,7 @@ export function SettingsPlayback() {
           checked={settings.ambientLight}
           onClick={() => update.mutate({ ambientLight: !settings.ambientLight })}
         />
-        <AmbientLightNotes enabled={settings.ambientLight} />
+        <AmbientLightNotes enabled={settings.ambientLight && !settings.ambientLightSubtle} />
         {settings.ambientLight && (
           <>
             <PlaybackToggleRow

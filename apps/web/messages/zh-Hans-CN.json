@@ -720,7 +720,7 @@
   "ui_ambient_light_spread": "扩散范围",
   "ui_ambient_light_blur": "模糊",
   "ui_ambient_light_subtle": "柔和光晕",
-  "ui_ambient_light_subtle_description": "光线只停留在播放器附近，页面其余部分保持不变。",
+  "ui_ambient_light_subtle_description": "播放器周围的柔和光线，会随视频的颜色缓慢变化。",
   "ui_ambient_light_brightness": "亮度",
   "ui_audio_only_unavailable": "仅音频模式不可用",
   "ui_august": "八月",

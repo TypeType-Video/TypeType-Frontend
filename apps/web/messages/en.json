@@ -623,7 +623,7 @@
   "ui_ambient_light_spread": "Spread",
   "ui_ambient_light_blur": "Blur",
   "ui_ambient_light_subtle": "Subtle glow",
-  "ui_ambient_light_subtle_description": "Keeps the light close to the player and leaves the rest of the page as it is.",
+  "ui_ambient_light_subtle_description": "A soft light around the player that slowly follows the colors of the video.",
   "ui_ambient_light_brightness": "Intensity",
   "ui_autoplay_countdown": "Autoplay countdown",
   "ui_back": "Back",

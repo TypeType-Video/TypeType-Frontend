@@ -9,7 +9,7 @@ html[data-ambient-light] .typetype-shell {
   background-color: transparent;
 }
 
-html[data-ambient-light="page"] .typetype-shell .typetype-desktop-sidebar {
+html[data-ambient-light] .typetype-shell .typetype-desktop-sidebar {
   background-color: transparent;
   border-color: transparent;
 }
@@ -17,6 +17,17 @@ html[data-ambient-light="page"] .typetype-shell .typetype-desktop-sidebar {
 html[data-ambient-light="page"] .typetype-navbar {
   background-color: color-mix(in srgb, var(--color-zinc-950) 35%, transparent);
   border-color: transparent;
+}
+
+/* The soft glow goes on behind the top bar, which closes again once the page scrolls under it. */
+html[data-ambient-light="player"] .typetype-navbar {
+  transition: background-color 200ms;
+}
+
+html[data-ambient-light="player"][data-ambient-at-top] .typetype-navbar {
+  background-color: transparent;
+  border-color: transparent;
+  backdrop-filter: none;
 }
 
 html[data-ambient-light="page"] .watch-page-chrome {

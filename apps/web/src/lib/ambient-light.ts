@@ -1,32 +1,16 @@
-export type AmbientTuning = {
-  spread: number;
-  blur: number;
-  brightness: number;
-  opacity: number;
-  // The faint light over the whole page and the glass that lets it through.
-  wash: boolean;
-};
+export type AmbientTuning = { spread: number; blur: number; brightness: number };
 
 type AmbientSettings = {
   ambientLightSpread: number;
   ambientLightBlur: number;
   ambientLightBrightness: number;
-  ambientLightSubtle: boolean;
 };
 
-const SUBTLE_SPREAD = 17;
-const SUBTLE_BLUR = 22;
-// Above this, the gray text under the player gets hard to read on a bright picture.
-const SUBTLE_OPACITY = 0.6;
-
 export function ambientTuning(settings: AmbientSettings): AmbientTuning {
-  const subtle = settings.ambientLightSubtle;
   return {
-    spread: subtle ? SUBTLE_SPREAD : settings.ambientLightSpread,
-    blur: subtle ? SUBTLE_BLUR : settings.ambientLightBlur,
+    spread: settings.ambientLightSpread,
+    blur: settings.ambientLightBlur,
     brightness: settings.ambientLightBrightness,
-    opacity: subtle ? SUBTLE_OPACITY : 1,
-    wash: !subtle,
   };
 }
 
