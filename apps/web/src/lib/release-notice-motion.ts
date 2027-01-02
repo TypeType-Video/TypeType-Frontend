@@ -25,7 +25,11 @@ function away(dialog: HTMLElement, star: HTMLElement | null): Keyframe {
 }
 
 function fadeBackdrop(dialog: HTMLElement, frames: Keyframe[], duration: number): void {
-  dialog.animate(frames, { duration, fill: "forwards", pseudoElement: "::backdrop" });
+  try {
+    dialog.animate(frames, { duration, fill: "forwards", pseudoElement: "::backdrop" });
+  } catch {
+    // Some browsers refuse to animate ::backdrop and throw: the page behind then dims at once.
+  }
 }
 
 export function playOpening(dialog: HTMLElement): void {
