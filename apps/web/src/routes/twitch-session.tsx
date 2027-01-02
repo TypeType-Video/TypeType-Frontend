@@ -7,7 +7,7 @@ import { TwitchDeviceLoginPanel } from "../components/twitch-device-login-panel"
 import { TwitchDisabled } from "../components/twitch-grid";
 import { TwitchSessionStatusPanel } from "../components/twitch-session-status-panel";
 import { useAuth } from "../hooks/use-auth";
-import { useTwitchAccount, useTwitchEnabled } from "../hooks/use-twitch";
+import { useTwitchAccount, useTwitchEnabled, useTwitchLinked } from "../hooks/use-twitch";
 import { unlinkTwitchAccount } from "../lib/api-twitch";
 import { m } from "../paraglide/messages.js";
 
@@ -25,6 +25,7 @@ function TwitchSessionPage() {
   const enabled = useTwitchEnabled();
   const { authReady, isAuthed, isGuest } = useAuth();
   const account = useTwitchAccount();
+  const linked = useTwitchLinked();
   const queryClient = useQueryClient();
   const [toast, setToast] = useState<string | null>(null);
   const [disconnecting, setDisconnecting] = useState(false);
@@ -72,12 +73,7 @@ function TwitchSessionPage() {
               {m.ui_twitch_device_sign_in_description()}
             </p>
           </div>
-          {signedIn && (
-            <TwitchDeviceLoginPanel
-              connected={account.data?.linked === true}
-              onConnected={connected}
-            />
-          )}
+          {signedIn && <TwitchDeviceLoginPanel connected={linked} onConnected={connected} />}
         </div>
         <TwitchSessionStatusPanel
           account={account.data}

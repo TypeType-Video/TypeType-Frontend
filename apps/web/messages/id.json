@@ -1892,5 +1892,15 @@
   "privacy_recommender_stored_shown": "500 video terakhir yang ditampilkan beranda Anda, dan berapa kali, selama 14 hari. Data ini hilang saat Anda menghapus riwayat.",
   "privacy_recommender_sent_shown": "Video yang sudah ditampilkan beranda Anda itu, agar video lain didahulukan.",
   "privacy_code_music_kept": "Fakta musik disimpan",
-  "privacy_code_recommender_catalogue": "Fakta video dikirim"
+  "privacy_code_recommender_catalogue": "Fakta video dikirim",
+  "settings_browser_push_label": "Pemberitahuan di perangkat ini",
+  "settings_browser_push_description": "Dapatkan pemberitahuan dari browser ini, meski TypeType ditutup, saat channel yang kamu aktifkan menerbitkan video atau channel Twitch yang kamu ikuti mulai live.",
+  "settings_browser_push_install": "Di iPhone dan iPad, tambahkan dulu situs ini ke Layar Utama: Bagikan, lalu Tambah ke Layar Utama. Buka TypeType dari sana dan kembali ke halaman ini.",
+  "settings_browser_push_blocked": "Notifikasi diblokir untuk situs ini. Izinkan di pengaturan browser, lalu muat ulang halaman.",
+  "settings_browser_push_failed": "Browser ini tidak bisa mengaktifkan pemberitahuan. Coba lagi.",
+  "twitch_reconnect_notice": "Twitch memutus akun ini. Tautkan lagi untuk mendapatkan kembali live kamu.",
+  "twitch_reconnect_action": "Tautkan Twitch lagi",
+  "privacy_push_title": "Notifikasi push",
+  "privacy_push_on_browser": "Atau kamu, di browser, dengan Pemberitahuan di perangkat ini di pengaturan.",
+  "privacy_push_sent_browser": "Di browser, notifikasi melewati layanan push pembuatnya, seperti Apple, Google, atau Mozilla, terenkripsi sehingga tidak bisa dibaca."
 }

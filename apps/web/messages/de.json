@@ -2534,7 +2534,7 @@
   "privacy_sessions_shown": "In der Konsole des Administrators angezeigt.",
   "privacy_code_sessions_kept": "Was aufbewahrt wird",
   "privacy_code_sessions_switch": "Nur wenn eingeschaltet",
-  "privacy_push_title": "Push-Benachrichtigungen in den Apps",
+  "privacy_push_title": "Push-Benachrichtigungen",
   "privacy_push_on": "Du, in einer TypeType-App.",
   "privacy_push_stored": "Die Push-Adresse und die Schlüssel deines Geräts.",
   "privacy_push_sent": "Benachrichtigungen laufen über den UnifiedPush-Verteiler, den du gewählt hast, verschlüsselt, sodass er sie nicht lesen kann.",
@@ -2867,5 +2867,14 @@
   "tv_state_playing": "Spielt {title}",
   "tv_state_closed": "TypeType ist geschlossen und wird geöffnet",
   "tv_none": "Im Moment ist kein TV verfügbar.",
-  "tv_help": "Ein TV erscheint hier, wenn TypeType dort mit deinem Konto geöffnet ist. Damit es sich von selbst öffnet, aktiviere „Von einem anderen Bildschirm öffnen“ in den Einstellungen des TVs."
+  "tv_help": "Ein TV erscheint hier, wenn TypeType dort mit deinem Konto geöffnet ist. Damit es sich von selbst öffnet, aktiviere „Von einem anderen Bildschirm öffnen“ in den Einstellungen des TVs.",
+  "settings_browser_push_label": "Hinweise auf diesem Gerät",
+  "settings_browser_push_description": "Dieser Browser meldet sich, auch wenn TypeType geschlossen ist, sobald ein aktivierter Kanal ein Video veröffentlicht oder ein Twitch-Kanal, dem du folgst, live geht.",
+  "settings_browser_push_install": "Füge diese Seite auf iPhone und iPad zuerst zum Home-Bildschirm hinzu: Teilen, dann Zum Home-Bildschirm. Öffne TypeType von dort und komm auf diese Seite zurück.",
+  "settings_browser_push_blocked": "Benachrichtigungen sind für diese Seite blockiert. Erlaube sie in den Browsereinstellungen und lade die Seite neu.",
+  "settings_browser_push_failed": "Dieser Browser konnte die Hinweise nicht einschalten. Versuche es noch einmal.",
+  "twitch_reconnect_notice": "Twitch hat dieses Konto getrennt. Verknüpfe es erneut, um deine Livestreams wiederzusehen.",
+  "twitch_reconnect_action": "Twitch erneut verknüpfen",
+  "privacy_push_on_browser": "Oder du, in einem Browser, mit Hinweise auf diesem Gerät in den Einstellungen.",
+  "privacy_push_sent_browser": "In einem Browser laufen sie über den Push-Dienst des Herstellers, etwa Apple, Google oder Mozilla, verschlüsselt, sodass er sie nicht lesen kann."
 }

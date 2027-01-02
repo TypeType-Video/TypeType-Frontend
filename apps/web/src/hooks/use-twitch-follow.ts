@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { fetchTwitchFollow, setTwitchFollow } from "../lib/api-twitch";
 import { twitchFollowStatus } from "../lib/twitch-follow-status";
 import type { TwitchFollowState } from "../types/twitch";
-import { useTwitchAccount } from "./use-twitch";
+import { useTwitchAccount, useTwitchLinked } from "./use-twitch";
 
 // Only an answer is kept for staleTime: a failed lookup holds no data, so the next page that shows the button asks again.
 export function twitchFollowQuery(login: string) {
@@ -15,7 +15,7 @@ export function twitchFollowQuery(login: string) {
 
 export function useTwitchFollow(login: string) {
   const account = useTwitchAccount();
-  const linked = account.data?.linked === true;
+  const linked = useTwitchLinked();
   const client = useQueryClient();
   const query = twitchFollowQuery(login);
   const key = query.queryKey;

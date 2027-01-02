@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useInternalLink } from "../hooks/use-internal-link";
-import { useTwitchAccount } from "../hooks/use-twitch";
+import { useTwitchAccount, useTwitchLinked } from "../hooks/use-twitch";
 import { useTwitchChat } from "../hooks/use-twitch-chat";
 import { useTwitchChatAssets } from "../hooks/use-twitch-chat-assets";
 import {
@@ -23,12 +23,13 @@ export function TwitchChat({ login, overlay = false }: Props) {
   const { chat, status } = useTwitchChat(login);
   const assets = useTwitchChatAssets(login);
   const account = useTwitchAccount();
+  const linked = useTwitchLinked();
   const pageTheme = resolveEffectiveTheme(useThemeStore((s) => s.theme));
   const theme = overlay ? "dark" : pageTheme;
   const [link, setLink] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);
   const listRef = useRef<HTMLOListElement>(null);
-  const selfLogin = account.data?.linked ? (account.data.login ?? "") : "";
+  const selfLogin = linked ? (account.data?.login ?? "") : "";
   const openInternal = useInternalLink();
   const onLink = useCallback(
     (href: string) => {
@@ -101,7 +102,7 @@ export function TwitchChat({ login, overlay = false }: Props) {
         </button>
       )}
       <TwitchChatModes room={chat.room} />
-      {account.data?.linked ? (
+      {linked ? (
         <TwitchChatComposer login={login} room={chat.room} emotes={assets.emotes} />
       ) : (
         <Link
@@ -109,7 +110,7 @@ export function TwitchChat({ login, overlay = false }: Props) {
           search={{ channel: login }}
           className="border-border border-t px-3 py-2 text-fg-muted text-xs hover:text-fg"
         >
-          {m.twitch_chat_read_only()}
+          {account.data?.needsReconnect ? m.twitch_reconnect_notice() : m.twitch_chat_read_only()}
         </Link>
       )}
       {link && <TwitchExternalLinkDialog href={link} onClose={() => setLink(null)} />}

@@ -2534,7 +2534,7 @@
   "privacy_sessions_shown": "显示在管理员控制台中。",
   "privacy_code_sessions_kept": "保存的内容",
   "privacy_code_sessions_switch": "仅在开启时",
-  "privacy_push_title": "应用中的推送通知",
+  "privacy_push_title": "推送通知",
   "privacy_push_on": "你，在 TypeType 应用中开启。",
   "privacy_push_stored": "你设备的推送地址和密钥。",
   "privacy_push_sent": "通知经由你选择的 UnifiedPush 分发器传递，并经过加密，分发器无法读取。",
@@ -2867,5 +2867,14 @@
   "tv_state_playing": "正在播放 {title}",
   "tv_state_closed": "TypeType 已关闭，将自动打开",
   "tv_none": "目前没有可用的电视。",
-  "tv_help": "当电视上用你的账号打开 TypeType 时，它会显示在这里。要让它自动打开，请在电视设置中开启“从其他屏幕打开”。"
+  "tv_help": "当电视上用你的账号打开 TypeType 时，它会显示在这里。要让它自动打开，请在电视设置中开启“从其他屏幕打开”。",
+  "settings_browser_push_label": "在此设备上提醒",
+  "settings_browser_push_description": "即使 TypeType 已关闭，当你开启的频道发布视频，或你关注的 Twitch 频道开播时，此浏览器也会提醒你。",
+  "settings_browser_push_install": "在 iPhone 和 iPad 上，请先将本站添加到主屏幕：点按“共享”，再选“添加到主屏幕”。从主屏幕打开 TypeType，然后回到此页面。",
+  "settings_browser_push_blocked": "本站的通知已被阻止。请在浏览器设置中允许，然后重新加载页面。",
+  "settings_browser_push_failed": "此浏览器无法开启提醒，请重试。",
+  "twitch_reconnect_notice": "Twitch 已断开此账号。重新关联后即可恢复你的直播。",
+  "twitch_reconnect_action": "重新关联 Twitch",
+  "privacy_push_on_browser": "或者你在浏览器的设置中开启“在此设备上提醒”。",
+  "privacy_push_sent_browser": "在浏览器中，通知经由其厂商（如 Apple、Google 或 Mozilla）的推送服务传递，并经过加密，对方无法读取。"
 }

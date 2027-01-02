@@ -13,6 +13,7 @@ const SIDE_LABEL = "font-mono text-fg-soft text-[11px] uppercase tracking-[0.22e
 
 export function TwitchSessionStatusPanel({ account, loading, disconnecting, onDisconnect }: Props) {
   const linked = account?.linked === true;
+  const lost = account?.needsReconnect === true;
   return (
     <aside className="flex flex-col justify-center gap-5 border-border lg:border-l lg:pl-8">
       <div>
@@ -25,12 +26,14 @@ export function TwitchSessionStatusPanel({ account, loading, disconnecting, onDi
         ) : (
           <>
             <p className="mt-2 font-semibold text-fg text-lg">
-              {linked ? m.ui_twitch_status_connected() : m.ui_twitch_status_disconnected()}
+              {linked && !lost ? m.ui_twitch_status_connected() : m.ui_twitch_status_disconnected()}
             </p>
             <p className="mt-2 text-fg-muted text-sm leading-6">
-              {linked
-                ? m.ui_twitch_status_connected_description()
-                : m.ui_twitch_status_disconnected_description()}
+              {lost
+                ? m.twitch_reconnect_notice()
+                : linked
+                  ? m.ui_twitch_status_connected_description()
+                  : m.ui_twitch_status_disconnected_description()}
             </p>
           </>
         )}

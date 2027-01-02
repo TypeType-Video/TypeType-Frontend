@@ -146,25 +146,19 @@ export function useTwitchAccount() {
   });
 }
 
+export function useTwitchLinked(): boolean {
+  const account = useTwitchAccount().data;
+  return account?.linked === true && account.needsReconnect !== true;
+}
+
 export function useTwitchFollowedLive() {
-  const account = useTwitchAccount();
-  return usePagedTwitch(["followed-live"], fetchTwitchFollowedLive, account.data?.linked === true);
+  return usePagedTwitch(["followed-live"], fetchTwitchFollowedLive, useTwitchLinked());
 }
 
 export function useTwitchFollowedVideos() {
-  const account = useTwitchAccount();
-  return usePagedTwitch(
-    ["followed-videos"],
-    fetchTwitchFollowedVideos,
-    account.data?.linked === true,
-  );
+  return usePagedTwitch(["followed-videos"], fetchTwitchFollowedVideos, useTwitchLinked());
 }
 
 export function useTwitchFollowedChannels() {
-  const account = useTwitchAccount();
-  return usePagedTwitch(
-    ["followed-channels"],
-    fetchTwitchFollowedChannels,
-    account.data?.linked === true,
-  );
+  return usePagedTwitch(["followed-channels"], fetchTwitchFollowedChannels, useTwitchLinked());
 }

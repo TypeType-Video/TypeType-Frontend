@@ -2534,7 +2534,7 @@
   "privacy_sessions_shown": "Shown in the administrator's console.",
   "privacy_code_sessions_kept": "What is kept",
   "privacy_code_sessions_switch": "Only when turned on",
-  "privacy_push_title": "Push notifications in the apps",
+  "privacy_push_title": "Push notifications",
   "privacy_push_on": "You, in a TypeType app.",
   "privacy_push_stored": "Your device's push address and keys.",
   "privacy_push_sent": "Notifications go through the UnifiedPush distributor you chose, encrypted so it cannot read them.",
@@ -2867,5 +2867,14 @@
   "tv_state_playing": "Playing {title}",
   "tv_state_closed": "TypeType is closed, it will open",
   "tv_none": "No TV to play on right now.",
-  "tv_help": "A TV shows up here when TypeType is open on it with your account. To have it open by itself, turn on “Open from another screen” in the TV's settings."
+  "tv_help": "A TV shows up here when TypeType is open on it with your account. To have it open by itself, turn on “Open from another screen” in the TV's settings.",
+  "settings_browser_push_label": "Alerts on this device",
+  "settings_browser_push_description": "Get an alert from this browser, even with TypeType closed, when a channel you turned on publishes a video or a Twitch channel you follow goes live.",
+  "settings_browser_push_install": "On iPhone and iPad, add this site to your Home Screen first: Share, then Add to Home Screen. Open TypeType from there and come back to this page.",
+  "settings_browser_push_blocked": "Notifications are blocked for this site. Allow them in your browser's settings, then reload the page.",
+  "settings_browser_push_failed": "This browser could not turn on alerts. Try again.",
+  "twitch_reconnect_notice": "Twitch disconnected this account. Link it again to get your lives back.",
+  "twitch_reconnect_action": "Link Twitch again",
+  "privacy_push_on_browser": "Or you, in a browser, with Alerts on this device in the settings.",
+  "privacy_push_sent_browser": "In a browser, they go through the push service of its maker, such as Apple, Google or Mozilla, encrypted so it cannot read them."
 }

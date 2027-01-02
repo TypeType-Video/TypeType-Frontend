@@ -1386,5 +1386,15 @@
   "privacy_recommender_sent_shown": "ホームに表示されたそれらの動画。ほかの動画を先に出すためです。",
   "privacy_code_music_kept": "音楽かどうかの保存",
   "privacy_code_recommender_catalogue": "動画情報の送信",
-  "algo_drop_music": "{count} 件の音楽"
+  "algo_drop_music": "{count} 件の音楽",
+  "settings_browser_push_label": "この端末への通知",
+  "settings_browser_push_description": "TypeTypeを閉じていても、オンにしたチャンネルが動画を公開したときや、フォロー中のTwitchチャンネルが配信を始めたときに、このブラウザーが通知します。",
+  "settings_browser_push_install": "iPhoneとiPadでは、まずこのサイトをホーム画面に追加してください（共有 → ホーム画面に追加）。そこからTypeTypeを開き、このページに戻ってください。",
+  "settings_browser_push_blocked": "このサイトの通知はブロックされています。ブラウザーの設定で許可してから、ページを再読み込みしてください。",
+  "settings_browser_push_failed": "このブラウザーで通知をオンにできませんでした。もう一度お試しください。",
+  "twitch_reconnect_notice": "Twitchがこのアカウントの連携を解除しました。もう一度連携すると配信が戻ります。",
+  "twitch_reconnect_action": "Twitchを再連携",
+  "privacy_push_title": "プッシュ通知",
+  "privacy_push_on_browser": "または、ブラウザーの設定で「この端末への通知」をオンにしたあなた。",
+  "privacy_push_sent_browser": "ブラウザーでは、Apple、Google、Mozillaなど提供元のプッシュサービスを通ります。暗号化されているため、内容は読めません。"
 }

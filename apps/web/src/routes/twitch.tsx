@@ -5,11 +5,13 @@ import { TwitchFollowedChannels, TwitchFollowedVideos } from "../components/twit
 import { TwitchDisabled, TwitchGrid } from "../components/twitch-grid";
 import { TwitchIcon } from "../components/twitch-icon";
 import { TwitchLanguageFilter } from "../components/twitch-language-filter";
+import { TwitchReconnectNotice } from "../components/twitch-reconnect-notice";
 import {
   useTwitchAccount,
   useTwitchEnabled,
   useTwitchFollowedLive,
   useTwitchGames,
+  useTwitchLinked,
   useTwitchStreams,
 } from "../hooks/use-twitch";
 import { m } from "../paraglide/messages.js";
@@ -58,6 +60,7 @@ function TwitchHome() {
   const games = useTwitchGames();
   const streams = useTwitchStreams();
   const account = useTwitchAccount();
+  const linked = useTwitchLinked();
   if (!enabled) return <TwitchDisabled />;
   return (
     <div className="flex flex-col gap-8 pt-2 [animation:page-fade-in_0.2s_ease-out] sm:pt-4">
@@ -79,7 +82,8 @@ function TwitchHome() {
           </Link>
         </div>
       </header>
-      {account.data?.linked && (
+      <TwitchReconnectNotice />
+      {linked && (
         <>
           <FollowedLive />
           <TwitchFollowedVideos />

@@ -79,6 +79,7 @@ export type TwitchGameStreams = { game: TwitchGame | null; streams: TwitchPage<T
 
 export type TwitchAccountStatus = {
   linked: boolean;
+  needsReconnect?: boolean;
   login?: string;
   displayName?: string;
   avatarUrl?: string;
