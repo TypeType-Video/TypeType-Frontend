@@ -37,6 +37,7 @@ describe("RSS instance capability", () => {
       },
       recommender,
       twitch: { enabled: false },
+      webPushKey: null,
       ...privacy,
     });
   });
@@ -62,6 +63,7 @@ describe("RSS instance capability", () => {
       rss,
       recommender,
       twitch: { enabled: false },
+      webPushKey: null,
       ...privacy,
     });
   });

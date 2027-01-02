@@ -58,7 +58,10 @@ function sectionRows(): Record<SettingsSection, Row[]> {
       { title: m.ui_default_service() },
       { title: m.settings_search_category(), detail: m.settings_search_category_description() },
     ],
-    notifications: [{ title: m.ui_notification_popups() }],
+    notifications: [
+      { title: m.ui_notification_popups() },
+      { title: m.settings_browser_push_label(), detail: m.settings_browser_push_description() },
+    ],
     import: [
       { title: m.ui_typetype_backup() },
       { title: m.ui_move_data_between_supported_apps() },

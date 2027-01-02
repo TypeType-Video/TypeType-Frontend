@@ -10,6 +10,7 @@ export type InstanceCapabilities = {
   rss: RssInstanceCapability;
   recommender: RecommenderCapability;
   twitch: { enabled: boolean };
+  webPushKey: string | null;
   activeSessions: { enabled: boolean };
   returnYoutubeDislike: { enabled: boolean };
   aiLabels: { enabled: boolean };
@@ -52,6 +53,12 @@ function isEnabledCapability(value: unknown): boolean {
   return !!value && typeof value === "object" && (value as { enabled?: unknown }).enabled === true;
 }
 
+function webPushKey(value: unknown): string | null {
+  if (!isEnabledCapability(value)) return null;
+  const key = (value as { webPublicKey?: unknown }).webPublicKey;
+  return typeof key === "string" && key.length > 0 ? key : null;
+}
+
 function isInstanceCapabilities(value: unknown): value is {
   version?: unknown;
   guestAllowed: boolean;
@@ -59,6 +66,7 @@ function isInstanceCapabilities(value: unknown): value is {
   rss?: unknown;
   recommender?: unknown;
   twitch?: unknown;
+  pushNotifications?: unknown;
   activeSessions?: unknown;
   returnYoutubeDislike?: unknown;
   aiLabels?: unknown;
@@ -87,6 +95,7 @@ export function normalizeInstanceCapabilities(value: unknown): InstanceCapabilit
       ? { ...RECOMMENDER_ABSENT, ...value.recommender }
       : RECOMMENDER_ABSENT,
     twitch: { enabled: isEnabledCapability(value.twitch) },
+    webPushKey: webPushKey(value.pushNotifications),
     activeSessions: { enabled: isEnabledCapability(value.activeSessions) },
     returnYoutubeDislike: { enabled: isEnabledCapability(value.returnYoutubeDislike) },
     aiLabels: { enabled: isEnabledCapability(value.aiLabels) },

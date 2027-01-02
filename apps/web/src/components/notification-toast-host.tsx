@@ -3,6 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../hooks/use-auth";
 import { useBlockedFilter } from "../hooks/use-blocked-filter";
+import { useBrowserPushSync } from "../hooks/use-browser-push";
 import { useCurrentSettings } from "../hooks/use-current-settings";
 import { notificationsUnreadKey } from "../hooks/use-notifications";
 import { fetchNotifications } from "../lib/api-notifications";
@@ -43,6 +44,7 @@ function writeCursor(owner: string, cursor: NotificationToastCursor): void {
 export function NotificationToastHost() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  useBrowserPushSync();
   const { authReady, isAuthed, isGuest, me } = useAuth();
   const { isHidden, ready: visibilityFilterReady } = useBlockedFilter();
   const { settings, settingsReady } = useCurrentSettings();

@@ -4,6 +4,7 @@ import { ApiError } from "./api";
 import { fetchMe, loginAuth, logoutAuth, refreshAuth, registerAuth } from "./api-auth";
 import { completeOidc } from "./api-oidc";
 import { switchAccountProfile } from "./api-profiles";
+import { unsubscribeFromPush } from "./push-subscription";
 
 type Credentials = {
   identifier: string;
@@ -106,6 +107,7 @@ export async function switchProfileSession(profileId: string): Promise<void> {
 }
 
 export async function logoutSession(): Promise<void> {
+  void unsubscribeFromPush();
   try {
     await logoutAuth();
   } catch {

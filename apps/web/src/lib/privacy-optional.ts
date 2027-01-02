@@ -199,9 +199,9 @@ export const OPTIONAL_FEATURES: PrivacyBlock[] = [
     id: "push",
     title: m.privacy_push_title,
     facts: [
-      { label: m.privacy_fact_turned_on_by, items: [m.privacy_push_on] },
+      { label: m.privacy_fact_turned_on_by, items: [m.privacy_push_on, m.privacy_push_on_browser] },
       { label: m.privacy_fact_stored, items: [m.privacy_push_stored] },
-      { label: m.privacy_fact_sent, items: [m.privacy_push_sent] },
+      { label: m.privacy_fact_sent, items: [m.privacy_push_sent, m.privacy_push_sent_browser] },
     ],
     code: [
       { text: m.privacy_code_push_table, href: schema(467) },

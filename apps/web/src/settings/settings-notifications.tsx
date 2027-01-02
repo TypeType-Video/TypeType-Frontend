@@ -1,12 +1,14 @@
 import { Search } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChannelAvatar } from "../components/channel-avatar";
+import { TwitchReconnectNotice } from "../components/twitch-reconnect-notice";
 import { useChannelNotificationPreferences } from "../hooks/use-channel-notification-preferences";
 import { useSettings } from "../hooks/use-settings";
 import { useSubscriptions } from "../hooks/use-subscriptions";
 import { normalizeChannelUrl } from "../lib/channel-url";
 import { proxyImage } from "../lib/proxy";
 import { m } from "../paraglide/messages.js";
+import { SettingsBrowserPush } from "./settings-browser-push";
 import { ROW, ToggleSwitch } from "./settings-toggle-switch";
 import { SettingsTwitchLiveChannels } from "./settings-twitch-live-channels";
 import { SettingsTwitchLiveNotifications } from "./settings-twitch-live-notifications";
@@ -93,8 +95,10 @@ export function SettingsNotifications() {
             }
           />
         </div>
+        <SettingsBrowserPush />
         <SettingsTwitchLiveNotifications />
       </div>
+      <TwitchReconnectNotice />
       <SettingsTwitchLiveChannels />
       <div className="flex flex-col gap-3 pt-2">
         <div>
